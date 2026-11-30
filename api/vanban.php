@@ -797,7 +797,10 @@ function vbd_regex_extract(string $source): array
         }
     }
 
-    $headForType = function_exists('mb_substr') ? mb_substr($head, 0, 600) : substr($head, 0, 600);
+    $headForType = function_exists('mb_substr') ? mb_substr($head, 0, 1200) : substr($head, 0, 1200);
+    if (preg_match('/(?:^|\n)\s*(?:Căn cứ|Điều\s*1\b|I\.\s*MỤC ĐÍCH|Nơi nhận)/iu', $headForType, $typeCut, PREG_OFFSET_CAPTURE)) {
+        $headForType = substr($headForType, 0, (int)$typeCut[0][1]);
+    }
     $typeLine = vbd_match_type_line($headForType);
     if ($typeLine) {
         $result['document_type'] = $typeLine['label'];
@@ -908,11 +911,28 @@ function vbd_parse_document(string $source): array
         if ($numBad || empty($parsed['document_date']) || $hasBodyReference) {
             if (!empty($aiResult['document_number'])) $parsed['document_number'] = $aiResult['document_number'];
             if (!empty($aiResult['document_date']))   $parsed['document_date']   = $aiResult['document_date'];
-            if (!empty($aiResult['title']) && empty($parsed['title'])) $parsed['title'] = $aiResult['title'];
-            if (!empty($aiResult['organization']) && empty($parsed['organization'])) $parsed['organization'] = $aiResult['organization'];
             $parsed['provider'] = 'cloudflare_workers_ai';
             $parsed['model'] = $aiResult['model'] ?? 'document';
             $parsed['note'] = 'Tự nhận diện bằng AI (đã sửa header bị lỗi do ký số / text layer).';
+        }
+        // Luôn bổ sung các trường còn thiếu (đặc biệt là trích yếu trang đầu) từ AI
+        if (empty($parsed['title']) && !empty($aiResult['title'])) {
+            $parsed['title'] = $aiResult['title'];
+            if (empty($parsed['provider'])) {
+                $parsed['provider'] = 'cloudflare_workers_ai';
+                $parsed['model'] = $aiResult['model'] ?? 'document';
+            }
+        }
+        if (empty($parsed['organization']) && !empty($aiResult['organization'])) {
+            $parsed['organization'] = $aiResult['organization'];
+        }
+        if (empty($parsed['document_type']) && !empty($aiResult['document_type'])) {
+            $parsed['document_type'] = $aiResult['document_type'];
+        }
+        if (empty($parsed['summary_text']) && !empty($aiResult['summary_text'])) {
+            $parsed['summary_text'] = $aiResult['summary_text'];
+        } elseif (empty($parsed['summary_text']) && !empty($parsed['title'])) {
+            $parsed['summary_text'] = vbd_truncate((string)$parsed['title'], 250);
         }
         if (in_array(($aiResult['sector'] ?? ''), ['hanhchinh', 'chuyenmon', 'dang'], true)) {
             $parsed['sector'] = $aiResult['sector'];
@@ -1080,6 +1100,17 @@ function vbd_is_local_file_id(string $fileId): bool
     return str_starts_with(trim($fileId), 'local:');
 }
 
+function vbd_local_file_id(int $documentId, string $storedName): string
+{
+    $clean = basename(str_replace(['\\', '/', "\0"], ['', '', ''], trim($storedName)));
+    $prefix = 'local:' . $documentId . ':';
+    $candidate = $prefix . $clean;
+    if ($clean !== '' && vbd_text_len($candidate) <= 160) {
+        return $candidate;
+    }
+    return $prefix . substr(sha1($storedName . '|' . $documentId), 0, 24);
+}
+
 function vbd_is_staging_file_id(string $fileId): bool
 {
     return str_starts_with(trim($fileId), 'staging:');
@@ -1131,16 +1162,20 @@ function vbd_fit_stored_name(int $documentId, string $storedName): string
     if ($storedName === '' || $storedName === '.' || $storedName === '..') $storedName = 'van-ban';
     $max = 160 - vbd_text_len('staging:' . $documentId . ':');
     if ($max < 12) $max = 12;
-    if (vbd_text_len($storedName) <= $max) return $storedName;
+    $maxBytes = 180;
+    if (vbd_text_len($storedName) <= $max && strlen($storedName) <= $maxBytes) return $storedName;
     $ext = pathinfo($storedName, PATHINFO_EXTENSION);
     $suffix = $ext !== '' ? ('.' . $ext) : '';
     if (vbd_text_len($suffix) > 16) $suffix = vbd_text_cut($suffix, 16);
     $hash = substr(sha1($storedName), 0, 8);
     $room = $max - vbd_text_len($suffix) - vbd_text_len($hash) - 1;
     $base = $room > 0 ? rtrim(vbd_text_cut($storedName, $room), " .-") : '';
+    while ($base !== '' && strlen($base . '-' . $hash . $suffix) > $maxBytes) {
+        $base = rtrim(vbd_text_cut($base, max(0, vbd_text_len($base) - 4)), " .-");
+    }
     $fitted = ($base !== '' ? $base . '-' : '') . $hash . $suffix;
-    if (vbd_text_len($fitted) > $max) $fitted = $hash . $suffix;
-    if (vbd_text_len($fitted) > $max) $fitted = vbd_text_cut($hash, $max);
+    if (vbd_text_len($fitted) > $max || strlen($fitted) > $maxBytes) $fitted = $hash . $suffix;
+    if (vbd_text_len($fitted) > $max || strlen($fitted) > $maxBytes) $fitted = vbd_text_cut($hash, $max);
     return $fitted;
 }
 
@@ -1728,16 +1763,17 @@ function vbd_store_local_upload(int $documentId, array $document, array $file, i
         throw new RuntimeException('Không tạo được thư mục lưu tệp trên hosting.');
     }
     $mime = drive_detect_mime($file['tmp_name'], (string)$file['name'], (string)$file['type']);
-    $storedName = drive_safe_name(
+    $rawStoredName = drive_safe_name(
         ($document['document_number'] ?: 'VB-' . $documentId) . ' - ' . $document['title'] . ' - ' . ($index + 1) . ' - ' . $file['name'],
         'van-ban'
     );
+    $storedName = vbd_fit_stored_name($documentId, $rawStoredName);
     $dest = vbd_local_file_path($documentId, $document, $storedName);
     if (!move_uploaded_file($file['tmp_name'], $dest)) {
         throw new RuntimeException('Không lưu được tệp trên hosting.');
     }
     return [
-        'file_id' => 'local:' . $documentId . ':' . rawurlencode($storedName),
+        'file_id' => vbd_local_file_id($documentId, $storedName),
         'stored_name' => $storedName,
         'mime_type' => $mime,
         'view_url' => vbd_local_file_url($documentId, $storedName),
@@ -2005,12 +2041,17 @@ function vbd_store_downloaded_document_file(PDO $pdo, array $document, string $p
     require_once __DIR__ . '/google_drive.php';
     if ($invalid = drive_validate_upload($path, $originalName)) throw new RuntimeException($invalid);
     $mime = drive_detect_mime($path, $originalName, $declaredMime);
-    $storedName = drive_safe_name(
+    $rawStoredName = drive_safe_name(
         ((string)($document['document_number'] ?? '') ?: 'VB-' . $id) . ' - ' . (string)($document['title'] ?? 'Van ban') . ' - 1 - ' . $originalName,
         'van-ban'
     );
+    $storedName = vbd_fit_stored_name($id, $rawStoredName);
     $insert = $pdo->prepare('INSERT INTO office_document_files (document_id, drive_file_id, original_name, stored_name, mime_type, size_bytes, view_url, download_url) VALUES (?,?,?,?,?,?,?,?)');
+    $driveProbeError = vbd_local_storage_enabled() ? vbd_probe_drive_ready() : null;
     try {
+        if ($driveProbeError !== null) {
+            throw new RuntimeException($driveProbeError);
+        }
         $folderId = trim((string)($document['drive_folder_id'] ?? '')) ?: vbd_drive_folder($document);
         if (empty($document['drive_folder_id'])) {
             $pdo->prepare('UPDATE office_documents SET drive_folder_id=? WHERE id=?')->execute([$folderId, $id]);
@@ -2024,7 +2065,7 @@ function vbd_store_downloaded_document_file(PDO $pdo, array $document, string $p
         if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) throw new RuntimeException('Không tạo được thư mục lưu tệp trên hosting.');
         $destination = vbd_local_file_path($id, $document, $storedName);
         if (!@copy($path, $destination)) throw new RuntimeException('Không lưu được tệp Telegram trên hosting.');
-        $fileId = 'local:' . $id . ':' . rawurlencode($storedName);
+        $fileId = vbd_local_file_id($id, $storedName);
         $viewUrl = vbd_local_file_url($id, $storedName);
         $downloadUrl = vbd_local_file_url($id, $storedName, true);
         $insert->execute([$id, $fileId, $originalName, $storedName, $mime, $size, $viewUrl, $downloadUrl]);

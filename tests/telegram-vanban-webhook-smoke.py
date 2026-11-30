@@ -32,9 +32,12 @@ for value in [
     'Đã chuyển lĩnh vực sang', 'Đã xác nhận thông tin văn bản #',
     'merge:(\\d+):(\\d+)', 'Ghép vào VB trước', 'INTERVAL 30 MINUTE',
     'Đã ghép tệp vào Văn bản #', 'Đã chuyển tệp sang làm phụ lục',
+    'function tvb_header_secret', 'function tvb_notify_error',
+    'Không đẩy được văn bản lên hệ thống',
+    'function tvb_fallback_title_from_page1', 'function tvb_clean_filename_title',
 ]:
     assert value in webhook, f'Missing webhook contract: {value}'
-for value in ['office_telegram_edits', 'Sửa từng mục', 'tvb_needs_manual', 'tvb_edit_begin']:
+for value in ['office_telegram_edits', 'Sửa từng mục', 'tvb_needs_manual', 'tvb_edit_begin', 'Văn bản Telegram: ']:
     assert value not in webhook, f'Wizard còn sót: {value}'
 
 for value in [
@@ -186,6 +189,11 @@ foreach ([
 ] as $addressWord => $addressPhrase) {
     $out['address_contexts'][$addressWord] = vbd_is_reference_context($addressPhrase);
 }
+$out['long_vn_stored'] = vbd_fit_stored_name(
+    99999,
+    '7400-KH-SGDĐT - Kế hoạch tổ chức Hội thi giáo viên dạy giỏi cơ sở giáo dục Trung học cơ sở cấp thành phố năm học 2026 - 2027 - 1 - KH THI GIAO VIEN DAY GIOI THCS 2026-2027.pdf'
+);
+$out['long_vn_local_id'] = vbd_local_file_id(99999, $out['long_vn_stored']);
 echo json_encode($out, JSON_UNESCAPED_UNICODE);
 '''
 def find_contest() -> Path | None:
@@ -295,5 +303,12 @@ assert contest_pdf.get('number') == '7400/KH-SGDĐT', contest_pdf
 assert contest_pdf.get('date') == '2026-11-12', contest_pdf
 assert '4200' not in str(contest_pdf.get('number'))
 assert contest_pdf.get('date') != '2019-12-20'
+
+long_stored = payload['long_vn_stored']
+long_local_id = payload['long_vn_local_id']
+assert long_stored.endswith('.pdf'), long_stored
+assert len(long_stored.encode('utf-8')) <= 180, len(long_stored.encode('utf-8'))
+assert long_local_id.startswith('local:99999:'), long_local_id
+assert len(long_local_id) <= 160, len(long_local_id)
 
 print('telegram-vanban-webhook smoke: OK')

@@ -21,6 +21,22 @@ function tvb_config(string $name, $default = '')
     return defined($name) ? constant($name) : $default;
 }
 
+function tvb_header_secret(): string
+{
+    foreach (['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN', 'REDIRECT_HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] as $key) {
+        if (!empty($_SERVER[$key])) return trim((string)$_SERVER[$key]);
+    }
+    $headers = function_exists('getallheaders') ? getallheaders() : (function_exists('apache_request_headers') ? apache_request_headers() : []);
+    if (is_array($headers)) {
+        foreach ($headers as $name => $value) {
+            if (strtolower((string)$name) === 'x-telegram-bot-api-secret-token') {
+                return trim((string)$value);
+            }
+        }
+    }
+    return '';
+}
+
 function tvb_allowed_chat(int $chatId): bool
 {
     $allowed = tvb_config('TELEGRAM_VANBAN_ALLOWED_CHATS', []);
@@ -100,8 +116,10 @@ function tvb_safe_name(string $name, string $fallback): string
 function tvb_download_file(string $fileId, string $name, int $declaredSize): string
 {
     $max = 20 * 1024 * 1024;
-    if ($declaredSize < 1 || $declaredSize > $max) throw new RuntimeException('Tệp Telegram phải nhỏ hơn hoặc bằng 20 MB.');
+    if ($declaredSize > $max) throw new RuntimeException('Tệp Telegram phải nhỏ hơn hoặc bằng 20 MB.');
     $meta = tvb_api('getFile', ['file_id' => $fileId]);
+    $metaSize = (int)($meta['file_size'] ?? 0);
+    if ($metaSize > $max) throw new RuntimeException('Tệp Telegram phải nhỏ hơn hoặc bằng 20 MB.');
     $remotePath = trim((string)($meta['file_path'] ?? ''));
     if ($remotePath === '' || str_contains($remotePath, '..')) throw new RuntimeException('Telegram không trả về đường dẫn tệp hợp lệ.');
     $dir = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'giangbai-telegram-vanban';
@@ -372,12 +390,76 @@ function tvb_process_callback(PDO $pdo, array $callback): void
     tvb_edit_callback_message($pdo, $chatId, $callback, $document, $documentId, $confirmed, (int)$owner['id']);
 }
 
+function tvb_clean_filename_title(string $filename): string
+{
+    $stem = trim($filename);
+    $stem = preg_replace('/\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|webp|txt)$/iu', '', $stem) ?? $stem;
+    $stem = preg_replace('/\.(signed|dadongdau)$/iu', '', $stem) ?? $stem;
+    $stem = preg_replace('/[_]+/u', ' ', $stem) ?? $stem;
+    $stem = preg_replace('/^\s*\d{1,6}(?:\s*[\/\-]\s*\d{4})?\s*[\/\-\s]+(?:KH|CV|TB|QĐ|QD|TT|HD|BC|NQ|KL|CT|NĐ|ND|TTr)(?:[\-\s]+[A-ZĐÀ-Ỹ0-9&]{2,12})?\s*[\-\s:]*/iu', '', $stem) ?? $stem;
+    $stem = trim(preg_replace('/\s+/u', ' ', $stem) ?? $stem, " \t\n\r\0\x0B-_:");
+    return $stem;
+}
+
+function tvb_fallback_title_from_page1(string $source): string
+{
+    $head = vbd_text_cut(vbd_preprocess_source($source), 1600);
+    if (vbd_text_len($head) < 20) return '';
+    if (preg_match('/(?:^|\n)\s*(?:Căn cứ|Điều\s*1\b|Nơi nhận)/iu', $head, $cut, PREG_OFFSET_CAPTURE)) {
+        $head = substr($head, 0, (int)$cut[0][1]);
+    }
+    $lines = preg_split('/\R/u', $head) ?: [];
+    $picked = [];
+    foreach ($lines as $line) {
+        $line = trim(preg_replace('/\s+/u', ' ', $line) ?? $line);
+        if ($line === '' || vbd_title_line_skipped($line)) {
+            if ($picked) break;
+            continue;
+        }
+        if (preg_match('/^(?:ANNOT_TEXT\b|ỦY BAN NHÂN DÂN\b|UBND\b|SỞ\s+(?:GIÁO DỤC|KHOA HỌC|NỘI VỤ|TÀI CHÍNH|VĂN HÓA|Y TẾ)|PHÒNG\s+(?:GIÁO DỤC|VĂN HÓA|NỘI VỤ)|BỘ\s+GIÁO DỤC|TRƯỜNG\s+THCS|ĐẢNG\s+ỦY|CHI\s+BỘ|BAN\s+CHẤP HÀNH|HỘI ĐỒNG NHÂN DÂN|HĐND\b)/iu', $line)) {
+            if ($picked) break;
+            continue;
+        }
+        if (vbd_text_len($line) < 12) {
+            if ($picked) break;
+            continue;
+        }
+        $picked[] = $line;
+        if (count($picked) >= 2 || vbd_text_len(implode(' ', $picked)) >= 140) break;
+    }
+    if (!$picked) return '';
+    return vbd_truncate(trim(implode(' ', $picked)), 240);
+}
+
+function tvb_notify_error(int $chatId, ?array $processingMessage, string $reason): void
+{
+    if ($chatId === 0 || !tvb_allowed_chat($chatId)) return;
+    $text = "❌ <b>Không đẩy được văn bản lên hệ thống</b>\n<b>Lý do:</b> " . tvb_html(vbd_truncate(trim($reason) ?: 'Lỗi không xác định', 350));
+    try {
+        if (!empty($processingMessage['message_id'])) {
+            tvb_api('editMessageText', [
+                'chat_id' => $chatId,
+                'message_id' => (int)$processingMessage['message_id'],
+                'text' => $text,
+                'parse_mode' => 'HTML',
+            ]);
+        } else {
+            tvb_api('sendMessage', ['chat_id' => $chatId, 'text' => $text, 'parse_mode' => 'HTML']);
+        }
+    } catch (Throwable $ignored) {
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') tvb_reply(['error' => 'Method not allowed'], 405);
 $secret = trim((string)tvb_config('TELEGRAM_VANBAN_WEBHOOK_SECRET'));
-$supplied = (string)($_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? '');
+$supplied = tvb_header_secret();
 if ($secret === '' || $supplied === '' || !hash_equals($secret, $supplied)) tvb_reply(['error' => 'Forbidden'], 403);
 $payload = json_decode((string)file_get_contents('php://input'), true);
 if (!is_array($payload) || !isset($payload['update_id'])) tvb_reply(['ok' => true]);
+
+$chatId = 0;
+$processingMessage = null;
+$createdDocumentId = null;
 
 try {
     $updateId = (int)($payload['update_id'] ?? 0);
@@ -423,7 +505,11 @@ try {
         $year = vbd_current_academic_year();
         $owner = tvb_owner($pdo);
         $pdo->prepare('INSERT IGNORE INTO office_school_years (name, created_by) VALUES (?, ?)')->execute([$year, (int)$owner['id']]);
-        $title = trim((string)($parsed['title'] ?? '')) ?: trim((string)($message['caption'] ?? '')) ?: ('Văn bản Telegram: ' . $file['name']);
+        $title = trim((string)($parsed['title'] ?? ''))
+            ?: tvb_fallback_title_from_page1($source)
+            ?: trim((string)($message['caption'] ?? ''))
+            ?: tvb_clean_filename_title($file['name'])
+            ?: $file['name'];
         $document = vbd_save_document($pdo, $owner, [
             'academic_year' => $year, 'sector' => vbd_sector((string)($parsed['sector'] ?? vbd_detect_sector($source))), 'direction' => 'incoming',
             'document_number' => $parsed['document_number'] ?? '', 'title' => $title, 'document_date' => $parsed['document_date'] ?? null,
@@ -431,16 +517,31 @@ try {
             'summary_text' => $parsed['summary_text'] ?? $title, 'source_text' => $source,
             'report_required' => !empty($parsed['report_required']), 'report_due_at' => $parsed['report_due_at'] ?? null,
         ]);
-        tvb_finish_update($pdo, $updateId, 'processing', (int)$document['id']);
-        vbd_store_downloaded_document_file($pdo, $document, $temporary, $file['name'], $file['mime']);
-        $previous = tvb_recent_previous_document($pdo, (int)$owner['id'], (int)$document['id']);
-        tvb_api('editMessageText', ['chat_id' => $chatId, 'message_id' => (int)$processingMessage['message_id'], 'text' => tvb_summary($document, $file['name']), 'parse_mode' => 'HTML', 'reply_markup' => tvb_keyboard((int)$document['id'], (string)($document['sector'] ?? 'hanhchinh'), $previous ? (int)$previous['id'] : null)]);
-        tvb_finish_update($pdo, $updateId, 'completed', (int)$document['id']);
+        $createdDocumentId = (int)$document['id'];
+        tvb_finish_update($pdo, $updateId, 'processing', $createdDocumentId);
+        try {
+            vbd_store_downloaded_document_file($pdo, $document, $temporary, $file['name'], $file['mime']);
+        } catch (Throwable $storeError) {
+            try { $pdo->prepare('DELETE FROM office_documents WHERE id=?')->execute([$createdDocumentId]); } catch (Throwable $ignored) {}
+            $createdDocumentId = null;
+            throw $storeError;
+        }
+        $previous = tvb_recent_previous_document($pdo, (int)$owner['id'], $createdDocumentId);
+        tvb_api('editMessageText', ['chat_id' => $chatId, 'message_id' => (int)$processingMessage['message_id'], 'text' => tvb_summary($document, $file['name']), 'parse_mode' => 'HTML', 'reply_markup' => tvb_keyboard($createdDocumentId, (string)($document['sector'] ?? 'hanhchinh'), $previous ? (int)$previous['id'] : null)]);
+        tvb_finish_update($pdo, $updateId, 'completed', $createdDocumentId);
     } finally {
         if (isset($temporary) && is_string($temporary)) @unlink($temporary);
     }
     tvb_reply(['ok' => true]);
 } catch (Throwable $error) {
-    if (isset($updateId)) tvb_finish_update($pdo, $updateId, 'failed', null, $error->getMessage());
-    tvb_reply(['error' => 'Webhook failed'], 500);
+    $recorded = false;
+    if (isset($updateId)) {
+        try {
+            tvb_finish_update($pdo, $updateId, 'failed', $createdDocumentId, $error->getMessage());
+            $recorded = true;
+        } catch (Throwable $ignored) {
+        }
+    }
+    tvb_notify_error($chatId, $processingMessage, $error->getMessage());
+    tvb_reply(['ok' => false, 'error' => 'Webhook failed'], $recorded ? 200 : 500);
 }
