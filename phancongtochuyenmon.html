@@ -2227,6 +2227,7 @@
                     <span id="quick-slot-buttons" class="quick-slot-buttons"></span>
                     <span class="slots-total-badge" id="slots-total-badge"><i class="fas fa-hashtag"></i> Tổng cộng: 0 tiết</span>
                 </div>
+                <div id="daythay-split-summary" hidden style="margin:8px 0 10px;padding:10px 12px;border:1px solid #86efac;border-radius:10px;background:#f0fdf4;color:#166534;font-size:.83rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"></div>
                 <div class="period-slots-grid" id="period-slots-builder">
                     <!-- Render 5 tiết từ JS -->
                 </div>
@@ -3044,6 +3045,22 @@
                     </div>
                     <button type="button" class="btn-small btn-small-primary" onclick="saveWeeklyHolidayBatch()"><i class="fas fa-plus"></i> Lưu các ngày nghỉ đã chọn</button>
                 </section>
+                <section style="margin-bottom:18px;padding:14px;border:1px solid #86efac;border-radius:10px;background:#f0fdf4;">
+                    <h3 style="margin:0 0 8px;color:#166534;font-size:1rem;"><i class="fas fa-calendar-week"></i> Nghỉ ngày A &amp; Dạy bù ngày B (Hoán đổi lịch)</h3>
+                    <p style="margin:0 0 10px;color:#475569;font-size:.82rem;">Khai báo nghỉ vào ngày A và dời toàn bộ tiết dạy của ngày A sang dạy bù vào ngày B (áp dụng cho toàn trường hoặc từng giáo viên).</p>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;">
+                        <label class="form-group">Ngày nghỉ (Ngày A)<input id="hl-swap-off-date" class="form-control" type="date"></label>
+                        <label class="form-group">Ngày dạy bù (Ngày B)<input id="hl-swap-makeup-date" class="form-control" type="date"></label>
+                        <label class="form-group">Buổi nghỉ<select id="hl-swap-session" class="form-control"><option value="all_day">Cả ngày</option><option value="morning">Buổi sáng</option><option value="afternoon">Buổi chiều</option></select></label>
+                        <label class="form-group">Buổi dạy bù<select id="hl-swap-makeup-session" class="form-control"><option value="same">Giữ nguyên buổi gốc</option><option value="morning">Dạy bù buổi sáng</option><option value="afternoon">Dạy bù buổi chiều</option></select></label>
+                        <label class="form-group">Đối tượng<select id="hl-swap-scope" class="form-control" onchange="onHolidaySwapScopeChange()"><option value="all">Toàn trường</option><option value="teacher">Giáo viên cá nhân</option></select></label>
+                        <label class="form-group">Lý do<input id="hl-swap-reason" class="form-control" list="hl-reason-options" placeholder="VD: Nghỉ lễ, Công tác - dạy bù"></label>
+                    </div>
+                    <div id="hl-swap-teacher-wrap" style="display:none;margin:8px 0;padding:10px;border:1px solid #bbf7d0;border-radius:8px;background:#fff;">
+                        <div id="hl-swap-teachers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;"></div>
+                    </div>
+                    <button type="button" class="btn-small btn-small-primary" style="margin-top:8px;background:#15803d;border-color:#15803d;" onclick="saveHolidayMakeupSwap()"><i class="fas fa-right-left"></i> Lưu lịch Nghỉ A – Dạy bù B</button>
+                </section>
                 <section style="margin-bottom:18px;padding:14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
                     <h3 style="margin:0 0 8px;color:#1e3a8a;font-size:1rem;">Thêm theo khoảng ngày dài</h3>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
@@ -3651,13 +3668,13 @@
         function refreshBaoGiangPersonalLessonOptions() { const select = document.getElementById('bg-ex-lesson'), date = document.getElementById('bg-ex-date-from')?.value, scope = document.getElementById('bg-ex-scope')?.value; if (!select) return; baoGiangPersonalLessonChoices = []; if (scope !== 'self_lesson') { select.disabled = true; select.innerHTML = '<option value="">Chỉ dùng khi chọn “Đúng một tiết/bài của tôi”</option>'; return; } select.disabled = false; if (!date) { select.innerHTML = '<option value="">Chọn ngày trước</option>'; return; } const rows = decorateBaoGiangRows(date).rows.filter(row => row.date === date && baoGiangMatchesCurrentUser(row)); baoGiangPersonalLessonChoices = rows; select.innerHTML = rows.length ? `<option value="">Chọn tiết/bài cần nghỉ</option>${rows.map((row, index) => `<option value="${index}">${escapeHtml(`${row.class_name} · ${row.subject} · ${row.session === 'morning' ? 'Sáng' : 'Chiều'} tiết ${row.period} · ${row.lesson?.lesson || 'Chưa ghép PPCT'}`)}</option>`).join('')}` : '<option value="">Không có tiết của tôi trong ngày này</option>'; }
         function addBaoGiangException() { const start_date = document.getElementById('bg-ex-date-from')?.value, end_date = document.getElementById('bg-ex-date-to')?.value || start_date, type = document.getElementById('bg-ex-type')?.value, scope = document.getElementById('bg-ex-scope')?.value, session = document.getElementById('bg-ex-session')?.value || 'all_day', reason = document.getElementById('bg-ex-reason')?.value.trim() || '', teacherSelect = document.getElementById('bg-ex-teacher'), targetInput = document.getElementById('bg-ex-target'); let target = targetInput?.value.trim() || '', teacher_id = '', teacher_name = ''; if (!start_date) return showToast('Hãy chọn từ ngày áp dụng ngoại lệ.', 'error'); if (end_date < start_date) return showToast('Đến ngày không được trước từ ngày.', 'error'); if (scope === 'teacher') { teacher_id = teacherSelect?.value || ''; teacher_name = teacherSelect?.selectedOptions?.[0]?.dataset?.name || ''; if (!teacher_id && !teacher_name) return showToast('Hãy chọn giáo viên nghỉ.', 'error'); target = teacher_id || teacher_name; } if (scope === 'self_lesson') { if (type !== 'off') return showToast('Chọn đúng tiết/bài chỉ áp dụng cho Nghỉ học.', 'error'); const choice = baoGiangPersonalLessonChoices[Number(document.getElementById('bg-ex-lesson')?.value)]; if (!choice) return showToast('Hãy chọn đúng tiết/bài của thầy cần nghỉ.', 'error'); state.bao_giang.exceptions.push({ id: `bg_${Date.now()}`, date: start_date, start_date, end_date, type, scope, session: choice.session, reason, target: `${choice.class_name} | ${choice.subject} | ${choice.lesson?.lesson || ''}`, teacher_id: choice.teacher_id, teacher_name: choice.teacher_name, class_name: choice.class_name, subject: choice.subject, period: choice.period, lesson: choice.lesson?.lesson || '' }); } else { if ((type === 'makeup' || (scope !== 'all' && scope !== 'self')) && !target) return showToast(type === 'makeup' ? 'Dạy bù cần nhập “Lớp | Môn”, ví dụ 8A1 | Toán.' : 'Hãy nhập lớp hoặc tên môn cho ngoại lệ này.', 'error'); state.bao_giang.exceptions.push({ id: `bg_${Date.now()}`, date: start_date, start_date, end_date, session, type, scope, teacher_id, teacher_name, target, reason }); } saveToLocal(); renderBaoGiangView(); }
         function removeBaoGiangException(id) { state.bao_giang.exceptions = state.bao_giang.exceptions.filter(x => x.id !== id); saveToLocal(); renderBaoGiangView(); }
-        function baoGiangRows(until) { const cfg = state.bao_giang, start = effectiveSchoolStartDate(); if (!start) return []; const end = baoGiangDate(until); if (!end || end < start) return []; const rows = []; for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) { const day = baoGiangDayKey(date); if (!day) continue; state.teachers.forEach(teacher => { const timetable = getTeacherTimetableForDate(teacher, date); ['morning', 'afternoon'].forEach(session => Object.entries(timetable[session]?.[day] || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([period, cell]) => { const value = parseTimetableCell(cell); if (!value?.class_name || !value?.subject) return; const row = { date: baoGiangIso(date), session, period, class_name: value.class_name, subject: value.subject, teacher_id: teacher.id, teacher_name: teacher.name }; const off = cfg.exceptions.some(ex => { const from = ex.start_date || ex.date, to = ex.end_date || from, exSession = ex.session || 'all_day'; return ex.type === 'off' && from <= row.date && row.date <= to && (exSession === 'all_day' || exSession === row.session) && baoGiangMatchesException(ex, row); }); if (!off) rows.push(row); })); }); cfg.exceptions.filter(ex => ex.type === 'makeup' && (ex.start_date || ex.date) <= baoGiangIso(date) && baoGiangIso(date) <= (ex.end_date || ex.start_date || ex.date)).forEach(ex => { const [className, subject] = String(ex.target || '').split('|').map(x => x.trim()); if (!className || !subject) return; const teacher = state.teachers.find(t => Object.values(t.timetable || {}).some(session => Object.values(session || {}).some(day => Object.values(day || {}).some(cell => { const c = parseTimetableCell(cell); return c && foldText(c.class_name) === foldText(className) && foldText(c.subject) === foldText(subject); })))); rows.push({ date: baoGiangIso(date), session: 'makeup', period: 'Bù', class_name: className, subject, teacher_id: teacher?.id || '', teacher_name: teacher?.name || 'Chưa xác định GV' }); }); } return rows.sort((a, b) => `${a.date}|${a.session}|${String(a.period).padStart(2, '0')}`.localeCompare(`${b.date}|${b.session}|${String(b.period).padStart(2, '0')}`)); }
+        function baoGiangRows(until) { const cfg = state.bao_giang, start = effectiveSchoolStartDate(); if (!start) return []; const end = baoGiangDate(until); if (!end || end < start) return []; const rows = []; for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) { const isoDate = baoGiangIso(date); const day = baoGiangDayKey(date); if (day) { state.teachers.forEach(teacher => { const timetable = getTeacherTimetableForDate(teacher, date); ['morning', 'afternoon'].forEach(session => Object.entries(timetable[session]?.[day] || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([period, cell]) => { const value = parseTimetableCell(cell); if (!value?.class_name || !value?.subject) return; const row = { date: isoDate, session, period, class_name: value.class_name, subject: value.subject, teacher_id: teacher.id, teacher_name: teacher.name }; const off = cfg.exceptions.some(ex => { const from = ex.start_date || ex.date, to = ex.end_date || from, exSession = ex.session || 'all_day'; return ex.type === 'off' && from <= row.date && row.date <= to && (exSession === 'all_day' || exSession === row.session) && baoGiangMatchesException(ex, row); }); if (!off) rows.push(row); })); }); } cfg.exceptions.filter(ex => ex.type === 'off' && ex.makeup_date === isoDate).forEach(ex => { const sourceDate = ex.start_date || ex.date; const sourceDt = baoGiangDate(sourceDate); const sourceDay = sourceDt ? baoGiangDayKey(sourceDt) : ''; if (!sourceDay) return; const sourceSessions = ex.session === 'morning' ? ['morning'] : (ex.session === 'afternoon' ? ['afternoon'] : ['morning', 'afternoon']); state.teachers.forEach(teacher => { const timetable = getTeacherTimetableForDate(teacher, sourceDate); sourceSessions.forEach(srcSession => Object.entries(timetable[srcSession]?.[sourceDay] || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([period, cell]) => { const value = parseTimetableCell(cell); if (!value?.class_name || !value?.subject) return; const srcRow = { date: sourceDate, session: srcSession, period, class_name: value.class_name, subject: value.subject, teacher_id: teacher.id, teacher_name: teacher.name }; if (!baoGiangMatchesException(ex, srcRow)) return; const targetSession = (ex.makeup_session && ex.makeup_session !== 'same') ? ex.makeup_session : srcSession; rows.push({ date: isoDate, session: targetSession, period, class_name: value.class_name, subject: value.subject, teacher_id: teacher.id, teacher_name: teacher.name, is_makeup_swap: true, makeup_from_date: sourceDate, makeup_reason: ex.reason || '' }); })); }); }); cfg.exceptions.filter(ex => ex.type === 'makeup' && (ex.start_date || ex.date) <= isoDate && isoDate <= (ex.end_date || ex.start_date || ex.date)).forEach(ex => { const [className, subject] = String(ex.target || '').split('|').map(x => x.trim()); if (!className || !subject) return; const teacher = state.teachers.find(t => Object.values(t.timetable || {}).some(session => Object.values(session || {}).some(day => Object.values(day || {}).some(cell => { const c = parseTimetableCell(cell); return c && foldText(c.class_name) === foldText(className) && foldText(c.subject) === foldText(subject); })))); rows.push({ date: isoDate, session: 'makeup', period: 'Bù', class_name: className, subject, teacher_id: teacher?.id || '', teacher_name: teacher?.name || 'Chưa xác định GV' }); }); } return rows.sort((a, b) => `${a.date}|${a.session}|${String(a.period).padStart(2, '0')}`.localeCompare(`${b.date}|${b.session}|${String(b.period).padStart(2, '0')}`)); }
         function legacyRenderBaoGiangViewUnused() { const cfg = state.bao_giang, today = new Date(), fallbackStart = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`; if (!cfg.start_date) cfg.start_date = fallbackStart; const startInput = document.getElementById('bg-start-date'), viewInput = document.getElementById('bg-view-date'), curriculum = document.getElementById('bg-curriculum'); if (!startInput) return; if (!viewInput.value) viewInput.value = cfg.start_date; startInput.value = cfg.start_date; curriculum.value = cfg.curriculum_text || ''; const days = Math.min(90, Math.max(7, Number(document.getElementById('bg-days')?.value) || 14)), viewStart = baoGiangDate(viewInput.value), viewEnd = new Date(viewStart); viewEnd.setDate(viewEnd.getDate() + days - 1); const plan = parseBaoGiangCurriculum(cfg.curriculum_text), allRows = baoGiangRows(baoGiangIso(viewEnd)), counters = new Map(); const decorated = allRows.map(row => { const key = baoGiangKey(row.class_name, row.subject), index = counters.get(key) || 0; counters.set(key, index + 1); return { ...row, lesson: baoGiangPlanFor(plan, row.class_name, row.subject)[index] || null }; }), visible = decorated.filter(row => row.date >= viewInput.value && row.date <= baoGiangIso(viewEnd)); const schedule = document.getElementById('bg-schedule'); const exceptions = document.getElementById('bg-exceptions'); exceptions.innerHTML = cfg.exceptions.length ? cfg.exceptions.map(ex => `<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:.85rem;"><b>${escapeHtml(ex.date)}</b><span>${ex.type === 'off' ? 'Nghỉ học' : 'Dạy bù'}</span><span>${escapeHtml(ex.scope === 'all' ? 'Toàn trường' : ex.target)}</span><button class="btn-small" onclick="removeBaoGiangException('${ex.id}')">Xóa</button></div>`).join('') : '<p style="color:#64748b;font-size:.85rem;">Chưa có ngoại lệ.</p>'; const recipients = document.getElementById('bg-recipient-list'); recipients.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">Người nhận email</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${state.teachers.map(t => `<label style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;font-size:.82rem;"><input type="checkbox" ${cfg.recipient_ids.includes(t.id) ? 'checked' : ''} onchange="toggleBaoGiangRecipient('${t.id}',this.checked)"> ${escapeHtml(t.name)} <input aria-label="Email ${escapeHtml(t.name)}" value="${escapeHtml(t.email || '')}" placeholder="email" style="width:150px;border:0;border-bottom:1px solid #cbd5e1;margin-left:4px;" onchange="setBaoGiangEmail('${t.id}',this.value)"></label>`).join('')}</div>`; schedule.innerHTML = visible.length ? `<div style="overflow:auto;"><table class="data-table"><thead><tr><th>Ngày</th><th>Lớp</th><th>Môn</th><th>Tiết</th><th>GV</th><th>Tiết PPCT</th><th>Bài dạy</th><th>Phân đoạn</th></tr></thead><tbody>${visible.map(row => `<tr><td>${escapeHtml(row.date)}</td><td>${escapeHtml(row.class_name)}</td><td>${escapeHtml(row.subject)}</td><td>${escapeHtml(row.session === 'makeup' ? 'Dạy bù' : `${row.session === 'morning' ? 'Sáng' : 'Chiều'} ${row.period}`)}</td><td>${escapeHtml(row.teacher_name)}</td><td>${row.lesson?.ppct || '<span style="color:#b45309">Chưa có</span>'}</td><td>${escapeHtml(row.lesson?.lesson || 'Chưa khai báo PPCT')}</td><td>${escapeHtml(row.lesson?.segment || '—')}</td></tr>`).join('')}</tbody></table></div>` : '<p style="padding:16px;color:#64748b;">Chưa có tiết TKB trong khoảng ngày này. Hãy nhập TKB, ngày áp dụng và PPCT.</p>'; }
         function baoGiangMonthRange(value) { const match = String(value || '').match(/^(\d{4})-(\d{2})$/), d = match ? new Date(+match[1], +match[2] - 1, 1) : new Date(), start = new Date(d.getFullYear(), d.getMonth(), 1), end = new Date(d.getFullYear(), d.getMonth() + 1, 0); return { start: baoGiangIso(start), end: baoGiangIso(end), month: `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}` }; }
         function baoGiangMonthChanged(value) { const range = baoGiangMonthRange(value), date = document.getElementById('bg-view-date'), days = document.getElementById('bg-days'); if (date) date.value = range.start; if (days) days.value = String(Math.round((baoGiangDate(range.end) - baoGiangDate(range.start)) / 86400000) + 1); renderBaoGiangView(); }
         function baoGiangShiftMonth(offset) { const input = document.getElementById('bg-filter-month'), d = baoGiangDate(baoGiangMonthRange(input?.value).start); d.setMonth(d.getMonth() + offset); input.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; baoGiangMonthChanged(input.value); }
         function baoGiangCurrentMonth() { const d = new Date(), value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, input = document.getElementById('bg-filter-month'); input.value = value; baoGiangMonthChanged(value); }
-        function baoGiangMonthTable(rows) { return `<div style="overflow:auto"><table class="data-table"><thead><tr><th>Tiết</th><th>Lớp</th><th>Môn</th><th>Tiết PPCT</th><th>Bài dạy</th><th>Phân đoạn</th></tr></thead><tbody>${rows.map(r => `<tr><td>${escapeHtml(r.session === 'makeup' ? 'Dạy bù' : `${r.session === 'morning' ? 'Sáng' : 'Chiều'} · ${r.period}`)}</td><td>${escapeHtml(r.class_name)}</td><td>${escapeHtml(r.subject)}</td><td>${escapeHtml(String(r.lesson?.ppct || '—'))}</td><td>${escapeHtml(r.lesson?.lesson || 'Chưa khai báo PPCT')}</td><td>${escapeHtml([r.lesson?.strand, r.lesson?.segment].filter(Boolean).join(' · ') || '—')}</td></tr>`).join('')}</tbody></table></div>`; }
+        function baoGiangMonthTable(rows) { return `<div style="overflow:auto"><table class="data-table"><thead><tr><th>Tiết</th><th>Lớp</th><th>Môn</th><th>Tiết PPCT</th><th>Bài dạy</th><th>Phân đoạn</th></tr></thead><tbody>${rows.map(r => `<tr><td>${escapeHtml(r.session === 'makeup' ? 'Dạy bù' : `${r.session === 'morning' ? 'Sáng' : 'Chiều'} · ${r.period}`)}${r.makeup_from_date ? ` <span style="display:inline-block;padding:1px 6px;border-radius:999px;background:#dcfce7;color:#166534;font-size:.72rem;font-weight:700;">Bù ${escapeHtml(formatVnDate(r.makeup_from_date).replace(/\/\d{4}$/, ''))}</span>` : ''}</td><td>${escapeHtml(r.class_name)}</td><td>${escapeHtml(r.subject)}</td><td>${escapeHtml(String(r.lesson?.ppct || '—'))}</td><td>${escapeHtml(r.lesson?.lesson || 'Chưa khai báo PPCT')}</td><td>${escapeHtml([r.lesson?.strand, r.lesson?.segment].filter(Boolean).join(' · ') || '—')}</td></tr>`).join('')}</tbody></table></div>`; }
         function renderBaoGiangCalendarByDay(rows) { const groups = rows.reduce((m,r) => ((m.get(r.date) || (m.set(r.date, []),m.get(r.date))).push(r),m),new Map()), labels = {morning:'Buổi sáng',afternoon:'Buổi chiều',makeup:'Dạy bù / ngoại lệ'}; return [...groups.entries()].map(([date,items]) => { const week=items.find(r=>r.teaching_week)?.teaching_week; return `<article style="margin:14px 0;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff"><header style="padding:12px;background:#dbeafe;color:#1e3a8a;display:flex;gap:10px;flex-wrap:wrap"><b>${escapeHtml(baoGiangWeekdayLabel(date))}</b><strong>Ngày ${escapeHtml(formatVnDate(date))}</strong>${week ? `<span>Tuần ${escapeHtml(String(week))}</span>` : ''}</header>${['morning','afternoon','makeup'].map(session => { const part=items.filter(r=>r.session===session); return part.length ? `<section style="padding:12px;background:${session==='morning'?'#fffaf2':session==='afternoon'?'#f8fbff':'#f0fdf4'}"><h4 style="margin:0 0 8px">${labels[session]} <small style="font-weight:400">(${part.length} tiết)</small></h4>${baoGiangMonthTable(part)}</section>` : ''; }).join('')}</article>`; }).join(''); }
         function renderBaoGiangWeekGrid(rows) { const weeks=rows.reduce((m,r)=>{const d=baoGiangDate(r.date), mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const key=baoGiangIso(mon);(m.get(key)||(m.set(key,[]),m.get(key))).push(r);return m},new Map()); return [...weeks.entries()].map(([monday,items])=>`<section style="margin:14px 0;border:1px solid #cbd5e1;border-radius:10px;overflow:auto;background:#fff"><h3 style="margin:0;padding:10px;background:#dbeafe;color:#1e3a8a;font-size:.95rem">Tuần từ ${escapeHtml(formatVnDate(monday))}</h3><div style="display:grid;grid-template-columns:repeat(6,minmax(150px,1fr))">${Array.from({length:6},(_,i)=>{const d=new Date(baoGiangDate(monday));d.setDate(d.getDate()+i);const iso=baoGiangIso(d),day=items.filter(r=>r.date===iso);return `<div style="padding:9px;border-right:1px solid #e2e8f0;min-height:130px"><b>${escapeHtml(baoGiangWeekdayLabel(iso))}</b><small style="display:block;color:#64748b">${escapeHtml(formatVnDate(iso))}</small>${day.length?day.map(r=>`<p style="font-size:.8rem;padding:6px;background:#eff6ff;border-radius:6px"><b>T${escapeHtml(String(r.period))}</b> ${escapeHtml(r.class_name)} · ${escapeHtml(r.subject)}<br>${escapeHtml(r.lesson?.lesson||'Chưa có PPCT')}</p>`).join(''):'<p style="color:#94a3b8;font-size:.8rem">Không có tiết</p>'}</div>`}).join('')}</div></section>`).join(''); }
         function printBaoGiangMonth() { window.print(); }
@@ -3787,7 +3804,7 @@
         renderBaoGiangView = function() {
             baoGiangMonthRenderCore();
             const cfg = state.bao_giang, exceptions = document.getElementById('bg-exceptions'), recipients = document.getElementById('bg-recipient-list');
-            if (exceptions) exceptions.innerHTML = cfg.exceptions.length ? cfg.exceptions.map(ex => { const from = ex.start_date || ex.date || '', to = ex.end_date || from, days = from && to ? Math.round((baoGiangDate(to) - baoGiangDate(from)) / 86400000) + 1 : 0, range = from === to ? formatVnDate(from) : `${formatVnDate(from)} → ${formatVnDate(to)}${days > 1 ? ` (${days} ngày)` : ''}`, sessionLabel = ({ all_day: 'Cả ngày', morning: 'Sáng', afternoon: 'Chiều' })[ex.session || 'all_day'] || 'Cả ngày'; return `<article style="display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(140px,1fr) minmax(120px,1fr) auto;gap:8px;align-items:center;margin:7px 0;padding:10px;border:1px solid #dbeafe;border-radius:9px;background:#fff;font-size:.84rem;"><div><b>${escapeHtml(range)}</b><br><small style="color:#64748b">${ex.type === 'off' ? 'Nghỉ học' : 'Dạy bù'}</small></div><span style="padding:3px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-weight:700;white-space:nowrap">${escapeHtml(sessionLabel)}</span><b>${escapeHtml(baoGiangExceptionLabel(ex))}</b><span style="color:#475569">${escapeHtml(ex.reason || 'Không nêu lý do')}</span><button class="btn-small" onclick="removeBaoGiangException('${ex.id}')">Xóa</button></article>`; }).join('') : '<p style="color:#64748b;font-size:.85rem;">Chưa có ngoại lệ.</p>';
+            if (exceptions) exceptions.innerHTML = cfg.exceptions.length ? cfg.exceptions.map(ex => { const from = ex.start_date || ex.date || '', to = ex.end_date || from, days = from && to ? Math.round((baoGiangDate(to) - baoGiangDate(from)) / 86400000) + 1 : 0, range = from === to ? formatVnDate(from) : `${formatVnDate(from)} → ${formatVnDate(to)}${days > 1 ? ` (${days} ngày)` : ''}`, sessionLabel = ({ all_day: 'Cả ngày', morning: 'Sáng', afternoon: 'Chiều' })[ex.session || 'all_day'] || 'Cả ngày', makeupBadge = ex.makeup_date ? `<br><small style="color:#15803d;font-weight:700;">↪ Dạy bù: ${escapeHtml(baoGiangWeekdayLabel(ex.makeup_date))} (${escapeHtml(formatVnDate(ex.makeup_date))})</small>` : ''; return `<article style="display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(140px,1fr) minmax(120px,1fr) auto;gap:8px;align-items:center;margin:7px 0;padding:10px;border:1px solid #dbeafe;border-radius:9px;background:#fff;font-size:.84rem;"><div><b>${escapeHtml(range)}</b><br><small style="color:#64748b">${ex.type === 'off' ? (ex.makeup_date ? 'Nghỉ &amp; dạy bù' : 'Nghỉ học') : 'Dạy bù'}</small>${makeupBadge}</div><span style="padding:3px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-weight:700;white-space:nowrap">${escapeHtml(sessionLabel)}</span><b>${escapeHtml(baoGiangExceptionLabel(ex))}</b><span style="color:#475569">${escapeHtml(ex.reason || 'Không nêu lý do')}</span><button class="btn-small" onclick="removeBaoGiangException('${ex.id}')">Xóa</button></article>`; }).join('') : '<p style="color:#64748b;font-size:.85rem;">Chưa có ngoại lệ.</p>';
             if (recipients) recipients.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">Người nhận email</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${getBaoGiangTeacherList().map(t => `<label style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;font-size:.82rem;"><input type="checkbox" ${cfg.recipient_ids.includes(t.id) ? 'checked' : ''} onchange="toggleBaoGiangRecipient('${t.id}',this.checked)"> ${escapeHtml(t.name)} <input aria-label="Email ${escapeHtml(t.name)}" value="${escapeHtml(t.email || '')}" placeholder="email" style="width:150px;border:0;border-bottom:1px solid #cbd5e1;margin-left:4px;" onchange="setBaoGiangEmail('${t.id}',this.value)"></label>`).join('')}</div>`;
         };
         function toggleBaoGiangRecipient(id, checked) {
@@ -3952,13 +3969,13 @@
                 const afternoonOff = isTeacherDayOff(teacher, date, 'afternoon');
                 const fullOff = morningOff && afternoonOff;
                 const off = fullOff ? (morningOff || afternoonOff) : null;
-                const notice = off ? `<div style="margin:0 0 16px; padding:12px 14px; background:#fef2f2; border:1px solid #fecaca; border-radius:10px; color:#991b1b;"><b style="font-size:14px;"><i class="fas fa-calendar-xmark"></i> ${escapeHtml(baoGiangWeekdayLabel(date))}, ngày ${escapeHtml(formatVnDate(date))}</b>: ${off.scope === 'all' ? 'NGHỈ TOÀN TRƯỜNG' : 'NGHỈ CÁ NHÂN'} (${escapeHtml(off.reason || (off.scope === 'all' ? 'Nghỉ theo quy định' : 'Cá nhân nghỉ'))})</div>` : '';
+                const notice = off ? `<div style="margin:0 0 16px; padding:12px 14px; background:#fef2f2; border:1px solid #fecaca; border-radius:10px; color:#991b1b;"><b style="font-size:14px;"><i class="fas fa-calendar-xmark"></i> ${escapeHtml(baoGiangWeekdayLabel(date))}, ngày ${escapeHtml(formatVnDate(date))}</b>: ${off.scope === 'all' ? 'NGHỈ TOÀN TRƯỜNG' : 'NGHỈ CÁ NHÂN'} (${escapeHtml(off.reason || (off.scope === 'all' ? 'Nghỉ theo quy định' : 'Cá nhân nghỉ'))})${off.makeup_date ? ` · <span style="color:#166534;font-weight:700;">Dạy bù vào ${escapeHtml(baoGiangWeekdayLabel(off.makeup_date))}, ngày ${escapeHtml(formatVnDate(off.makeup_date))}</span>` : ''}</div>` : '';
                 if (!dayRows.length) return notice;
                 const sessions = ['morning', 'afternoon', 'makeup'].map(session => {
                     const rows = dayRows.filter(row => row.session === session);
                     if (!rows.length) return '';
                     const meta = sessionMeta[session];
-                    return `<tr><td colspan="5" style="padding:9px 10px;background:${meta.background};color:${meta.color};font-weight:700;border-top:2px solid #cbd5e1;">${meta.label}</td></tr>${rows.map((row, index) => `<tr style="background:${index % 2 ? '#f8fafc' : '#ffffff'};"><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;white-space:nowrap;">${escapeHtml(row.session === 'makeup' ? 'Dạy bù' : `Tiết ${row.period}`)}</td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:700;color:#1e3a8a;">${escapeHtml(row.class_name)}</td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;"><span style="display:inline-block;background:#e0f2fe;color:#0369a1;padding:3px 7px;border-radius:999px;font-weight:700;font-size:12px;">${escapeHtml(row.subject)}</span></td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;line-height:1.4;">${escapeHtml(row.lesson ? formatBaoGiangLessonDisplay(row) : 'Chưa khai báo PPCT')}</td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center;color:#047857;font-weight:700;white-space:nowrap;">${escapeHtml(`${row.lesson?.ppct || '—'}${row.lesson?.segment ? ` · ${row.lesson.segment}` : ''}`)}</td></tr>`).join('')}`;
+                    return `<tr><td colspan="5" style="padding:9px 10px;background:${meta.background};color:${meta.color};font-weight:700;border-top:2px solid #cbd5e1;">${meta.label}</td></tr>${rows.map((row, index) => `<tr style="background:${index % 2 ? '#f8fafc' : '#ffffff'};"><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;white-space:nowrap;">${escapeHtml(row.session === 'makeup' ? 'Dạy bù' : `Tiết ${row.period}`)}${row.makeup_from_date ? ` <span style="display:inline-block;padding:2px 6px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11px;font-weight:700;">Bù ${escapeHtml(formatVnDate(row.makeup_from_date).replace(/\/\d{4}$/, ''))}</span>` : ''}</td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:700;color:#1e3a8a;">${escapeHtml(row.class_name)}</td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;"><span style="display:inline-block;background:#e0f2fe;color:#0369a1;padding:3px 7px;border-radius:999px;font-weight:700;font-size:12px;">${escapeHtml(row.subject)}</span></td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;line-height:1.4;">${escapeHtml(row.lesson ? formatBaoGiangLessonDisplay(row) : 'Chưa khai báo PPCT')}</td><td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center;color:#047857;font-weight:700;white-space:nowrap;">${escapeHtml(`${row.lesson?.ppct || '—'}${row.lesson?.segment ? ` · ${row.lesson.segment}` : ''}`)}</td></tr>`).join('')}`;
                 }).join('');
                 return `${notice}<div style="margin:0 0 18px;border:1px solid #dbeafe;border-radius:10px;overflow:hidden;"><div style="padding:11px 12px;background:#dbeafe;color:#1e3a8a;font-weight:700;font-size:15px;">${escapeHtml(baoGiangWeekdayLabel(date))}, ngày ${escapeHtml(formatVnDate(date))}</div><div style="overflow-x:auto;"><table role="presentation" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;min-width:640px;font-size:13px;"><thead><tr style="background:#f8fafc;color:#475569;"><th align="left" style="padding:9px 8px;border-bottom:1px solid #cbd5e1;">Tiết</th><th style="padding:9px 8px;border-bottom:1px solid #cbd5e1;">Lớp</th><th align="left" style="padding:9px 8px;border-bottom:1px solid #cbd5e1;">Môn</th><th align="left" style="padding:9px 8px;border-bottom:1px solid #cbd5e1;">Bài dạy</th><th style="padding:9px 8px;border-bottom:1px solid #cbd5e1;">PPCT</th></tr></thead><tbody>${sessions}</tbody></table></div></div>`;
             }).join('');
@@ -6738,10 +6755,73 @@
                 const class_name = slot.querySelector('.slot-class')?.value || '';
                 const subject = slot.querySelector('.slot-subject')?.value || '';
                 const note = (slot.querySelector('.slot-note')?.value || '').trim();
+                const teacher_id = slot.querySelector('.slot-teacher')?.value || '';
                 if (!class_name) return;
-                slots.push({ period_num, class_name, subject, note });
+                slots.push({ period_num, class_name, subject, note, teacher_id });
             });
             return slots.sort((a, b) => a.period_num - b.period_num);
+        }
+
+        function slotTeacherOptionsHtml(selectedTeacherId, periodNum) {
+            const type = document.getElementById('new-sub-type')?.value || 'replacement';
+            const date = document.getElementById('new-sub-date')?.value || '';
+            const session = document.getElementById('new-sub-session')?.value || 'morning';
+            const forTeacherId = document.getElementById('new-sub-for-teacher')?.value || '';
+            const dayNum = typeof weekdayNumberFromDate === 'function' ? weekdayNumberFromDate(date) : 0;
+            const opts = ['<option value="">-- Theo GV chung ở trên --</option>'];
+            (state.teachers || []).forEach(t => {
+                if (type !== 'makeup' && String(t.id) === String(forTeacherId)) return;
+                let hint = '';
+                if (type !== 'makeup' && dayNum && periodNum && typeof getTimetableDaySlots === 'function') {
+                    const busy = getTimetableDaySlots(t, session, dayNum, date).some(s => s.period_num === Number(periodNum));
+                    hint = busy ? ` — ⚠️ Bận T${periodNum}` : ` — ✓ Rảnh T${periodNum}`;
+                }
+                const sel = String(t.id) === String(selectedTeacherId || '') ? 'selected' : '';
+                opts.push(`<option value="${escapeHtml(t.id)}" ${sel}>${escapeHtml(t.name)}${escapeHtml(hint)}</option>`);
+            });
+            return opts.join('');
+        }
+
+        function renderDayThaySplitSummary() {
+            const box = document.getElementById('daythay-split-summary');
+            if (!box) return;
+            const type = document.getElementById('new-sub-type')?.value || 'replacement';
+            if (type === 'makeup') {
+                box.hidden = true;
+                box.innerHTML = '';
+                return;
+            }
+            const defaultTeacherId = document.getElementById('new-sub-teacher')?.value || '';
+            const enabledSlots = snapshotPeriodSlots().filter(s => s.enabled);
+            const hasCustom = enabledSlots.some(s => s.teacher_id);
+            if (!hasCustom || !enabledSlots.length) {
+                box.hidden = true;
+                box.innerHTML = '';
+                return;
+            }
+            const groups = new Map();
+            enabledSlots.forEach(s => {
+                const tid = String(s.teacher_id || defaultTeacherId || '');
+                if (!groups.has(tid)) groups.set(tid, []);
+                groups.get(tid).push(s.period_num);
+            });
+            const parts = [...groups.entries()].map(([tid, periods]) => {
+                const t = (state.teachers || []).find(item => String(item.id) === tid);
+                const name = t ? t.name : 'Chưa chọn GV';
+                return `<b>${escapeHtml(name)}</b> (Tiết ${periods.sort((a, b) => a - b).join(', ')})`;
+            });
+            const multiNote = groups.size > 1 ? ` · Khi lưu sẽ tự động tách thành <b>${groups.size} lượt dạy thay</b>.` : '';
+            box.hidden = false;
+            box.innerHTML = `<div>🧩 <b>Phân công riêng theo tiết:</b> ${parts.join(' · ')}${multiNote}</div><button type="button" class="btn-small" onclick="clearSlotTeacherOverrides()">Dùng lại 1 GV chung</button>`;
+        }
+
+        function onSlotTeacherChange() {
+            renderDayThaySplitSummary();
+        }
+
+        function clearSlotTeacherOverrides() {
+            document.querySelectorAll('#period-slots-builder .slot-teacher').forEach(sel => { sel.value = ''; });
+            renderDayThaySplitSummary();
         }
 
         function classOptionsHtml(selected) {
@@ -6839,6 +6919,7 @@
                     class_name: slot.querySelector('.slot-class')?.value || '',
                     subject: slot.querySelector('.slot-subject')?.value || '',
                     note: (slot.querySelector('.slot-note')?.value || '').trim(),
+                    teacher_id: slot.querySelector('.slot-teacher')?.value || '',
                     enabled: !!(cb && cb.checked)
                 });
             });
@@ -6898,6 +6979,8 @@
                             <select class="form-control slot-class">${classOptionsHtml(sel ? sel.class_name : '')}</select>
                             <label>Môn học</label>
                             <select class="form-control slot-subject">${subjectOptionsHtml(sel ? sel.subject : defaultSubjectName())}</select>
+                            <label>GV dạy thay tiết này (tuỳ chọn ghép nhiều GV)</label>
+                            <select class="form-control slot-teacher" onchange="onSlotTeacherChange()">${slotTeacherOptionsHtml(sel ? (sel.teacher_id || '') : '', n)}</select>
                             <label>Ghi chú tiết (tuỳ chọn)</label>
                             <input type="text" class="form-control slot-note" placeholder="Ghi chú..." value="${escapeHtml(sel ? (sel.note || '') : '')}">
                         </div>
@@ -6907,6 +6990,7 @@
             updateSlotsTotal();
             renderQuickSlotButtons();
             updateSessionSelectLabels();
+            renderDayThaySplitSummary();
             renderDayThaySuggestions();
         }
 
@@ -6914,9 +6998,13 @@
             document.querySelectorAll('#period-slots-builder .period-slot').forEach(slot => {
                 const classSel = slot.querySelector('.slot-class');
                 const subSel = slot.querySelector('.slot-subject');
+                const teacherSel = slot.querySelector('.slot-teacher');
+                const periodNum = parseInt(slot.dataset.period, 10);
                 if (classSel) classSel.innerHTML = classOptionsHtml(classSel.value);
                 if (subSel) subSel.innerHTML = subjectOptionsHtml(subSel.value);
+                if (teacherSel) teacherSel.innerHTML = slotTeacherOptionsHtml(teacherSel.value, periodNum);
             });
+            renderDayThaySplitSummary();
         }
 
         function getDayThayAbsentContextKey(date, teacherId) {
@@ -7674,6 +7762,17 @@
             });
         }
 
+        function getTeacherMakeupSwapForDate(teacher, dateStr, session) {
+            if (!dateStr) return null;
+            return (state.bao_giang?.exceptions || []).find(ex => {
+                if (ex.type !== 'off' || ex.makeup_date !== dateStr) return false;
+                const srcSessions = ex.session === 'morning' ? ['morning'] : (ex.session === 'afternoon' ? ['afternoon'] : ['morning', 'afternoon']);
+                const targetSessions = (ex.makeup_session && ex.makeup_session !== 'same') ? [ex.makeup_session] : srcSessions;
+                if (session && !targetSessions.includes(session)) return false;
+                return baoGiangMatchesException(ex, { date: dateStr, session: session || 'all_day', teacher_id: teacher?.id, teacher_name: teacher?.name });
+            }) || null;
+        }
+
         function holidayDatesForWeek(weekValue) {
             const range = baoGiangWeekRange(weekValue);
             if (!range) return [];
@@ -7694,9 +7793,11 @@
                 week.value = baoGiangWeekValueFromDate(baoGiangIso(today));
             }
             renderHolidayTeacherChecks('hl-teachers', 'hl-teacher');
+            renderHolidayTeacherChecks('hl-swap-teachers', 'hl-swap-teacher');
             renderHolidayTeacherChecks('hl-range-teachers', 'hl-range-teacher');
             renderWeeklyHolidayCheckboxes();
             onHolidayScopeChange();
+            onHolidaySwapScopeChange();
             onHolidayRangeScopeChange();
             renderHolidaysList();
             modal?.classList.add('active');
@@ -7709,6 +7810,12 @@
         function onHolidayScopeChange() {
             const scope = document.querySelector('input[name="hl-scope"]:checked')?.value;
             const wrap = document.getElementById('hl-teacher-wrap');
+            if (wrap) wrap.style.display = scope === 'teacher' ? '' : 'none';
+        }
+
+        function onHolidaySwapScopeChange() {
+            const scope = document.getElementById('hl-swap-scope')?.value;
+            const wrap = document.getElementById('hl-swap-teacher-wrap');
             if (wrap) wrap.style.display = scope === 'teacher' ? '' : 'none';
         }
 
@@ -7746,7 +7853,7 @@
 
         function pushHolidayException(record) {
             const list = ensureHolidayExceptions();
-            const duplicate = list.some(ex => ex.type === 'off' && ex.start_date === record.start_date && ex.end_date === record.end_date && ex.session === record.session && ex.scope === record.scope && String(ex.teacher_id || '') === String(record.teacher_id || '') && ex.reason === record.reason);
+            const duplicate = list.some(ex => ex.type === 'off' && ex.start_date === record.start_date && ex.end_date === record.end_date && ex.session === record.session && ex.scope === record.scope && String(ex.teacher_id || '') === String(record.teacher_id || '') && ex.reason === record.reason && String(ex.makeup_date || '') === String(record.makeup_date || '') && String(ex.makeup_session || '') === String(record.makeup_session || ''));
             if (!duplicate) list.push(record);
         }
 
@@ -7780,6 +7887,41 @@
             persistHolidayExceptions(`Đã lưu ${count} ngày nghỉ.`);
         }
 
+        function saveHolidayMakeupSwap() {
+            const offDate = document.getElementById('hl-swap-off-date')?.value;
+            const makeupDate = document.getElementById('hl-swap-makeup-date')?.value;
+            if (!offDate) return showToast('Hãy chọn ngày nghỉ (Ngày A).', 'error');
+            if (!makeupDate) return showToast('Hãy chọn ngày dạy bù (Ngày B).', 'error');
+            if (offDate === makeupDate) return showToast('Ngày dạy bù (Ngày B) phải khác ngày nghỉ (Ngày A).', 'error');
+            const offDt = baoGiangDate(offDate);
+            if (!offDt || !baoGiangDayKey(offDt)) return showToast('Ngày nghỉ (Ngày A) phải từ Thứ 2 đến Thứ 7 để có lịch TKB dời sang ngày bù.', 'error');
+            const scope = document.getElementById('hl-swap-scope')?.value || 'all';
+            const session = document.getElementById('hl-swap-session')?.value || 'all_day';
+            const makeupSession = document.getElementById('hl-swap-makeup-session')?.value || 'same';
+            const reason = document.getElementById('hl-swap-reason')?.value.trim() || `Nghỉ ${formatVnDate(offDate)} - dạy bù ${formatVnDate(makeupDate)}`;
+            const teachers = scope === 'teacher' ? selectedHolidayTeachers('hl-swap-teacher') : [{ id: '', name: '' }];
+            if (scope === 'teacher' && !teachers.length) return showToast('Hãy chọn giáo viên áp dụng nghỉ & dạy bù.', 'error');
+            const stamp = Date.now();
+            teachers.forEach((teacher, index) => {
+                pushHolidayException({
+                    id: `hl_swap_${stamp}_${index}`,
+                    date: offDate,
+                    start_date: offDate,
+                    end_date: offDate,
+                    makeup_date: makeupDate,
+                    makeup_session: makeupSession === 'same' ? '' : makeupSession,
+                    type: 'off',
+                    scope,
+                    session,
+                    reason,
+                    teacher_id: teacher.id,
+                    teacher_name: teacher.name,
+                    target: teacher.id || teacher.name || ''
+                });
+            });
+            persistHolidayExceptions(`Đã lưu lịch nghỉ ${formatVnDate(offDate)} và dạy bù ${formatVnDate(makeupDate)}.`);
+        }
+
         function saveHolidayDateRange() {
             const start_date = document.getElementById('hl-range-from')?.value;
             const end_date = document.getElementById('hl-range-to')?.value || start_date;
@@ -7800,13 +7942,15 @@
             if (!container) return;
             const rows = ensureHolidayExceptions().filter(ex => ex.type === 'off');
             if (!rows.length) { container.innerHTML = '<p style="color:#64748b;font-size:.85rem;">Chưa có ngày nghỉ.</p>'; return; }
-            container.innerHTML = `<div style="overflow:auto;"><table class="data-table"><thead><tr><th>Ngày/Khoảng ngày</th><th>Thứ</th><th>Buổi</th><th>Đối tượng</th><th>Lý do</th><th>Thao tác</th></tr></thead><tbody>${rows.map(ex => {
+            container.innerHTML = `<div style="overflow:auto;"><table class="data-table"><thead><tr><th>Ngày/Khoảng ngày</th><th>Thứ</th><th>Buổi</th><th>Dạy bù</th><th>Đối tượng</th><th>Lý do</th><th>Thao tác</th></tr></thead><tbody>${rows.map(ex => {
                 const from = ex.start_date || ex.date;
                 const to = ex.end_date || from;
                 const span = from === to ? formatVnDate(from) : `${formatVnDate(from)} – ${formatVnDate(to)}`;
                 const session = ex.session === 'morning' ? 'Buổi sáng' : ex.session === 'afternoon' ? 'Buổi chiều' : 'Cả ngày';
+                const makeupSessionNote = ex.makeup_session === 'morning' ? ' (Sáng)' : (ex.makeup_session === 'afternoon' ? ' (Chiều)' : '');
+                const makeupCell = ex.makeup_date ? `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:.78rem;">${escapeHtml(baoGiangWeekdayLabel(ex.makeup_date))} (${escapeHtml(formatVnDate(ex.makeup_date))})${escapeHtml(makeupSessionNote)}</span>` : '<span style="color:#94a3b8;">—</span>';
                 const who = ex.scope === 'all' ? 'Toàn trường' : (ex.teacher_name || 'Cá nhân');
-                return `<tr><td>${escapeHtml(span)}</td><td>${escapeHtml(baoGiangWeekdayLabel(from))}</td><td>${escapeHtml(session)}</td><td>${escapeHtml(who)}</td><td>${escapeHtml(ex.reason || '')}</td><td><button type="button" class="btn-small" onclick="deleteHolidayException('${escapeHtml(ex.id)}')">Xóa</button></td></tr>`;
+                return `<tr><td>${escapeHtml(span)}</td><td>${escapeHtml(baoGiangWeekdayLabel(from))}</td><td>${escapeHtml(session)}</td><td>${makeupCell}</td><td>${escapeHtml(who)}</td><td>${escapeHtml(ex.reason || '')}</td><td><button type="button" class="btn-small" onclick="deleteHolidayException('${escapeHtml(ex.id)}')">Xóa</button></td></tr>`;
             }).join('')}</tbody></table></div>`;
         }
 
@@ -7821,7 +7965,8 @@
         function timetableEmailDayOffHtml(dayOff) {
             const title = dayOff.scope === 'all' ? 'NGHỈ LỄ' : 'NGHỈ PHÉP';
             const reason = dayOff.reason || (dayOff.scope === 'all' ? 'Nghỉ theo quy định' : 'Cá nhân nghỉ');
-            return `<div style="padding:6px; background:#f1f5f9; border-radius:6px; color:#475569; font-weight:700; font-size:12px;">${title}: ${escapeHtml(reason)}<br><span style="font-weight:normal; font-size:11px; color:#64748b;">${escapeHtml(reason)}</span></div>`;
+            const makeup = dayOff.makeup_date ? `<br><span style="font-weight:700; font-size:11px; color:#15803d;">↪ Bù: ${escapeHtml(baoGiangWeekdayLabel(dayOff.makeup_date))} (${escapeHtml(formatVnDate(dayOff.makeup_date).replace(/\/\d{4}$/, ''))})</span>` : '';
+            return `<div style="padding:6px; background:#f1f5f9; border-radius:6px; color:#475569; font-weight:700; font-size:12px;">${title}: ${escapeHtml(reason)}<br><span style="font-weight:normal; font-size:11px; color:#64748b;">${escapeHtml(reason)}</span>${makeup}</div>`;
         }
 
         function timetableEmailSessionTable(teacher, session, weekRange = null) {
@@ -7831,15 +7976,31 @@
             const dates = weekRange ? holidayDatesForWeek(baoGiangWeekValueFromDate(weekRange.start)) : [];
             const dateByDay = Object.fromEntries(dates.map(item => [item.day, item.date]));
             const rows = periods.map(period => `<tr><th style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;text-align:left;white-space:nowrap;">Tiết ${period}</th>${TT_DAYS.map(day => {
-                const dayOff = weekRange ? isTeacherDayOff(teacher, dateByDay[day], session) : null;
-                const cell = parseTimetableCell(timetable[session]?.[day]?.[String(period)]);
-                const value = dayOff ? timetableEmailDayOffHtml(dayOff) : (cell ? `${escapeHtml(cell.subject || '—')}<br><span style="color:#475569;font-size:12px;">${escapeHtml(cell.class_name || '')}</span>` : '<span style="color:#94a3b8;">—</span>');
+                const dateStr = dateByDay[day];
+                const dayOff = weekRange ? isTeacherDayOff(teacher, dateStr, session) : null;
+                const makeupSwap = !dayOff && weekRange ? getTeacherMakeupSwapForDate(teacher, dateStr, session) : null;
+                let cell = parseTimetableCell(timetable[session]?.[day]?.[String(period)]);
+                let makeupTag = '';
+                if (makeupSwap && !cell) {
+                    const srcDate = makeupSwap.start_date || makeupSwap.date;
+                    const srcDt = baoGiangDate(srcDate);
+                    const srcDay = srcDt ? baoGiangDayKey(srcDt) : '';
+                    const srcSession = (makeupSwap.session === 'morning' || makeupSwap.session === 'afternoon') ? makeupSwap.session : session;
+                    const srcTt = typeof getTeacherTimetableForDate === 'function' ? getTeacherTimetableForDate(teacher, srcDate) : timetable;
+                    const srcCell = srcDay ? parseTimetableCell(srcTt[srcSession]?.[srcDay]?.[String(period)]) : null;
+                    if (srcCell) {
+                        cell = srcCell;
+                        makeupTag = `<br><span style="display:inline-block;margin-top:2px;padding:1px 5px;border-radius:4px;background:#dcfce7;color:#166534;font-size:10px;font-weight:700;">BÙ ${escapeHtml(formatVnDate(srcDate).replace(/\/\d{4}$/, ''))}</span>`;
+                    }
+                }
+                const value = dayOff ? timetableEmailDayOffHtml(dayOff) : (cell ? `${escapeHtml(cell.subject || '—')}<br><span style="color:#475569;font-size:12px;">${escapeHtml(cell.class_name || '')}</span>${makeupTag}` : '<span style="color:#94a3b8;">—</span>');
                 return `<td style="padding:8px;border:1px solid #cbd5e1;text-align:center;vertical-align:top;min-width:82px;">${value}</td>`;
             }).join('')}</tr>`).join('');
             const headers = TT_DAYS.map(day => {
                 const date = dateByDay[day];
                 const dayOff = weekRange ? isTeacherDayOff(teacher, date, session) : null;
-                const badge = dayOff && dayOff.scope === 'all' ? ' (Nghỉ)' : '';
+                const makeupSwap = !dayOff && weekRange ? getTeacherMakeupSwapForDate(teacher, date, session) : null;
+                const badge = dayOff && dayOff.scope === 'all' ? ' (Nghỉ)' : (makeupSwap ? ' (Dạy bù)' : '');
                 const caption = date ? `${TT_DAY_LABELS[day]}<br><small>${escapeHtml(formatVnDate(date).replace(/\/\d{4}$/, ''))}</small>${badge}` : TT_DAY_LABELS[day];
                 return `<th style="padding:8px;border:1px solid #cbd5e1;background:#e2e8f0;">${caption}</th>`;
             }).join('');
@@ -9894,21 +10055,138 @@ ${listText}`;
             if (badge) badge.innerHTML = `<i class="fas fa-hashtag"></i> Tổng cộng: ${count} tiết`;
         }
 
+        let daythayLastSplitPlans = [];
+
         function computeDayThayTeacherAvailability(date, session, forTeacherId, neededPeriods) {
             const dayNum = weekdayNumberFromDate(date);
-            const result = { dayNum, freeSessionTeachers: [], freeSlotTeachers: [], busyConflictTeachers: [] };
+            const result = { dayNum, freeSessionTeachers: [], freeSlotTeachers: [], partialFreeTeachers: [], busyConflictTeachers: [] };
             if (!dayNum || !['morning', 'afternoon', 'all_day'].includes(session)) return result;
-            const needed = [...new Set((neededPeriods || []).map(n => parseInt(n, 10)).filter(n => n > 0))];
+            const needed = [...new Set((neededPeriods || []).map(n => parseInt(n, 10)).filter(n => n > 0))].sort((a, b) => a - b);
             (state.teachers || []).forEach(teacher => {
                 if (String(teacher.id) === String(forTeacherId)) return;
                 const slots = getTimetableDaySlots(teacher, session, dayNum, date);
                 const busyPeriods = slots.map(slot => slot.period_num);
-                const item = { teacher, slots, busyPeriods, neededPeriods: needed };
+                const freeNeededPeriods = needed.filter(period => !busyPeriods.includes(period));
+                const conflictPeriods = needed.filter(period => busyPeriods.includes(period));
+                const item = { teacher, slots, busyPeriods, neededPeriods: needed, freeNeededPeriods, conflictPeriods };
                 if (!slots.length) result.freeSessionTeachers.push(item);
                 else if (busyPeriods.every(period => !needed.includes(period))) result.freeSlotTeachers.push(item);
-                else result.busyConflictTeachers.push(item);
+                else {
+                    result.busyConflictTeachers.push(item);
+                    if (freeNeededPeriods.length > 0) result.partialFreeTeachers.push(item);
+                }
             });
+            result.partialFreeTeachers.sort((a, b) => b.freeNeededPeriods.length - a.freeNeededPeriods.length || a.busyPeriods.length - b.busyPeriods.length);
             return result;
+        }
+
+        function computeDayThaySplitCombinations(availability, neededPeriods, maxResults = 6) {
+            const needed = [...new Set((neededPeriods || []).map(n => parseInt(n, 10)).filter(n => n > 0))].sort((a, b) => a - b);
+            if (!availability || needed.length < 2) return [];
+            const partialList = (availability.partialFreeTeachers || []).map(item => ({ ...item, isPartial: true }));
+            const fullSlotList = (availability.freeSlotTeachers || []).map(item => ({ ...item, isPartial: false }));
+            const fullSessionList = (availability.freeSessionTeachers || []).map(item => ({ ...item, isPartial: false }));
+            const pool = [...partialList, ...fullSlotList, ...fullSessionList].filter(item => (item.freeNeededPeriods || []).length > 0);
+            if (pool.length < 2) return [];
+
+            const assignGroup = group => {
+                const freeSets = group.map(item => new Set(item.freeNeededPeriods || []));
+                for (const p of needed) {
+                    if (!freeSets.some(set => set.has(p))) return null;
+                }
+                const assigned = group.map(() => []);
+                const ambiguous = [];
+                needed.forEach(p => {
+                    const owners = [];
+                    freeSets.forEach((set, idx) => { if (set.has(p)) owners.push(idx); });
+                    if (owners.length === 1) assigned[owners[0]].push(p);
+                    else ambiguous.push({ period: p, owners });
+                });
+                ambiguous.forEach(({ period, owners }) => {
+                    owners.sort((a, b) => assigned[a].length - assigned[b].length || group[a].busyPeriods.length - group[b].busyPeriods.length);
+                    assigned[owners[0]].push(period);
+                });
+                if (assigned.some(list => list.length === 0)) return null;
+                const counts = assigned.map(list => list.length);
+                const loadSpread = Math.max(...counts) - Math.min(...counts);
+                const totalBusy = group.reduce((sum, item) => sum + item.busyPeriods.length, 0);
+                const partialCount = group.filter(item => item.isPartial).length;
+                return {
+                    assignments: group.map((item, idx) => ({
+                        teacher: item.teacher,
+                        periods: assigned[idx].slice().sort((a, b) => a - b),
+                        busyPeriods: item.busyPeriods.slice(),
+                        isPartial: item.isPartial
+                    })),
+                    teacherCount: group.length,
+                    coveredPeriods: needed.slice(),
+                    partialCount,
+                    loadSpread,
+                    totalBusy
+                };
+            };
+
+            const plans = [];
+            const pairCoveredKeys = new Set();
+            for (let i = 0; i < pool.length; i++) {
+                for (let j = i + 1; j < pool.length; j++) {
+                    const group = [pool[i], pool[j]];
+                    if (!group.some(item => item.isPartial) && (fullSessionList.length + fullSlotList.length) > 0 && partialList.length > 0) {
+                        // Still allow balanced 2-teacher split, ranked after partial-teacher complementary pairs
+                    }
+                    const plan = assignGroup(group);
+                    if (plan) {
+                        plans.push(plan);
+                        pairCoveredKeys.add(`${i}|${j}`);
+                    }
+                }
+            }
+
+            if (needed.length >= 3 && plans.length < maxResults) {
+                const limitPool = pool.slice(0, 14);
+                for (let i = 0; i < limitPool.length; i++) {
+                    for (let j = i + 1; j < limitPool.length; j++) {
+                        if (pairCoveredKeys.has(`${i}|${j}`)) continue;
+                        for (let k = j + 1; k < limitPool.length; k++) {
+                            if (pairCoveredKeys.has(`${i}|${k}`) || pairCoveredKeys.has(`${j}|${k}`)) continue;
+                            const plan = assignGroup([limitPool[i], limitPool[j], limitPool[k]]);
+                            if (plan) plans.push(plan);
+                        }
+                    }
+                }
+            }
+
+            plans.sort((a, b) =>
+                a.teacherCount - b.teacherCount
+                || b.partialCount - a.partialCount
+                || a.loadSpread - b.loadSpread
+                || a.totalBusy - b.totalBusy
+            );
+            return plans.slice(0, maxResults);
+        }
+
+        function applyDayThaySplitPlan(planIndex) {
+            const plan = Array.isArray(daythayLastSplitPlans) ? daythayLastSplitPlans[planIndex] : null;
+            if (!plan || !Array.isArray(plan.assignments) || !plan.assignments.length) return;
+            const periodToTeacher = new Map();
+            plan.assignments.forEach(item => {
+                (item.periods || []).forEach(p => periodToTeacher.set(Number(p), String(item.teacher.id)));
+            });
+            document.querySelectorAll('#period-slots-builder .period-slot').forEach(slot => {
+                const p = parseInt(slot.dataset.period, 10);
+                const cb = slot.querySelector('.slot-enable');
+                const tSel = slot.querySelector('.slot-teacher');
+                if (cb && cb.checked && tSel && periodToTeacher.has(p)) {
+                    tSel.value = periodToTeacher.get(p);
+                }
+            });
+            const mainSelect = document.getElementById('new-sub-teacher');
+            if (mainSelect && plan.assignments[0]?.teacher?.id) {
+                mainSelect.value = String(plan.assignments[0].teacher.id);
+            }
+            if (typeof renderDayThaySplitSummary === 'function') renderDayThaySplitSummary();
+            const desc = plan.assignments.map(item => `${item.teacher.name} (Tiết ${item.periods.join(', ')})`).join(' + ');
+            showToast(`Đã áp dụng phương án ghép ${plan.teacherCount} GV: ${desc}`, 'success');
         }
 
         function renderDayThaySuggestions() {
@@ -9943,7 +10221,10 @@ ${listText}`;
             const fullScopeLabel = session === 'all_day' ? 'Trống cả ngày' : 'Trống cả buổi';
             availability.freeSessionTeachers.forEach(item => statusById.set(String(item.teacher.id), fullScopeLabel));
             availability.freeSlotTeachers.forEach(item => statusById.set(String(item.teacher.id), `Trống tiết ${neededPeriods.join(', ')}${item.busyPeriods.length ? ` - Dạy tiết ${item.busyPeriods.join(', ')}` : ''}`));
-            availability.busyConflictTeachers.forEach(item => statusById.set(String(item.teacher.id), '⚠️ Trùng lịch'));
+            availability.busyConflictTeachers.forEach(item => {
+                const partialHint = item.freeNeededPeriods?.length ? ` (rảnh tiết ${item.freeNeededPeriods.join(', ')})` : '';
+                statusById.set(String(item.teacher.id), `⚠️ Trùng lịch${partialHint}`);
+            });
             const current = teacherSelect.value;
             teacherSelect.innerHTML = (state.teachers || []).map(teacher => {
                 const status = String(teacher.id) === String(forTeacherId) ? 'Giáo viên nghỉ' : (statusById.get(String(teacher.id)) || 'Chưa có TKB');
@@ -9960,7 +10241,23 @@ ${listText}`;
                 return `<div class="daythay-suggestion-card ${selected ? 'active' : ''}" style="padding:10px;border:1px solid ${selected ? color : '#dbeafe'};border-radius:9px;background:${selected ? '#eef2ff' : '#fff'};margin-top:8px;"><b>${escapeHtml(teacher.name)}</b><div style="font-size:.78rem;color:#64748b;margin-top:2px;">${escapeHtml(teacher.role || 'Giáo viên')} · ${escapeHtml(detail)}</div><button type="button" class="btn-small" style="margin-top:7px;background:${color};color:#fff;border-color:${color};" onclick="selectDayThaySuggestedTeacher(decodeURIComponent('${encodeURIComponent(String(teacher.id))}'))">Chọn dạy thay</button></div>`;
             };
             const column = (title, items, kind) => `<div style="min-width:0;flex:1 1 270px;"><div style="font-weight:800;color:#1e293b;">${title} <span style="display:inline-block;padding:1px 7px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:.78rem;">${items.length}</span></div>${items.length ? items.map(item => card(item, kind)).join('') : '<div style="font-size:.82rem;color:#64748b;padding:10px 0;">Chưa có giáo viên phù hợp.</div>'}</div>`;
-            panel.innerHTML = `<div style="font-weight:800;color:#312e81;margin-bottom:8px;">💡 Đề xuất giáo viên dạy thay (${escapeHtml(TT_DAY_LABELS[availability.dayNum] || '')} - Buổi ${getSessionLabel(session)} · Cần thay tiết: ${neededPeriods.join(', ')})</div><div style="display:flex;gap:14px;flex-wrap:wrap;">${column(fullScopeLabel, availability.freeSessionTeachers, 'session')}${column('Có mặt, trống tiết cần thay', availability.freeSlotTeachers, 'slot')}</div>`;
+
+            const splitPlans = typeof computeDayThaySplitCombinations === 'function' ? computeDayThaySplitCombinations(availability, neededPeriods, 6) : [];
+            if (typeof daythayLastSplitPlans !== 'undefined') daythayLastSplitPlans = splitPlans;
+            let splitHtml = '';
+            if (neededPeriods.length >= 2 && (splitPlans.length || (availability.partialFreeTeachers && availability.partialFreeTeachers.length))) {
+                const planCards = splitPlans.map((plan, idx) => {
+                    const lines = plan.assignments.map(a => `<div style="font-size:.8rem;color:#1e293b;margin-top:3px;">• <b>${escapeHtml(a.teacher.name)}</b>: dạy thay <span style="color:#047857;font-weight:700;">Tiết ${a.periods.join(', ')}</span>${a.busyPeriods.length ? ` <span style="color:#64748b;">(TKB dạy tiết ${a.busyPeriods.join(', ')})</span>` : ' <span style="color:#64748b;">(Trống buổi)</span>'}</div>`).join('');
+                    return `<div style="padding:10px;border:1px solid #a7f3d0;border-radius:9px;background:#fff;flex:1 1 290px;"><div style="font-weight:800;color:#065f46;font-size:.84rem;">Phương án ${idx + 1} (${plan.teacherCount} GV · Phủ đủ ${neededPeriods.length}/${neededPeriods.length} tiết)</div>${lines}<button type="button" class="btn-small" style="margin-top:8px;background:#059669;color:#fff;border-color:#059669;" onclick="applyDayThaySplitPlan(${idx})"><i class="fas fa-users"></i> Áp dụng ghép ${plan.teacherCount} GV này</button></div>`;
+                }).join('');
+                const partialOnly = !splitPlans.length && availability.partialFreeTeachers?.length
+                    ? `<div style="font-size:.82rem;color:#475569;">Chưa tìm thấy tổ hợp 2–3 GV phủ kín 100% các tiết, nhưng có GV trống từng phần (có thể chọn tay theo từng tiết bên dưới): ${availability.partialFreeTeachers.slice(0, 6).map(item => `<b>${escapeHtml(item.teacher.name)}</b> (rảnh tiết ${item.freeNeededPeriods.join(', ')})`).join(' · ')}</div>`
+                    : '';
+                splitHtml = `<div style="margin-top:14px;padding-top:12px;border-top:1px dashed #a5b4fc;"><div style="font-weight:800;color:#065f46;margin-bottom:8px;">🧩 Ghép nhiều giáo viên dạy thay (lấp đầy ${neededPeriods.length} tiết: ${neededPeriods.join(', ')}) <span style="display:inline-block;padding:1px 7px;border-radius:999px;background:#d1fae5;color:#065f46;font-size:.78rem;">${splitPlans.length} phương án</span></div>${planCards ? `<div style="display:flex;gap:10px;flex-wrap:wrap;">${planCards}</div>` : partialOnly}</div>`;
+            }
+
+            panel.innerHTML = `<div style="font-weight:800;color:#312e81;margin-bottom:8px;">💡 Đề xuất giáo viên dạy thay (${escapeHtml(TT_DAY_LABELS[availability.dayNum] || '')} - Buổi ${getSessionLabel(session)} · Cần thay tiết: ${neededPeriods.join(', ')})</div><div style="display:flex;gap:14px;flex-wrap:wrap;">${column(fullScopeLabel, availability.freeSessionTeachers, 'session')}${column('Có mặt, trống tiết cần thay', availability.freeSlotTeachers, 'slot')}</div>${splitHtml}`;
+            if (typeof renderDayThaySplitSummary === 'function') renderDayThaySplitSummary();
         }
 
         function selectDayThaySuggestedTeacher(teacherId) {
@@ -9968,6 +10265,7 @@ ${listText}`;
             const select = document.getElementById('new-sub-teacher');
             if (!teacher || !select) return;
             select.value = String(teacher.id);
+            if (typeof clearSlotTeacherOverrides === 'function') clearSlotTeacherOverrides();
             renderDayThaySuggestions();
             showToast(`Đã chọn thầy/cô ${teacher.name} làm giáo viên dạy thay.`, 'success');
         }
@@ -10235,18 +10533,27 @@ ${listText}`;
                 }
             }
 
-            if (!teacher_id) {
-                alert('Vui lòng chọn giáo viên thực dạy!');
-                return;
-            }
             if (!periods_detail.length) {
                 alert('Vui lòng chọn ít nhất 1 tiết và lớp học tương ứng!');
                 return;
             }
 
-            const period_count = periods_detail.length;
-            const period = periods_detail.map(p => `Tiết ${p.period_num} (${p.class_name})`).join(', ');
-            const class_name = [...new Set(periods_detail.map(p => p.class_name).filter(Boolean))].join(', ');
+            const groupedByTeacher = new Map();
+            for (const slot of periods_detail) {
+                const effectiveTeacherId = (type === 'replacement' && slot.teacher_id) ? String(slot.teacher_id) : String(teacher_id || '');
+                if (!effectiveTeacherId) {
+                    alert('Vui lòng chọn giáo viên thực dạy!');
+                    return;
+                }
+                if (!groupedByTeacher.has(effectiveTeacherId)) groupedByTeacher.set(effectiveTeacherId, []);
+                groupedByTeacher.get(effectiveTeacherId).push({
+                    period_num: slot.period_num,
+                    class_name: slot.class_name,
+                    subject: slot.subject,
+                    note: slot.note || ''
+                });
+            }
+
             const monthVal = monthFromDate(date);
             const mKey = getMonthKey(monthVal);
             const wasEditing = Boolean(editingSubId);
@@ -10254,35 +10561,50 @@ ${listText}`;
             if (!state.attendance.substitutes) state.attendance.substitutes = {};
             if (!state.attendance.substitutes[mKey]) state.attendance.substitutes[mKey] = [];
 
-            const record = {
-                id: editingSubId || ('sub_' + Date.now()),
-                type,
-                date,
-                session,
-                teacher_id,
-                for_teacher_id,
-                for_other: type === 'makeup' ? (for_teacher_id ? '' : 'Tự dạy bù lớp') : '',
-                reason,
-                periods_detail,
-                period_count,
-                period,
-                class_name
-            };
-
             if (wasEditing) {
                 const found = findSubstituteRecord(editingSubId);
                 if (found) {
                     state.attendance.substitutes[found.mKey].splice(found.index, 1);
                 }
             }
-            state.attendance.substitutes[mKey].push(record);
+
+            const stamp = Date.now();
+            const entries = [...groupedByTeacher.entries()];
+            entries.forEach(([tid, groupSlots], idx) => {
+                const period_count = groupSlots.length;
+                const period = groupSlots.map(p => `Tiết ${p.period_num} (${p.class_name})`).join(', ');
+                const class_name = [...new Set(groupSlots.map(p => p.class_name).filter(Boolean))].join(', ');
+                const record = {
+                    id: (idx === 0 && editingSubId) ? editingSubId : (`sub_${stamp}${entries.length > 1 ? `_${idx}` : ''}`),
+                    type,
+                    date,
+                    session,
+                    teacher_id: tid,
+                    for_teacher_id,
+                    for_other: type === 'makeup' ? (for_teacher_id ? '' : 'Tự dạy bù lớp') : '',
+                    reason,
+                    periods_detail: groupSlots,
+                    period_count,
+                    period,
+                    class_name
+                };
+                state.attendance.substitutes[mKey].push(record);
+            });
 
             changeAttendanceMonth(monthVal);
             saveToLocal();
             autoSyncSubstitutePeriods({ silent: true, mKey });
             resetDayThayForm();
             renderDayThayJournal();
-            showToast(wasEditing ? 'Đã cập nhật bản ghi dạy thay/dạy bù!' : 'Đã lưu vào Sổ Dạy Thay!', 'success');
+            if (entries.length > 1) {
+                const summary = entries.map(([tid, slots]) => {
+                    const t = (state.teachers || []).find(item => String(item.id) === tid);
+                    return `${t ? t.name : tid}: ${slots.length} tiết`;
+                }).join('; ');
+                showToast(`Đã lưu phân công dạy thay cho ${entries.length} giáo viên (${summary})!`, 'success');
+            } else {
+                showToast(wasEditing ? 'Đã cập nhật bản ghi dạy thay/dạy bù!' : 'Đã lưu vào Sổ Dạy Thay!', 'success');
+            }
         }
 
         function addSubstituteRecord() {
