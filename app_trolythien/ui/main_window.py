@@ -113,6 +113,7 @@ class MainWindow(QMainWindow):
 
         self.modules = [
             ("khbd", "Soạn KHBD", "Toán 6–9, Công văn 5512"),
+            ("phieubaitap", "Tạo phiếu bài tập", "Word phong cách LaTeX, bài tại lớp & song sinh"),
             ("baitap", "Tạo bài tập và đề thi", "Công văn 7991, trắc nghiệm, tự luận"),
             ("dekiemtra", "Đề kiểm tra", "Ma trận, Công văn 7991, trộn mã đề"),
             ("duyet-ga", "Duyệt giáo án", "Biên bản và phiếu nhận xét"),
@@ -128,6 +129,7 @@ class MainWindow(QMainWindow):
         ]
         self.page_by_key = {
             "khbd": self.khbd,
+            "phieubaitap": self.baitap,
             "baitap": self.baitap,
             "dekiemtra": self.dekiemtra,
             "duyet-ga": self.duyet,
@@ -422,7 +424,11 @@ class MainWindow(QMainWindow):
         if self._app_locked:
             return
         page = self.page_by_key[key]
-        if key == "duyet-de":
+        if key == "phieubaitap":
+            self.baitap.set_mode("phieu")
+        elif key == "baitap":
+            self.baitap.set_mode("de")
+        elif key == "duyet-de":
             self.duyet.set_mode("đề")
         elif key == "duyet-ga":
             self.duyet.set_mode("giáo án")

@@ -16,6 +16,7 @@ BUNDLE_MAP = {
     "1_SOAN_KHBD/Dau_vao/HUONG_DAN_SOAN_KHBD_HANG_LOAT.md": "prompts/01_soan_khbd_hang_loat.md",
     "2_TAO_BAI_TAP/HUONG_DAN_CAT_PDF_SGK.md": "prompts/02_cat_pdf_sgk.md",
     "2_TAO_BAI_TAP/HUONG_DAN_TAO_DE_THI_TU_MA_TRAN.md": "prompts/02_tao_de_ma_tran.md",
+    "2_TAO_BAI_TAP/PROMPT_TAO_PHIEU_BAI_TAP.md": "prompts/02_tao_phieu_bai_tap.md",
     "3_DUYET_GIAO_AN/PROMPT_DUYET_GIAO_AN.md": "prompts/03_duyet_giao_an.md",
     "3_DUYET_GIAO_AN/HUONG_DAN_DUYET_GIAO_AN.md": "prompts/03_duyet_giao_an_huong_dan.md",
     "8_TAO_BAO_CAO/Dau_vao/HUONG_DAN_TAO_BAO_CAO.md": "prompts/08_tao_bao_cao.md",
@@ -34,6 +35,7 @@ REQUIRED_PROMPTS = [
     "01_soan_khbd.md",
     "02_cat_pdf_sgk.md",
     "02_tao_de_ma_tran.md",
+    "02_tao_phieu_bai_tap.md",
     "03_duyet_giao_an.md",
     "04_duyet_de.md",
     "07_tron_de_kiem_tra.md",
@@ -206,6 +208,27 @@ def build_baitap_prompt(
         f"ĐẦU RA: ghi vào {output_dir}, đúng hình thức đã chọn.\n\n"
         "QUY CHUẨN CẮT PDF SGK:\n"
         f"{_guides('02_cat_pdf_sgk.md')}\n\n"
+        f"{_tail(output_dir)}"
+    )
+
+
+def build_phieu_bai_tap_prompt(
+    tieu_de_header: str,
+    kem_dap_an: str,
+    pasted: str,
+    files: list[str],
+    output_dir: Path,
+) -> str:
+    header_text = (tieu_de_header or "").strip() or "TOÁN 6 - THẦY THIÊN"
+    dap_an_text = (kem_dap_an or "").strip() or "Chỉ đề bài (không kèm đáp án hoặc lời giải)"
+    return (
+        f"{_guides('02_tao_phieu_bai_tap.md')}\n\n"
+        "THÔNG SỐ PHIẾU GIÁO VIÊN CHỌN:\n"
+        f"- Tiêu đề đầu trang (ghi chính xác): {_fence(header_text)}\n"
+        f"- Tùy chọn đáp án/lời giải: {_fence(dap_an_text)}\n\n"
+        f"{_inputs(pasted, files)}\n\n"
+        f"ĐẦU RA: một file Word .docx hoàn chỉnh, chỉnh sửa được (dùng Equation gốc Word cho công thức toán) "
+        f"trong {output_dir}. File chính là file .docx này.\n\n"
         f"{_tail(output_dir)}"
     )
 
