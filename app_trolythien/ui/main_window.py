@@ -112,7 +112,9 @@ class MainWindow(QMainWindow):
         self.amthanh = AmThanhTab()
 
         self.modules = [
-            ("khbd", "Soạn KHBD", "Toán 6–9, Công văn 5512"),
+            ("khbd", "Soạn KHBD", "Kế hoạch bài dạy (Phụ lục 4), Công văn 5512"),
+            ("phuluc", "Xây dựng Phụ lục 1, 2, 3", "18 môn THCS, CV 5512, tích hợp NLS & AI"),
+            ("baigiang-ppt", "Bài giảng PowerPoint", "Khung linh hoạt: thời lượng, ✎ Ghi bài, củng cố & tự luận"),
             ("phieubaitap", "Tạo phiếu bài tập", "Word phong cách LaTeX, bài tại lớp & song sinh"),
             ("baitap", "Tạo bài tập và đề thi", "Công văn 7991, trắc nghiệm, tự luận"),
             ("dekiemtra", "Đề kiểm tra", "Ma trận, Công văn 7991, trộn mã đề"),
@@ -129,6 +131,8 @@ class MainWindow(QMainWindow):
         ]
         self.page_by_key = {
             "khbd": self.khbd,
+            "phuluc": self.khbd,
+            "baigiang-ppt": self.khbd,
             "phieubaitap": self.baitap,
             "baitap": self.baitap,
             "dekiemtra": self.dekiemtra,
@@ -424,7 +428,13 @@ class MainWindow(QMainWindow):
         if self._app_locked:
             return
         page = self.page_by_key[key]
-        if key == "phieubaitap":
+        if key == "khbd":
+            self.khbd.set_mode("khbd")
+        elif key == "phuluc":
+            self.khbd.set_mode("phuluc")
+        elif key == "baigiang-ppt":
+            self.khbd.set_mode("ppt")
+        elif key == "phieubaitap":
             self.baitap.set_mode("phieu")
         elif key == "baitap":
             self.baitap.set_mode("de")

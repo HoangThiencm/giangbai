@@ -49,10 +49,22 @@ Tự động kích hoạt quy trình thẩm định Kế hoạch bài dạy theo
 - Tuân thủ quy chuẩn riêng tại `.agents/rules/duyet-giao-an.md` và Master Prompt tại `TROLYTHIEN/3_DUYET_GIAO_AN/PROMPT_DUYET_GIAO_AN.md`.
 
 #### Nhánh 2: Khi chọn "2/ Soạn Giáo án (KHBD)"
-Tự động kích hoạt quy trình soạn KHBD chuẩn V2.0:
+Gọi tiếp tool `ask_question` với 3 lựa chọn:
+- Question: "Thầy/Cô muốn thực hiện nội dung nào trong mục Soạn Kế hoạch bài dạy?"
+- Options:
+  1. "1. Soạn Kế hoạch bài dạy (Phụ lục 4 - CV 5512)"
+  2. "2. Xây dựng Phụ lục 1, 2, 3 (CV 5512 - 18 môn THCS, tích hợp NLS & AI)"
+  3. "3. Soạn Bài giảng PowerPoint (.pptx) chuẩn 5 giai đoạn (28–30pt, ✎ Ghi bài, Trắc nghiệm cuối hoạt động & Tự luận cuối bài)"
+
+*Khi chọn lựa chọn 1 (Soạn KHBD - Phụ lục 4):* Tự động kích hoạt quy trình soạn KHBD chuẩn V2.0:
 - File đầu vào (SGK, PPCT): đọc từ `TROLYTHIEN/1_SOAN_KHBD/Dau_vao/`
-- File kết quả: tự động xuất Word ra `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/`
+- File kết quả: tự động xuất Word ra `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/[DD.MM]/`
 - **Tích hợp NLS và AI:** Trong các hoạt động dạy học có năng lực số, năng lực AI thì **bắt buộc phải in đậm, in nghiêng phần tích hợp** (khớp chuẩn duyệt giáo án).
+
+*Khi chọn lựa chọn 2 (Xây dựng Phụ lục 1, 2, 3):* Tự động kích hoạt quy trình xây dựng Phụ lục 1 (KH dạy học tổ CM), Phụ lục 2 (KH tổ chức HĐGD), Phụ lục 3 (KH giáo dục của GV) chuẩn Công văn 5512, tích hợp Năng lực số (CV 3456 / TT 02/2025) và Trí tuệ nhân tạo (QĐ 2422):
+- Tuân thủ quy chuẩn tại `TROLYTHIEN/1_SOAN_KHBD/Dau_vao/HUONG_DAN_XAY_DUNG_PHU_LUC.md` (đồng bộ từ hệ thống web [xaydungphuluc.html](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/xaydungphuluc.html) và https://www.hoangthiencm.id.vn/xaydungphuluc.html).
+- File đầu vào (PPCT `.docx/.xlsx/.pdf`, SGK nếu có): đọc từ `TROLYTHIEN/1_SOAN_KHBD/Dau_vao/` hoặc đường dẫn giáo viên cung cấp.
+- File kết quả: tự động xuất Word `.docx` (Phụ lục 1, 2, 3 hoặc trọn bộ 3 file) ra `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/[DD.MM]/`.
 
 #### Nhánh 3: Khi chọn "3/ Tạo bài tập"
 Gọi tiếp tool `ask_question` với đúng 12 định dạng chuẩn (file đầu vào tại `TROLYTHIEN/2_TAO_BAI_TAP/Dau_vao/`, kết quả tại `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/`):

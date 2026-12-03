@@ -14,6 +14,7 @@ TEMPLATES = app_dir() / "troly" / "templates"
 BUNDLE_MAP = {
     "1_SOAN_KHBD/Dau_vao/PROMPT_SOAN_GIAO_AN.md": "prompts/01_soan_khbd.md",
     "1_SOAN_KHBD/Dau_vao/HUONG_DAN_SOAN_KHBD_HANG_LOAT.md": "prompts/01_soan_khbd_hang_loat.md",
+    "1_SOAN_KHBD/Dau_vao/HUONG_DAN_XAY_DUNG_PHU_LUC.md": "prompts/01_xay_dung_phu_luc.md",
     "2_TAO_BAI_TAP/HUONG_DAN_CAT_PDF_SGK.md": "prompts/02_cat_pdf_sgk.md",
     "2_TAO_BAI_TAP/HUONG_DAN_TAO_DE_THI_TU_MA_TRAN.md": "prompts/02_tao_de_ma_tran.md",
     "2_TAO_BAI_TAP/PROMPT_TAO_PHIEU_BAI_TAP.md": "prompts/02_tao_phieu_bai_tap.md",
@@ -22,6 +23,7 @@ BUNDLE_MAP = {
     "8_TAO_BAO_CAO/Dau_vao/HUONG_DAN_TAO_BAO_CAO.md": "prompts/08_tao_bao_cao.md",
     "9_VIET_SANG_KIEN/Dau_vao/HUONG_DAN_VIET_SANG_KIEN.md": "prompts/09_viet_sang_kien.md",
     "10_BAI_GIANG_HTML/PROMPT_TAO_BAI_GIANG_HTML.md": "prompts/10_bai_giang_html.md",
+    "10_BAI_GIANG_HTML/QUY_CHUAN_SOAN_BAI_GIANG_PPT.md": "prompts/10_bai_giang_ppt.md",
     "11_VE_HINH/HUONG_DAN_VE_HINH.md": "prompts/11_ve_hinh.md",
     "12_CHUAN_HOA_VAN_BAN/PROMPT_CHUAN_HOA_VAN_BAN.md": "prompts/12_chuan_hoa.md",
     "12_CHUAN_HOA_VAN_BAN/HUONG_DAN_CHUAN_HOA_VAN_BAN.md": "prompts/12_chuan_hoa_huong_dan.md",
@@ -33,6 +35,7 @@ BUNDLE_MAP = {
 
 REQUIRED_PROMPTS = [
     "01_soan_khbd.md",
+    "01_xay_dung_phu_luc.md",
     "02_cat_pdf_sgk.md",
     "02_tao_de_ma_tran.md",
     "02_tao_phieu_bai_tap.md",
@@ -42,6 +45,7 @@ REQUIRED_PROMPTS = [
     "08_tao_bao_cao.md",
     "09_viet_sang_kien.md",
     "10_bai_giang_html.md",
+    "10_bai_giang_ppt.md",
     "11_ve_hinh.md",
     "12_chuan_hoa.md",
     "13_chuyen_ghi_am.md",
@@ -181,6 +185,120 @@ def build_khbd_prompt(
         f"ĐẦU RA: một file .docx trong {output_dir}. Có thể kèm .md cùng tên. File chính là .docx.\n\n"
         "QUY CHUẨN SOẠN KHBD:\n"
         f"{_guides('01_soan_khbd.md', '01_soan_khbd_hang_loat.md')}\n\n"
+        f"{_tail(output_dir)}"
+    )
+
+
+def build_phuluc_prompt(
+    loai_phu_luc: str,
+    mon: str,
+    lop: str,
+    bo_sach: str,
+    nam_hoc: str,
+    truong: str,
+    to_chuyen_mon: str,
+    giao_vien: str,
+    nls_enabled: bool,
+    nls_rate: int | str,
+    ai_enabled: bool,
+    ai_rate: int | str,
+    clil: bool,
+    inclusive: bool,
+    pasted: str,
+    files: list[str],
+    output_dir: Path,
+) -> str:
+    kind = (loai_phu_luc or "").strip().lower()
+    if "trọn bộ" in kind or "1, 2, 3" in kind or "1–2–3" in kind or "1-2-3" in kind:
+        output_spec = (
+            f"xuất đủ 3 file .docx độc lập trong {output_dir}: "
+            "Phu_Luc_1_[Mon]_Lop_[Lop].docx, Phu_Luc_2_[Mon]_Lop_[Lop].docx, Phu_Luc_3_[Mon]_Lop_[Lop].docx "
+            "(đồng bộ 1-1 cột phân phối chương trình và mã NLS/AI giữa Phụ lục 1 và Phụ lục 3). "
+            "File chính báo trong dòng KET_QUA là Phu_Luc_1_...docx."
+        )
+    elif "phụ lục 1" in kind or "phu luc 1" in kind:
+        output_spec = f"xuất 1 file .docx Phụ lục 1 (Kế hoạch dạy học của tổ chuyên môn) trong {output_dir}."
+    elif "phụ lục 2" in kind or "phu luc 2" in kind:
+        output_spec = f"xuất 1 file .docx Phụ lục 2 (Kế hoạch tổ chức các hoạt động giáo dục) trong {output_dir}."
+    else:
+        output_spec = f"xuất 1 file .docx Phụ lục 3 (Kế hoạch giáo dục của giáo viên) trong {output_dir}."
+
+    nls_text = f"BẬT (tỉ lệ khoảng {nls_rate}% số tiết PPCT, phân bổ thích ứng theo tiết & AI)" if nls_enabled else "TẮT (không xuất mã NLS)"
+    ai_text = f"BẬT (tỉ lệ khoảng {ai_rate}% số tiết PPCT theo QĐ 2422)" if ai_enabled else "TẮT (không xuất mã AI)"
+    extra_flags: list[str] = []
+    if clil:
+        extra_flags.append("Bổ sung thuật ngữ Tiếng Anh chuyên ngành / CLIL phù hợp môn học")
+    if inclusive:
+        extra_flags.append("Tích hợp lưu ý giáo dục hòa nhập học sinh khuyết tật")
+    extra_line = "; ".join(extra_flags) if extra_flags else "Không"
+
+    return (
+        "Bạn là Trợ lý Sư phạm Hoàng Thiên. Hãy xây dựng Phụ lục Kế hoạch giáo dục theo "
+        "Công văn 5512/BGDĐT-GDTrH cho cấp THCS (đồng bộ chuẩn từ hệ thống Xây dựng Phụ lục website) "
+        "và xuất file Word (.docx) hoàn chỉnh.\n\n"
+        "THÔNG TIN XÂY DỰNG PHỤ LỤC:\n"
+        f"- Loại phụ lục cần xây dựng: {_fence(loai_phu_luc)}\n"
+        f"- Môn học / HĐGD: {_fence(mon)}\n"
+        f"- Khối lớp: {_fence(lop)}\n"
+        f"- Bộ sách: {_fence(bo_sach)}\n"
+        f"- Năm học: {_fence(nam_hoc)}\n"
+        f"- Trường: {_fence(truong)}\n"
+        f"- Tổ chuyên môn: {_fence(to_chuyen_mon)}\n"
+        f"- Giáo viên / Tổ trưởng: {_fence(giao_vien)}\n"
+        f"- Tích hợp Năng lực số (CV 3456 / TT 02/2025): {nls_text}\n"
+        f"- Tích hợp Trí tuệ nhân tạo (QĐ 2422/QĐ-BGDĐT): {ai_text}\n"
+        f"- Tùy chọn bổ sung: {extra_line}\n\n"
+        f"{_inputs(pasted, files, DE_KIEM_TRA_EXT)}\n\n"
+        "YÊU CẦU ĐẦU RA:\n"
+        f"- {output_spec}\n"
+        "- Nếu giáo viên có nạp tệp PPCT (.docx/.xlsx/.pdf) hoặc dán bảng PPCT: BẮT BUỘC bảo toàn 100% tên bài, số tiết, thứ tự dòng và tiêu đề phân cấp.\n"
+        "- Nếu không có tệp nguồn: xây dựng đầy đủ theo chuẩn CTGDPT 2018 cho đúng môn học, khối lớp và bộ sách đã chọn.\n\n"
+        "QUY CHUẨN XÂY DỰNG PHỤ LỤC 1, 2, 3:\n"
+        f"{_guides('01_xay_dung_phu_luc.md')}\n\n"
+        f"{_tail(output_dir)}"
+    )
+
+
+def build_baigiang_ppt_prompt(
+    mon: str,
+    lop: str,
+    ten_bai: str,
+    so_tiet: int | str,
+    mcq_each_activity: bool,
+    essay_end: bool,
+    show_notes_badges: bool,
+    enable_animations: bool,
+    pasted: str,
+    files: list[str],
+    output_dir: Path,
+) -> str:
+    opts = [
+        f"- Trắc nghiệm củng cố ngay cuối mỗi hoạt động: {'BẬT (1–2 câu/hoạt động, click bật đáp án xanh)' if mcq_each_activity else 'TẮT'}",
+        f"- Bài tập Tự luận ôn tập cuối toàn bài: {'BẬT (kèm gợi ý trả lời ẩn)' if essay_end else 'TẮT'}",
+        f"- Phân vai trực quan ✎ GHI BÀI và ⚠ LƯU Ý: {'BẬT' if show_notes_badges else 'TẮT'}",
+        f"- Hiệu ứng trình chiếu & Đáp án ẩn khi bấm chuột: {'BẬT (Push/Fade, Fly In, Wipe, Zoom)' if enable_animations else 'TẮT'}",
+    ]
+    return (
+        "Bạn là Trợ lý Sư phạm Hoàng Thiên. Hãy soạn Bài giảng PowerPoint (.pptx) khổ 16:9 "
+        "tuân thủ nghiêm ngặt Quy chuẩn 5 giai đoạn bên dưới.\n\n"
+        "THÔNG TIN BÀI GIẢNG POWERPOINT:\n"
+        f"- Môn học / HĐGD: {_fence(mon)}\n"
+        f"- Khối lớp: {_fence(lop)}\n"
+        f"- Tên bài: {_fence(ten_bai)}\n"
+        f"- Thời lượng: {_fence(str(so_tiet))} tiết\n"
+        + "\n".join(opts)
+        + "\n\n"
+        f"{_inputs(pasted, files, DE_KIEM_TRA_EXT)}\n\n"
+        "YÊU CẦU BẮT BUỘC:\n"
+        "- Bước 1: Đọc sâu tài liệu nguồn và lập Bảng phân tích cấu trúc gồm đủ các cột: "
+        "Thời lượng (nằm gọn trong số tiết + 2–3 phút dự phòng); Nguồn cụ thể (trang/mục hoặc ghi rõ ví dụ bổ sung); "
+        "Nhiệm vụ HS & Sản phẩm dự kiến; Trình tự xuất hiện nội dung/đáp án/✎ GHI BÀI (phần ghi bài chỉ hiện SAU khi HS làm xong và GV chốt).\n"
+        "- Bước 2: Củng cố linh hoạt theo mục tiêu (hỏi đáp, ghép đôi, tình huống hoặc trắc nghiệm); câu hỏi mở dùng gợi ý/tiêu chí chấp nhận.\n"
+        "- Bước 3: Số slide linh hoạt theo nội dung & thời lượng thực tế; cỡ chữ 28–30pt, không tràn chữ; hiệu ứng tiết chế phục vụ trình tự dạy học; đủ Speaker Notes.\n"
+        "- Bước 4: Kiểm tra lại toàn bộ slide và báo rõ những mục chưa kiểm chứng với tài liệu gốc.\n"
+        f"- ĐẦU RA: 01 file .pptx trong {output_dir}. File chính là file .pptx.\n\n"
+        "QUY CHUẨN SOẠN BÀI GIẢNG POWERPOINT:\n"
+        f"{_guides('10_bai_giang_ppt.md')}\n\n"
         f"{_tail(output_dir)}"
     )
 

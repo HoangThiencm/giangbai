@@ -106,7 +106,11 @@ Tất cả các file làm việc ĐƯỢC QUY ĐỊNH CỐ ĐỊNH trong thư m�
   + Mọi file kết quả cuối cùng khi xuất bản (`Ket_qua/`) trên **TOÀN BỘ 14 PHÂN MỤC** của Trợ lý Thiên **BẮT BUỘC ĐẶT TRONG THƯ MỤC CON THEO NGÀY HIỆN TẠI** (định dạng `DD.MM`, ví dụ hôm nay ngày 20/10 là: `20.10`).
   + Đường dẫn chuẩn: `TROLYTHIEN/[PHAN_MUC]/Ket_qua/[DD.MM]/` (ví dụ: `TROLYTHIEN/4_DUYET_DE/Ket_qua/20.10/`, `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/20.10/`, `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/20.10/`...).
   + Tuyệt đối không lưu tản mạn trực tiếp ngoài gốc `Ket_qua/`.
-- **1/ Soạn Giáo án (KHBD):**
+- **1/ Soạn Giáo án (KHBD), Phụ lục 1-2-3 & Bài giảng PowerPoint:**
+  + Khi chọn **2/ Soạn Giáo án (KHBD)** trong Menu Cấp 1, hỏi chọn giữa:
+    1. **Soạn Kế hoạch bài dạy (Phụ lục 4 - CV 5512)**
+    2. **Xây dựng Phụ lục 1, 2, 3 (CV 5512 - 18 môn THCS, tích hợp NLS & AI)**: tuân thủ `TROLYTHIEN/1_SOAN_KHBD/Dau_vao/HUONG_DAN_XAY_DUNG_PHU_LUC.md` (đồng bộ chuẩn website `xaydungphuluc.html`), bảo toàn 100% PPCT nguồn nếu có, xuất file Word `.docx` vào `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/[DD.MM]/`.
+    3. **Soạn Bài giảng PowerPoint (.pptx) chuẩn 5 giai đoạn**: tuân thủ `TROLYTHIEN/10_BAI_GIANG_HTML/QUY_CHUAN_SOAN_BAI_GIANG_PPT.md` (trích xuất Blueprint trước, 28–30pt, gắn nhãn `✎ GHI BÀI` / `⚠ LƯU Ý`, hình minh họa riêng từng khái niệm, Trắc nghiệm củng cố cuối mỗi hoạt động, Tự luận ôn tập cuối bài, hiệu ứng & đáp án ẩn bấm chuột).
   + File đầu vào (PDF SGK, PPCT, tài liệu): đặt tại `TROLYTHIEN/1_SOAN_KHBD/Dau_vao/`
   + File kết quả (File Word .docx KHBD hoàn chỉnh): tự động lưu tại `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/[DD.MM]/`
   + Tích hợp NLS và AI: Trong các hoạt động dạy học có năng lực số, năng lực AI thì **bắt buộc phải in đậm, in nghiêng phần tích hợp** (đồng bộ 100% với tiêu chuẩn thẩm định duyệt giáo án).
