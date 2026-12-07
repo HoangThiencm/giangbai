@@ -46,7 +46,8 @@ Dựa trên nguyên tắc sư phạm TINH GỌN - THỰC CHẤT - KHẢ THI (kh�
   - 100% dấu ngoặc kép là cặp dấu nháy kép cong hành chính “...” chuẩn NĐ 30/2020/NĐ-CP (cấm dấu nháy thẳng typewriter ASCII ").
   - Tuyệt đối không để lộ dấu sao Markdown rác (***, **), không để sót mã debug phantom (phantomA, phantomB...) và số dòng [4], [5]...
   - Chuẩn hóa mã năng lực AI theo khối lớp (6.D1.1 cho Lớp 6, 9.D1.1 cho Lớp 9).
-  - Đảm bảo đủ các tiết kiểm tra đánh giá giữa kì theo PPCT ở cả 2 phân môn Số học/Đại số và Hình học.
+  - Đảm bảo đủ các tiết kiểm tra đánh giá giữa kì / cuối kì theo PPCT ở cả 2 phân môn Số học/Đại số và Hình học (Cuối kì bắt buộc có Ma trận + Bảng đặc tả + Đề + Đáp án: Toán 3đ TN 12 câu + 7đ TL; Tin học 7đ TN 28 câu + 3đ TL).
+  - CỔNG KIỂM ĐỊNH CỨNG (HARD GATE): Bài lý thuyết 2 tiết đạt 10.500–13.000 ký tự (~6–7 trang A4); Bài Luyện tập chung / Ôn tập 1 tiết đạt 7.000–8.800 ký tự (~3–4 trang A4); 100% bài Hình học có hình vẽ vector 300 DPI (`a:blip >= 1`); 100% tiết Luyện tập chung / Ôn tập có Mindmap 300 DPI ở Hoạt động 2.1; cấm dấu tương đương (`\Leftrightarrow`, `⇔`) và tập nghiệm `S`.
 
 ================================================================================
 I. MỤC TIÊU TINH GỌN (THEO CHUẨN THÔNG TƯ 32 & KHUNG NLS/AI)

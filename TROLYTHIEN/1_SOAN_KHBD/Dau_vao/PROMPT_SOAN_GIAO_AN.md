@@ -125,15 +125,12 @@ III. QUY CHUẨN ĐỊNH DẠNG BẢNG BIỂU VÀ TRANG IN TRONG WORD (.DOCX)
      + NẾU CẮT TRỰC TIẾP TỪ SGK: Bắt buộc phải tinh chỉnh tọa độ pixel chuẩn xác 100%, giữ trọn vẹn đỉnh/nóc hình, cắt sạch hoàn toàn dòng chữ đề bài phía trên và dòng tên hình/logo chìm bên dưới.
      + TUYỆT ĐỐI CẤM ĐỂ LỘ ĐƯỜNG DẪN / MÃ THẺ ẢNH TRONG CÂU VĂN: Cấm viết `![Tên hình](id)` hoặc `![Tên hình](khbd-ill:id)` lơ lửng trong các câu chữ mô tả ở mục b) Nội dung hay trong bảng. Trong câu văn chỉ dùng lời văn sư phạm tự nhiên (ví dụ: "Quan sát hình vẽ minh họa hệ thức lượng giữa cạnh và góc trong tam giác vuông"). Thẻ ảnh chỉ xuất hiện duy nhất dưới dạng một dòng độc lập riêng biệt để engine kết xuất thành hình ảnh đẹp trong Word. Đồng thời engine `export_khbd_engine.js` có bộ lọc tự động làm sạch phòng vệ vĩnh viễn.
 
-Checklist trước khi xuất bài:
-- [ ] Đã đối chiếu cột Ghi chú PPCT chưa? (Có mã -> tích hợp in đậm nghiêng; trống -> không có mục NLS/AI).
-- [ ] Đã kiểm tra mọi bài tập/ví dụ nhắc tên "Hình X.XX" đều ĐÃ CÓ ĐẦY ĐỦ HÌNH MINH HỌA tương ứng đính kèm chưa? (Cấm sót hình).
-- [ ] Hình vẽ có bị sai lệch so với SGK không? (Bố cục, hướng nhìn, ký hiệu điểm $P', H, P, M, N$ phải khớp 100% đề bài SGK; nếu dùng AI phải dùng cơ chế Image-to-Image truyền ImagePaths).
-- [ ] Hình vẽ cắt từ SGK đã cắt chuẩn xác chưa? (Không cụt nóc, không dính chữ rác SGK bên dưới).
-- [ ] Đã quét sạch đường dẫn / mã thẻ ảnh `![...]` trong các câu văn chưa? (Tuyệt đối không để lộ mã kỹ thuật ra Word).
-- [ ] Bài số học lý thuyết có bị chèn hình không? (Cấm).
-- [ ] Tiết luyện tập chung / ôn tập đã có Mindmap ở Hoạt động 2.1 chưa?
-- [ ] Đã quét sạch lỗi dots, \vdots và \frac chưa?
-- [ ] CẤM dấu tương đương (<=>), CẤM tập nghiệm S, tiêu đề Mục III chỉ ghi duy nhất "# III. TIẾN TRÌNH DẠY HỌC"?
+Checklist trước khi xuất bài (CỔNG KIỂM ĐỊNH CỨNG — BẮT BUỘC PASS 100%):
+- [ ] **Độ dài chuẩn trang A4 (không sơ sài, không quá dài):** Bài lý thuyết 2 tiết đạt **10.500 – 13.000 ký tự** (~6–7 trang A4); Bài Luyện tập chung / Bài tập cuối chương / Ôn tập 1 tiết đạt **7.000 – 8.800 ký tự** (~3–4 trang A4); đầy đủ kịch bản 4 bước GV–HS, đề bài SGK và lời giải chi tiết từng bước.
+- [ ] **Đã đối chiếu cột Ghi chú PPCT (Phụ lục 3) chưa?** (Có mã -> tích hợp in đậm nghiêng `***...***`; cột trống -> tuyệt đối không có mục NLS/AI).
+- [ ] **100% bài Hình học đã có hình vẽ vector 300 DPI (`a:blip >= 1`) chưa?** TUYỆT ĐỐI CẤM xuất bài Hình học với `illustrations: []` hoặc nhắc tên "Hình X.XX" mà thiếu ảnh minh hoạ.
+- [ ] **100% tiết Luyện tập chung / Bài tập cuối chương / Ôn tập đã có Sơ đồ tư duy (Mindmap 300 DPI) tại Hoạt động 2.1 chưa?**
+- [ ] **Tiết kiểm tra cuối kì** đã có đủ **Ma trận + Bảng đặc tả + Đề (Toán: 3đ TN 12 câu + 7đ TL; Tin học: 7đ TN 28 câu + 3đ TL) + Hướng dẫn chấm** chưa?
+- [ ] **Đã chạy script kiểm định trực tiếp `word/document.xml` của 100% file `.docx` chưa?** (0 `khbd-ill:`, 0 `⇔`/`\Leftrightarrow`, 0 tập nghiệm `S`, 0 `phantom`, 0 `***`, 0 `⌒`, 100% Header/Footer xanh `#5B9BD5` đúng phân môn).
    - Sau khi hoàn thành: Lưu file `.docx` trực tiếp vào thư mục `KHBD/`, tự động xóa các file tạm `.md` và hình ảnh trích xuất trung gian để thư mục luôn sạch sẽ.
 ```

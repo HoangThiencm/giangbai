@@ -57,7 +57,11 @@ Lệnh Coder khi dùng `PLAN.md` (chọn 1):
      + Bảng đáp án Toán: Tuyệt đối cấm xuất hiện chữ rác `phantom`, `phantomA`, `phantomB`, `phantomD`... Mọi bước tính toán tự luận viết dưới dạng đẳng thức liên hoàn sạch đẹp.
      + Đề trắc nghiệm Tin học: Tuyệt đối làm sạch các số thứ tự dòng/đoạn thừa dạng `[4]`, `[5]`, `[30]`... trước các phương án A, B, C, D.
      + Mã năng lực AI: Bắt buộc chuẩn hóa đúng khối lớp tương ứng (`6.D1.1` cho Lớp 6, `9.D1.1` cho Lớp 9).
-     + Tiết kiểm tra giữa kì: Bắt buộc đối chiếu đúng Phân phối chương trình (PPCT), có kế hoạch bài dạy riêng biệt cho cả phân môn Số học / Đại số và Hình học (Toán 6 Tiết 29 Số học & Tiết 10 Hình học; Toán 9 Tiết 26 Đại số & Tiết 14 Hình học; Tin 6 Tiết 10).
+     + Tiết kiểm tra giữa kì / cuối kì: Bắt buộc đối chiếu đúng Phân phối chương trình (PPCT), có kế hoạch bài dạy riêng biệt cho cả phân môn Số học / Đại số và Hình học. Đối với tiết **Kiểm tra cuối kì**, bắt buộc có đủ 4 phần: **Ma trận đề kiểm tra**, **Bảng đặc tả**, **Đề kiểm tra** (Toán: 3đ TN 12 câu + 7đ TL; Tin học: 7đ TN 28 câu + 3đ TL) và **Hướng dẫn chấm**.
+   - **CỔNG KIỂM ĐỊNH CỨNG (HARD GATE) TRƯỚC KHI BÁO CÁO KHBD:**
+     + **Dung lượng chuẩn A4 (không sơ sài, không phình dài):** Bài lý thuyết 2 tiết: **10.500 – 13.000 ký tự Markdown** (~6–7 trang A4 Word); Bài Luyện tập chung / Bài tập cuối chương / Ôn tập 1 tiết: **7.000 – 8.800 ký tự** (~3–4 trang A4 Word). Kịch bản 4 bước GV–HS phải đầy đủ lời giảng, đề bài SGK và lời giải từng bước trong cột *Nội dung cần đạt*.
+     + **100% có hình ảnh thực tế (`a:blip >= 1`) trong `.docx`:** TUYỆT ĐỐI CẤM truyền `illustrations: []` cho bất kỳ bài **Hình học** nào hoặc bất kỳ tiết **Luyện tập chung / Bài tập cuối chương / Ôn tập** nào (bắt buộc có Sơ đồ tư duy Mindmap 300 DPI ở Hoạt động 2.1 và hình vẽ Hình học vector 300 DPI).
+     + **Kiểm định tự động bắt buộc:** Trước khi trả kết quả, bắt buộc chạy script kiểm tra trực tiếp `word/document.xml` của toàn bộ file `.docx`: 0 lỗi `khbd-ill:`, 0 dấu tương đương (`⇔`, `\Leftrightarrow`), 0 tập nghiệm `S = {...}`, 0 `phantom`, 0 `***`, 0 `⌒`, 100% có Header/Footer xanh `#5B9BD5`, 100% khớp mã NLS/AI theo Phụ lục 3.
 
 
 ## Coder
