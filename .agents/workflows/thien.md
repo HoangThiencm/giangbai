@@ -104,7 +104,7 @@ Gọi tiếp tool `ask_question` với đúng 13 định dạng chuẩn (file đ
 #### Nhánh 4: Khi chọn "4/ Duyệt Ma trận, Đề cương và Đề thi"
 **Mục đích:** Thẩm định ma trận, đề cương và đề thi là kiểm tra, đánh giá **trước khi sử dụng** để bảo đảm đề đúng kiến thức, đúng yêu cầu và phù hợp với học sinh.
 
-Gọi tiếp tool `ask_question` với 2 lựa chọn:
+Gọi tiếp tool `ask_question` với 3 lựa chọn (cho phép chọn nhiều — `is_multi_select: true`, thực hiện lần lượt 1 → 2 → 3):
 - Question: "Thầy/Cô muốn thẩm định nội dung nào?"
 - Options:
   1. "1. Thẩm định Ma trận (Ma trận đề + Bản đặc tả)"
