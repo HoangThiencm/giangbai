@@ -250,6 +250,20 @@ function drawStar5(c) {
 function drawLetter(ch, color) {
   return function(c) {
     c.save();
+    if (ch === 'N') {
+      // Vẽ chữ N dạng đa giác vector đối xứng tâm O(0,0) tuyệt đối 100%: mỗi đỉnh (x,y) đều có đỉnh đối (-x,-y)
+      const pts = [
+        [-72, -92], [-38, -92], [40, 32], [40, -92], [72, -92],
+        [72, 92], [38, 92], [-40, -32], [-40, 92], [-72, 92]
+      ];
+      c.beginPath();
+      pts.forEach(([x, y], i) => i === 0 ? c.moveTo(x, y) : c.lineTo(x, y));
+      c.closePath();
+      c.fillStyle = color; c.fill();
+      c.strokeStyle = '#0f172a'; c.lineWidth = 3.5; c.lineJoin = 'round'; c.stroke();
+      c.restore();
+      return;
+    }
     c.font = '900 230px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = color; c.strokeStyle = '#0f172a'; c.lineWidth = 3.5;
     c.fillText(ch, 0, 12); c.strokeText(ch, 0, 12);
@@ -291,7 +305,7 @@ const ROTATE_SHAPES = [
   { id: 'rect', group: 'geo', name: 'Hình chữ nhật', kind: 'poly', poly: [[-145,-85],[145,-85],[145,85],[-145,85]], hasCenter: true, samplePt: [-145, -85], note: 'HĐ4 tr.105: Giao điểm O của hai đường chéo là tâm đối xứng.' },
   { id: 'rhom', group: 'geo', name: 'Hình thoi', kind: 'poly', poly: [[0,-118],[150,0],[0,118],[-150,0]], hasCenter: true, samplePt: [0, -118], note: 'HĐ4 tr.105: Giao điểm O của hai đường chéo là tâm đối xứng của hình thoi.' },
   { id: 'hex', group: 'geo', name: 'Lục giác đều', kind: 'poly', poly: Array.from({length:6},(_,i)=>[125*Math.cos(i*Math.PI/3),125*Math.sin(i*Math.PI/3)]), hasCenter: true, samplePt: [125, 0], note: 'HĐ4 tr.105: Giao điểm O của các đường chéo chính là tâm đối xứng.' },
-  { id: 'letterN', group: 'geo', name: 'Chữ N (LT1)', kind: 'art', drawFn: drawLetter('N', 'rgba(2,132,199,0.85)'), hasCenter: true, samplePt: [-62, -82], note: 'LT1 tr.104: Chữ H, N, X có tâm đối xứng tại chính giữa.' },
+  { id: 'letterN', group: 'geo', name: 'Chữ N (LT1)', kind: 'art', drawFn: drawLetter('N', 'rgba(2,132,199,0.85)'), hasCenter: true, samplePt: [-72, -92], note: 'LT1 tr.104: Chữ H, N, X có tâm đối xứng tại chính giữa.' },
   { id: 'letterM', group: 'geo', name: 'Chữ M (Bẫy LT1)', kind: 'art', drawFn: drawLetter('M', 'rgba(217,119,6,0.85)'), hasCenter: false, samplePt: [-74, -82], note: 'LT1 tr.104: Quay chữ M nửa vòng 180° thành chữ W → Chữ M KHÔNG có tâm đối xứng!' },
   { id: 'eqtri', group: 'geo', name: 'Tam giác đều (Bẫy)', kind: 'poly', poly: [[0,-130],[112,65],[-112,65]], hasCenter: false, samplePt: [0, -130], note: 'Trang 106 SGK: Hình tam giác đều không có tâm đối xứng (quay 180° bị lộn ngược đỉnh)!' },
   // Hình thực tế chuẩn 100% SGK Toán 6 KNTT Bài 22 (tr.103-107)
