@@ -56,7 +56,7 @@ Gọi tool `ask_question` với 14 lựa chọn:
   1. "1/ Duyệt giáo án"
   2. "2/ Soạn Giáo án (KHBD)"
   3. "3/ Tạo bài tập"
-  4. "4/ Duyệt đề"
+  4. "4/ Duyệt Ma trận, Đề cương và Đề thi"
   5. "5/ Game giáo dục"
   6. "6/ Sổ điểm"
   7. "7/ Quản lý tổ chuyên môn"
@@ -76,8 +76,8 @@ Gọi tool `ask_question` với 14 lựa chọn:
 - **9/ Viết sáng kiến:** Cung cấp link Gemini Canvas https://gemini.google.com/app/e6bf41201af60de3?hl=vi và file [backupcode viettailieu/sangkien.html](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/backupcode%20viettailieu/sangkien.html).
 - **11/ Vẽ hình học cực kỳ chính xác (từ đề bài / ảnh):** Cung cấp link website https://www.hoangthiencm.id.vn/vehinh.html và file [vehinh.html](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/vehinh.html).
 
-## 3. Menu Cấp 2 khi chọn "3/ Tạo bài tập" (12 lựa chọn đánh số)
-Gọi tiếp tool `ask_question` với ĐÚNG 12 lựa chọn:
+## 3. Menu Cấp 2 khi chọn "3/ Tạo bài tập" (13 lựa chọn đánh số)
+Gọi tiếp tool `ask_question` với ĐÚNG 13 lựa chọn:
 - Question: "CHỌN ĐỊNH DẠNG TẠO BÀI TẬP: Thầy/Cô muốn tạo bài tập theo hình thức nào?"
 - Options:
   1. "1. ⭐ Dạng Công văn 7991 (17 câu)"
@@ -92,6 +92,7 @@ Gọi tiếp tool `ask_question` với ĐÚNG 12 lựa chọn:
   10. "10. ✂️ Tự động cắt PDF SGK thành từng bài học (Chuẩn xác 100% từng bài)"
   11. "11. 📐 Xây dựng mô phỏng hình học tương tác (Mẫu chuẩn MP-04 & Khảo sát SGK)"
   12. "12. 📋 Tạo đề thi từ Ma trận & Bản đặc tả (Tự động đọc .docx trong Dau_vao hoặc thư mục chỉ định)"
+  13. "13. 📄 Chuyển file Word (.docx) sang LaTeX và xuất PDF (Giữ nguyên bố cục gốc)"
 
 ## 4. Quy ước thư mục đầu vào và kết quả (Bắt buộc không lưu lung tung)
 Tất cả các file làm việc ĐƯỢC QUY ĐỊNH CỐ ĐỊNH trong thư mục `TROLYTHIEN/` theo 3 NGUYÊN TẮC QUẢN TRỊ FILE:
@@ -139,6 +140,11 @@ Tất cả các file làm việc ĐƯỢC QUY ĐỊNH CỐ ĐỊNH trong thư m�
     * Gọi `TROLYTHIEN/engine/doc_ma_tran_dac_ta.py` (`--input-dir` hoặc `--file`) để bóc bảng.
     * Tuân thủ Master Prompt `TROLYTHIEN/2_TAO_BAI_TAP/HUONG_DAN_TAO_DE_THI_TU_MA_TRAN.md`.
     * File kết quả: `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/De_Kiem_Tra_[Mon]_[Lop]_[KyThi].docx`, hoặc thư mục kết quả giáo viên chỉ định.
+  + Khi chọn mục 13 (Chuyển file Word sang LaTeX và xuất PDF, giữ bố cục gốc) hoặc khi người dùng nói *"Chuyển file Word này sang LaTeX và xuất PDF, giữ bố cục gốc."*:
+    * Tuân thủ Master Prompt `TROLYTHIEN/2_TAO_BAI_TAP/HUONG_DAN_CHUYEN_WORD_SANG_LATEX.md`.
+    * Nguồn đầu vào: quét `.docx` trong `TROLYTHIEN/2_TAO_BAI_TAP/Dau_vao/` (hoặc đường dẫn người dùng chỉ định); nhiều file chưa rõ file nào thì hỏi chọn.
+    * Ưu tiên `XeLaTeX` hỗ trợ tiếng Việt & Unicode; không ghi đè file Word gốc; bắt buộc xuất PDF tham chiếu (Word/LibreOffice) vào `TROLYTHIEN/TEMP/[DD.MM]/` để đối chiếu từng trang với PDF biên dịch từ LaTeX.
+    * Bàn giao tại `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/[DD.MM]/[Ten_File]_LaTeX/` gồm: `[Ten_File].pdf` (từ LaTeX), `main.tex`, tệp phụ + `images/`, `[Ten_File]_LaTeX_Source.zip`, và `preview_doi_chieu.html` (sinh bởi `TROLYTHIEN/engine/tao_preview_latex.py` để xem Review 1-click song song Word gốc vs PDF LaTeX).
 - **1/ Duyệt giáo án (Thẩm định KHBD):**
   + File đầu vào: Tham chiếu các tệp `Phu-luc-3-...docx` ở thư mục gốc `TROLYTHIEN/3_DUYET_GIAO_AN/Dau_vao/` và thư mục riêng từng giáo viên (ví dụ `HỒ ĐĂNG DANH/`, `TRAN SANG/`...).
   + Tiêu chuẩn thẩm định nghiêm ngặt:
@@ -151,7 +157,12 @@ Tất cả các file làm việc ĐƯỢC QUY ĐỊNH CỐ ĐỊNH trong thư m�
     2. `Cap_Nhat_He_Thong_Duyet_Giao_An_Thang_[X].docx` & `.md`: Tệp chuyên dụng để Tổ trưởng Copy & Paste vào vnEdu/SMAS/K12.
     3. `Phieu_Nhan_Xet_Ho_So_[TenGV]_Thang_[X].docx`: Phiếu gửi riêng từng giáo viên.
   + Tuân thủ quy chuẩn riêng tại `.agents/rules/duyet-giao-an.md` và Master Prompt tại `TROLYTHIEN/3_DUYET_GIAO_AN/PROMPT_DUYET_GIAO_AN.md`.
-- **4/ Duyệt đề (Quy trình 4 Bước Thẩm định & Bằng chứng Truy vết):**
+- **4/ Duyệt Ma trận, Đề cương và Đề thi (Thẩm định trước khi sử dụng & Bằng chứng Truy vết):**
+  + Khi chọn mục 4 trong Menu Cấp 1, hỏi chọn giữa 3 chức năng:
+    1. **Thẩm định Ma trận (Ma trận đề + Bản đặc tả):** nội dung kiến thức; số câu, số điểm, tỉ lệ mức độ nhận thức; tổng điểm/tỉ lệ chính xác; YCCĐ, mức độ, số câu trong đặc tả rõ ràng và khớp ma trận.
+    2. **Thẩm định Đề cương ôn tập (đối chiếu Ma trận – Đặc tả – PPCT Phụ lục 3 tại `TROLYTHIEN/3_DUYET_GIAO_AN/Dau_vao/Phu-luc-3-*.docx`):** phạm vi kiến thức đúng PPCT và ma trận (không thiếu chủ đề, không vượt cấp); lý thuyết, công thức, ký hiệu chính xác; dạng bài và mức độ tương ứng ma trận; đề bài rõ nghĩa, có nghiệm hợp lệ; lời giải (nếu có) đúng — tự giải độc lập và render trang gốc; khối lượng vừa sức.
+    3. **Thẩm định Đề thi (Đề + Đáp án/HDC, đối chiếu Ma trận – Đặc tả):** câu hỏi chính xác, rõ nghĩa, trong phạm vi đã học; độ khó và khối lượng phù hợp thời gian; đáp án đúng, đủ, điểm từng ý hợp lý, có tính đến cách giải khác đúng; sự thống nhất Ma trận – Đặc tả – Đề – Đáp án về nội dung, số câu, mức độ, điểm số.
+  + Kết quả mặc định: **Phiếu nhận xét, góp ý** (chỗ đạt, chỗ cần sửa, kết luận Có thể sử dụng / Cần chỉnh sửa / Không sử dụng). Biên bản hành chính khung ký 3 bên chỉ khi được yêu cầu.
   + File đầu vào (Đề thi, ma trận, bản đặc tả, đáp án): đặt tại `TROLYTHIEN/4_DUYET_DE/Dau_vao/`
   + Xác định bối cảnh: Môn, lớp, loại kiểm tra, thời lượng, hình thức, quy định tỉ lệ điểm áp dụng.
   + Nếu tệp mờ/thiếu hồ sơ đối chứng $\rightarrow$ kết luận "CHƯA ĐỦ DỮ LIỆU ĐỂ KẾT LUẬN", không tự giả định.

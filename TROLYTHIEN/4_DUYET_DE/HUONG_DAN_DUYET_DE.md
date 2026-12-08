@@ -1,286 +1,187 @@
-<<<<<<< Updated upstream
-# HƯỚNG DẪN DUYỆT ĐỀ KIỂM TRA, MA TRẬN & BẢN ĐẶC TẢ
-**Phiên bản: VERSION 2.1.0 (CHUẨN HÓA SƯ PHẠM & BẰNG CHỨNG TRUY VẾT)**  
-*Áp dụng: Thông tư 22/2021/BGDĐT, Công văn 3280/BGDĐT-GDTrH, Nghị định 30/2020/NĐ-CP & Quy chế Chuyên môn Trường THCS Trần Phú*
+# HƯỚNG DẪN DUYỆT MA TRẬN, ĐỀ CƯƠNG VÀ ĐỀ THI
+**Phiên bản: VERSION 3.0.0 (3 CHỨC NĂNG THẨM ĐỊNH & BẰNG CHỨNG TRUY VẾT)**  
+*Áp dụng: Thông tư 22/2021/TT-BGDĐT, Công văn 3280/BGDĐT-GDTrH, Công văn 7991/BGDĐT-GDTrH, Công văn 5512/BGDĐT-GDTrH, Nghị định 30/2020/NĐ-CP và Quy chế chuyên môn Trường THCS Trần Phú*
+
+> [!NOTE]
+> Bản 3.0.0 gộp bản 2.1.0 (Chuẩn hóa sư phạm & Bằng chứng truy vết) và bản 2.0.0 (Kỷ luật duyệt đề & Zero-Residue). Quy tắc "trả hồ sơ 100% khi có bất kỳ lỗi nào" của bản 2.0.0 được thay bằng 3 mức kết luận có bằng chứng.
+
+---
+
+## 0. MỤC ĐÍCH & 3 CHỨC NĂNG
+
+**Thẩm định** là kiểm tra, đánh giá ma trận, đề cương và đề thi **trước khi sử dụng** để bảo đảm đúng kiến thức, đúng yêu cầu và phù hợp với học sinh.
+
+| Chức năng | Hồ sơ bắt buộc | Thực hiện |
+|---|---|---|
+| **1. Thẩm định Ma trận** | Ma trận đề + Bản đặc tả | Mục II |
+| **2. Thẩm định Đề cương ôn tập** | Đề cương + Ma trận/Bản đặc tả + PPCT (Phụ lục 3) | Mục III |
+| **3. Thẩm định Đề thi** | Đề thi + Đáp án/HDC + Ma trận + Bản đặc tả | Mục IV (rà nhanh Mục II nếu ma trận chưa được thẩm định) |
+
+```mermaid
+flowchart LR
+    MT["1. Ma trận + Đặc tả"] --> DC["2. Đề cương ôn tập"]
+    MT --> DT["3. Đề thi + Đáp án/HDC"]
+    PL3["PPCT - Phụ lục 3"] --> DC
+    DC -.->|"Đề thi trùng nguyên văn đề cương: chỉ gợi ý"| DT
+```
+
+**Bảng nội dung thẩm định:**
+
+| Nội dung | Kiểm tra những gì? | Chức năng |
+|---|---|---|
+| **Ma trận đề** | Nội dung kiến thức được kiểm tra; số câu, số điểm và tỉ lệ các mức độ nhận thức; tổng điểm, tỉ lệ có chính xác và phù hợp yêu cầu không. | 1 |
+| **Bản đặc tả** | Yêu cầu cần đạt của từng nội dung, mức độ đánh giá và số câu tương ứng có rõ ràng, khớp với ma trận không. | 1 |
+| **Đề cương ôn tập** | Phạm vi kiến thức đúng PPCT và ma trận; lý thuyết, công thức, ký hiệu chính xác; dạng bài và mức độ tương ứng ma trận; bài tập rõ nghĩa, có nghiệm hợp lệ; lời giải (nếu có) đúng; khối lượng vừa sức. | 2 |
+| **Đề thi** | Câu hỏi có chính xác, rõ nghĩa, nằm trong phạm vi đã học; mức độ khó và khối lượng có phù hợp thời gian làm bài không. | 3 |
+| **Đáp án, hướng dẫn chấm** | Đáp án có đúng, đầy đủ; điểm từng ý có hợp lý; có tính đến cách giải khác đúng của học sinh không. | 3 |
+| **Sự thống nhất của bộ đề** | Ma trận – bản đặc tả – đề thi – đáp án có khớp nhau về nội dung, số câu, mức độ và điểm số không. | 3 |
+
+*Ví dụ:* Ma trận quy định phần “Phương trình” có 2 câu, tổng 2 điểm ở mức Thông hiểu, nhưng đề chỉ có 1 câu, trị giá 1 điểm → người thẩm định phải chỉ ra và yêu cầu điều chỉnh.
 
 ---
 
 ## I. XÁC ĐỊNH BỐI CẢNH ĐẦU VÀO & THU THẬP HỒ SƠ
 
-Trước khi thẩm định bất kỳ bộ đề nào, Trợ lý Sư phạm Hoàng Thiên **bắt buộc xác định rõ 6 thông số bối cảnh** từ hồ sơ hoặc yêu cầu của giáo viên:
+Trước khi thẩm định, **bắt buộc xác định 6 thông số bối cảnh** từ hồ sơ hoặc yêu cầu của giáo viên:
+1. Môn học & Khối lớp.
+2. Học kỳ & Loại bài kiểm tra (Thường xuyên / Giữa kỳ / Cuối kỳ).
+3. Thời lượng làm bài (45 / 60 / 90 phút).
+4. Hình thức (100% Tự luận / TN kết hợp TL / 100% TN).
+5. Quy định tỉ lệ % và điểm số do nhà trường/tổ phê duyệt.
+6. Tình trạng tệp: đủ rõ nét hay mờ/thiếu.
 
-```mermaid
-flowchart TD
-    In[Hồ sơ đầu vào: Đề thi, Ma trận, Đặc tả, Đáp án] --> Ctx{Xác định 6 Thông số Bối cảnh}
-    Ctx --> C1[1. Môn học & Khối lớp]
-    Ctx --> C2[2. Học kỳ & Loại bài kiểm tra: Thường xuyên / Giữa kỳ / Cuối kỳ]
-    Ctx --> C3[3. Thời lượng làm bài: 45p / 60p / 90p]
-    Ctx --> C4[4. Hình thức: 100% Tự luận / TN kết hợp TL / 100% TN]
-    Ctx --> C5[5. Quy định tỉ lệ % & điểm số do nhà trường/tổ phê duyệt]
-    Ctx --> C6[6. Tình trạng tệp: Đủ rõ nét hay Mờ/Thiếu]
-```
+**Nguồn PPCT:** Phụ lục 3 – Kế hoạch giáo dục của giáo viên (CV 5512), tại `TROLYTHIEN/3_DUYET_GIAO_AN/Dau_vao/Phu-luc-3-[Mon] [Lop].docx`. Ưu tiên bản Phụ lục 3 giáo viên nộp kèm hồ sơ (nếu có). Dùng để xác định các bài/tiết nằm trong phạm vi kiểm tra (tính đến tiết kiểm tra theo PPCT).
 
-### Nguyên tắc xử lý hồ sơ không đủ điều kiện (Inconclusive Rule):
-- **Trường hợp xảy ra:**
-  + Tệp PDF/ảnh chụp bị mờ, mất chữ, mất số đo, hình vẽ không thể đọc chính xác.
-  + Thiếu tệp đối chứng quan trọng: có đề nhưng không có ma trận/đặc tả; hoặc có đề nhưng thiếu hướng dẫn chấm/thang điểm; hoặc ma trận và đặc tả mâu thuẫn hoàn toàn mà không rõ bản nào là bản chốt.
-- **Cách xử lý bắt buộc:**
-  + Ghi nhận trạng thái: **"CHƯA ĐỦ DỮ LIỆU ĐỂ KẾT LUẬN"**.
-  + Nêu rõ danh mục tệp hoặc thông tin đang bị thiếu/mờ.
-  + **Tuyệt đối không tự giả định, không tự bịa dữ liệu thiếu để kết luận.**
+### Nguyên tắc xử lý hồ sơ không đủ điều kiện (Inconclusive Rule)
+- **Trường hợp:** tệp PDF/ảnh mờ, mất chữ, mất số đo, hình vẽ không đọc được; thiếu tệp đối chứng (thiếu ma trận/đặc tả, thiếu HDC, thiếu Phụ lục 3 khi thẩm định đề cương); ma trận và đặc tả mâu thuẫn mà không rõ bản chốt.
+- **Xử lý bắt buộc:** ghi **“CHƯA ĐỦ DỮ LIỆU ĐỂ KẾT LUẬN”** cho phần bị ảnh hưởng, nêu rõ tệp/thông tin thiếu. **Tuyệt đối không tự giả định, không bịa dữ liệu.** Các phần độc lập (ví dụ tính đúng đắn khoa học của bài tập) vẫn được kiểm tra.
 
 ---
 
-## II. QUY TRÌNH DUYỆT ĐỀ 4 BƯỚC BẮT BUỘC (CORE WORKFLOW)
+## II. CHỨC NĂNG 1 — THẨM ĐỊNH MA TRẬN & BẢN ĐẶC TẢ
 
-Quy trình duyệt đề chuyên môn chuẩn mực **bắt buộc gồm 4 bước và dừng lại ở Biên bản phản biện / Phiếu nhận xét**:
-
-```mermaid
-flowchart TD
-    B1[BƯỚC 1: Thẩm định Khung Ma trận & Bản đặc tả] --> B2[BƯỚC 2: Đối chiếu Đề thi vs Ma trận/Đặc tả]
-    B2 --> B3[BƯỚC 3: Kiểm tra Tính đúng đắn Khoa học & Sư phạm]
-    B3 --> B4[BƯỚC 4: Lập Biên bản phản biện & Kết luận chuyên môn]
-    B4 --> Out[KẾT THÚC DUYỆT ĐỀ]
-    B4 -.->|Chỉ khi Thầy yêu cầu riêng sau khi chốt ma trận| Opt[TÙY CHỌN: Tạo đề thi mới chuẩn theo ma trận]
-```
-
----
-
-### BƯỚC 1: THẨM ĐỊNH KHUNG MA TRẬN & BẢN ĐẶC TẢ
-> **Mục tiêu:** Thẩm định tính chính xác số học của ma trận và độ khớp 1-1 với bản đặc tả trước khi xem đề.
-
-1. **Kiểm tra tính chính xác số học của Ma trận:**
-   - **Thang điểm chuẩn:** Tổng điểm toàn bài **bắt buộc bằng đúng 10,0 điểm** (hoặc thang điểm quy định của đợt kiểm tra).
-   - **Tỉ lệ mức độ nhận thức:** Lấy tỉ lệ % và số điểm từ **hồ sơ giáo viên nộp hoặc theo quy định áp dụng của kỳ thi** (ví dụ: đề giữa kỳ có thể là 40-30-20-10, 40-30-22,5-7,5, hoặc 70-30 tùy môn, khối và hình thức kiểm tra; không áp đặt cứng nhắc 40-30-20-10 cho mọi trường hợp).
-   - **Quy tắc toán học bất biến:**
-     $$\text{Tổng } \% \text{ các mức độ nhận thức} = 100\%$$
-     $$\sum \text{Điểm hàng ngang (chủ đề)} = \sum \text{Điểm hàng dọc (mức độ)} = \text{Tổng điểm toàn bài (10,0đ)}$$
-   - **Phát hiện lỗi số học & kỹ thuật:**
-     + Lệch tổng điểm (ví dụ cộng dồn thành 10,25đ hoặc 9,75đ).
-     + Ô có câu hỏi nhưng bỏ trống điểm (ví dụ: cột Thông hiểu có 2 câu nhưng ô điểm để trống).
-     + Ô ghi sai số điểm so với tổng các ý con (đặc biệt dạng câu Đúng/Sai 4 ý a-b-c-d).
-     + Cân đối sư phạm giữa các mạch kiến thức/phân môn theo chương trình GDPT 2018 của khối lớp.
-
-2. **Đối soát 1-1 giữa Bản đặc tả và Khung Ma trận:**
-   - Số lượng câu hỏi/ý ở từng mức độ (NB, TH, VD, VDC) trong Bản đặc tả phải khớp chính xác với Khung ma trận.
-   - Mức độ nhận thức của từng Yêu cầu cần đạt (YCCĐ) trong bản đặc tả phải tương ứng đúng với cột mức độ trong ma trận.
-   - Thang điểm và dạng câu (TNKQ 4 lựa chọn, TNKQ Đúng/Sai, Trả lời ngắn, Tự luận) phải đồng nhất tuyệt đối giữa 2 bảng.
+1. **Tính chính xác số học của Ma trận:**
+   - Tổng điểm toàn bài **bằng đúng 10,0 điểm** (hoặc thang quy định).
+   - Tỉ lệ mức độ nhận thức lấy từ **hồ sơ giáo viên nộp hoặc quy định của kỳ thi** (40-30-20-10, 40-30-22,5-7,5, 70-30... tùy môn, khối, hình thức); không áp đặt cứng một cơ cấu khi chưa có văn bản căn cứ.
+   - Quy tắc bất biến:
+     $$\text{Tổng } \% \text{ các mức độ} = 100\%$$
+     $$\sum \text{Điểm hàng ngang (chủ đề)} = \sum \text{Điểm hàng dọc (mức độ)} = \text{Tổng điểm toàn bài}$$
+   - Phát hiện: lệch tổng điểm (10,25đ / 9,75đ); ô có câu nhưng trống điểm; điểm ô sai so với tổng ý con (đặc biệt câu Đúng/Sai 4 ý); mất cân đối giữa các mạch kiến thức theo GDPT 2018.
+   - Nội dung kiến thức trong ma trận phải nằm trong phạm vi PPCT (Phụ lục 3) tính đến thời điểm kiểm tra.
+2. **Đối soát 1-1 Bản đặc tả ↔ Khung Ma trận:**
+   - Số câu/ý từng mức độ (NB, TH, VD, VDC) khớp nhau.
+   - Mức độ của từng YCCĐ tương ứng đúng cột mức độ trong ma trận; YCCĐ diễn đạt rõ ràng, đo được.
+   - Thang điểm và dạng câu (TN 4 lựa chọn, Đúng/Sai, Trả lời ngắn, Tự luận) đồng nhất.
 
 ---
 
-### BƯỚC 2: ĐỐI CHIẾU ĐỀ THI VS MA TRẬN & BẢN ĐẶC TẢ (MATRIX ALIGNMENT)
-> **Mục tiêu:** Xác định xem giáo viên ra đề có đúng vị trí chỉ mục và yêu cầu cần đạt đã duyệt không.
+## III. CHỨC NĂNG 2 — THẨM ĐỊNH ĐỀ CƯƠNG ÔN TẬP
 
-1. **Định vị từng câu hỏi:**
-   - Gán từng câu hỏi trong đề thi vào đúng dòng chỉ mục Ma trận/Đặc tả (`SPEC_ID` / Tọa độ dòng - cột).
-2. **Kiểm tra mức độ nhận thức:**
-   - So sánh độ khó thực tế của câu hỏi với mức độ quy định trong ma trận.
-   - *Phát hiện lệch mức độ:* Câu hỏi yêu cầu Thông hiểu nhưng chỉ hỏi Nhận biết thuần túy; hoặc câu hỏi ở mức Thông hiểu nhưng lại đòi hỏi tư duy phân hóa phức tạp của Vận dụng/Vận dụng cao.
-3. **Kiểm tra dạng câu và phân bố điểm số:**
-   - Đảm bảo câu hỏi tuân thủ đúng dạng thức quy định và điểm số từng câu khớp với ma trận.
-
----
-
-### BƯỚC 3: KIỂM TOÁN TÍNH ĐÚNG ĐẮN KHOA HỌC & SƯ PHẠM (DEEP SCIENTIFIC AUDIT)
-> **Mục tiêu:** Tự giải độc lập để kiểm tra đáp án, phát hiện sai sót khoa học, bất cập sư phạm theo chuẩn môn/lớp.
-
-1. **Tự giải đề độc lập & Xác minh đáp án:**
-   - Giải chi tiết từng câu hỏi theo đúng các bước học sinh phải làm.
-   - Đối chiếu kết quả tự giải với Hướng dẫn chấm của giáo viên: phát hiện đáp án sai, nhầm dấu, thiếu bước, biểu điểm chấm chưa hợp lý.
-
-2. **Kiểm toán Khoa học theo chuẩn Môn học & Khối lớp:**
-   - **Tính xác định & tồn tại nghiệm:**
-     + Bài toán giải phương trình, tìm số, chia hết, toán có lời văn: Phải có nghiệm thực tế phù hợp với điều kiện bài toán và tập số của khối lớp. Tuyệt đối không để xảy ra trường hợp bài toán **vô nghiệm** hoặc **đa nghiệm ngoài ý muốn** do chọn sai khoảng điều kiện.
-   - **Tính tồn tại không gian & hình học:**
-     + Số đo, hình vẽ, tọa độ phải tồn tại trên mặt phẳng/không gian thực tế theo hệ tiên đề và định lý của khối lớp đó (thỏa mãn bất đẳng thức tam giác, các trường hợp bằng nhau/đồng dạng, định lý Pythagore...).
-   - **Chuẩn chương trình môn học GDPT 2018:**
-     + Nội dung kiến thức, thuật ngữ khoa học và ký hiệu phải đúng chuẩn chương trình của khối lớp đang học; **không sử dụng kiến thức vượt cấp** và **không dùng ký hiệu/công thức ngoài chương trình** khi học sinh chưa được học.
-
-3. **Kiểm toán Tính Sư phạm & Ngữ cảnh:**
-   - **Sắp xếp thứ tự câu hỏi:** Phải sắp xếp sư phạm từ dễ đến khó (Nhận biết $\rightarrow$ Thông hiểu $\rightarrow$ Vận dụng $\rightarrow$ Vận dụng cao). Tránh đặt câu phân hóa khó nhất đề ngay trước các câu nhận biết làm học sinh hoang mang, ức chế tâm lý.
-   - **Ngữ liệu & bài toán thực tế:** Ngữ liệu phải trong sáng, chuẩn mực; số liệu thực tế phải hợp lý, tránh các tình huống mâu thuẫn hoặc dẫn đến kết quả hòa vốn/bằng nhau khiến học sinh lúng túng khi kết luận.
-   - **Tính khả thi thời lượng:** Ước lượng thời gian làm bài trung bình cho từng câu phù hợp với tổng thời lượng (45p, 60p, 90p).
+1. **Phạm vi kiến thức:**
+   - Đối chiếu danh mục bài/chủ đề trong đề cương với Phụ lục 3 và ma trận: **không thiếu chủ đề có trong ma trận**, không đưa nội dung ngoài phạm vi kiểm tra hoặc vượt cấp/đã giảm tải.
+   - Lập bảng: `Chủ đề trong ma trận → Có trong đề cương? → Vị trí (mục/trang)`.
+2. **Tính chính xác của lý thuyết:** định nghĩa, tính chất, công thức, quy tắc đúng SGK và chuẩn GDPT 2018; thuật ngữ đúng khối lớp; ký hiệu đúng (ký hiệu góc có mũ $\widehat{A}$, cung tròn, chia hết...). **Render trang gốc** để soi công thức, ký hiệu và hình vẽ.
+3. **Dạng bài & mức độ:** các dạng bài trong đề cương phải bao phủ dạng câu và mức độ trong ma trận (TN, Đúng/Sai, Trả lời ngắn, Tự luận; NB → VDC).
+4. **Bài tập & lời giải:** tự giải độc lập từng bài; kiểm tra đề rõ nghĩa, có nghiệm hợp lệ, hình học tồn tại; lời giải/đáp số (nếu có) đúng và đủ bước.
+5. **Khối lượng & trình bày:** số lượng bài vừa sức thời gian ôn tập; sắp xếp theo chủ đề, từ dễ đến khó; chính tả, thể thức rõ ràng.
+6. **Lưu ý:** Không yêu cầu đề cương trùng số liệu với đề thi. Nếu đề thi trùng nguyên văn bài trong đề cương → xếp nhóm **Gợi ý cải thiện**, không phải lỗi bắt buộc sửa.
 
 ---
 
-### BƯỚC 4: LẬP BIÊN BẢN PHẢN BIỆN & KẾT LUẬN THẨM DUYỆT
-> **Mục tiêu:** Lập văn bản nhận xét/phản biện với bằng chứng truy vết rõ ràng và đưa ra kết luận dứt khoát.
+## IV. CHỨC NĂNG 3 — THẨM ĐỊNH ĐỀ THI, ĐÁP ÁN & SỰ THỐNG NHẤT BỘ ĐỀ
 
-1. **Quy tắc Bằng chứng Truy vết (Evidence-based Rule - Bắt buộc):**
-   Mọi nhận xét về lỗi, sai lệch hoặc bất cập phải tuân thủ nghiêm ngặt chuỗi 4 thành tố:
-   $$\mathbf{Vị\ trí\ nguồn\ (trang/câu/ô\ bảng)} \longrightarrow \mathbf{Dữ\ liệu\ quan\ sát\ thực\ tế} \longrightarrow \mathbf{Phân\ tích\ chuyên\ môn} \longrightarrow \mathbf{Kiến\ nghị\ /\ Phương\ án\ sửa}$$
-   *Tuyệt đối cấm nhận xét cảm tính, chung chung không có tọa độ và dữ liệu dẫn chứng.*
+### Bước 1: Đối chiếu Đề thi ↔ Ma trận & Bản đặc tả
+- Gán từng câu vào đúng dòng chỉ mục Ma trận/Đặc tả (`SPEC_ID` / tọa độ ô).
+- So độ khó thực tế với mức độ quy định: phát hiện câu ghi Thông hiểu nhưng chỉ hỏi Nhận biết, hoặc Thông hiểu nhưng đòi tư duy Vận dụng/VDC.
+- Kiểm tra dạng câu, số câu, điểm từng câu khớp ma trận.
 
-2. **3 Mức Kết luận Chính thức:**
-   - **1. CÓ THỂ SỬ DỤNG (ĐẠT):** Đề thi và ma trận chuẩn xác số học, khớp ma trận, nội dung khoa học chính xác, không có lỗi chuyên môn.
-   - **2. CẦN CHỈNH SỬA:** Khung ma trận hoặc đề thi có một số sai sót về mặt số học, lệch mức độ nhẹ, diễn đạt hoặc biểu điểm cần điều chỉnh nhưng có thể hoàn thiện nhanh theo phương án đề xuất trước khi in sao.
-   - **3. KHÔNG SỬ DỤNG (TRẢ HỒ SƠ / RA LẠI ĐỀ):** Đề thi sai sót khoa học nghiêm trọng (bài toán vô nghiệm, sai kiến thức nền tảng), lệch ma trận trên diện rộng, hoặc ma trận sai cấu trúc trầm trọng.
-   *(Trường hợp hồ sơ mờ/thiếu: Kết luận **"CHƯA ĐỦ DỮ LIỆU ĐỂ KẾT LUẬN"** và yêu cầu bổ sung).*
+### Bước 2: Kiểm toán khoa học & sư phạm
+1. **Tự giải độc lập** từng câu theo các bước học sinh phải làm; đối chiếu HDC: phát hiện đáp án sai, nhầm dấu, thiếu bước, biểu điểm chưa hợp lý; HDC có ghi chú chấp nhận cách giải khác đúng.
+2. **Khoa học theo môn/lớp:**
+   - Nghiệm xác định, không vô nghiệm hoặc đa nghiệm ngoài ý muốn.
+   - Hình học tồn tại (bất đẳng thức tam giác, Pythagore, đồng dạng...).
+   - Không dùng kiến thức/ký hiệu vượt cấp hoặc đã giảm tải.
+   - Câu trắc nghiệm đơn có đúng 1 đáp án đúng, phương án nhiễu hợp lý.
+3. **Sư phạm & ngữ cảnh:** trật tự câu từ dễ đến khó; ngữ liệu trong sáng, số liệu thực tế hợp lý (tránh tình huống hòa vốn/bằng nhau gây lúng túng); ước lượng thời gian từng câu phù hợp tổng thời lượng.
+4. **Kỹ thuật hiển thị:** công thức, ký hiệu góc, hình vẽ phải hiển thị và in rõ (không lỗi font, mất mũ góc, ô vuông, biến dạng phân số). Không bắt buộc đổi công cụ soạn công thức nếu hiện tại in rõ.
 
-3. **Phân biệt 2 Loại Văn bản Đầu ra:**
-   - **Loại A - Biên bản Thẩm định Hành chính Chính thức:**
-     + Dùng khi lưu hồ sơ chuyên môn của tổ, trình Ban Giám hiệu phê duyệt.
-     + Trình bày chuẩn thể thức **Nghị định 30/2020/NĐ-CP** (Times New Roman 13-14pt, lề chuẩn, bảng đóng khung kín 4 cạnh).
-     + **Có khung ký duyệt 3 bên:** Giáo viên ra đề — Tổ trưởng chuyên môn — Ban Giám hiệu.
-   - **Loại B - Phiếu Nhận xét & Góp ý Chuyên môn (Gửi giáo viên):**
-     + Dùng để gửi trực tiếp cho giáo viên phản hồi và chỉnh sửa.
-     + Trình bày cô đọng, tập trung vào: Bảng đối soát số học, Danh sách lỗi kèm tọa độ bằng chứng, Bảng đối chiếu câu gốc vs Câu đề xuất sửa.
-     + **Không cần khung ký duyệt 3 bên cồng kềnh.**
+### Bước 3: Sự thống nhất bộ đề
+- Đối chiếu chéo Ma trận – Đặc tả – Đề – Đáp án về nội dung, số câu, mức độ, điểm số.
+- Kiểm tra riêng đề chính thức, đề dự phòng và đề học sinh hòa nhập.
 
 ---
 
-## III. TÙY CHỌN BỔ SUNG: TẠO ĐỀ KIỂM TRA THEO MA TRẬN ĐÃ CHỐT & BỘ ĐỀ SONG SINH
-> **Lưu ý quan trọng:** Đây là **chức năng tùy chọn riêng biệt (On-demand)**, KHÔNG nằm trong quy trình duyệt đề mặc định. Chỉ thực hiện khi Thầy yêu cầu riêng và sau khi Khung Ma trận / Bản đặc tả đã được thẩm định đạt chuẩn hoặc đã chốt phương án sửa.
+## V. KẾT QUẢ: PHIẾU NHẬN XÉT, GÓP Ý (MẶC ĐỊNH)
 
-Khi có lệnh yêu cầu tạo đề / tạo bộ đề song sinh, Trợ lý Thiên sẽ sinh trọn bộ gồm 3 phần và BẮT BUỘC TUÂN THỦ:
-1. **Đề kiểm tra A4 hoàn chỉnh** theo mẫu chuẩn trường THCS Trần Phú.
-2. **Ma trận đối chiếu và Bảng đáp án nhanh**.
-3. **Hướng dẫn chấm chi tiết & Thang điểm (Rubric)** từng bước đến 0,25 điểm.
-
-> ## 4.5. [!IMPORTANT]
-> ### YÊU CẦU KIỂM CHỨNG BẮT BUỘC TRƯỚC KHI TRẢ KẾT QUẢ (CHỐNG NHẬN ĐỊNH ẢO CỦA AI):
-> 1. **Chỉ dùng hồ sơ gốc làm bằng chứng:** Mọi nhận xét của Gemini, ChatGPT, đồng nghiệp hoặc các biên bản trước đều bắt buộc phải được kiểm tra lại trực tiếp từ file gốc. Tuyệt đối không tin tưởng mù quáng vào kết luận của AI khác.
-> 2. **Chuỗi 4 thành tố bằng chứng:** Mỗi lỗi phải dẫn đúng: **Tên tệp → Câu/mục → Nội dung gốc → Kết quả kiểm tra**. Nếu không đủ bằng chứng văn bản cụ thể thì ghi 'chưa xác định', tuyệt đối không đưa vào danh sách bắt buộc sửa.
-> 3. **Minh bạch phép toán thành phần:** Với mọi số liệu tổng hợp, bắt buộc liệt kê đầy đủ thành phần và phép cộng kiểm chứng (ví dụ: điểm Vận dụng gồm câu nào, mỗi câu bao nhiêu điểm; không chỉ đưa ra con số tổng).
-> 4. **Đối chiếu vòng đời chỉnh sửa:** Khi nhận bản điều chỉnh, lập bảng: `Nhận xét lần trước → Bằng chứng gốc → Đúng hay sai → Bản mới đã xử lý chưa`. Không coi việc người dùng nói 'đã sửa' là bằng chứng đã sửa.
-> 5. **Kiểm toán kép tệp đầu ra:** Trước khi báo hoàn thành, mở lại chính file đầu ra (.docx, .md) và kiểm tra từng mục trong bảng. Nếu còn nhận xét sai, thông tin tự thêm hoặc số liệu chưa thống nhất thì tiếp tục sửa.
-> 6. **Tách bảng kiểm chứng khỏi biên bản:** Chỉ viết biên bản sau khi hoàn thành bảng kiểm chứng. Tách rõ: **Lỗi xác định được**, **Điểm cần xác minh** và **Gợi ý cải thiện**; phần kết luận chỉ yêu cầu sửa các lỗi đã xác định có bằng chứng.
-> 7. **Cấm khẳng định cảm tính:** Tuyệt đối không được tuyên bố 'chính xác 100%', 'khớp tuyệt đối' hoặc 'đã kiểm tra đầy đủ' nếu chưa có bằng chứng kiểm toán tương ứng.
->
-> **BẢN VÁ HỆ THỐNG — THẨM ĐỊNH TỪNG LƯỢT, RENDER TRANG GỐC & KỶ LUẬT SƯ PHẠM:**
-> 1. **Quy trình thẩm định từng lượt (Turn-by-turn Audit):**
->    - **Bước 1 — Xác nhận đọc được hồ sơ & Render trực quan trang in (Visual Rendering Audit):**
->      + Liệt kê các tệp đã đọc. Với công thức, hình vẽ hoặc bảng không đọc rõ, chỉ rõ vị trí; không suy đoán nội dung.
->      + **BẮT BUỘC RENDER TRANG GỐC:** Tuyệt đối không chỉ đọc XML/text thô (`<w:t>`). Các hỗn số (như $-1\frac{1}{3}$ bị đọc nhầm thành phân số $-\frac{1}{13}$ do mã nhị phân MTEF), các ký hiệu toán/hình học ($\Delta$, dấu mũ góc) hoặc hình vẽ được chèn dạng ảnh nhỏ/shape nội dòng (inline) sẽ bị biến mất khi trích xuất text thô. Phải render trang gốc sang PDF/ảnh để nhìn thấy chính xác 100% trang in trước khi kết luận.
->    - **Bước 2 — Kiểm tra độc lập:**
->      + Tự giải từng câu trước khi đối chiếu đáp án.
->      + Tự cộng điểm từng chủ đề (Mạch Số & Đại số, Hình học) và từng mức độ nhận thức; trình bày phép cộng cụ thể để kiểm chứng.
->      + Đối chiếu đề, đáp án, ma trận và bản đặc tả theo từng câu.
->      + Kiểm tra riêng đề chính thức, đề dự phòng và đề học sinh hòa nhập.
->      + Phân biệt điểm cho từng bước với điểm cộng dồn hoặc điểm của các mức hoàn thành (Rubric Mức 1 / Mức 2); tuyệt đối không cộng dồn tất cả con số xuất hiện trong hướng dẫn chấm.
->    - **Bước 3 — Lập bảng phát hiện (5 trường chuẩn):**
->      + Cấu trúc mỗi nhận xét: `Tên tệp → Câu hoặc mục → Nội dung gốc → Kết quả kiểm tra → Đề nghị xử lý`.
->      + Phân loại rõ ràng thành 3 nhóm:
->        * **Lỗi xác định được:** có bằng chứng văn bản cụ thể.
->        * **Điểm cần xác minh:** chưa đủ thông tin để kết luận.
->        * **Gợi ý cải thiện:** mang tính đề xuất sư phạm, không phải lỗi bắt buộc sửa.
->      + **Các nguyên tắc kỷ luật thực chiến:**
->        * Trước khi kết luận "thiếu", phải kiểm tra toàn bộ bảng, trang kế tiếp, ảnh inline và phần liên quan.
->        * Khi hai tài liệu lệch nhau (như Ma trận và HDC lệch điểm): Chỉ rõ sự lệch và đề nghị tổ chuyên môn thống nhất; **tuyệt đối không tự quyết định tài liệu nào bắt buộc phải sửa theo tài liệu nào**.
->        * Đề dự phòng trùng số liệu với đề chính: Xếp vào nhóm **Khuyến nghị / Gợi ý cải thiện** (không phải lỗi bắt buộc sửa khi chưa có văn bản quy định).
->        * Lỗi chính tả: Nêu rõ từ ngữ cần sửa (ví dụ: sửa "thịch" thành "thịt"), không đếm số lần xuất hiện cảm tính.
->        * Đề tự luận 100% có thể để trống cột TNKQ trong mẫu ma trận; không coi đó là lỗi.
->        * Bản đặc tả có yêu cầu cần đạt không gắn câu hỏi chưa đủ để kết luận phải xóa; cần xem mẫu và hướng dẫn đang áp dụng.
->        * Không mặc định một cơ cấu điểm là quy định chung nếu chưa có văn bản làm căn cứ.
->        * Không tự thêm tên người ký, hạn nộp, tình trạng "đã duyệt" hoặc thông tin không có trong hồ sơ.
->        * Với học sinh hòa nhập, nếu chưa có Kế hoạch giáo dục cá nhân (KHGDCN) thì chỉ nêu nội dung cần đối chiếu, không khẳng định chắc chắn đề vừa sức hay quá khó.
->        * Không bắt buộc đổi công cụ soạn công thức nếu công thức hiện tại hiển thị và in rõ.
->    - **Bước 4 — Tự kiểm tra lại & Tách biệt Biên bản:**
->      + Kiểm chứng lại từng phát hiện bằng file gốc, loại bỏ nhận xét không đủ bằng chứng.
->      + Gửi bảng phát hiện để Tổ trưởng duyệt trước; CHỈ viết biên bản chính thức khi được yêu cầu.
->
-> > **BẢN VÁ HỆ THỐNG — TIÊU CHUẨN CÔNG THỨC EQUATION TRONG FILE WORD (.DOCX):**
-> - Mọi đề kiểm tra và bộ đề song sinh xuất ra file `.docx` BẮT BUỘC dùng **100% Native Word Equation (OMML `m:oMath`)** thông qua `TROLYTHIEN.engine.word_math_helper` hoặc `de_cuong_docx_helper`.
-> - **TUYỆT ĐỐI CẤM** dùng chuỗi Unicode/text thô như `(x+y)/4`, `x⁴y²`, `góc M = 100°`.
-> - **Bảng nối cột (Bài 2.1):** Bắt buộc dùng `Table Grid` 2 cột có tiêu đề **Cột A** và **Cột B** in đậm, căn giữa, nền ô `#F2F2F2`, từng ô chứa công thức Equation độc lập.
-> - **Ký hiệu góc:** Ký hiệu góc luôn dùng dấu mũ góc $\widehat{...}$ (`\widehat{A}`, `\widehat{ABC}`), cấm viết "góc A", "góc M".
-> - **Hình vẽ hình học:** Phải được vẽ chính xác 100% bằng giải tích toạ độ vector, xếp song song 2 cột có nhãn `Hình a`, `Hình b`.
+1. **Quy tắc bằng chứng truy vết (bắt buộc):**
+   $$\mathbf{Vị\ trí\ nguồn} \longrightarrow \mathbf{Dữ\ liệu\ quan\ sát} \longrightarrow \mathbf{Phân\ tích\ chuyên\ môn} \longrightarrow \mathbf{Kiến\ nghị}$$
+   Cấm nhận xét cảm tính, chung chung không có tọa độ và dữ liệu.
+2. **Cấu trúc phiếu:**
+   - (a) Thông tin hồ sơ & bối cảnh (6 thông số).
+   - (b) **Những điểm đạt.**
+   - (c) **Những điểm cần sửa**, tách 3 nhóm: Lỗi xác định được / Điểm cần xác minh / Gợi ý cải thiện. Có bảng câu gốc → câu đề xuất sửa khi cần.
+   - (d) **Kết luận.**
+3. **Ba mức kết luận:**
+   - **CÓ THỂ SỬ DỤNG:** chính xác số học, khớp ma trận, khoa học đúng, không có lỗi chuyên môn.
+   - **CẦN CHỈNH SỬA:** có sai sót số học, lệch mức độ nhẹ, diễn đạt, biểu điểm, lỗi hiển thị công thức... sửa nhanh được theo đề xuất trước khi in sao/phát cho học sinh.
+   - **KHÔNG SỬ DỤNG (ra lại):** sai khoa học nghiêm trọng (vô nghiệm, sai kiến thức nền tảng, trắc nghiệm có 2 đáp án đúng), lệch ma trận/phạm vi trên diện rộng, ma trận sai cấu trúc trầm trọng.
+   - Hồ sơ mờ/thiếu: **CHƯA ĐỦ DỮ LIỆU ĐỂ KẾT LUẬN**.
+4. **Biên bản thẩm định hành chính** (chuẩn NĐ 30/2020, khung ký 3 bên: Giáo viên ra đề — Tổ trưởng chuyên môn — Ban Giám hiệu): **chỉ xuất khi Thầy/Cô yêu cầu riêng**, sau khi bảng phát hiện đã được Tổ trưởng duyệt.
 
 ---
 
-## IV. QUY ƯỚC QUẢN TRỊ FILE & LƯU TRỮ TỆP
+## VI. YÊU CẦU KIỂM CHỨNG BẮT BUỘC (CHỐNG NHẬN ĐỊNH ẢO CỦA AI)
 
-- **1. File tạm (không đẩy lên Git):**
-  + Toàn bộ file tạm (ảnh crop từ PDF/OCR, text thô trung gian, cache giải toán, bản nháp json/docx...): lưu tại `TROLYTHIEN/TEMP/` (hoặc `TROLYTHIEN/TEMP/[DD.MM]/`).
-  + Tuyệt đối không lưu file tạm vào `Dau_vao/`, `Ket_qua/` hay ngoài gốc dự án.
-- **2. File template & tài liệu đối chiếu hệ thống:**
-  + Biểu mẫu đề thi, khung ma trận & bản đặc tả chuẩn, mẫu biên bản NĐ 30: lưu tại `TROLYTHIEN/templates/` (hoặc `TROLYTHIEN/4_DUYET_DE/templates/`) để làm nguồn đối chiếu chuẩn mực.
-- **3. File đầu vào:**
-  + Đặt đề thi, ma trận, bản đặc tả, đáp án tại: `TROLYTHIEN/4_DUYET_DE/Dau_vao/`
-- **4. File đầu ra kết quả (lưu theo thư mục ngày để gọn):**
-  + Thư mục kết quả theo ngày: `TROLYTHIEN/4_DUYET_DE/Ket_qua/[DD.MM]/` (ví dụ: `Ket_qua/20.10/`).
-  + Biên bản thẩm định Word: `TROLYTHIEN/4_DUYET_DE/Ket_qua/[DD.MM]/Bien_Ban_Tham_Dinh_[Mon]_[Lop]_[KyThi].docx`
-  + Biên bản thẩm định Markdown: `TROLYTHIEN/4_DUYET_DE/Ket_qua/[DD.MM]/Bien_Ban_Tham_Dinh_[Mon]_[Lop]_[KyThi].md`
-  + Đề thi tạo mới (nếu có yêu cầu): `TROLYTHIEN/4_DUYET_DE/Ket_qua/[DD.MM]/De_Kiem_Tra_[Mon]_[Lop]_[KyThi]_Chuan_Hoa.docx`
-=======
-# HƯỚNG DẪN DUYỆT ĐỀ KIỂM TRA (THẨM ĐỊNH MA TRẬN & ĐỀ THI)
-**Phiên bản: VERSION 2.0.0 (BẢN VÁ KỶ LUẬT DUYỆT ĐỀ & QUY CHẾ VỆ SINH ZERO-RESIDUE)**  
-*Áp dụng: Công văn 7991/BGDĐT-GDTrH, Công văn 5512/BGDĐT-GDTrH, Nghị định 30/2020/NĐ-CP và Quy chế chuyên môn Trường THCS Trần Phú*
+1. **Chỉ dùng hồ sơ gốc làm bằng chứng:** nhận xét của AI khác, đồng nghiệp hoặc biên bản trước đều phải kiểm tra lại từ file gốc.
+2. **Chuỗi bằng chứng 5 trường:** `Tên tệp → Câu/mục → Nội dung gốc → Kết quả kiểm tra → Đề nghị xử lý`. Không đủ bằng chứng thì ghi “chưa xác định”, không đưa vào danh sách bắt buộc sửa.
+3. **Minh bạch phép toán thành phần:** mọi số liệu tổng hợp phải liệt kê thành phần và phép cộng (điểm Vận dụng gồm câu nào, mỗi câu bao nhiêu điểm); tự cộng từng mạch kiến thức và từng mức độ.
+4. **Đối chiếu vòng đời chỉnh sửa:** với bản điều chỉnh, lập bảng `Nhận xét lần trước → Bằng chứng gốc → Đúng/Sai → Bản mới đã xử lý chưa`. Lời nói “đã sửa” không phải bằng chứng.
+5. **Render trang gốc:** không chỉ đọc XML/text thô. Hỗn số MTEF ($-1\frac{1}{3}$ dễ bị đọc thành $-\frac{1}{13}$), ký hiệu $\Delta$, dấu mũ góc, hình vẽ inline phải được xem trên trang đã render sang PDF/ảnh.
+6. **Phân biệt điểm từng bước** với điểm cộng dồn hoặc mức Rubric; không cộng dồn mọi con số trong HDC.
+7. **Kiểm toán kép tệp đầu ra:** mở lại chính file `.docx/.md` đầu ra kiểm tra từng mục trước khi báo xong.
+8. **Cấm khẳng định cảm tính:** không tuyên bố “chính xác 100%”, “khớp tuyệt đối” khi chưa có bằng chứng kiểm toán.
 
----
-
-## 1. NGUYÊN TẮC THÉP TRẢ HỒ SƠ ĐỀ KIỂM TRA (ZERO TOLERANCE CRITERIA)
-
-Tổ trưởng chuyên môn và Trợ lý Sư phạm áp dụng **3 NGUYÊN TẮC THÉP BẮT BUỘC TRẢ ĐỀ 100%**:
-
-```mermaid
-flowchart TD
-    A[HỒ SƠ ĐỀ ĐẦU VÀO: ĐỀ + MA TRẬN + BẢN ĐẶC TẢ] --> B{Kiểm tra 3 Tiêu chí Thép}
-    B -->|1. Sai ma trận: Lệch mức độ, sai tỷ lệ điểm, thiếu câu| R1[TRẢ HỒ SƠ 100%]
-    B -->|2. Sai kỹ thuật: Lỗi font, mất mũ góc, sai Word Equation| R2[TRẢ HỒ SƠ 100%]
-    B -->|3. Sai chuyên môn: Nhầm đáp án, đề mơ hồ, bẫy sai kiến thức| R3[TRẢ HỒ SƠ 100%]
-    B -->|Đạt chuẩn 100% không tì vết| P[PHÊ DUYỆT CHÍNH THỨC & KÝ DUYỆT]
-```
-
-### 🔴 TIÊU CHÍ 1: SAI MA TRẬN & ĐẶC TẢ (CÔNG VĂN 7991) $\rightarrow$ TRẢ HỒ SƠ 100%
-1. **Khớp nối Ma trận - Đặc tả - Đề bài**:
-   - Số câu hỏi, dạng thức câu hỏi (TN 4 lựa chọn, TN đúng/sai, TN trả lời ngắn, Tự luận) phải khớp 1-1 với Ma trận và Bản đặc tả.
-   - Tỷ lệ điểm giữa các mức độ (Nhận biết - Thông hiểu - Vận dụng - Vận dụng cao) phải chuẩn xác 100% theo kế hoạch giáo dục đã phê duyệt.
-2. **Thang điểm và đáp án**:
-   - Thang điểm chi tiết đến 0.25đ đối với câu tự luận; đáp án và biểu điểm phải tường minh, không gộp bước gây tranh cãi khi chấm.
-   - Thiếu đáp án hoặc biểu điểm sơ sài $\rightarrow$ **TRẢ HỒ SƠ NGAY LẬP TỨC**.
+**Kỷ luật thực chiến:**
+- Trước khi kết luận “thiếu”, kiểm tra toàn bộ bảng, trang kế tiếp, ảnh inline và phần liên quan.
+- Hai tài liệu lệch nhau (Ma trận vs HDC): chỉ rõ chênh lệch, đề nghị tổ thống nhất; **không tự quyết tài liệu nào phải sửa theo tài liệu nào**.
+- Đề dự phòng trùng số liệu với đề chính: xếp nhóm Gợi ý cải thiện.
+- Lỗi chính tả: nêu rõ từ cần sửa (sửa “thịch” thành “thịt”), không đếm cảm tính.
+- Đề 100% tự luận có thể để trống cột TNKQ; không coi là lỗi.
+- YCCĐ trong đặc tả không gắn câu hỏi: chưa đủ để kết luận phải xóa; xem mẫu đang áp dụng.
+- Không tự thêm tên người ký, hạn nộp, trạng thái “đã duyệt” hoặc thông tin không có trong hồ sơ.
+- Học sinh hòa nhập: nếu chưa có KHGDCN thì chỉ nêu nội dung cần đối chiếu, không khẳng định vừa sức/quá khó.
+- Gửi bảng phát hiện để Tổ trưởng duyệt trước; CHỈ viết biên bản chính thức khi được yêu cầu.
 
 ---
 
-### 🔴 TIÊU CHÍ 2: SAI KÝ HIỆU TOÁN HỌC & CÔNG THỨC $\rightarrow$ TRẢ HỒ SƠ 100%
-1. **Ký hiệu góc**: Phải có dấu mũ góc chuẩn $\widehat{A}, \widehat{xOy}, \widehat{MNP}$. Tuyệt đối không để chữ in hoa trần hoặc bị lỗi font rác ($A^\bot, \dot{x}Oz$).
-2. **Chuẩn hóa công thức**: 100% công thức toán học phải soạn thảo bằng **Microsoft Word Equation (OMML)**. Nghiêm cấm chèn công thức dưới dạng ảnh chụp mờ nhạt hoặc font MathType bị lỗi ô vuông, biến dạng phân số.
-3. **Hình vẽ hình học**: Hình vẽ minh họa phải rõ ràng, kích thước chuẩn, ký hiệu góc vuông và độ dài chính xác, lưu tập trung tại thư mục `Ket_qua/hinh_ve/`.
+## VII. TÙY CHỌN: TẠO ĐỀ THEO MA TRẬN ĐÃ CHỐT (ON-DEMAND)
+
+Không nằm trong quy trình duyệt mặc định. Chỉ thực hiện khi Thầy yêu cầu riêng và ma trận/đặc tả đã chốt. Sinh trọn bộ 3 phần: (1) Đề A4 mẫu THCS Trần Phú; (2) Ma trận đối chiếu + bảng đáp án; (3) HDC chi tiết đến 0,25 điểm.
+- 100% công thức là Word Equation (OMML `m:oMath`) qua `TROLYTHIEN.engine.word_math_helper` hoặc `de_cuong_docx_helper`; cấm text Unicode chắp vá (`(x+y)/4`, `x⁴y²`, `góc M = 100°`).
+- Ký hiệu góc dùng $\widehat{...}$; bảng nối cột `Table Grid`, tiêu đề **Cột A / Cột B** nền `#F2F2F2`.
+- Hình vẽ dựng bằng tọa độ giải tích, xếp 2 cột có nhãn `Hình a`, `Hình b`.
 
 ---
 
-### 🔴 TIÊU CHÍ 3: SAI NỘI DUNG CHUYÊN MÔN $\rightarrow$ TRẢ HỒ SƠ 100%
-1. Đề thi có câu hỏi mơ hồ, phương án nhiễu không hợp lệ hoặc có từ 2 đáp án đúng trở lên trong câu trắc nghiệm đơn.
-2. Sai kiến thức khoa học, sai quy tắc biến đổi toán học hoặc đưa nội dung đã giảm tải vào đề thi.
+## VIII. THỂ THỨC VĂN BẢN ĐẦU RA (NĐ 30/2020/NĐ-CP)
+
+- Times New Roman, Unicode; cỡ chữ nội dung 13pt; space before 0pt, after 3pt; dãn dòng 1,15–1,2.
+- Bảng đóng khung kín 4 cạnh, căn giữa; lề trên 20mm, dưới 20mm, trái 30mm, phải 15–20mm.
+- Chữ ký điện tử (khi xuất biên bản): thư mục `TROLYTHIEN/4_DUYET_DE/Ket_qua/chu_ky/`; nền trong suốt (RGBA), mực xanh `RGB(0, 36, 150)`, 1600px (300 DPI), hiển thị rõ khi co nhỏ trong ô ký.
 
 ---
 
-## 2. QUY CHUẨN THỂ THỨC VĂN BẢN ĐẦU RA (NGHỊ ĐỊNH 30/2020/NĐ-CP)
+## IX. QUẢN TRỊ FILE & VỆ SINH THƯ MỤC (ZERO-RESIDUE)
 
-1. **Phông chữ**: `Times New Roman`, bảng mã Unicode.
-2. **Cỡ chữ nội dung**: Đồng nhất **13pt** (khoảng cách đoạn `space before 0pt`, `space after 3pt`, dãn dòng `1.15` - `1.2`).
-3. **Bảng biểu**: Đóng khung kín 4 cạnh, căn giữa trang giấy, lề văn bản chuẩn (trên 20mm, dưới 20mm, trái 30mm, phải 15-20mm).
-4. **Ký duyệt điện tử**:
-   - Thư mục chuẩn chữ ký giáo viên: `TROLYTHIEN/4_DUYET_DE/Ket_qua/chu_ky/`
-   - Chữ ký đã được chuẩn hóa: **Phông nền trong suốt 100% (RGBA)**, nét ký **đậm đà, sắc nét**, màu xanh mực bút ký chính thức (`RGB: 0, 36, 150`), độ phân giải cao `1600px` (300 DPI).
-   - Đảm bảo khi co nhỏ chèn vào ô ký duyệt trong bảng biểu Word, chữ ký hiển thị đậm rõ, không bị mờ nhạt hay đứt nét.
-
----
-
-## 3. QUY CHẾ VỆ SINH THƯ MỤC & XỬ LÝ FILE RÁC (ZERO-RESIDUE DIRECTIVE)
-
-> [!IMPORTANT]
-> **KỶ LUẬT VỆ SINH THƯ MỤC BẮT BUỘC: DUYỆT XONG PHẢI DỌN SẠCH!**  
-> Tuyệt đối không để lại file rác, ảnh chụp trang tạm, file nháp thử nghiệm làm bẩn thư mục thành phẩm `Ket_qua` và thư mục đầu vào `Dau_vao`.
-
-### 1. Phân định vùng lưu trữ:
-- **`Dau_vao/`**: Chỉ lưu trữ file đề gốc giáo viên nộp (`.pdf`, `.docx`) và thư mục ảnh chữ ký gốc (`CHU KY GV/`). Nghiêm cấm lưu lại các thư mục bung trang tạm (`de_cuong_*_pages/`).
-- **`Ket_qua/`**: Chỉ chứa sản phẩm hoàn chỉnh đã phê duyệt:
-  + Biên bản thẩm định/phản biện (`Phan_Bien_*.docx`, `Phan_Bien_*.md`).
-  + Đề cương / Đề thi chuẩn hóa chính thức (`De_Cuong_*_Chuan_Hoa_Chinh_Thuc.docx`, `.pdf`).
-  + Thư mục hình vẽ hình học chuẩn (`hinh_ve/`).
-  + Thư mục chữ ký giáo viên chuẩn (`chu_ky/`).
-  + Thư mục lưu trữ phiên bản lịch sử theo ngày (`DD.MM/`).
-- **Thư mục đệm tạm thời**: Mọi quá trình bóc tách trang PDF, chụp ảnh màn hình so sánh, test góc độ hình học PHẢI thực hiện tại thư mục đệm (`scratch/` hoặc thư mục tạm hệ thống) và tự động dọn sạch sau khi nghiệm thu.
-
-### 2. Quy trình xử lý rác tự động (Post-Audit Auto Cleanup):
-Sau khi hoàn thành đợt duyệt đề và xuất xong tài liệu nghiệm thu, bắt buộc thực thi công cụ dọn rác tự động:
-```bash
-python TROLYTHIEN/engine/clean_temp_files.py
-```
-Công cụ sẽ tự động:
-1. Xóa toàn bộ ảnh trang trung gian: `page_*.png`, `fixed_page_*.png`, `v*_page_*.png`.
-2. Xóa toàn bộ tài liệu thử nghiệm nháp: `test_*.docx`, `test_*.pdf`, `test_*.py`, `convert_test.ps1`.
-3. Xóa các thư mục bóc tách PDF tạm trong `Dau_vao`: `de_cuong_*_pages/`.
-4. Quy hoạch các script công cụ dev về đúng vị trí `TROLYTHIEN/engine/`.
->>>>>>> Stashed changes
+- **File đầu vào:** `TROLYTHIEN/4_DUYET_DE/Dau_vao/` (hoặc `Dau_vao/[DD.MM]/`): chỉ chứa hồ sơ gốc giáo viên nộp (`.pdf`, `.docx`, `.doc`) và ảnh chữ ký gốc (`CHU KY GV/`).
+- **File tạm:** ảnh render trang, text thô, cache giải toán, bản nháp → `TROLYTHIEN/TEMP/[DD.MM]/`. Cấm lưu file tạm vào `Dau_vao/` hoặc `Ket_qua/`.
+- **Template đối chiếu:** `TROLYTHIEN/templates/` hoặc `TROLYTHIEN/4_DUYET_DE/templates/`.
+- **File kết quả theo ngày** `TROLYTHIEN/4_DUYET_DE/Ket_qua/[DD.MM]/`:
+  + Phiếu nhận xét: `Phieu_Nhan_Xet_[MaTran|DeCuong|DeThi]_[Mon]_[Lop]_[KyThi].docx` & `.md`
+  + Biên bản (khi yêu cầu): `Bien_Ban_Tham_Dinh_[Mon]_[Lop]_[KyThi].docx` & `.md`
+  + Đề tạo mới (khi yêu cầu): `De_Kiem_Tra_[Mon]_[Lop]_[KyThi]_Chuan_Hoa.docx`
+- **Dọn rác sau khi duyệt xong:**
+  ```bash
+  python TROLYTHIEN/engine/clean_temp_files.py
+  ```
+  Xóa ảnh trang trung gian (`page_*.png`, `fixed_page_*.png`, `v*_page_*.png`), tài liệu thử (`test_*.docx/.pdf/.py`, `convert_test.ps1`), thư mục bóc tách tạm trong `Dau_vao` (`de_cuong_*_pages/`).
