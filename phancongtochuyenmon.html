@@ -10451,11 +10451,25 @@ ${listText}`;
             return matched ? parseInt(matched[0], 10) : Number.MAX_SAFE_INTEGER;
         }
 
-        // Pure comparator: date, morning/afternoon/all-day, then first period. Modern engines
-        // keep ties stable, and the original list index is retained as a final safeguard.
+        function dayThayGroupKey(item) {
+            const type = String(item?.type || 'replacement');
+            const date = String(item?.date || '').trim();
+            const forKey = String(item?.for_teacher_id || '').trim() || `other:${String(item?.for_other || '').trim().toLowerCase()}`;
+            const reason = String(item?.reason || '').trim().toLowerCase();
+            if (!date || (type !== 'replacement' && !item?.for_teacher_id && !item?.for_other)) return '';
+            return `${type}||${date}||${forKey}||${reason}`;
+        }
+
+        // Pure comparator: date, same absent-teacher group, morning/afternoon/all-day, then first period.
         function compareDayThayJournalRecords(a, b) {
             const dateCompare = String(a?.date || '').localeCompare(String(b?.date || ''));
             if (dateCompare) return dateCompare;
+            const typeCompare = String(a?.type || '').localeCompare(String(b?.type || ''));
+            if (typeCompare) return typeCompare;
+            const forA = String(a?.for_teacher_id || a?.for_other || '');
+            const forB = String(b?.for_teacher_id || b?.for_other || '');
+            const forCompare = forA.localeCompare(forB);
+            if (forCompare) return forCompare;
             const sessionCompare = dayThaySessionSortRank(a?.session) - dayThaySessionSortRank(b?.session);
             if (sessionCompare) return sessionCompare;
             return firstDayThayPeriod(a) - firstDayThayPeriod(b);
@@ -10571,6 +10585,26 @@ ${listText}`;
                 return;
             }
 
+            // Gom hiển thị các dòng liền kề cùng Ngày + Loại + GV được dạy thay + Lý do (VD: Sáng/Chiều cùng 1 người vắng)
+            const groupSpans = new Array(filtered.length).fill(1);
+            const groupTotalPeriods = new Array(filtered.length).fill(0);
+            const isGroupedChild = new Array(filtered.length).fill(false);
+            for (let i = 0; i < filtered.length; ) {
+                const key = dayThayGroupKey(filtered[i]);
+                let j = i + 1;
+                let sumPeriods = getSubPeriodCount(filtered[i]);
+                if (key) {
+                    while (j < filtered.length && dayThayGroupKey(filtered[j]) === key) {
+                        sumPeriods += getSubPeriodCount(filtered[j]);
+                        isGroupedChild[j] = true;
+                        j++;
+                    }
+                }
+                groupSpans[i] = j - i;
+                groupTotalPeriods[i] = sumPeriods;
+                i = j;
+            }
+
             tbody.innerHTML = filtered.map((item, index) => {
                 const t = state.teachers.find(x => x.id === item.teacher_id);
                 const forT = state.teachers.find(x => x.id === item.for_teacher_id);
@@ -10588,17 +10622,23 @@ ${listText}`;
                         : `<span class="session-badge session-afternoon"><i class="fas fa-moon"></i> Chiều</span>`;
                 const count = getSubPeriodCount(item);
                 const weekday = weekdayLabel(item.date);
+                const span = groupSpans[index];
+                const isChild = isGroupedChild[index];
+                const rowspanAttr = span > 1 ? ` rowspan="${span}" style="vertical-align:middle; background:#f8fafc;"` : '';
+                const groupSummary = span > 1
+                    ? `<div style="margin-top:4px;"><span style="display:inline-block; background:#e0e7ff; color:#3730a3; padding:1px 6px; border-radius:999px; font-size:0.68rem; font-weight:800;">Gom ${span} buổi · ${groupTotalPeriods[index]}t</span></div>`
+                    : '';
                 return `
                     <tr draggable="true" data-record-id="${escapeHtml(encodeURIComponent(String(item.id)))}" ondragstart="onDayThayJournalDragStart(event, decodeURIComponent('${encodeURIComponent(String(item.id))}'))" ondragover="onDayThayJournalDragOver(event)" ondragleave="onDayThayJournalDragLeave(event)" ondrop="onDayThayJournalDrop(event, decodeURIComponent('${encodeURIComponent(String(item.id))}'))" ondragend="onDayThayJournalDragEnd()">
                         <td style="text-align:center;"><i class="fas fa-grip-vertical drag-handle" title="Kéo để đổi thứ tự" aria-hidden="true"></i>${index + 1}</td>
-                        <td>${typeBadge}</td>
-                        <td><b>${escapeHtml(item.date || '')}</b>${weekday ? `<div style="font-size:0.72rem; color:#64748b; font-weight:700;">${weekday}</div>` : ''}</td>
+                        ${isChild ? '' : `<td${rowspanAttr}>${typeBadge}</td>`}
+                        ${isChild ? '' : `<td${rowspanAttr}><b>${escapeHtml(item.date || '')}</b>${weekday ? `<div style="font-size:0.72rem; color:#64748b; font-weight:700;">${weekday}</div>` : ''}${groupSummary}</td>`}
                         <td style="text-align:center;">${sessionBadge}</td>
                         <td>${tags}</td>
                         <td style="text-align:center;"><span style="background:#1e3a8a; color:#fff; padding:2px 8px; border-radius:999px; font-weight:800; font-size:0.75rem;">${count}t</span></td>
                         <td><b>${t ? escapeHtml(t.name) : '—'}</b></td>
-                        <td>${forT ? escapeHtml(forT.name) : (item.for_other || '—')}</td>
-                        <td>${escapeHtml(item.reason || '')}</td>
+                        ${isChild ? '' : `<td${rowspanAttr}>${forT ? escapeHtml(forT.name) : (item.for_other || '—')}</td>`}
+                        ${isChild ? '' : `<td${rowspanAttr}>${escapeHtml(item.reason || '')}</td>`}
                         <td style="text-align:center; white-space:nowrap;">
                             <button class="table-btn-edit" onclick="editDayThayRecord('${item.id}')" title="Sửa"><i class="fas fa-pen"></i></button>
                             <button class="table-btn" onclick="removeDayThayRecord('${item.id}')" title="Xóa"><i class="fas fa-trash"></i></button>
