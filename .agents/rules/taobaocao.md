@@ -35,8 +35,8 @@
 
 ### 5.1. Biên bản họp tổ Toán – Tin:
 - **I. Triển khai văn bản:** Đọc toàn bộ văn bản đầu vào; **mỗi văn bản bắt buộc trình bày đủ 02 ý:** `- Nội dung trọng tâm:` và `- Phân công thực hiện trong tổ:`.
-- **II. Đánh giá công tác giai đoạn:** Đối chiếu kết quả các nhiệm vụ đã triển khai trước đó (NCBH, STEM & nộp sản phẩm về phòng trưng bày STEM, đề kiểm tra, KTNB, duyệt KHBD, tiết dạy thư viện, ngày giờ công, bảng dạy thay, VioEdu...).
-- **III. Công tác tới:** Bám sát định hướng Tổ trưởng và kế hoạch nhà trường (phụ đạo không thu tiền, bồi dưỡng HSG, đề cương/ma trận, dạy AI, chuyên đề Cụm, TEMIS/CSDL ngành...). Lần 2 kèm Bảng kế hoạch chuẩn bị tháng tới.
+- **II. Đánh giá công tác giai đoạn:** Đối chiếu kết quả các nhiệm vụ đã triển khai trước đó (NCBH, STEM & nộp sản phẩm về phòng trưng bày STEM, đề kiểm tra, KTNB, duyệt KHBD, tiết dạy thư viện, ngày giờ công, bảng dạy thay, VioEdu...) và **bắt buộc đánh giá hoạt động 02 Câu lạc bộ của Tổ** (CLB Toán học – STEM & CLB Tin học không chuyên, triển khai từ 01/10/2026 trên Zalo hằng tuần + chiều Thứ Năm sau 16h30).
+- **III. Công tác tới:** Bám sát định hướng Tổ trưởng và kế hoạch nhà trường (phụ đạo không thu tiền, bồi dưỡng HSG, đề cương/ma trận, dạy AI, chuyên đề Cụm, TEMIS/CSDL ngành, **duy trì hoạt động và lưu minh chứng 02 Câu lạc bộ Toán học – STEM và Tin học không chuyên**...). Lần 2 kèm Bảng kế hoạch chuẩn bị tháng tới.
 - **IV. Trao đổi, thảo luận thuần túy về chuyên môn (BẮT BUỘC):** Không dàn trải đủ 4 khối một cách hình thức; mỗi buổi chỉ chọn **01 đến 02 khối thực sự có vấn đề học thuật, phương pháp trình bày, ký hiệu hoặc cách chấm điểm dễ gây tranh luận, bàn cãi nhất** gắn với bài học ở Phụ lục 3 giai đoạn đó $\rightarrow$ mổ xẻ sâu, ghi rõ ý kiến phân tích/tranh luận của giáo viên và **kết luận thống nhất chung toàn tổ**.
 - **V. Xếp loại thi đua tháng** *(chỉ ở Lần 2)* & **Kết luận, biểu quyết**.
 
