@@ -2979,9 +2979,10 @@
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:10px;border:1px solid #a5b4fc;border-radius:8px;background:#eef2ff;">
                         <b style="font-size:.84rem;color:#312e81;"><i class="fas fa-robot"></i> Phụ lục PPCT Giáo dục AI (QĐ 2422 · 12 tiết/khối)</b>
+                        <label style="display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:#312e81;font-weight:700;margin:0;">Bắt đầu từ tuần:<input id="bg-ai-start-week" class="form-control" type="number" min="1" max="40" placeholder="Tự động" style="width:82px;padding:4px 6px;height:30px;font-size:.82rem;" title="Để trống để chạy tuần tự từ đầu năm, hoặc nhập tuần bắt đầu dạy AI (VD: 15)"></label>
                         <button type="button" class="btn-small btn-small-primary" onclick="loadPresetAiPpct('all')"><i class="fas fa-bolt"></i> Nạp cả 4 khối (6–9)</button>
                         <button type="button" class="btn-small" onclick="loadPresetAiPpct('selected')"><i class="fas fa-layer-group"></i> Nạp khối đang chọn</button>
-                        <span style="font-size:.78rem;color:#475569;">Giữ nguyên PPCT các môn khác; tự ghép tuần tự tiết 1 → 12 theo TKB.</span>
+                        <span style="font-size:.78rem;color:#475569;">Tự khớp tên môn <b>AI</b> / <b>Giáo dục AI</b> trên TKB; giữ nguyên PPCT các môn khác.</span>
                     </div>
                     <div id="bg-ppct-notice" role="status" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.86rem;"></div>
                     <p style="font-size:.82rem;color:#64748b;margin:12px 0 8px;">Định dạng mới: <b>Khối | Môn | Tuần | Tiết PPCT | Mạch | Bài | Số tiết</b>. Ví dụ: <code>9 | Toán | 2 | 3-4 | Đại số | Bài 1. Đơn thức | 2</code>. Dữ liệu 4 cột cũ vẫn được giữ nguyên và đọc tương thích.</p>
@@ -3654,7 +3655,10 @@
                 'TOAN': 'TOAN', 'TOAN HOC': 'TOAN',
                 'KHTN': 'KHTN', 'KHOA HOC TU NHIEN': 'KHTN',
                 'HDTN': 'HDTN', 'HD TN': 'HDTN', 'HOAT DONG TRAI NGHIEM': 'HDTN',
-                'GDCD': 'GDCD', 'GIAO DUC CONG DAN': 'GDCD'
+                'GDCD': 'GDCD', 'GIAO DUC CONG DAN': 'GDCD',
+                'AI': 'GIAO DUC AI', 'GD AI': 'GIAO DUC AI', 'GDAI': 'GIAO DUC AI',
+                'GIAO DUC AI': 'GIAO DUC AI', 'TRI TUE NHAN TAO': 'GIAO DUC AI',
+                'GIAO DUC TRI TUE NHAN TAO': 'GIAO DUC AI', 'GIAO DUC TRI TUE NHAN TAO (AI)': 'GIAO DUC AI'
             };
             return aliases[token] || token;
         }
@@ -4485,7 +4489,10 @@
 
         function formatBaoGiangLessonDisplay(row) {
             const lesson = row?.lesson;
-            if (!lesson) return row?.ppct_missing ? 'PPCT tuần này chưa đủ tiết' : 'Chưa khai báo PPCT';
+            if (!lesson) {
+                if (row?.ppct_exhausted) return `Đã hết ${row.ppct_exhausted}/${row.ppct_exhausted} tiết PPCT (kiểm tra tuần bắt đầu)`;
+                return row?.ppct_missing ? 'PPCT tuần này chưa đủ tiết' : 'Chưa khai báo PPCT';
+            }
             return `Tuần ${row.teaching_week || '—'}  ${lesson.lesson || 'Chưa khai báo PPCT'} (tiết ppct: ${lesson.ppct || '—'}) ${lesson.segment || '—'}`;
         }
 
@@ -4521,13 +4528,14 @@
             const activeWeek = baoGiangTeachingWeek(selectedDate, state.bao_giang.start_date);
             const decorated = rows.map(row => {
                 const group = baoGiangPlanFor(plan, row.class_name, row.subject);
+                const week = baoGiangTeachingWeek(row.date, state.bao_giang.start_date);
                 if (!group.usesWeek) {
                     const key = baoGiangKey(row.class_name, row.subject);
                     const index = legacyCounters.get(key) || 0;
                     legacyCounters.set(key, index + 1);
-                    return { ...row, lesson: group.all[index] || null, teaching_week: null };
+                    const lesson = group.all[index] || null;
+                    return { ...row, lesson, teaching_week: week, ppct_exhausted: (!lesson && group.all.length > 0) ? group.all.length : 0 };
                 }
-                const week = baoGiangTeachingWeek(row.date, state.bao_giang.start_date);
                 const key = `${baoGiangKey(row.class_name, row.subject)}|${week}`;
                 const index = weeklyCounters.get(key) || 0;
                 weeklyCounters.set(key, index + 1);
@@ -4571,7 +4579,7 @@
             }
             const groupCards = groups.map((group, index) => {
                 const totalPeriods = group.items.reduce((sum, item) => sum + item.periods, 0);
-                const scheduled = decoratedRows.filter(row => (group.class_name === '*' ? foldText(row.subject) === foldText(group.subject) : /^[6-9]$/.test(group.class_name) ? baoGiangGrade(row.class_name) === group.class_name && foldText(row.subject) === foldText(group.subject) : baoGiangKey(row.class_name, row.subject) === group.key) && row.lesson).length;
+                const scheduled = decoratedRows.filter(row => (group.class_name === '*' ? baoGiangSubjectKey(row.subject) === baoGiangSubjectKey(group.subject) : /^[6-9]$/.test(group.class_name) ? baoGiangGrade(row.class_name) === group.class_name && baoGiangSubjectKey(row.subject) === baoGiangSubjectKey(group.subject) : baoGiangKey(row.class_name, row.subject) === group.key) && row.lesson).length;
                 const lessonLines = group.items.map(item => item.week ? `${item.week} | ${item.period_no} | ${item.strand} | ${item.lesson} | ${item.periods}` : `${item.lesson} | ${item.periods}`).join('\n');
                 const lessonRows = group.items.map((item, lessonIndex) => `<tr><td style="width:48px;text-align:center;color:#64748b;">${lessonIndex + 1}</td><td style="width:62px;text-align:center;">${item.week ? `T${escapeHtml(item.week)}` : '—'}</td><td>${escapeHtml(item.strand || '—')}</td><td>${escapeHtml(item.lesson)}</td><td style="width:82px;text-align:center;font-weight:700;color:#1d4ed8;">${item.periods}</td></tr>`).join('');
                 return `<details style="margin-top:10px;border:1px solid #bfdbfe;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);">
@@ -4845,10 +4853,16 @@
             }
             const rawSubject = String(document.getElementById('bg-ppct-subject')?.value || '').trim();
             const subject = /\bAI\b|trí tuệ nhân tạo/i.test(rawSubject) ? rawSubject : 'Giáo dục AI';
+            const rawStartWeek = String(document.getElementById('bg-ai-start-week')?.value || '').trim();
+            const startWeek = /^\d+$/.test(rawStartWeek) ? Math.max(1, Number.parseInt(rawStartWeek, 10)) : null;
             const lines = [];
             grades.forEach(grade => {
-                (PRESET_AI_PPCT_QD2422[grade] || []).forEach(lesson => {
-                    lines.push(`${grade} | ${subject} | ${lesson} | 1`);
+                (PRESET_AI_PPCT_QD2422[grade] || []).forEach((lesson, idx) => {
+                    if (startWeek !== null) {
+                        lines.push(`${grade} | ${subject} | ${startWeek + idx} | ${idx + 1} | Giáo dục AI | ${lesson} | 1`);
+                    } else {
+                        lines.push(`${grade} | ${subject} | ${lesson} | 1`);
+                    }
                 });
             });
             state.bao_giang.curriculum_text = mergeBaoGiangCurriculumLines(lines);
