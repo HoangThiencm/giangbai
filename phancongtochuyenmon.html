@@ -2119,8 +2119,8 @@
             </section>
             <section class="email-tab-pane" data-email-pane="baogiang" hidden style="padding:16px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;">
                 <h3 style="margin:0 0 8px;color:#1e3a8a;">Lịch báo giảng cá nhân từng giáo viên</h3><p style="margin:0 0 12px;color:#475569;">Chọn tuần, tích giáo viên và kiểm tra email trước khi gửi. Mỗi người chỉ nhận lịch của chính mình.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;"><label class="form-group" style="margin:0;min-width:180px;"><span>Tuần cần gửi</span><input id="email-bg-send-week" class="form-control" type="week" onchange="syncBaoGiangEmailWeek(this.value)"></label><span id="email-bg-send-week-label" style="font-size:.84rem;color:#475569;padding:8px 0;"></span><button id="email-bg-send-teachers" type="button" class="btn-small btn-small-primary" onclick="sendBaoGiangSelectedWeekToTeachers('email-bg-send-week')"><i class="fas fa-paper-plane"></i> Gửi lịch cho GV đã chọn</button><label class="form-group" style="margin:0;min-width:240px;"><span>Định dạng Lịch</span><select id="email-bg-ics-format" class="form-control" onchange="syncBaoGiangIcsFormat(this.value)"><option value="allday" selected>Tiết 1, 2, 3... không gán giờ</option><option value="timed">Kèm khung giờ</option></select></label><button type="button" class="btn-small" onclick="exportCurrentBaoGiangIcs()" title="Tải file lịch để nhập vào Google Calendar hoặc ứng dụng Lịch"><i class="fas fa-calendar-plus text-indigo-600"></i> Xuất Google Calendar (.ics)</button><button type="button" class="btn-small" onclick="openBaoGiangCalendarFeedModal()" title="Đăng ký lịch một lần, iPhone và Google Calendar tự cập nhật cả năm"><i class="fas fa-link text-indigo-600"></i> Đồng bộ Lịch (iPhone / Google Calendar)</button></div>
-                <p style="margin:10px 0 0;"><span style="font-size:0.8rem; color:#059669; font-weight:600;"><i class="fas fa-check-circle"></i> Tự động đính kèm sự kiện Google Calendar (.ics) trong email</span></p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;"><label class="form-group" style="margin:0;min-width:180px;"><span>Tuần cần gửi</span><input id="email-bg-send-week" class="form-control" type="week" onchange="syncBaoGiangEmailWeek(this.value)"></label><span id="email-bg-send-week-label" style="font-size:.84rem;color:#475569;padding:8px 0;"></span><button id="email-bg-send-teachers" type="button" class="btn-small btn-small-primary" onclick="sendBaoGiangSelectedWeekToTeachers('email-bg-send-week')"><i class="fas fa-paper-plane"></i> Gửi lịch cho GV đã chọn</button><label class="form-group" style="margin:0;min-width:240px;"><span>Định dạng Lịch</span><select id="email-bg-ics-format" class="form-control" onchange="syncBaoGiangIcsFormat(this.value)"><option value="allday" selected>Tiết 1, 2, 3... không gán giờ</option><option value="timed">Kèm khung giờ</option></select></label><button type="button" class="btn-small" onclick="exportCurrentBaoGiangExcel()" title="Tải file Excel lịch báo giảng tuần"><i class="fas fa-file-excel" style="color:#059669;"></i> Xuất Excel tuần (.xlsx)</button><button type="button" class="btn-small" onclick="exportCurrentBaoGiangIcs()" title="Tải file lịch để nhập vào Google Calendar hoặc ứng dụng Lịch"><i class="fas fa-calendar-plus text-indigo-600"></i> Xuất Google Calendar (.ics)</button><button type="button" class="btn-small" onclick="openBaoGiangCalendarFeedModal()" title="Đăng ký lịch một lần, iPhone và Google Calendar tự cập nhật cả năm"><i class="fas fa-link text-indigo-600"></i> Đồng bộ Lịch (iPhone / Google Calendar)</button></div>
+                <div style="margin:10px 0 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;color:#065f46;font-weight:700;cursor:pointer;"><input type="checkbox" id="email-bg-attach-excel" checked> Đính kèm file Excel (.xlsx) lịch báo giảng tuần</label><span style="font-size:0.8rem; color:#059669; font-weight:600;"><i class="fas fa-check-circle"></i> Tự động đính kèm sự kiện Google Calendar (.ics) trong email</span></div>
                 <div id="email-bg-recipient-list" style="margin-top:14px;"></div>
             </section>
         </div>
@@ -4213,6 +4213,73 @@
             }
         }
 
+        function buildTeacherBaoGiangWeekExcel(teacher, range, ordered) {
+            if (typeof XLSX === 'undefined') return { base64: '', filename: '', wb: null };
+            const schoolName = String(state.info?.school || 'TRƯỜNG THCS').trim();
+            const orgName = String(state.info?.title || 'Tổ chuyên môn').trim();
+            const teachingWeek = baoGiangTeachingWeek(range.start, state.bao_giang.start_date);
+            const weekTitle = teachingWeek ? `TUẦN ${teachingWeek} (${formatVnDate(range.start)} – ${formatVnDate(range.end)})` : `TUẦN ${formatVnDate(range.start)} – ${formatVnDate(range.end)}`;
+            const sheetRows = [
+                [`LỊCH BÁO GIẢNG ${weekTitle}`],
+                [`Đơn vị: ${schoolName} · ${orgName} · Giáo viên: ${teacher.name || ''}`],
+                [],
+                ['STT', 'Thứ', 'Ngày', 'Buổi', 'Tiết', 'Lớp', 'Môn', 'Tiết PPCT', 'Mạch kiến thức', 'Tên bài dạy', 'Phân đoạn']
+            ];
+            ordered.forEach((row, idx) => {
+                const sessionLabel = row.session === 'makeup' ? 'Dạy bù' : (row.session === 'morning' ? 'Sáng' : 'Chiều');
+                sheetRows.push([
+                    idx + 1,
+                    baoGiangWeekdayLabel(row.date),
+                    formatVnDate(row.date),
+                    sessionLabel,
+                    row.session === 'makeup' ? '—' : Number(row.period) || row.period,
+                    row.class_name || '',
+                    row.subject || '',
+                    row.lesson?.ppct || '',
+                    row.lesson?.strand || '',
+                    row.lesson ? (row.lesson.lesson || '') : (row.ppct_exhausted ? `Đã hết ${row.ppct_exhausted}/${row.ppct_exhausted} tiết PPCT` : (row.ppct_missing ? 'PPCT tuần này chưa đủ tiết' : 'Chưa khai báo PPCT')),
+                    row.lesson?.segment || ''
+                ]);
+            });
+            const ws = XLSX.utils.aoa_to_sheet(sheetRows);
+            ws['!merges'] = [
+                { s: { r: 0, c: 0 }, e: { r: 0, c: 10 } },
+                { s: { r: 1, c: 0 }, e: { r: 1, c: 10 } }
+            ];
+            ws['!cols'] = [
+                { wch: 5 }, { wch: 11 }, { wch: 12 }, { wch: 9 }, { wch: 7 },
+                { wch: 8 }, { wch: 14 }, { wch: 10 }, { wch: 16 }, { wch: 48 }, { wch: 10 }
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, teachingWeek ? `Tuan_${teachingWeek}` : 'LichBaoGiang');
+            const asciiName = foldText(teacher.name || 'giao_vien').replace(/Đ/g, 'D').replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'GiaoVien';
+            const filename = `LichBaoGiang_${asciiName}_${range.start}.xlsx`;
+            const base64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+            return { base64, filename, wb };
+        }
+
+        function exportCurrentBaoGiangExcel() {
+            try {
+                if (typeof XLSX === 'undefined') throw new Error('Chưa tải được thư viện xuất Excel (XLSX).');
+                const picked = baoGiangExportTeacherAndRange();
+                const teacher = picked.teacher;
+                const range = picked.range;
+                if (!teacher) throw new Error('Chưa có giáo viên để xuất lịch.');
+                if (!range) throw new Error('Không xác định được tuần cần xuất.');
+                const endDate = baoGiangDate(range.end);
+                const scheduleData = decorateBaoGiangRows(baoGiangIso(endDate), range.start);
+                const rows = scheduleData.rows.filter(row => row.date >= range.start && row.date <= range.end && String(row.teacher_id) === String(teacher.id));
+                if (!rows.length) throw new Error(`Không có lịch báo giảng của ${teacher.name} trong tuần đã chọn.`);
+                const sessionOrder = { morning: 0, afternoon: 1, makeup: 2 };
+                const ordered = rows.slice().sort((a, b) => a.date.localeCompare(b.date) || (sessionOrder[a.session] ?? 9) - (sessionOrder[b.session] ?? 9) || Number(a.period) - Number(b.period));
+                const excel = buildTeacherBaoGiangWeekExcel(teacher, range, ordered);
+                XLSX.writeFile(excel.wb, excel.filename);
+                showToast(`Đã tải file Excel lịch báo giảng của ${teacher.name}.`, 'success');
+            } catch (error) {
+                showToast(error.message || 'Không xuất được file Excel.', 'error', 8000);
+            }
+        }
+
         function buildTeacherBaoGiangWeekEmail(teacher, range, webcalUrl, pageUrl) {
             const endDate = baoGiangDate(range.end);
             const scheduleData = decorateBaoGiangRows(baoGiangIso(endDate), range.start);
@@ -4221,7 +4288,9 @@
             const sessionOrder = { morning: 0, afternoon: 1, makeup: 2 };
             const ordered = rows.slice().sort((a, b) => a.date.localeCompare(b.date) || (sessionOrder[a.session] ?? 9) - (sessionOrder[b.session] ?? 9) || Number(a.period) - Number(b.period));
             const bodyRows = ordered.map(row => `${baoGiangWeekdayLabel(row.date)}, ${formatVnDate(row.date)} | ${row.session === 'makeup' ? 'Dạy bù' : `${row.session === 'morning' ? 'Sáng' : 'Chiều'} tiết ${row.period}`} | Lớp ${row.class_name} | ${row.subject} | ${row.lesson ? formatBaoGiangLessonDisplay(row) : 'Chưa khai báo PPCT'} | PPCT ${row.lesson?.ppct || '—'}`).join('\n');
-            return { to: teacher.email.trim(), subject: `Lịch báo giảng - ${teacher.name} (${range.start} đến ${range.end})`, body: `Kính gửi thầy/cô ${teacher.name},\n\nLỊCH BÁO GIẢNG TUẦN ${range.start} – ${range.end}\n\n${bodyRows}\n\nTrân trọng.`, html: buildTeacherBaoGiangWeekHtml(teacher, range, ordered, webcalUrl, pageUrl), ics: buildTeacherBaoGiangIcs(teacher, range, ordered, baoGiangIcsAllDay()) };
+            const attachExcel = document.getElementById('email-bg-attach-excel')?.checked !== false;
+            const excel = attachExcel ? buildTeacherBaoGiangWeekExcel(teacher, range, ordered) : { base64: '', filename: '' };
+            return { to: teacher.email.trim(), subject: `Lịch báo giảng - ${teacher.name} (${range.start} đến ${range.end})`, body: `Kính gửi thầy/cô ${teacher.name},\n\nLỊCH BÁO GIẢNG TUẦN ${range.start} – ${range.end}\n\n${bodyRows}\n\nTrân trọng.`, html: buildTeacherBaoGiangWeekHtml(teacher, range, ordered, webcalUrl, pageUrl), ics: buildTeacherBaoGiangIcs(teacher, range, ordered, baoGiangIcsAllDay()), xlsx_base64: excel.base64, xlsx_filename: excel.filename };
         }
 
         async function sendBaoGiangSelectedWeekToTeachers(weekInputId = 'bg-send-week') {
@@ -4240,7 +4309,15 @@
                 for (const teacher of teachers) {
                     const links = await baoGiangCalendarFeedWebcal(teacher.id);
                     const email = buildTeacherBaoGiangWeekEmail(teacher, range, links.webcal_url, links.page_url);
-                    deliveries.push({ to: email.to, subject: email.subject, body: email.body, html: email.html, ics: email.ics });
+                    deliveries.push({
+                        to: email.to,
+                        subject: email.subject,
+                        body: email.body,
+                        html: email.html,
+                        ics: email.ics,
+                        xlsx_base64: email.xlsx_base64 || '',
+                        xlsx_filename: email.xlsx_filename || ''
+                    });
                 }
                 const response = await fetch('api/baogiang_mail.php', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, credentials: 'include', body: JSON.stringify({ deliveries }) });
                 const data = await response.json().catch(() => ({}));
