@@ -1,5 +1,5 @@
 # HƯỚNG DẪN DUYỆT MA TRẬN, ĐỀ CƯƠNG VÀ ĐỀ THI
-**Phiên bản: VERSION 3.0.0 (3 CHỨC NĂNG THẨM ĐỊNH & BẰNG CHỨNG TRUY VẾT)**  
+**Phiên bản: VERSION 3.1.0 (3 CHỨC NĂNG THẨM ĐỊNH, CẢNH BÁO MATHTYPE & CHUẨN XUẤT BỘ ĐỀ A4 13PT)**  
 *Áp dụng: Thông tư 22/2021/TT-BGDĐT, Công văn 3280/BGDĐT-GDTrH, Công văn 7991/BGDĐT-GDTrH, Công văn 5512/BGDĐT-GDTrH, Nghị định 30/2020/NĐ-CP và Quy chế chuyên môn Trường THCS Trần Phú*
 
 > [!NOTE]
@@ -136,7 +136,7 @@ Trước khi thẩm định, **bắt buộc xác định 6 thông số bối c�
 2. **Chuỗi bằng chứng 5 trường:** `Tên tệp → Câu/mục → Nội dung gốc → Kết quả kiểm tra → Đề nghị xử lý`. Không đủ bằng chứng thì ghi “chưa xác định”, không đưa vào danh sách bắt buộc sửa.
 3. **Minh bạch phép toán thành phần:** mọi số liệu tổng hợp phải liệt kê thành phần và phép cộng (điểm Vận dụng gồm câu nào, mỗi câu bao nhiêu điểm); tự cộng từng mạch kiến thức và từng mức độ.
 4. **Đối chiếu vòng đời chỉnh sửa:** với bản điều chỉnh, lập bảng `Nhận xét lần trước → Bằng chứng gốc → Đúng/Sai → Bản mới đã xử lý chưa`. Lời nói “đã sửa” không phải bằng chứng.
-5. **Render trang gốc:** không chỉ đọc XML/text thô. Hỗn số MTEF ($-1\frac{1}{3}$ dễ bị đọc thành $-\frac{1}{13}$), ký hiệu $\Delta$, dấu mũ góc, hình vẽ inline phải được xem trên trang đã render sang PDF/ảnh.
+5. **Render trang gốc & Cảnh báo công thức MathType (chống báo lỗi ảo):** không chỉ đọc XML/text thô. Hỗn số MTEF ($-1\frac{1}{3}$ dễ bị đọc thành $-\frac{1}{13}$), ký hiệu $\Delta$, dấu mũ góc, hình vẽ inline phải được xem trên trang đã render sang PDF/ảnh. **Lưu ý quan trọng với MathType (`.wmf`/OLE):** khi xuất `.docx` sang PDF rồi render ảnh bằng `PyMuPDF`, các font `Symbol`/`MT Extra` có thể bị rớt dấu ngoặc đơn hoặc mũ góc dù trên Word gốc vẫn hiển thị đúng. Vì vậy, **tuyệt đối không kết luận lỗi đỏ/trả hồ sơ chỉ từ ảnh render PDF của MathType**, nhưng cũng **không bỏ qua** — bắt buộc tách riêng vào mục **⚠ Cảnh báo kiểm tra trực tiếp trên Microsoft Word** (ghi rõ tệp, câu, biểu thức) để Tổ trưởng mở Word đối chiếu trực tiếp.
 6. **Phân biệt điểm từng bước** với điểm cộng dồn hoặc mức Rubric; không cộng dồn mọi con số trong HDC.
 7. **Kiểm toán kép tệp đầu ra:** mở lại chính file `.docx/.md` đầu ra kiểm tra từng mục trước khi báo xong.
 8. **Cấm khẳng định cảm tính:** không tuyên bố “chính xác 100%”, “khớp tuyệt đối” khi chưa có bằng chứng kiểm toán.
@@ -154,12 +154,27 @@ Trước khi thẩm định, **bắt buộc xác định 6 thông số bối c�
 
 ---
 
-## VII. TÙY CHỌN: TẠO ĐỀ THEO MA TRẬN ĐÃ CHỐT (ON-DEMAND)
+## VII. TÙY CHỌN: XUẤT BỘ ĐỀ KIỂM TRA THÀNH PHẨM / TẠO ĐỀ THEO MA TRẬN ĐÃ CHỐT (ON-DEMAND)
 
-Không nằm trong quy trình duyệt mặc định. Chỉ thực hiện khi Thầy yêu cầu riêng và ma trận/đặc tả đã chốt. Sinh trọn bộ 3 phần: (1) Đề A4 mẫu THCS Trần Phú; (2) Ma trận đối chiếu + bảng đáp án; (3) HDC chi tiết đến 0,25 điểm.
-- 100% công thức là Word Equation (OMML `m:oMath`) qua `TROLYTHIEN.engine.word_math_helper` hoặc `de_cuong_docx_helper`; cấm text Unicode chắp vá (`(x+y)/4`, `x⁴y²`, `góc M = 100°`).
-- Ký hiệu góc dùng $\widehat{...}$; bảng nối cột `Table Grid`, tiêu đề **Cột A / Cột B** nền `#F2F2F2`.
-- Hình vẽ dựng bằng tọa độ giải tích, xếp 2 cột có nhãn `Hình a`, `Hình b`.
+Không nằm trong quy trình duyệt mặc định. Chỉ thực hiện khi Thầy yêu cầu riêng (xuất lại bộ đề Chính thức / Dự phòng / Dành cho HSHN sau phản biện, hoặc tạo đề mới sau khi ma trận/đặc tả đã chốt).
+
+### Quy chuẩn kỹ thuật xuất đề kiểm tra A4 — Trường THCS Trần Phú (BẮT BUỘC):
+1. **Khung tiêu đề & chân đề:** Bảng 2 cột không viền — Cột trái: `UBND XÃ XUÂN ĐÔNG` / **TRƯỜNG THCS TRẦN PHÚ** / ô đóng khung viền đen (**ĐỀ CHÍNH THỨC** | **ĐỀ DỰ PHÒNG** | **ĐỀ DÀNH CHO HSHN**); Cột phải: **ĐỀ KIỂM TRA [GIỮA/CUỐI] HỌC KỲ [1/2]** / **NĂM HỌC: 2026 - 2027** / **MÔN: [MÔN] [LỚP]** / *Thời gian: [90] phút (Không kể thời gian phát đề)*. Kết thúc phần đề bài bằng `--Hết--` căn giữa in đậm.
+2. **Phông chữ, cỡ chữ & công thức OMML:**
+   - Đồng nhất **Times New Roman, cỡ chữ 13pt** cho toàn bộ nội dung chữ, phương án trắc nghiệm và **100% công thức Word Equation (`m:oMath`)** (`w:sz="26"`, `w:szCs="26"`) qua `TROLYTHIEN.engine.word_math_helper` hoặc `de_cuong_docx_helper`. Cấm text Unicode chắp vá (`(x+y)/4`, `x⁴y²`, `góc M = 100°`).
+   - Ký hiệu góc dùng $\widehat{...}$; bảng nối cột `Table Grid`, tiêu đề **Cột A / Cột B** nền `#F2F2F2`.
+3. **Định dạng chỉ số trắc nghiệm & ý nhỏ tự luận:**
+   - Toàn bộ chỉ số phương án trắc nghiệm **A.**, **B.**, **C.**, **D.** bắt buộc **in đậm** (cả dạng bảng 2–4 cột lẫn dạng hàng ngang đặt cạnh hình vẽ).
+   - Toàn bộ các ý nhỏ Tự luận (`a)`, `b)`, `c)`, `d)`) bắt buộc **thụt đầu dòng 1 tab (`1,0 cm`)** so với lề câu hỏi.
+4. **Định lề A4 & dàn trang chuẩn in ấn:**
+   - Lề trang: **Lề trái `2,0 cm`** (đủ khoảng đóng gáy/bấm ghim, không sát mép), **Lề phải `1,5 cm`**, **Lề trên `1,0 cm`**, **Lề dưới `1,0 cm`** (vùng in `17,5 cm`).
+   - Dàn trang cân đối, **phần đề bài (không đáp án) vừa khít tối đa 2 trang A4** (đề HSHN ngắn hơn gọn trong 1–2 trang A4).
+5. **Quy chuẩn hình ảnh & biểu đồ (Cấm cắt xén / làm nhỏ mờ):**
+   - **Bắt buộc lấy ảnh gốc nguyên bản trích xuất từ `word/media/`** trong tệp `.docx` nguồn (hoặc dựng vector 300 DPI giải tích); **tuyệt đối cấm cắt (crop) từ ảnh render PDF** gây mất tiêu đề biểu đồ hoặc giảm độ nét.
+   - Kích thước chèn phải đủ lớn, dễ đọc rõ mọi chú giải và số liệu khi in A4: biểu đồ quạt tròn/cột cạnh đề **`7,0 – 7,5 cm`**, hình học cạnh đề **`5,4 – 7,0 cm`**, dải 4 hình căn giữa **`13,5 – 15,8 cm`**, hình đáp án (HDC) **`6,0 cm`**.
+6. **Cấu trúc tệp xuất & đóng gói:**
+   - Mỗi đề xuất đủ cả 2 định dạng **Word (`.docx`) & PDF (`.pdf`)**, tách rõ bản chỉ có đề và bản kèm đáp án (`- CO DAP AN`), kiểm tra tự động số trang PDF và soi ảnh render trực quan trước khi bàn giao.
+   - Khi đóng gói tổng hợp theo kỳ thi: phân tách thành từng thư mục theo khối lớp (`TOAN 6`, `TOAN 7`, `TOAN 8`, `TOAN 9`...), bên trong chia rõ Ma trận & Đặc tả, Đề cương, Đề chính thức, Đề dự phòng, Đề hòa nhập kèm Phiếu phản biện.
 
 ---
 

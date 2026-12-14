@@ -130,7 +130,7 @@ Gọi tiếp tool `ask_question` với 3 lựa chọn (cho phép chọn nhiều 
 
 **Kết quả mặc định:** **Phiếu nhận xét, góp ý** gồm: (a) Chỗ đạt; (b) Chỗ cần sửa (có bằng chứng truy vết); (c) Kết luận: **CÓ THỂ SỬ DỤNG / CẦN CHỈNH SỬA / KHÔNG SỬ DỤNG**. Biên bản hành chính NĐ 30 (khung ký 3 bên) chỉ xuất khi Thầy/Cô yêu cầu riêng.
 
-Quy trình chuyên môn chi tiết **dựa trên bằng chứng truy vết** (xem `TROLYTHIEN/4_DUYET_DE/HUONG_DAN_DUYET_DE.md` v3.0.0):
+Quy trình chuyên môn chi tiết **dựa trên bằng chứng truy vết** (xem `TROLYTHIEN/4_DUYET_DE/HUONG_DAN_DUYET_DE.md` v3.1.0):
 - **Xác định bối cảnh đầu vào:** Môn, lớp, học kỳ, loại kiểm tra (thường xuyên/giữa kỳ/cuối kỳ), thời lượng, hình thức bài thi và quy định tỉ lệ điểm áp dụng.
 - **Xử lý tệp mờ/thiếu:** Nếu PDF mờ hoặc thiếu tệp đối chứng (đáp án, ma trận, đặc tả) $\rightarrow$ kết luận ngay **"CHƯA ĐỦ DỮ LIỆU ĐỂ KẾT LUẬN"**, không tự giả định.
 - **File đầu vào:** Đặt tệp Đề thi, Ma trận, Bản đặc tả, Đáp án (Word `.docx`, `.pdf`) tại `TROLYTHIEN/4_DUYET_DE/Dau_vao/`.
@@ -142,8 +142,9 @@ Quy trình chuyên môn chi tiết **dựa trên bằng chứng truy vết** (xe
      + Bắt buộc áp dụng quy tắc bằng chứng 4 thành tố: `Vị trí nguồn (trang/câu/ô) → Dữ liệu quan sát → Phân tích chuyên môn → Kiến nghị`.
      + 3 mức kết luận chính thức: **CÓ THỂ SỬ DỤNG / CẦN CHỈNH SỬA / KHÔNG SỬ DỤNG**.
      + Phân biệt 2 định dạng: Biên bản hành chính (chuẩn NĐ 30, có khung ký duyệt 3 bên) hoặc Phiếu nhận xét góp ý (cô đọng, không cần khung ký 3 bên cồng kềnh).
-- **Tùy chọn tạo đề mới:** CHỈ thực hiện khi Thầy yêu cầu riêng và sau khi Khung ma trận đã được chốt phương án.
-- **Tuân thủ quy chuẩn:** `TROLYTHIEN/4_DUYET_DE/HUONG_DAN_DUYET_DE.md` và Master Prompt `TROLYTHIEN/4_DUYET_DE/PROMPT_DUYET_DE.md`.
+- **Cảnh báo công thức MathType (chống báo lỗi ảo):** Khi render PDF từ `.docx` chứa công thức MathType (`.wmf`/OLE), nếu nghi mất dấu ngoặc hoặc mũ góc thì **không kết luận lỗi đỏ ngay** mà tách vào mục **⚠ Cảnh báo kiểm tra trực tiếp trên Microsoft Word** để Tổ trưởng đối chiếu trực tiếp.
+- **Tùy chọn xuất bộ đề thành phẩm (Chính thức / Dự phòng / HSHN) & tạo đề mới:** CHỈ thực hiện khi Thầy yêu cầu riêng sau khi thẩm định/chốt ma trận. Bắt buộc chuẩn **Times New Roman 13pt** (cả chữ & 100% công thức Word Equation OMML `m:oMath`), **in đậm A., B., C., D.**, **thụt đầu dòng 1 tab (`1,0 cm`)** cho các ý `a), b), c), d)`, định lề A4 **trái `2,0 cm` – phải `1,5 cm` – trên/dưới `1,0 cm`**, đề bài dàn vừa khít **tối đa 2 trang A4**; **lấy ảnh gốc từ `word/media/`** (cấm cắt từ PDF) và phóng to rõ nét (`7,0–7,5 cm` cho biểu đồ, `5,4–7,0 cm` cho hình cạnh đề, `13,5–15,8 cm` cho dải hình căn giữa); xuất đủ `.docx` + `.pdf` (bản đề & bản có đáp án).
+- **Tuân thủ quy chuẩn:** `TROLYTHIEN/4_DUYET_DE/HUONG_DAN_DUYET_DE.md` (v3.1.0) và Master Prompt `TROLYTHIEN/4_DUYET_DE/PROMPT_DUYET_DE.md` (v3.1.0).
 
 #### Nhánh 5: Khi chọn "5/ Game giáo dục"
 Mở và cung cấp đường dẫn truy cập trực tiếp:
