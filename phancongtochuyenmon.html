@@ -2977,6 +2977,12 @@
                         <input id="bg-ppct-json-file" class="form-control" style="max-width:260px" type="file" accept=".json,application/json">
                         <button type="button" class="btn-small btn-small-primary" onclick="importBaoGiangPpctJson()"><i class="fas fa-file-import"></i> Nạp JSON PPCT</button>
                     </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:10px;border:1px solid #a5b4fc;border-radius:8px;background:#eef2ff;">
+                        <b style="font-size:.84rem;color:#312e81;"><i class="fas fa-robot"></i> Phụ lục PPCT Giáo dục AI (QĐ 2422 · 12 tiết/khối)</b>
+                        <button type="button" class="btn-small btn-small-primary" onclick="loadPresetAiPpct('all')"><i class="fas fa-bolt"></i> Nạp cả 4 khối (6–9)</button>
+                        <button type="button" class="btn-small" onclick="loadPresetAiPpct('selected')"><i class="fas fa-layer-group"></i> Nạp khối đang chọn</button>
+                        <span style="font-size:.78rem;color:#475569;">Giữ nguyên PPCT các môn khác; tự ghép tuần tự tiết 1 → 12 theo TKB.</span>
+                    </div>
                     <div id="bg-ppct-notice" role="status" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.86rem;"></div>
                     <p style="font-size:.82rem;color:#64748b;margin:12px 0 8px;">Định dạng mới: <b>Khối | Môn | Tuần | Tiết PPCT | Mạch | Bài | Số tiết</b>. Ví dụ: <code>9 | Toán | 2 | 3-4 | Đại số | Bài 1. Đơn thức | 2</code>. Dữ liệu 4 cột cũ vẫn được giữ nguyên và đọc tương thích.</p>
                     <textarea id="bg-curriculum" class="form-control" rows="7" oninput="updateBaoGiangSettings()" placeholder="9 | Toán | 2 | 3-4 | Đại số | Bài 1. Đơn thức | 2"></textarea>
@@ -4768,6 +4774,97 @@
             }
         }
 
+        const PRESET_AI_PPCT_QD2422 = {
+            6: [
+                'Bài 1. Con người tạo và điều khiển AI [AI: 6.A1.1]',
+                'Bài 2. AI hoạt động theo lập trình [AI: 6.A1.2; 6.A1.3]',
+                'Bài 3. Con người ra quyết định với AI [AI: 6.A3.1]',
+                'Bài 4. Học hỏi và phát triển với AI [AI: 6.A3.2]',
+                'Bài 5. Quyền riêng tư và bảo vệ dữ liệu cá nhân trong thời đại AI [AI: 6.A3.3; 6.A3.4]',
+                'Bài 6. Mặt tốt và mặt xấu và An toàn khi sử dụng AI [AI: 6.B1.1; 6.B2.1]',
+                'Bài 7. Các thành phần cơ bản trong kiến trúc AI và cách hoạt động cơ bản của AI [AI: 6.C1.1]',
+                'Bài 8. Tác động tích cực và tiêu cực của AI [AI: 6.C1.2]',
+                'Bài 9. Làm quen với ứng dụng AI [AI: 6.C2.1; 6.C2.2]',
+                'Bài 10. Một số công nghệ AI quen thuộc và đơn giản [AI: 6.C3.1]',
+                'Bài 11. Lựa chọn sử dụng AI phù hợp [AI: 6.D1.1]',
+                'Bài 12. Giới hạn của AI so với con người [AI: 6.D2.1]'
+            ],
+            7: [
+                'Bài 1. Quyền ra quyết định [AI: 7.A1.1]',
+                'Bài 2. Xác thực kết quả [AI: 7.A1.2]',
+                'Bài 3. Hậu quả khi AI quyết định [AI: 7.A2.1]',
+                'Bài 4. Ngăn chặn công cụ AI có hại [AI: 7.A2.2]',
+                'Bài 5. Quyền tự chủ của con người và AI [AI: 7.A3.1]',
+                'Bài 6. Bảo vệ quyền tự chủ của con người [AI: 7.A3.2]',
+                'Bài 7. Đánh giá và hành động vì môi trường AI an toàn, có đạo đức [AI: 7.B2.1; 7.B2.2]',
+                'Bài 8. Trách nhiệm khi sử dụng AI [AI: 7.B3.1]',
+                'Bài 9. Các khía cạnh đạo đức liên quan đến dữ liệu huấn luyện AI [AI: 7.C4.1]',
+                'Bài 10. Tìm hiểu một số cách học của AI [AI: 7.C5.1; 7.C5.2]',
+                'Bài 11. Ý tưởng dự án AI từ thực tiễn [AI: 7.D1.1]',
+                'Bài 12. Dự án tạo sản phẩm từ AI [AI: 7.D2.1]'
+            ],
+            8: [
+                'Bài 1. AI không thay thế con người [AI: 8.A1.1]',
+                'Bài 2. Rủi ro khi lạm dụng AI [AI: 8.A1.2]',
+                'Bài 3. Nguy cơ bị hệ thống AI theo dõi, thao túng [AI: 8.A2.1; 8.A2.2]',
+                'Bài 4. Người dùng và người tạo AI – Trách nhiệm pháp lý [AI: 8.A3.1; 8.A3.2]',
+                'Bài 5. Trách nhiệm giải trình [AI: 8.A3.3]',
+                'Bài 6. Rủi ro với AI [AI: 8.B1.1]',
+                'Bài 7. Phòng tránh rủi ro dữ liệu [AI: 8.B2.1]',
+                'Bài 8. Trách nhiệm phát triển AI [AI: 8.B3.1]',
+                'Bài 9. Cách AI thực hiện một số chức năng cơ bản [AI: 8.C1.1]',
+                'Bài 10. Cách AI nhận diện cảm xúc [AI: 8.C5.1]',
+                'Bài 11. Kế hoạch dự án AI [AI: 8.D1.1]',
+                'Bài 12. Dự án AI đơn giản của em [AI: 8.D2.1]'
+            ],
+            9: [
+                'Bài 1. Thách thức xã hội trong kỉ nguyên AI [AI: 9.A1.1]',
+                'Bài 2. AI tác động đến xã hội [AI: 9.A2.1]',
+                'Bài 3. Thiên vị và thành kiến trong AI [AI: 9.A2.2]',
+                'Bài 4. Định hướng học tập trong kỉ nguyên AI [AI: 9.A3.1; 9.A3.2]',
+                'Bài 5. AI giúp thể hiện bản thân [AI: 9.A3.3]',
+                'Bài 6. Nghề nghiệp tương lai [AI: 9.A3.4]',
+                'Bài 7. Trách nhiệm khi sử dụng AI [AI: 9.B2.1; 9.B2.2; 9.B2.3]',
+                'Bài 8. Kiến tạo AI công bằng [AI: 9.B3.1; 9.B3.2]',
+                'Bài 9. Thực hành vận dụng AI giải quyết vấn đề, tạo ra sản phẩm đơn giản [AI: 9.C2.1]',
+                'Bài 10. Cách cải thiện dữ liệu, nâng cao chất lượng của sản phẩm AI [AI: 9.C4.1]',
+                'Bài 11. Con người dẫn dắt AI [AI: 9.D1.1]',
+                'Bài 12. Đánh giá và cải tiến sản phẩm AI [AI: 9.D2.1]'
+            ]
+        };
+
+        function loadPresetAiPpct(mode = 'all') {
+            const selectedGrade = String(document.getElementById('bg-ppct-grade')?.value || '').trim();
+            const grades = mode === 'selected'
+                ? (/^[6-9]$/.test(selectedGrade) ? [selectedGrade] : [])
+                : ['6', '7', '8', '9'];
+            if (!grades.length) {
+                setBaoGiangPpctNotice('Hãy chọn khối (6, 7, 8 hoặc 9) ở ô "Khối của PPCT đang nạp" trước khi nạp riêng từng khối.', 'error');
+                showToast('Hãy chọn khối 6–9 trước khi nạp riêng từng khối.', 'error');
+                return;
+            }
+            const rawSubject = String(document.getElementById('bg-ppct-subject')?.value || '').trim();
+            const subject = /\bAI\b|trí tuệ nhân tạo/i.test(rawSubject) ? rawSubject : 'Giáo dục AI';
+            const lines = [];
+            grades.forEach(grade => {
+                (PRESET_AI_PPCT_QD2422[grade] || []).forEach(lesson => {
+                    lines.push(`${grade} | ${subject} | ${lesson} | 1`);
+                });
+            });
+            state.bao_giang.curriculum_text = mergeBaoGiangCurriculumLines(lines);
+            state.bao_giang.ppct_default_subject = subject;
+            if (grades.length === 1) state.bao_giang.ppct_default_grade = grades[0];
+            const output = document.getElementById('bg-curriculum');
+            if (output) output.value = state.bao_giang.curriculum_text;
+            const subjectInput = document.getElementById('bg-ppct-subject');
+            if (subjectInput) subjectInput.value = subject;
+            saveToLocal();
+            renderBaoGiangView();
+            const scopeLabel = grades.length === 4 ? '4 khối (6, 7, 8, 9)' : `khối ${grades[0]}`;
+            setBaoGiangPpctNotice(`Đã nạp ${lines.length} tiết PPCT ${subject} cho ${scopeLabel}; các môn/khối khác vẫn được giữ nguyên.`, 'success');
+            showToast(`Đã nạp ${lines.length} tiết PPCT ${subject} (${scopeLabel}).`, 'success');
+        }
+
         function baoGiangPdfPageText(items) {
             let text = '', previous = null;
             for (const item of items) {
@@ -4954,7 +5051,7 @@
             curriculum.value = cfg.curriculum_text || '';
             if (gradeInput) gradeInput.value = cfg.ppct_default_grade || '';
             if (subjectInput) subjectInput.value = cfg.ppct_default_subject || '';
-            if (subjectOptions) subjectOptions.innerHTML = [...new Set((state.subjects || []).map(item => String(item.name || '').trim()).filter(Boolean))].map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
+            if (subjectOptions) subjectOptions.innerHTML = [...new Set([...(state.subjects || []).map(item => String(item.name || '').trim()).filter(Boolean), 'Giáo dục AI'])].map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
             if (!hasStartDate) {
                 if (schedule) schedule.innerHTML = '<p style="padding:16px;color:#92400e;background:#fffbeb;border:1px solid #fbbf24;border-radius:8px;">Hãy chủ động chọn <b>Ngày bắt đầu áp dụng (Tuần 1)</b> đúng với tuần khai giảng trước khi xem hoặc gửi lịch báo giảng. Mốc này sẽ được khóa sau khi lưu.</p>';
                 return;
