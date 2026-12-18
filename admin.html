@@ -367,6 +367,16 @@
                             <i class="fas fa-eye text-slate-400"></i> Hiển thị trang
                         </label>
                     </div>
+                    <!-- 15. Quản lý nhóm Gemini Family -->
+                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+                        <h4 class="font-bold text-slate-700 text-sm mb-3">Quản Lý Nhóm Gemini</h4>
+                        <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-600">
+                            <input type="checkbox" id="cfg_nhomgemini"
+                                class="w-4 h-4 text-blue-600 rounded bg-white border-slate-300 focus:ring-blue-500"
+                                checked>
+                            <i class="fas fa-eye text-slate-400"></i> Hiển thị trang
+                        </label>
+                    </div>
                 </div>
 
                 <div class="rounded-xl border border-teal-200 bg-teal-50/60 p-5 mb-6">
@@ -912,7 +922,7 @@
 
         const CLIENT_FEATURE_CHECKS = [
             'gslides', 'vehinh', 'sualoichinhta', 'wordtotex', 'smartquiz', 'matrande', 'tronde', 'thitructuyen', 'kttx', 'sodiem',
-            'nopbai', 'padlet', 'vietbaocao', 'thanhtich', 'thoikhoabieu', 'quanlyvanban', 'phancongtochuyenmon', 'rutgon', 'soankhbd', 'taovideo', 'taobaitap', 'xaydungphuluc', 'duyetgiaoan', 'duyetde', 'nghiencuubaihoc',
+            'nopbai', 'padlet', 'vietbaocao', 'thanhtich', 'thoikhoabieu', 'quanlyvanban', 'phancongtochuyenmon', 'nhomgemini', 'rutgon', 'soankhbd', 'taovideo', 'taobaitap', 'xaydungphuluc', 'duyetgiaoan', 'duyetde', 'nghiencuubaihoc',
             'canvas_soankhbd', 'canvas_soanlotrinh', 'canvas_sangkien'
         ];
 
@@ -936,6 +946,7 @@
             thoikhoabieu: "Xếp Thời Khóa Biểu",
             quanlyvanban: "Quản lý văn bản",
             phancongtochuyenmon: "Phân Công Chuyên Môn",
+            nhomgemini: "Quản Lý Nhóm Gemini",
             rutgon: "Link Rút Gọn & QR",
             taovideo: "Tạo video bài giảng",
             xaydungphuluc: "Xây dựng Phụ lục 1, 2, 3 (CV 5512 - THCS)", duyetgiaoan: "Duyệt Giáo Án AI", duyetde: "Rà soát & Hiệu chỉnh Đề Kiểm Tra (Duyệt đề AI)", nghiencuubaihoc: "Nghiên cứu bài học AI", sodiem: "Sổ Điểm & KTTX",
@@ -947,7 +958,7 @@
         const USER_FEATURE_GROUPS = [
             {
                 title: 'Công cụ AI trên hub giáo viên',
-                ids: ['quanlyvanban', 'thitructuyen', 'matrande', 'gslides', 'vehinh', 'smartquiz', 'tronde', 'kttx', 'sodiem', 'nopbai', 'padlet', 'vietbaocao', 'thanhtich', 'thoikhoabieu', 'phancongtochuyenmon', 'rutgon', 'taovideo', 'taobaitap', 'xaydungphuluc', 'duyetgiaoan', 'duyetde', 'nghiencuubaihoc', 'canvas_soankhbd', 'canvas_soanlotrinh', 'canvas_sangkien']
+                ids: ['quanlyvanban', 'thitructuyen', 'matrande', 'gslides', 'vehinh', 'smartquiz', 'tronde', 'kttx', 'sodiem', 'nopbai', 'padlet', 'vietbaocao', 'thanhtich', 'thoikhoabieu', 'phancongtochuyenmon', 'nhomgemini', 'rutgon', 'taovideo', 'taobaitap', 'xaydungphuluc', 'duyetgiaoan', 'duyetde', 'nghiencuubaihoc', 'canvas_soankhbd', 'canvas_soanlotrinh', 'canvas_sangkien']
             },
             {
                 title: 'Không gian lộ trình Toán',
@@ -2042,6 +2053,7 @@
             thanhtich: { title: 'Thống kê thành tích', url: 'thanhtich.html' },
             thoikhoabieu: { title: 'Xếp thời khóa biểu', url: 'thoikhoabieu.html' },
             phancongtochuyenmon: { title: 'Phân công chuyên môn', url: 'phancongtochuyenmon.html' },
+            nhomgemini: { title: 'Quản lý Nhóm Gemini Family', url: 'nhomgemini.html' },
             rutgon: { title: 'Link rút gọn & QR', url: 'rutgon.html' },
             thongketientrinh: { title: 'Thống kê tiến trình lớp', url: 'thongketientrinh.html' },
             quanlyvanban: { title: 'Quản lý văn bản', url: 'quanlyvanban.html' },
@@ -2055,6 +2067,7 @@
             rutgon: hostingPages.rutgon,
             thoikhoabieu: hostingPages.thoikhoabieu,
             phancongtochuyenmon: hostingPages.phancongtochuyenmon,
+            nhomgemini: hostingPages.nhomgemini,
             thongketientrinh: hostingPages.thongketientrinh,
             quanlyvanban: hostingPages.quanlyvanban,
             theodoiai: hostingPages.theodoiai
@@ -2080,7 +2093,7 @@
             {
                 title: 'Công cụ giảng dạy',
                 hint: 'Hiện trên trang chính của giáo viên.',
-                pages: ['thitructuyen', 'matrande', 'soankhbd', 'gslides', 'vehinh', 'sualoichinhta', 'wordtotex', 'smartquiz', 'tronde', 'kttx', 'sodiem', 'nopbai', 'padlet', 'vietbaocao', 'thanhtich', 'thoikhoabieu', 'phancongtochuyenmon', 'rutgon', 'taovideo', 'taobaitap', 'xaydungphuluc', 'duyetgiaoan', 'duyetde', 'nghiencuubaihoc', 'canvas_soankhbd', 'canvas_soanlotrinh', 'canvas_sangkien']
+                pages: ['thitructuyen', 'matrande', 'soankhbd', 'gslides', 'vehinh', 'sualoichinhta', 'wordtotex', 'smartquiz', 'tronde', 'kttx', 'sodiem', 'nopbai', 'padlet', 'vietbaocao', 'thanhtich', 'thoikhoabieu', 'phancongtochuyenmon', 'nhomgemini', 'rutgon', 'taovideo', 'taobaitap', 'xaydungphuluc', 'duyetgiaoan', 'duyetde', 'nghiencuubaihoc', 'canvas_soankhbd', 'canvas_soanlotrinh', 'canvas_sangkien']
             }
         ];
         let editingStudent = null;

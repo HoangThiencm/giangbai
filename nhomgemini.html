@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script src="js/security-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Nhóm Gemini Family · Hệ thống Giảng bài</title>
+    <script src="access-control.js?v=20261219-nhomgemini"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at top right, rgba(99, 102, 241, 0.10), transparent 420px),
+                radial-gradient(circle at top left, rgba(14, 165, 233, 0.08), transparent 380px),
+                #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+        }
+        .slot-dot {
+            transition: all 0.2s ease;
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-animate {
+            animation: fadeInModal 0.18s ease-out;
+        }
+    </style>
+</head>
+
+<body class="text-slate-800 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 md:flex-row md:items-center md:justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-md shadow-indigo-500/20">
+                    <i class="fas fa-users-gear text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-xl font-bold text-slate-900">Quản lý Nhóm Gemini Family</h1>
+                        <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                            <i class="fas fa-circle-notch fa-spin text-[10px]"></i> Đang tải...
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500">Theo dõi gói Google Family / Gemini Advanced, chủ nhóm, thành viên thầy cô và thời hạn gia hạn.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="index.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                    <i class="fas fa-home text-slate-500"></i> Trang chủ
+                </a>
+                <div id="teacherAccountLabel" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700">
+                    Giáo viên
+                </div>
+                <button id="logoutBtn" type="button" class="inline-flex items-center gap-2 rounded-lg border border-rose-200 bg-white px-3.5 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50">
+                    <i class="fas fa-right-from-bracket"></i> Đăng xuất
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 space-y-6">
+        <!-- KPI Summary -->
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" id="kpiGrid">
+            <div class="glass-card rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tổng số nhóm</span>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><i class="fas fa-layer-group"></i></span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span id="kpiTotalGroups" class="text-2xl font-extrabold text-slate-900">0</span>
+                    <span id="kpiActiveGroups" class="text-xs font-semibold text-emerald-600">0 đang hoạt động</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Chỗ &amp; Thành viên</span>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-600"><i class="fas fa-user-check"></i></span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span id="kpiUsedSlots" class="text-2xl font-extrabold text-slate-900">0 / 0</span>
+                    <span id="kpiFreeSlots" class="text-xs font-semibold text-sky-600">0 chỗ trống</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Cảnh báo thời hạn</span>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><i class="fas fa-clock"></i></span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span id="kpiExpiringSoon" class="text-2xl font-extrabold text-amber-600">0</span>
+                    <span id="kpiExpiredCount" class="text-xs font-semibold text-rose-600">0 đã hết hạn</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tổng chi phí gói</span>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><i class="fas fa-wallet"></i></span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span id="kpiTotalPrice" class="text-2xl font-extrabold text-slate-900">0đ</span>
+                    <span id="kpiPaidMembers" class="text-xs font-semibold text-slate-500">0 thành viên đã đóng</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action & Filter Bar -->
+        <section class="glass-card rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+                    <div class="relative flex-1 max-w-md">
+                        <i class="fas fa-search pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input id="searchInput" type="text" placeholder="Tìm nhóm, chủ nhóm, tên thầy cô, email..."
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                    </div>
+
+                    <select id="statusFilter" class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="active">Đang hoạt động</option>
+                        <option value="expiring">Sắp hết hạn (≤ 30 ngày)</option>
+                        <option value="expired">Đã hết hạn</option>
+                        <option value="has_slot">Còn chỗ trống</option>
+                        <option value="paused">Tạm dừng</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="addGroupBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700 transition">
+                        <i class="fas fa-plus"></i> Thêm nhóm mới
+                    </button>
+                    <button id="exportCsvBtn" type="button" title="Xuất danh sách ra file CSV (Excel)" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                        <i class="fas fa-file-csv text-emerald-600"></i> Xuất Excel/CSV
+                    </button>
+                    <button id="exportJsonBtn" type="button" title="Sao lưu dữ liệu JSON" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                        <i class="fas fa-download text-sky-600"></i> Sao lưu
+                    </button>
+                    <label title="Khôi phục từ file JSON" class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                        <i class="fas fa-upload text-amber-600"></i> Nhập JSON
+                        <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Groups List -->
+        <section id="groupsContainer" class="space-y-5"></section>
+    </main>
+
+    <!-- Modal: Thêm / Sửa Nhóm -->
+    <div id="groupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+        <div class="modal-animate max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-4">
+                <h2 id="groupModalTitle" class="text-lg font-bold text-slate-900">Thêm nhóm Gemini Family</h2>
+                <button type="button" onclick="closeGroupModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="groupForm" class="p-6 space-y-5">
+                <input type="hidden" id="grpId">
+
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-2">
+                        <i class="fas fa-box-open"></i> Thông tin nhóm &amp; Gói đăng ký
+                    </h3>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div class="sm:col-span-2">
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Tên nhóm <span class="text-rose-500">*</span></label>
+                            <input id="grpName" type="text" required placeholder="VD: Nhóm Family 01 - Tổ Toán Tin"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Gói đăng ký</label>
+                            <select id="grpPlanSelect" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                                <option value="Google One AI Premium (2TB + Gemini Advanced)">Google One AI Premium (2TB + Gemini Advanced)</option>
+                                <option value="Google Workspace / Gemini Education">Google Workspace / Gemini Education</option>
+                                <option value="Google One Family 2TB">Google One Family 2TB</option>
+                                <option value="Google One Family 200GB">Google One Family 200GB</option>
+                                <option value="__custom__">Gói khác (tự nhập)...</option>
+                            </select>
+                            <input id="grpPlanCustom" type="text" placeholder="Nhập tên gói tùy chỉnh..." class="mt-2 hidden w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Chu kỳ / Thời hạn</label>
+                            <select id="grpBillingCycle" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                                <option value="1 tháng">1 tháng</option>
+                                <option value="3 tháng">3 tháng</option>
+                                <option value="6 tháng">6 tháng</option>
+                                <option value="12 tháng" selected>12 tháng (1 năm)</option>
+                                <option value="Không giới hạn">Không giới hạn</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Ngày bắt đầu</label>
+                            <input id="grpStartDate" type="date" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700">
+                                <span>Ngày hết hạn</span>
+                                <span class="flex gap-1">
+                                    <button type="button" onclick="quickSetEndDate(1)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+1T</button>
+                                    <button type="button" onclick="quickSetEndDate(3)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+3T</button>
+                                    <button type="button" onclick="quickSetEndDate(6)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+6T</button>
+                                    <button type="button" onclick="quickSetEndDate(12)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+1N</button>
+                                </span>
+                            </label>
+                            <input id="grpEndDate" type="date" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Tổng số chỗ (tính cả Chủ nhóm)</label>
+                            <input id="grpMaxSlots" type="number" min="2" max="50" value="6"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Chi phí gói (VNĐ)</label>
+                            <input id="grpPrice" type="number" min="0" step="1000" placeholder="VD: 5800000"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Trạng thái nhóm</label>
+                            <select id="grpStatus" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                                <option value="active">Đang hoạt động</option>
+                                <option value="paused">Tạm dừng</option>
+                                <option value="expired">Đã hết hạn</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Ghi chú nhóm</label>
+                            <input id="grpNote" type="text" placeholder="VD: Đã bật thanh toán tự động..."
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-slate-100">
+
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 flex items-center gap-2">
+                        <i class="fas fa-crown"></i> Chủ nhóm (Family Manager)
+                    </h3>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Họ tên chủ nhóm <span class="text-rose-500">*</span></label>
+                            <input id="grpOwnerName" type="text" required placeholder="VD: Thầy Hoàng Tấn Thiên"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Email Google chủ nhóm <span class="text-rose-500">*</span></label>
+                            <input id="grpOwnerEmail" type="email" required placeholder="chunhom@gmail.com"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Số điện thoại / Zalo</label>
+                            <input id="grpOwnerPhone" type="text" placeholder="09xx..."
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-700">Ghi chú chủ nhóm</label>
+                            <input id="grpOwnerNote" type="text" placeholder="VD: Tài khoản giữ gói chính"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
+                    <button type="button" onclick="closeGroupModal()" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Hủy</button>
+                    <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 shadow-sm">
+                        <i class="fas fa-save mr-1.5"></i> Lưu nhóm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Thêm / Sửa Thành viên -->
+    <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+        <div class="modal-animate max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-4">
+                <h2 id="memberModalTitle" class="text-lg font-bold text-slate-900">Thêm thành viên vào nhóm</h2>
+                <button type="button" onclick="closeMemberModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="memberForm" class="p-6 space-y-4">
+                <input type="hidden" id="memId">
+                <input type="hidden" id="memOriginalGroupId">
+
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-700">Thuộc nhóm</label>
+                    <select id="memGroupId" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:border-indigo-500 focus:bg-white focus:outline-none"></select>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Họ tên thầy / cô <span class="text-rose-500">*</span></label>
+                        <input id="memName" type="text" required placeholder="VD: Cô Nguyễn Thị Lan"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Email Google <span class="text-rose-500">*</span></label>
+                        <input id="memEmail" type="email" required placeholder="giaovien@gmail.com"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        <p id="memDuplicateWarning" class="mt-1.5 hidden rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 border border-amber-200"></p>
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Tổ bộ môn / Đơn vị</label>
+                        <input id="memDepartment" type="text" placeholder="VD: Tổ Toán - Tin"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Số điện thoại / Zalo</label>
+                        <input id="memPhone" type="text" placeholder="09xx..."
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Ngày tham gia</label>
+                        <input id="memJoinedAt" type="date" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Trạng thái</label>
+                        <select id="memStatus" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                            <option value="active">Đang sử dụng</option>
+                            <option value="invited">Đã gửi lời mời</option>
+                            <option value="pending">Chờ kích hoạt</option>
+                            <option value="left">Đã rời nhóm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
+                    <input id="memFeePaid" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                    <span class="text-sm font-medium text-slate-700">Đã đóng / chia sẻ chi phí gói</span>
+                </label>
+
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-700">Ghi chú</label>
+                    <input id="memNote" type="text" placeholder="VD: Dùng chung thiết bị trường..."
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                </div>
+
+                <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
+                    <button type="button" onclick="closeMemberModal()" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Hủy</button>
+                    <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 shadow-sm">
+                        <i class="fas fa-check mr-1.5"></i> Lưu thành viên
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl">
+        <i id="toastIcon" class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toastText">Đã lưu</span>
+    </div>
+
+    <script>
+        (function () {
+            const isFileProtocol = window.location.protocol === 'file:';
+            if (!isFileProtocol) {
+                if (!localStorage.getItem('authToken')) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                if (localStorage.getItem('userRole') && localStorage.getItem('userRole') !== 'teacher') {
+                    window.location.href = 'index.html';
+                    return;
+                }
+            }
+            const label = document.getElementById('teacherAccountLabel');
+            if (label) {
+                label.textContent = localStorage.getItem('userName') || localStorage.getItem('userEmail') || 'Giáo viên';
+            }
+            document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+                if (!confirm('Đăng xuất khỏi hệ thống?')) return;
+                try { await fetch('api/logout.php', { method: 'POST', cache: 'no-store' }); } catch {}
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+        })();
+
+        const LOCAL_STORAGE_KEY = 'nhom_gemini_groups_v1';
+        const API_URL = 'api/nhom_gemini.php';
+
+        const STATE = {
+            groups: [],
+            useServer: false,
+            collapsedGroups: new Set(),
+        };
+
+        function todayIso(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            return d.toISOString().slice(0, 10);
+        }
+
+        function addMonthsIso(dateStr, months) {
+            const base = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
+            if (Number.isNaN(base.getTime())) return todayIso();
+            base.setMonth(base.getMonth() + months);
+            return base.toISOString().slice(0, 10);
+        }
+
+        function createDefaultSeedGroups() {
+            const start1 = todayIso(-45);
+            const end1 = addMonthsIso(start1, 12);
+            const start2 = todayIso(-10);
+            const end2 = addMonthsIso(start2, 12);
+            return [
+                {
+                    id: 'grp_family_01',
+                    name: 'Nhóm Family 01 - Gemini Advanced',
+                    plan: 'Google One AI Premium (2TB + Gemini Advanced)',
+                    billingCycle: '12 tháng',
+                    startDate: start1,
+                    endDate: end1,
+                    price: 5800000,
+                    maxSlots: 6,
+                    status: 'active',
+                    owner: {
+                        name: localStorage.getItem('userName') || 'Chủ nhóm 01 (Bấm Sửa để cập nhật)',
+                        email: localStorage.getItem('userEmail')?.includes('@') ? localStorage.getItem('userEmail') : 'chunhom1@gmail.com',
+                        phone: '',
+                        note: 'Tài khoản quản lý chính nhóm 01'
+                    },
+                    members: [
+                        {
+                            id: 'mem_demo_1',
+                            name: 'Thầy/Cô Thành viên 1 (mẫu)',
+                            email: 'giaovien1@gmail.com',
+                            phone: '',
+                            department: 'Tổ Toán - Tin',
+                            joinedAt: start1,
+                            status: 'active',
+                            feePaid: true,
+                            note: 'Bấm biểu tượng bút để sửa thông tin thật'
+                        },
+                        {
+                            id: 'mem_demo_2',
+                            name: 'Thầy/Cô Thành viên 2 (mẫu)',
+                            email: 'giaovien2@gmail.com',
+                            phone: '',
+                            department: 'Tổ KHTN',
+                            joinedAt: start1,
+                            status: 'active',
+                            feePaid: false,
+                            note: ''
+                        }
+                    ],
+                    note: 'Nhóm 1 hiện tại — bấm Sửa hoặc + Thêm thành viên để cập nhật danh sách thầy cô.',
+                    updatedAt: new Date().toISOString()
+                },
+                {
+                    id: 'grp_family_02',
+                    name: 'Nhóm Family 02 - Gemini Advanced',
+                    plan: 'Google One AI Premium (2TB + Gemini Advanced)',
+                    billingCycle: '12 tháng',
+                    startDate: start2,
+                    endDate: end2,
+                    price: 5800000,
+                    maxSlots: 6,
+                    status: 'active',
+                    owner: {
+                        name: 'Chủ nhóm 02 (Bấm Sửa để cập nhật)',
+                        email: 'chunhom2@gmail.com',
+                        phone: '',
+                        note: 'Tài khoản quản lý chính nhóm 02'
+                    },
+                    members: [
+                        {
+                            id: 'mem_demo_3',
+                            name: 'Thầy/Cô Thành viên 3 (mẫu)',
+                            email: 'giaovien3@gmail.com',
+                            phone: '',
+                            department: 'Tổ Ngữ văn',
+                            joinedAt: start2,
+                            status: 'invited',
+                            feePaid: false,
+                            note: 'Đang chờ thầy/cô chấp nhận lời mời Google Family'
+                        }
+                    ],
+                    note: 'Nhóm 2 hiện tại — bấm Sửa để cập nhật thông tin chủ nhóm và thành viên.',
+                    updatedAt: new Date().toISOString()
+                }
+            ];
+        }
+
+        function setSyncBadge(mode, text) {
+            const el = document.getElementById('syncStatusBadge');
+            if (!el) return;
+            const styles = {
+                server: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+                local: 'bg-amber-50 text-amber-700 border border-amber-200',
+                saving: 'bg-sky-50 text-sky-700 border border-sky-200',
+                error: 'bg-rose-50 text-rose-700 border border-rose-200',
+            };
+            const icons = {
+                server: 'fa-cloud-check',
+                local: 'fa-hard-drive',
+                saving: 'fa-circle-notch fa-spin',
+                error: 'fa-triangle-exclamation',
+            };
+            el.className = 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ' + (styles[mode] || styles.local);
+            el.innerHTML = `<i class="fas ${icons[mode] || 'fa-info-circle'} text-[11px]"></i> ${escapeHtml(text)}`;
+        }
+
+        function showToast(text, isError = false) {
+            const box = document.getElementById('toastBox');
+            const icon = document.getElementById('toastIcon');
+            const label = document.getElementById('toastText');
+            if (!box || !label || !icon) return;
+            label.textContent = text;
+            icon.className = isError ? 'fas fa-circle-exclamation text-rose-400' : 'fas fa-check-circle text-emerald-400';
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatMoney(v) {
+            const num = Number(v) || 0;
+            if (num <= 0) return '0đ';
+            return num.toLocaleString('vi-VN') + 'đ';
+        }
+
+        function formatDateVi(dateStr) {
+            if (!dateStr) return '—';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function getDaysRemaining(endDate) {
+            if (!endDate) return null;
+            const end = new Date(endDate + 'T23:59:59');
+            if (Number.isNaN(end.getTime())) return null;
+            const now = new Date();
+            return Math.ceil((end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+        }
+
+        function computeGroupLifecycle(group) {
+            if (group.status === 'paused') {
+                return { code: 'paused', label: 'Tạm dừng', badgeClass: 'bg-slate-100 text-slate-700 border-slate-200', daysLeft: getDaysRemaining(group.endDate) };
+            }
+            const daysLeft = getDaysRemaining(group.endDate);
+            if (group.status === 'expired' || (daysLeft !== null && daysLeft < 0)) {
+                return { code: 'expired', label: daysLeft !== null ? `Hết hạn ${Math.abs(daysLeft)} ngày` : 'Đã hết hạn', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', daysLeft };
+            }
+            if (daysLeft !== null && daysLeft <= 30) {
+                return { code: 'expiring', label: `Còn ${daysLeft} ngày`, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', daysLeft };
+            }
+            return {
+                code: 'active',
+                label: daysLeft !== null ? `Còn ${daysLeft} ngày` : 'Đang hoạt động',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                daysLeft
+            };
+        }
+
+        function countOccupiedSlots(group) {
+            const activeMembers = (group.members || []).filter(m => m.status !== 'left').length;
+            return 1 + activeMembers; // 1 chủ nhóm + các thành viên chưa rời nhóm
+        }
+
+        async function loadData() {
+            let localGroups = null;
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) localGroups = parsed;
+                }
+            } catch {}
+
+            if (window.location.protocol !== 'file:') {
+                try {
+                    const res = await fetch(API_URL, { cache: 'no-store', credentials: 'same-origin' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.ok) {
+                            STATE.useServer = true;
+                            if (data.initialized || (Array.isArray(data.groups) && data.groups.length > 0)) {
+                                STATE.groups = data.groups || [];
+                                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(STATE.groups));
+                            } else {
+                                STATE.groups = localGroups && localGroups.length > 0 ? localGroups : createDefaultSeedGroups();
+                                await persistData(true);
+                            }
+                            setSyncBadge('server', 'Đã đồng bộ máy chủ');
+                            renderAll();
+                            return;
+                        }
+                    }
+                } catch {}
+            }
+
+            STATE.useServer = false;
+            STATE.groups = localGroups && localGroups.length > 0 ? localGroups : createDefaultSeedGroups();
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(STATE.groups));
+            setSyncBadge('local', 'Lưu cục bộ trình duyệt');
+            renderAll();
+        }
+
+        async function persistData(silent = false) {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(STATE.groups));
+            if (STATE.useServer) {
+                setSyncBadge('saving', 'Đang lưu...');
+                try {
+                    const res = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ groups: STATE.groups }),
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data?.ok) {
+                            setSyncBadge('server', 'Đã đồng bộ máy chủ');
+                            if (!silent) showToast('Đã lưu và đồng bộ lên hệ thống');
+                            return;
+                        }
+                    }
+                    setSyncBadge('local', 'Lưu cục bộ (lỗi máy chủ)');
+                    if (!silent) showToast('Đã lưu cục bộ (máy chủ không phản hồi)', true);
+                } catch {
+                    setSyncBadge('local', 'Lưu cục bộ trình duyệt');
+                    if (!silent) showToast('Đã lưu cục bộ trình duyệt');
+                }
+            } else {
+                setSyncBadge('local', 'Lưu cục bộ trình duyệt');
+                if (!silent) showToast('Đã lưu thay đổi');
+            }
+        }
+
+        function renderKpis() {
+            const totalGroups = STATE.groups.length;
+            let activeGroups = 0;
+            let usedSlots = 0;
+            let totalSlots = 0;
+            let expiringSoon = 0;
+            let expiredCount = 0;
+            let totalPrice = 0;
+            let paidMembers = 0;
+
+            STATE.groups.forEach(g => {
+                const life = computeGroupLifecycle(g);
+                if (life.code === 'active' || life.code === 'expiring') activeGroups++;
+                if (life.code === 'expiring') expiringSoon++;
+                if (life.code === 'expired') expiredCount++;
+                const maxSlots = Number(g.maxSlots) || 6;
+                totalSlots += maxSlots;
+                usedSlots += countOccupiedSlots(g);
+                totalPrice += Number(g.price) || 0;
+                paidMembers += (g.members || []).filter(m => m.status !== 'left' && m.feePaid).length;
+            });
+
+            const freeSlots = Math.max(0, totalSlots - usedSlots);
+            document.getElementById('kpiTotalGroups').textContent = totalGroups;
+            document.getElementById('kpiActiveGroups').textContent = `${activeGroups} đang hoạt động`;
+            document.getElementById('kpiUsedSlots').textContent = `${usedSlots} / ${totalSlots}`;
+            document.getElementById('kpiFreeSlots').textContent = `${freeSlots} chỗ trống`;
+            document.getElementById('kpiExpiringSoon').textContent = expiringSoon;
+            document.getElementById('kpiExpiredCount').textContent = `${expiredCount} đã hết hạn`;
+            document.getElementById('kpiTotalPrice').textContent = formatMoney(totalPrice);
+            document.getElementById('kpiPaidMembers').textContent = `${paidMembers} thành viên đã đóng`;
+        }
+
+        function getFilteredGroups() {
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const status = document.getElementById('statusFilter')?.value || 'all';
+
+            return STATE.groups.filter(g => {
+                const life = computeGroupLifecycle(g);
+                const maxSlots = Number(g.maxSlots) || 6;
+                const occupied = countOccupiedSlots(g);
+
+                if (status === 'active' && life.code !== 'active' && life.code !== 'expiring') return false;
+                if (status === 'expiring' && life.code !== 'expiring') return false;
+                if (status === 'expired' && life.code !== 'expired') return false;
+                if (status === 'paused' && life.code !== 'paused') return false;
+                if (status === 'has_slot' && occupied >= maxSlots) return false;
+
+                if (!q) return true;
+                const hay = [
+                    g.name, g.plan, g.note,
+                    g.owner?.name, g.owner?.email, g.owner?.phone,
+                    ...(g.members || []).flatMap(m => [m.name, m.email, m.department, m.phone, m.note])
+                ].filter(Boolean).join(' ').toLowerCase();
+                return hay.includes(q);
+            });
+        }
+
+        function memberStatusBadge(status) {
+            const map = {
+                active: '<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Đang dùng</span>',
+                invited: '<span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 border border-sky-200"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>Đã mời</span>',
+                pending: '<span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 border border-amber-200"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Chờ kích hoạt</span>',
+                left: '<span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-500 border border-slate-200"><span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>Đã rời</span>',
+            };
+            return map[status] || map.active;
+        }
+
+        function renderGroups() {
+            const container = document.getElementById('groupsContainer');
+            if (!container) return;
+            const list = getFilteredGroups();
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+                        <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+                            <i class="fas fa-users-slash text-2xl"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800">Không tìm thấy nhóm nào phù hợp</h3>
+                        <p class="mt-1 text-sm text-slate-500">Thử thay đổi bộ lọc tìm kiếm hoặc bấm "Thêm nhóm mới" để tạo nhóm Family Google mới.</p>
+                        <button type="button" onclick="openGroupModal()" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700">
+                            <i class="fas fa-plus"></i> Thêm nhóm mới
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(g => {
+                const life = computeGroupLifecycle(g);
+                const maxSlots = Number(g.maxSlots) || 6;
+                const occupied = countOccupiedSlots(g);
+                const free = Math.max(0, maxSlots - occupied);
+                const pct = Math.min(100, Math.round((occupied / maxSlots) * 100));
+                const isCollapsed = STATE.collapsedGroups.has(g.id);
+                const members = g.members || [];
+
+                const slotDots = Array.from({ length: Math.min(maxSlots, 12) }, (_, idx) => {
+                    if (idx === 0) {
+                        return `<span title="Chủ nhóm" class="slot-dot inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[10px] font-bold text-amber-950 shadow-xs"><i class="fas fa-crown"></i></span>`;
+                    }
+                    if (idx < occupied) {
+                        return `<span title="Thành viên" class="slot-dot inline-flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500 text-[10px] font-bold text-white"><i class="fas fa-user"></i></span>`;
+                    }
+                    return `<span title="Chỗ trống" class="slot-dot inline-flex h-5 w-5 items-center justify-center rounded-full border border-dashed border-slate-300 bg-slate-50 text-[10px] text-slate-400">+</span>`;
+                }).join('');
+
+                const membersRows = members.length === 0
+                    ? `<tr><td colspan="7" class="px-4 py-6 text-center text-sm text-slate-400">Chưa có thành viên nào. Bấm <strong>+ Thêm thành viên</strong> để thêm thầy/cô vào nhóm.</td></tr>`
+                    : members.map((m, idx) => `
+                        <tr class="border-t border-slate-100 hover:bg-slate-50/80 transition ${m.status === 'left' ? 'opacity-60' : ''}">
+                            <td class="px-3 py-3 text-xs font-semibold text-slate-400">${idx + 1}</td>
+                            <td class="px-3 py-3">
+                                <div class="font-semibold text-slate-900 text-sm">${escapeHtml(m.name)}</div>
+                                ${m.note ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(m.note)}</div>` : ''}
+                            </td>
+                            <td class="px-3 py-3">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-mono text-xs text-slate-700">${escapeHtml(m.email)}</span>
+                                    <button type="button" onclick="copyText('${escapeHtml(m.email)}')" title="Copy email" class="text-slate-400 hover:text-indigo-600 p-1">
+                                        <i class="far fa-copy text-xs"></i>
+                                    </button>
+                                </div>
+                                ${m.phone ? `<div class="text-xs text-slate-500"><i class="fas fa-phone text-[10px] mr-1"></i>${escapeHtml(m.phone)}</div>` : ''}
+                            </td>
+                            <td class="px-3 py-3 text-xs text-slate-600">${escapeHtml(m.department || '—')}</td>
+                            <td class="px-3 py-3 text-xs text-slate-600 whitespace-nowrap">${formatDateVi(m.joinedAt)}</td>
+                            <td class="px-3 py-3">${memberStatusBadge(m.status)}</td>
+                            <td class="px-3 py-3">
+                                <button type="button" onclick="toggleMemberFee('${escapeHtml(g.id)}','${escapeHtml(m.id)}')" title="Bấm để đổi trạng thái đóng phí"
+                                    class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold transition ${m.feePaid ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                    <i class="fas ${m.feePaid ? 'fa-check-circle' : 'fa-circle-dollar-to-slot'}"></i>
+                                    ${m.feePaid ? 'Đã đóng' : 'Chưa đóng'}
+                                </button>
+                            </td>
+                            <td class="px-3 py-3 text-right whitespace-nowrap">
+                                <button type="button" onclick="openMemberModal('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')" title="Sửa thành viên" class="rounded-lg p-1.5 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600">
+                                    <i class="fas fa-pen"></i>
+                                </button>
+                                <button type="button" onclick="deleteMember('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')" title="Xóa thành viên" class="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+
+                return `
+                <article class="glass-card overflow-hidden rounded-2xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                    <!-- Group Header -->
+                    <div class="border-b border-slate-100 bg-gradient-to-r from-white via-slate-50/60 to-indigo-50/40 p-5">
+                        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h2 class="text-lg font-extrabold text-slate-900">${escapeHtml(g.name)}</h2>
+                                    <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${life.badgeClass}">
+                                        <i class="fas fa-clock text-[10px]"></i> ${escapeHtml(life.label)}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+                                        <i class="fas fa-sparkles text-[10px]"></i> ${escapeHtml(g.plan)}
+                                    </span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-600">
+                                    <span><i class="fas fa-calendar-day mr-1 text-slate-400"></i> Bắt đầu: <strong>${formatDateVi(g.startDate)}</strong></span>
+                                    <span><i class="fas fa-calendar-check mr-1 text-slate-400"></i> Hết hạn: <strong>${formatDateVi(g.endDate)}</strong> (${escapeHtml(g.billingCycle || '—')})</span>
+                                    ${Number(g.price) > 0 ? `<span><i class="fas fa-tag mr-1 text-slate-400"></i> Giá gói: <strong class="text-slate-800">${formatMoney(g.price)}</strong></span>` : ''}
+                                </div>
+                                ${g.note ? `<p class="text-xs text-slate-500 italic"><i class="fas fa-sticky-note mr-1 text-slate-400"></i>${escapeHtml(g.note)}</p>` : ''}
+                            </div>
+
+                            <!-- Group Actions -->
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="openMemberModal('${escapeHtml(g.id)}')"
+                                    class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-700 shadow-xs">
+                                    <i class="fas fa-user-plus"></i> Thêm thành viên
+                                </button>
+                                <button type="button" onclick="quickRenewGroup('${escapeHtml(g.id)}', 12)" title="Gia hạn thêm 1 năm"
+                                    class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-100">
+                                    <i class="fas fa-rotate"></i> +1 Năm
+                                </button>
+                                <button type="button" onclick="copyGroupSummary('${escapeHtml(g.id)}')" title="Copy danh sách gửi Zalo"
+                                    class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                                    <i class="far fa-copy"></i> Copy DS
+                                </button>
+                                <button type="button" onclick="openGroupModal('${escapeHtml(g.id)}')" title="Sửa thông tin nhóm"
+                                    class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                                    <i class="fas fa-pen"></i> Sửa
+                                </button>
+                                <button type="button" onclick="deleteGroup('${escapeHtml(g.id)}')" title="Xóa nhóm"
+                                    class="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Owner & Slots Bar -->
+                        <div class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-12">
+                            <div class="lg:col-span-7 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200/80 bg-amber-50/60 px-4 py-2.5">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-400 text-amber-950 font-bold">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Chủ nhóm (Family Manager)</div>
+                                        <div class="text-sm font-bold text-slate-900">${escapeHtml(g.owner?.name || 'Chưa cập nhật')}</div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-700">
+                                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-white/80 px-2.5 py-1 font-mono border border-amber-200/60">
+                                        ${escapeHtml(g.owner?.email || '—')}
+                                        ${g.owner?.email ? `<button type="button" onclick="copyText('${escapeHtml(g.owner.email)}')" class="text-slate-400 hover:text-indigo-600"><i class="far fa-copy"></i></button>` : ''}
+                                    </span>
+                                    ${g.owner?.phone ? `<span class="font-semibold"><i class="fas fa-phone mr-1 text-amber-600"></i>${escapeHtml(g.owner.phone)}</span>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 flex flex-col justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5">
+                                <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <span class="font-bold text-slate-700">Sức chứa nhóm: <span class="text-indigo-600">${occupied} / ${maxSlots} chỗ</span></span>
+                                    <span class="font-semibold ${free > 0 ? 'text-emerald-600' : 'text-rose-600'}">
+                                        ${free > 0 ? `Còn ${free} chỗ trống` : 'Đã đầy chỗ'}
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-1">${slotDots}</div>
+                                    <button type="button" onclick="toggleCollapse('${escapeHtml(g.id)}')" class="text-xs font-semibold text-indigo-600 hover:underline whitespace-nowrap">
+                                        ${isCollapsed ? `Hiện ${members.length} thành viên <i class="fas fa-chevron-down ml-0.5"></i>` : `Thu gọn <i class="fas fa-chevron-up ml-0.5"></i>`}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Members Table -->
+                    <div class="${isCollapsed ? 'hidden' : ''} overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                    <th class="px-3 py-2.5 w-10">#</th>
+                                    <th class="px-3 py-2.5">Họ tên thầy / cô</th>
+                                    <th class="px-3 py-2.5">Email Google / SĐT</th>
+                                    <th class="px-3 py-2.5">Tổ / Đơn vị</th>
+                                    <th class="px-3 py-2.5">Ngày vào</th>
+                                    <th class="px-3 py-2.5">Trạng thái</th>
+                                    <th class="px-3 py-2.5">Chi phí</th>
+                                    <th class="px-3 py-2.5 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>${membersRows}</tbody>
+                        </table>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderKpis();
+            renderGroups();
+        }
+
+        function toggleCollapse(groupId) {
+            if (STATE.collapsedGroups.has(groupId)) {
+                STATE.collapsedGroups.delete(groupId);
+            } else {
+                STATE.collapsedGroups.add(groupId);
+            }
+            renderGroups();
+        }
+
+        function copyText(text) {
+            if (!text) return;
+            navigator.clipboard?.writeText(text).then(() => {
+                showToast('Đã copy: ' + text);
+            }).catch(() => {
+                showToast('Không thể copy tự động', true);
+            });
+        }
+
+        function copyGroupSummary(groupId) {
+            const g = STATE.groups.find(item => item.id === groupId);
+            if (!g) return;
+            const life = computeGroupLifecycle(g);
+            const lines = [
+                `📌 ${g.name}`,
+                `📦 Gói: ${g.plan} (${g.billingCycle || ''})`,
+                `📅 Hạn dùng: ${formatDateVi(g.startDate)} → ${formatDateVi(g.endDate)} (${life.label})`,
+                `👑 Chủ nhóm: ${g.owner?.name || ''} (${g.owner?.email || ''})`,
+                `👥 Thành viên (${(g.members || []).filter(m => m.status !== 'left').length}/${(Number(g.maxSlots) || 6) - 1}):`,
+                ...(g.members || []).map((m, i) => `  ${i + 1}. ${m.name} - ${m.email}${m.feePaid ? ' [Đã đóng]' : ''}`)
+            ];
+            copyText(lines.join('\n'));
+        }
+
+        // --- Group Modal ---
+        const grpPlanSelect = document.getElementById('grpPlanSelect');
+        const grpPlanCustom = document.getElementById('grpPlanCustom');
+        grpPlanSelect?.addEventListener('change', () => {
+            if (grpPlanSelect.value === '__custom__') {
+                grpPlanCustom.classList.remove('hidden');
+                grpPlanCustom.focus();
+            } else {
+                grpPlanCustom.classList.add('hidden');
+            }
+        });
+
+        function quickSetEndDate(months) {
+            const start = document.getElementById('grpStartDate').value || todayIso();
+            document.getElementById('grpStartDate').value = start;
+            document.getElementById('grpEndDate').value = addMonthsIso(start, months);
+        }
+
+        function openGroupModal(groupId = null) {
+            const modal = document.getElementById('groupModal');
+            const title = document.getElementById('groupModalTitle');
+            const form = document.getElementById('groupForm');
+            form.reset();
+            grpPlanCustom.classList.add('hidden');
+
+            if (groupId) {
+                const g = STATE.groups.find(item => item.id === groupId);
+                if (!g) return;
+                title.textContent = 'Chỉnh sửa nhóm Gemini Family';
+                document.getElementById('grpId').value = g.id;
+                document.getElementById('grpName').value = g.name || '';
+                const hasPreset = Array.from(grpPlanSelect.options).some(opt => opt.value === g.plan);
+                if (hasPreset) {
+                    grpPlanSelect.value = g.plan;
+                } else {
+                    grpPlanSelect.value = '__custom__';
+                    grpPlanCustom.classList.remove('hidden');
+                    grpPlanCustom.value = g.plan || '';
+                }
+                document.getElementById('grpBillingCycle').value = g.billingCycle || '12 tháng';
+                document.getElementById('grpStartDate').value = g.startDate || '';
+                document.getElementById('grpEndDate').value = g.endDate || '';
+                document.getElementById('grpMaxSlots').value = g.maxSlots || 6;
+                document.getElementById('grpPrice').value = g.price || '';
+                document.getElementById('grpStatus').value = g.status || 'active';
+                document.getElementById('grpNote').value = g.note || '';
+                document.getElementById('grpOwnerName').value = g.owner?.name || '';
+                document.getElementById('grpOwnerEmail').value = g.owner?.email || '';
+                document.getElementById('grpOwnerPhone').value = g.owner?.phone || '';
+                document.getElementById('grpOwnerNote').value = g.owner?.note || '';
+            } else {
+                title.textContent = 'Thêm nhóm Gemini Family mới';
+                document.getElementById('grpId').value = '';
+                document.getElementById('grpStartDate').value = todayIso();
+                document.getElementById('grpEndDate').value = addMonthsIso(todayIso(), 12);
+                document.getElementById('grpMaxSlots').value = 6;
+                document.getElementById('grpStatus').value = 'active';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGroupModal() {
+            const modal = document.getElementById('groupModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('groupForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('grpId').value;
+            const plan = grpPlanSelect.value === '__custom__'
+                ? (grpPlanCustom.value.trim() || 'Gói tùy chỉnh')
+                : grpPlanSelect.value;
+
+            const payload = {
+                id: id || ('grp_' + Date.now().toString(36)),
+                name: document.getElementById('grpName').value.trim(),
+                plan,
+                billingCycle: document.getElementById('grpBillingCycle').value,
+                startDate: document.getElementById('grpStartDate').value,
+                endDate: document.getElementById('grpEndDate').value,
+                maxSlots: Math.max(2, Math.min(50, Number(document.getElementById('grpMaxSlots').value) || 6)),
+                price: Number(document.getElementById('grpPrice').value) || 0,
+                status: document.getElementById('grpStatus').value,
+                note: document.getElementById('grpNote').value.trim(),
+                owner: {
+                    name: document.getElementById('grpOwnerName').value.trim(),
+                    email: document.getElementById('grpOwnerEmail').value.trim().toLowerCase(),
+                    phone: document.getElementById('grpOwnerPhone').value.trim(),
+                    note: document.getElementById('grpOwnerNote').value.trim(),
+                },
+                updatedAt: new Date().toISOString()
+            };
+
+            if (id) {
+                const idx = STATE.groups.findIndex(item => item.id === id);
+                if (idx >= 0) {
+                    payload.members = STATE.groups[idx].members || [];
+                    STATE.groups[idx] = payload;
+                }
+            } else {
+                payload.members = [];
+                STATE.groups.unshift(payload);
+            }
+
+            closeGroupModal();
+            renderAll();
+            await persistData();
+        });
+
+        async function deleteGroup(groupId) {
+            const g = STATE.groups.find(item => item.id === groupId);
+            if (!g) return;
+            if (!confirm(`Xóa nhóm "${g.name}" cùng ${(g.members || []).length} thành viên?`)) return;
+            STATE.groups = STATE.groups.filter(item => item.id !== groupId);
+            renderAll();
+            await persistData();
+        }
+
+        async function quickRenewGroup(groupId, months) {
+            const g = STATE.groups.find(item => item.id === groupId);
+            if (!g) return;
+            const base = (g.endDate && getDaysRemaining(g.endDate) >= 0) ? g.endDate : todayIso();
+            const nextEnd = addMonthsIso(base, months);
+            if (!confirm(`Gia hạn nhóm "${g.name}" thêm ${months} tháng (hạn mới: ${formatDateVi(nextEnd)})?`)) return;
+            g.endDate = nextEnd;
+            g.status = 'active';
+            g.updatedAt = new Date().toISOString();
+            renderAll();
+            await persistData();
+        }
+
+        // --- Member Modal ---
+        function checkDuplicateMemberEmail() {
+            const email = (document.getElementById('memEmail').value || '').trim().toLowerCase();
+            const currentId = document.getElementById('memId').value;
+            const warnEl = document.getElementById('memDuplicateWarning');
+            if (!warnEl) return;
+
+            if (!email) {
+                warnEl.classList.add('hidden');
+                return;
+            }
+
+            const matches = [];
+            STATE.groups.forEach(g => {
+                if (g.owner?.email?.toLowerCase() === email) {
+                    matches.push(`Chủ nhóm của "${g.name}"`);
+                }
+                (g.members || []).forEach(m => {
+                    if (m.id !== currentId && m.status !== 'left' && m.email?.toLowerCase() === email) {
+                        matches.push(`Thành viên của "${g.name}"`);
+                    }
+                });
+            });
+
+            if (matches.length > 0) {
+                warnEl.innerHTML = `<i class="fas fa-triangle-exclamation mr-1"></i> Lưu ý: Email này đã có trong: <strong>${escapeHtml(matches.join(', '))}</strong> (Google Family chỉ cho phép tham gia 1 nhóm).`;
+                warnEl.classList.remove('hidden');
+            } else {
+                warnEl.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('memEmail')?.addEventListener('input', checkDuplicateMemberEmail);
+
+        function openMemberModal(groupId, memberId = null) {
+            const modal = document.getElementById('memberModal');
+            const title = document.getElementById('memberModalTitle');
+            const groupSelect = document.getElementById('memGroupId');
+            document.getElementById('memberForm').reset();
+            document.getElementById('memDuplicateWarning').classList.add('hidden');
+
+            groupSelect.innerHTML = STATE.groups.map(g =>
+                `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)} (${countOccupiedSlots(g)}/${g.maxSlots || 6} chỗ)</option>`
+            ).join('');
+            groupSelect.value = groupId;
+            document.getElementById('memOriginalGroupId').value = groupId;
+
+            if (memberId) {
+                const g = STATE.groups.find(item => item.id === groupId);
+                const m = (g?.members || []).find(item => item.id === memberId);
+                if (!m) return;
+                title.textContent = 'Sửa thông tin thành viên';
+                document.getElementById('memId').value = m.id;
+                document.getElementById('memName').value = m.name || '';
+                document.getElementById('memEmail').value = m.email || '';
+                document.getElementById('memDepartment').value = m.department || '';
+                document.getElementById('memPhone').value = m.phone || '';
+                document.getElementById('memJoinedAt').value = m.joinedAt || '';
+                document.getElementById('memStatus').value = m.status || 'active';
+                document.getElementById('memFeePaid').checked = !!m.feePaid;
+                document.getElementById('memNote').value = m.note || '';
+            } else {
+                const g = STATE.groups.find(item => item.id === groupId);
+                if (g && countOccupiedSlots(g) >= (Number(g.maxSlots) || 6)) {
+                    if (!confirm(`Nhóm "${g.name}" đã đủ ${g.maxSlots || 6} chỗ. Bạn vẫn muốn thêm thành viên mới?`)) {
+                        return;
+                    }
+                }
+                title.textContent = 'Thêm thành viên vào nhóm';
+                document.getElementById('memId').value = '';
+                document.getElementById('memJoinedAt').value = todayIso();
+                document.getElementById('memStatus').value = 'active';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            checkDuplicateMemberEmail();
+        }
+
+        function closeMemberModal() {
+            const modal = document.getElementById('memberModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('memberForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const memId = document.getElementById('memId').value;
+            const origGroupId = document.getElementById('memOriginalGroupId').value;
+            const targetGroupId = document.getElementById('memGroupId').value;
+
+            const memberPayload = {
+                id: memId || ('mem_' + Date.now().toString(36)),
+                name: document.getElementById('memName').value.trim(),
+                email: document.getElementById('memEmail').value.trim().toLowerCase(),
+                department: document.getElementById('memDepartment').value.trim(),
+                phone: document.getElementById('memPhone').value.trim(),
+                joinedAt: document.getElementById('memJoinedAt').value,
+                status: document.getElementById('memStatus').value,
+                feePaid: document.getElementById('memFeePaid').checked,
+                note: document.getElementById('memNote').value.trim(),
+            };
+
+            if (memId && origGroupId !== targetGroupId) {
+                const origGroup = STATE.groups.find(g => g.id === origGroupId);
+                if (origGroup) {
+                    origGroup.members = (origGroup.members || []).filter(m => m.id !== memId);
+                }
+            }
+
+            const targetGroup = STATE.groups.find(g => g.id === targetGroupId);
+            if (!targetGroup) return;
+            if (!Array.isArray(targetGroup.members)) targetGroup.members = [];
+
+            if (memId && origGroupId === targetGroupId) {
+                const idx = targetGroup.members.findIndex(m => m.id === memId);
+                if (idx >= 0) targetGroup.members[idx] = memberPayload;
+                else targetGroup.members.push(memberPayload);
+            } else {
+                targetGroup.members.push(memberPayload);
+            }
+
+            targetGroup.updatedAt = new Date().toISOString();
+            closeMemberModal();
+            renderAll();
+            await persistData();
+        });
+
+        async function deleteMember(groupId, memberId) {
+            const g = STATE.groups.find(item => item.id === groupId);
+            if (!g) return;
+            const m = (g.members || []).find(item => item.id === memberId);
+            if (!m) return;
+            if (!confirm(`Xóa thành viên "${m.name}" (${m.email}) khỏi nhóm "${g.name}"?`)) return;
+            g.members = g.members.filter(item => item.id !== memberId);
+            g.updatedAt = new Date().toISOString();
+            renderAll();
+            await persistData();
+        }
+
+        async function toggleMemberFee(groupId, memberId) {
+            const g = STATE.groups.find(item => item.id === groupId);
+            const m = (g?.members || []).find(item => item.id === memberId);
+            if (!m) return;
+            m.feePaid = !m.feePaid;
+            g.updatedAt = new Date().toISOString();
+            renderAll();
+            await persistData();
+        }
+
+        // --- Export / Import ---
+        document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), groups: STATE.groups }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `nhom-gemini-family-${todayIso()}.json`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById('importJsonInput')?.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const importedGroups = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.groups) ? parsed.groups : null);
+                if (!importedGroups) throw new Error('Định dạng JSON không hợp lệ');
+                if (!confirm(`Nhập ${importedGroups.length} nhóm từ file sao lưu (sẽ thay thế danh sách hiện tại)?`)) return;
+                STATE.groups = importedGroups;
+                renderAll();
+                await persistData();
+            } catch (err) {
+                alert('Không thể nhập file JSON: ' + (err.message || 'Lỗi định dạng'));
+            } finally {
+                e.target.value = '';
+            }
+        });
+
+        document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
+            const rows = [
+                ['Nhóm', 'Gói đăng ký', 'Ngày bắt đầu', 'Ngày hết hạn', 'Chủ nhóm', 'Email chủ nhóm', 'Vai trò', 'Họ tên', 'Email thành viên', 'Tổ/Đơn vị', 'SĐT', 'Trạng thái', 'Đã đóng phí', 'Ghi chú']
+            ];
+            STATE.groups.forEach(g => {
+                rows.push([
+                    g.name, g.plan, g.startDate, g.endDate,
+                    g.owner?.name || '', g.owner?.email || '',
+                    'Chủ nhóm', g.owner?.name || '', g.owner?.email || '', '', g.owner?.phone || '',
+                    g.status, '', g.owner?.note || ''
+                ]);
+                (g.members || []).forEach(m => {
+                    rows.push([
+                        g.name, g.plan, g.startDate, g.endDate,
+                        g.owner?.name || '', g.owner?.email || '',
+                        'Thành viên', m.name, m.email, m.department || '', m.phone || '',
+                        m.status, m.feePaid ? 'Đã đóng' : 'Chưa đóng', m.note || ''
+                    ]);
+                });
+            });
+            const csv = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `danh-sach-nhom-gemini-${todayIso()}.csv`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById('addGroupBtn')?.addEventListener('click', () => openGroupModal());
+        document.getElementById('searchInput')?.addEventListener('input', renderGroups);
+        document.getElementById('statusFilter')?.addEventListener('change', renderGroups);
+
+        // Close modal on backdrop click
+        document.getElementById('groupModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'groupModal') closeGroupModal();
+        });
+        document.getElementById('memberModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'memberModal') closeMemberModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+
+</html>

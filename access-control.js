@@ -37,6 +37,7 @@ async function accessControlMain() {
         'soankhbd.html': 'soankhbd',
         'thoikhoabieu.html': 'thoikhoabieu',
         'phancongtochuyenmon.html': 'phancongtochuyenmon',
+        'nhomgemini.html': 'nhomgemini',
         'xaydungphuluc.html': 'xaydungphuluc', 'duyetgiaoan.html': 'duyetgiaoan', 'duyetde.html': 'duyetde', 'nghiencuubaihoc.html': 'nghiencuubaihoc',
         'canvas_xaydungphuluc.html': 'xaydungphuluc',
         'giaoantichhop.html': 'soankhbd',
@@ -88,6 +89,7 @@ async function accessControlMain() {
         soankhbd: 'soankhbd.html',
         thoikhoabieu: 'thoikhoabieu.html',
         phancongtochuyenmon: 'phancongtochuyenmon.html',
+        nhomgemini: 'nhomgemini.html',
         xaydungphuluc: 'xaydungphuluc.html', duyetgiaoan: 'duyetgiaoan.html', duyetde: 'duyetde.html', nghiencuubaihoc: 'nghiencuubaihoc.html', taovideo: 'taovideo/index.html', sualoichinhta: 'sualoichinhta.html', wordtotex: 'wordtotex.html'
     };
     const lotrinhPageKeys = new Set(['lotrinh', 'lotrinhtoan4', 'lotrinhtoan5', 'lotrinhtoan6', 'lotrinhtoan7', 'lotrinhtoan8', 'lotrinhtoan9']);
