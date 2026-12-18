@@ -222,6 +222,13 @@ function buildMinimalOle2WithEquationNative(payload) {
     assert.ok(prev.html.includes('wt-solution'), 'Missing solution block');
     assert.ok(prev.html.includes('wt-exam-img'), 'Missing embedded image in preview');
     assert.ok(prev.html.includes('wt-short-val'), 'Missing short answer value');
+    assert.ok(!prev.html.includes('@@RAWHTML@@') && !prev.html.includes('@@WTRAWSLOT_'), 'Raw HTML token leaked');
+
+    // Regression: showExamCode=false hides exam code
+    const prevNoCode = Preview.renderExTestPreview(result.latex, {
+        headerMeta: { school: 'THCS', examTitle: 'DE', subject: 'Toan', duration: '90p', examCode: '101', showExamCode: false }
+    });
+    assert.ok(!prevNoCode.html.includes('Mã đề: 101'), 'showExamCode=false should hide exam code');
     console.log('[PASS] 4. ex_test Preview Renderer');
 }
 

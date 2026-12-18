@@ -480,6 +480,22 @@
         return '';
     }
 
+    function isQuestionLayoutTable(tbl) {
+        if (!tbl.rows || !tbl.rows.length) return false;
+        let hasQuestionHeader = false;
+        for (let r = 0; r < tbl.rows.length; r++) {
+            for (let c = 0; c < tbl.rows[r].length; c++) {
+                const raw = tbl.rows[r][c].raw.trim();
+                if (/^(?:Câu|Bài)\s+\d+\s*(?:\([^)]*\))?\s*[.:]/im.test(raw)) {
+                    hasQuestionHeader = true;
+                    break;
+                }
+            }
+            if (hasQuestionHeader) break;
+        }
+        return hasQuestionHeader;
+    }
+
     function parseExamStructure(blocks, options) {
         const opts = Object.assign({
             mode: 'dethi',
@@ -490,7 +506,8 @@
             examTitle: 'ĐỀ KIỂM TRA TOÁN THCS',
             subject: 'Môn: Toán',
             duration: 'Thời gian làm bài: 90 phút',
-            examCode: '101'
+            examCode: '101',
+            showExamCode: true
         }, options || {});
 
         const answerKeyMap = {};
@@ -520,17 +537,22 @@
                     Object.assign(answerKeyMap, keyMap);
                     continue;
                 }
-                if (isOptionGridTable(b)) {
+                if (isOptionGridTable(b) || isQuestionLayoutTable(b)) {
                     for (let r = 0; r < b.rows.length; r++) {
                         for (let c = 0; c < b.rows[r].length; c++) {
                             const cell = b.rows[r][c];
                             if (cell.latex.trim()) {
-                                lines.push({
-                                    latex: cell.latex.trim(),
-                                    raw: cell.raw.trim(),
-                                    hasAnswerSignal: cell.hasAnswerSignal,
-                                    markedText: cell.markedText
-                                });
+                                const cellLines = cell.latex.trim().split(/\s*\\\\\s*|\n+/);
+                                for (let cl = 0; cl < cellLines.length; cl++) {
+                                    const part = cellLines[cl].trim();
+                                    if (!part) continue;
+                                    lines.push({
+                                        latex: part,
+                                        raw: cell.raw.trim(),
+                                        hasAnswerSignal: cl === 0 ? cell.hasAnswerSignal : false,
+                                        markedText: cl === 0 ? cell.markedText : ''
+                                    });
+                                }
                             }
                         }
                     }
@@ -781,7 +803,7 @@
         lines.push('    \\centering');
         lines.push('    \\textbf{' + escapeLatexText(opts.examTitle) + '}\\\\');
         lines.push('    \\textbf{' + escapeLatexText(opts.subject) + '} --- \\textit{' + escapeLatexText(opts.duration) + '}\\\\');
-        if (opts.examCode) {
+        if (opts.showExamCode !== false && opts.examCode) {
             lines.push('    \\fbox{\\textbf{Mã đề: ' + escapeLatexText(opts.examCode) + '}}');
         }
         lines.push('\\end{minipage}');

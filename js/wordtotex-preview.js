@@ -182,42 +182,52 @@
     }
 
     function renderRichBlock(blockTex, ctx) {
-        let out = '';
         let src = String(blockTex || '');
+        const rawSlots = [];
 
-        // Replace tabular environments
+        function stashRaw(html) {
+            const idx = rawSlots.length;
+            rawSlots.push(html);
+            return '@@WTRAWSLOT_' + idx + '@@';
+        }
+
+        function restoreRaw(html) {
+            let out = html;
+            for (let pass = 0; pass < 3; pass++) {
+                let changed = false;
+                out = out.replace(/@@WTRAWSLOT_(\d+)@@/g, function (_, idx) {
+                    changed = true;
+                    return rawSlots[parseInt(idx, 10)] || '';
+                });
+                if (!changed) break;
+            }
+            return out;
+        }
+
+        // Replace tabular environments first and stash as opaque tokens
         src = src.replace(/\\begin\{tabular\}\{[^}]*\}([\s\S]*?)\\end\{tabular\}/g, function (_, inner) {
             const rawRows = inner.replace(/\\hline/g, '').split('\\\\').map(function (r) { return r.trim(); }).filter(Boolean);
             const rowsHtml = rawRows.map(function (r) {
                 const cells = r.split('&').map(function (c) {
-                    return '<td>' + renderInlineLatex(c.trim(), ctx) + '</td>';
+                    return '<td>' + restoreRaw(renderInlineLatex(c.trim(), ctx)) + '</td>';
                 }).join('');
                 return '<tr>' + cells + '</tr>';
             }).join('');
-            return '@@RAWHTML@@<table class="wt-table"><tbody>' + rowsHtml + '</tbody></table>@@ENDRAW@@';
+            return stashRaw('<table class="wt-table"><tbody>' + rowsHtml + '</tbody></table>');
         });
 
-        // Replace enumerate environments
+        // Replace enumerate environments and restore any nested stashed tables cleanly
         src = src.replace(/\\begin\{enumerate\}(?:\[([^\]]*)\])?([\s\S]*?)\\end\{enumerate\}/g, function (_, style, inner) {
             const items = inner.split(/\\item\b/).map(function (s) { return s.trim(); }).filter(Boolean);
             const isAlpha = !style || /a/.test(style);
             const listHtml = items.map(function (it, idx) {
                 const lbl = isAlpha ? (String.fromCharCode(97 + idx) + ')') : ((idx + 1) + '.');
-                return '<div class="wt-enum-item"><span class="wt-enum-lbl">' + lbl + '</span><div>' + renderInlineLatex(it, ctx) + '</div></div>';
+                return '<div class="wt-enum-item"><span class="wt-enum-lbl">' + lbl + '</span><div>' + restoreRaw(renderInlineLatex(it, ctx)) + '</div></div>';
             }).join('');
-            return '@@RAWHTML@@<div class="wt-enum">' + listHtml + '</div>@@ENDRAW@@';
+            return stashRaw('<div class="wt-enum">' + listHtml + '</div>');
         });
 
-        const segments = src.split(/(@@RAWHTML@@[\s\S]*?@@ENDRAW@@)/g);
-        for (let i = 0; i < segments.length; i++) {
-            const seg = segments[i];
-            if (seg.startsWith('@@RAWHTML@@')) {
-                out += seg.slice(11, -10);
-            } else {
-                out += renderInlineLatex(seg, ctx);
-            }
-        }
-        return out;
+        return restoreRaw(renderInlineLatex(src, ctx));
     }
 
     function parseQuestionEnv(envBody) {
@@ -337,7 +347,7 @@
                     '<div class="wt-a4-header-right">' +
                         '<div class="wt-exam-title">' + escapeHtml(hm.examTitle || 'ĐỀ KIỂM TRA') + '</div>' +
                         '<div class="wt-exam-sub"><strong>' + escapeHtml(hm.subject || 'Môn: Toán') + '</strong> — <em>' + escapeHtml(hm.duration || '') + '</em></div>' +
-                        (hm.examCode ? '<div class="wt-exam-code">Mã đề: ' + escapeHtml(hm.examCode) + '</div>' : '') +
+                        (hm.showExamCode !== false && hm.examCode ? '<div class="wt-exam-code">Mã đề: ' + escapeHtml(hm.examCode) + '</div>' : '') +
                     '</div>' +
                 '</div>'
             );

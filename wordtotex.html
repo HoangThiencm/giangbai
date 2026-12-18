@@ -194,6 +194,17 @@
             max-width: 72%;
             max-height: 260px;
             display: inline-block;
+            cursor: pointer;
+            transition: outline 0.15s ease;
+        }
+        .wt-exam-img.wt-img-selected {
+            outline: 2.5px solid #0d9488;
+            outline-offset: 2px;
+        }
+        #a4PreviewSheet.wt-direct-editing {
+            outline: 2.5px dashed #2563eb;
+            outline-offset: 3px;
+            cursor: text;
         }
         .wt-img-placeholder {
             text-align: center;
@@ -347,7 +358,13 @@
                     <input id="optDuration" type="text" value="Thời gian làm bài: 90 phút" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-teal-500 outline-none">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mã đề &amp; Chế độ</label>
+                    <label class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                        <span>Mã đề &amp; Chế độ</span>
+                        <label class="inline-flex items-center gap-1 cursor-pointer text-teal-700 font-bold">
+                            <input id="chkShowExamCode" type="checkbox" checked class="rounded text-teal-600">
+                            Hiện mã đề
+                        </label>
+                    </label>
                     <div class="flex gap-1.5">
                         <input id="optExamCode" type="text" value="101" class="w-16 rounded-lg border border-slate-300 px-2 py-1.5 text-xs focus:border-teal-500 outline-none" title="Mã đề">
                         <select id="optMode" class="flex-1 min-w-0 rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white focus:border-teal-500 outline-none">
@@ -419,18 +436,64 @@
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
             <!-- Left: LaTeX Editor -->
             <div class="no-print xl:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-                <div class="px-4 py-2.5 bg-slate-800 text-slate-100 flex items-center justify-between text-xs font-semibold">
-                    <span><i class="fa-solid fa-code mr-1.5 text-teal-400"></i> Mã nguồn LaTeX (<code class="text-teal-300">ex_test</code>) — sửa trực tiếp</span>
-                    <span id="editorCharCount" class="text-slate-400">0 ký tự</span>
+                <div class="px-3 py-2 bg-slate-800 text-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                    <span><i class="fa-solid fa-code mr-1.5 text-teal-400"></i> Hướng 1: Sửa mã LaTeX (<code class="text-teal-300">ex_test</code>)</span>
+                    <div class="flex items-center gap-2">
+                        <button id="btnInsertImgTex" type="button" class="rounded bg-teal-600 hover:bg-teal-500 text-white px-2.5 py-1 text-[11px] font-bold transition" title="Chèn ảnh đúng tại vị trí con trỏ trong mã LaTeX (cũng hỗ trợ dán Ctrl+V ảnh)">
+                            <i class="fa-regular fa-image mr-1"></i> Chèn ảnh vào .tex
+                        </button>
+                        <input id="imgTexInput" type="file" accept="image/*" class="hidden">
+                        <span id="editorCharCount" class="text-slate-400">0 ký tự</span>
+                    </div>
                 </div>
                 <textarea id="latexEditor" spellcheck="false" class="w-full h-[760px] p-4 bg-slate-950 text-emerald-200 outline-none resize-y" placeholder="Tải tệp Word (.docx) ở trên hoặc bấm 'Nạp đề mẫu Toán 9' để bắt đầu..."></textarea>
             </div>
 
             <!-- Right: Live A4 Preview -->
             <div id="printWrapper" class="xl:col-span-7">
-                <div class="no-print mb-2 flex items-center justify-between px-1 text-xs text-slate-500">
-                    <span class="font-semibold text-slate-700"><i class="fa-solid fa-eye mr-1.5 text-teal-600"></i> Xem trước trang in A4 (KaTeX Vector — bấm "Xuất PDF" để lưu PDF sắc nét)</span>
-                    <span id="previewSummary"></span>
+                <div class="no-print mb-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
+                    <span class="font-semibold text-slate-700"><i class="fa-solid fa-eye mr-1.5 text-teal-600"></i> Hướng 2: Xem trước &amp; Sửa trực tiếp trên trang A4</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btnDirectEdit" type="button" class="rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold transition">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Bật sửa trực tiếp trên đề
+                        </button>
+                        <span id="previewSummary"></span>
+                    </div>
+                </div>
+                <!-- Direct Edit Toolbar -->
+                <div id="directEditBar" class="no-print hidden mb-2 rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold text-blue-900 mr-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Đang sửa trực tiếp:</span>
+                        <button type="button" data-cmd="bold" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 font-bold" title="In đậm">B</button>
+                        <button type="button" data-cmd="italic" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 italic" title="In nghiêng">I</button>
+                        <button type="button" data-cmd="underline" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 underline" title="Gạch chân">U</button>
+                        <button id="btnInsertImgDirect" type="button" class="rounded bg-teal-600 hover:bg-teal-700 text-white px-2.5 py-1 font-bold" title="Chèn ảnh đúng tại con trỏ trên trang A4 (cũng hỗ trợ dán Ctrl+V ảnh)">
+                            <i class="fa-regular fa-image mr-1"></i> Chèn ảnh tại con trỏ
+                        </button>
+                        <input id="imgDirectInput" type="file" accept="image/*" class="hidden">
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="btnSyncFromTex" type="button" class="rounded bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-2.5 py-1 font-semibold" title="Hủy sửa trực tiếp và dựng lại từ mã .tex">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Dựng lại từ .tex
+                        </button>
+                    </div>
+                </div>
+                <!-- Image Quick Resize/Align Bar (appears when clicking an image on A4) -->
+                <div id="imgToolsBar" class="no-print hidden mb-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold text-emerald-900"><i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i>Chỉnh ảnh đang chọn:</span>
+                        <button type="button" data-img-width="30%" class="rounded bg-white border border-emerald-200 hover:bg-emerald-100 px-2 py-0.5 font-semibold">30%</button>
+                        <button type="button" data-img-width="50%" class="rounded bg-white border border-emerald-200 hover:bg-emerald-100 px-2 py-0.5 font-semibold">50%</button>
+                        <button type="button" data-img-width="75%" class="rounded bg-white border border-emerald-200 hover:bg-emerald-100 px-2 py-0.5 font-semibold">75%</button>
+                        <button type="button" data-img-width="100%" class="rounded bg-white border border-emerald-200 hover:bg-emerald-100 px-2 py-0.5 font-semibold">100%</button>
+                        <span class="text-slate-300">|</span>
+                        <button type="button" data-img-align="left" class="rounded bg-white border border-emerald-200 hover:bg-emerald-100 px-2 py-0.5" title="Căn trái"><i class="fa-solid fa-align-left"></i></button>
+                        <button type="button" data-img-align="center" class="rounded bg-white border border-emerald-200 hover:bg-emerald-100 px-2 py-0.5" title="Căn giữa"><i class="fa-solid fa-align-center"></i></button>
+                        <button type="button" data-img-align="right" class="rounded bg-white border border-emerald-200 hover:bg-emerald-100 px-2 py-0.5" title="Căn phải"><i class="fa-solid fa-align-right"></i></button>
+                    </div>
+                    <button id="btnDeleteSelectedImg" type="button" class="rounded bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-0.5 font-bold">
+                        <i class="fa-solid fa-trash mr-1"></i> Xóa ảnh
+                    </button>
                 </div>
                 <div id="a4PreviewSheet"></div>
             </div>
@@ -454,7 +517,10 @@
                 lastFileName: 'de_thi_ex_test',
                 images: [],
                 warnings: [],
-                renderTimer: null
+                renderTimer: null,
+                directEditMode: false,
+                directDirty: false,
+                selectedImgEl: null
             };
 
             function showStatus(msg, tone) {
@@ -481,13 +547,103 @@
                     subject: $('optSubject').value.trim() || 'Môn: Toán',
                     duration: $('optDuration').value.trim() || 'Thời gian làm bài: 90 phút',
                     examCode: $('optExamCode').value.trim(),
+                    showExamCode: $('chkShowExamCode').checked,
                     mode: $('optMode').value,
                     choiceCols: $('optChoiceCols').value,
                     useHeva: $('chkUseHeva').checked
                 };
             }
 
+            function setDirectEditMode(enabled) {
+                state.directEditMode = !!enabled;
+                const sheet = $('a4PreviewSheet');
+                sheet.contentEditable = state.directEditMode ? 'true' : 'false';
+                sheet.classList.toggle('wt-direct-editing', state.directEditMode);
+                $('directEditBar').classList.toggle('hidden', !state.directEditMode);
+                const btn = $('btnDirectEdit');
+                if (state.directEditMode) {
+                    btn.className = 'rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 text-xs font-bold transition';
+                    btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Đang sửa trực tiếp (Bấm để khóa)';
+                    showStatus('Đang bật chế độ Sửa trực tiếp trên trang A4. Bạn có thể gõ sửa chữ, dán ảnh (Ctrl+V) hoặc bấm vào ảnh để chỉnh kích thước rồi bấm "Xuất PDF".', 'info');
+                } else {
+                    btn.className = 'rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold transition';
+                    btn.innerHTML = '<i class="fa-solid fa-pen-to-square mr-1"></i> Bật sửa trực tiếp trên đề';
+                    selectPreviewImage(null);
+                }
+            }
+
+            function selectPreviewImage(imgEl) {
+                if (state.selectedImgEl) {
+                    state.selectedImgEl.classList.remove('wt-img-selected');
+                }
+                state.selectedImgEl = imgEl || null;
+                if (state.selectedImgEl) {
+                    state.selectedImgEl.classList.add('wt-img-selected');
+                    $('imgToolsBar').classList.remove('hidden');
+                } else {
+                    $('imgToolsBar').classList.add('hidden');
+                }
+            }
+
+            async function addImageFileToState(file) {
+                const buf = await file.arrayBuffer();
+                const bytes = new Uint8Array(buf);
+                const ext = (file.name && file.name.includes('.') ? file.name.split('.').pop() : 'png').toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
+                const name = 'hinh_' + (state.images.length + 1) + '.' + ext;
+                const dataUrl = await new Promise(function (resolve, reject) {
+                    const fr = new FileReader();
+                    fr.onload = function () { resolve(fr.result); };
+                    fr.onerror = reject;
+                    fr.readAsDataURL(file);
+                });
+                const imgObj = {
+                    name: name,
+                    path: 'images/' + name,
+                    mime: file.type || 'image/png',
+                    bytes: bytes,
+                    dataUrl: dataUrl,
+                    isWmf: false
+                };
+                state.images.push(imgObj);
+                $('statImages').textContent = String(state.images.length);
+                return imgObj;
+            }
+
+            async function insertImageAtTexCursor(file) {
+                if (!file) return;
+                const imgObj = await addImageFileToState(file);
+                const ed = $('latexEditor');
+                const start = ed.selectionStart || ed.value.length;
+                const end = ed.selectionEnd || start;
+                const snippet = '\n\\begin{center}\\includegraphics[width=0.45\\textwidth]{' + imgObj.path + '}\\end{center}\n';
+                ed.value = ed.value.slice(0, start) + snippet + ed.value.slice(end);
+                ed.focus();
+                ed.setSelectionRange(start + snippet.length, start + snippet.length);
+                state.directDirty = false;
+                if (state.directEditMode) setDirectEditMode(false);
+                renderPreviewNow();
+                showStatus('Đã chèn ảnh ' + imgObj.name + ' vào đúng vị trí con trỏ trong mã LaTeX.', 'ok');
+            }
+
+            async function insertImageAtDirectCursor(file) {
+                if (!file) return;
+                const imgObj = await addImageFileToState(file);
+                const sheet = $('a4PreviewSheet');
+                sheet.focus();
+                const html = '<div class="wt-img-wrap"><img src="' + imgObj.dataUrl + '" alt="' + imgObj.name + '" class="wt-exam-img" style="max-width:50%;"></div>';
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && sheet.contains(sel.anchorNode)) {
+                    document.execCommand('insertHTML', false, html);
+                } else {
+                    sheet.insertAdjacentHTML('beforeend', html);
+                }
+                state.directDirty = true;
+                showStatus('Đã chèn ảnh ' + imgObj.name + ' trực tiếp lên trang A4. Bấm vào ảnh để chỉnh kích thước/căn lề.', 'ok');
+            }
+
             function renderPreviewNow() {
+                state.directDirty = false;
+                selectPreviewImage(null);
                 const tex = $('latexEditor').value;
                 $('editorCharCount').textContent = tex.length.toLocaleString('vi-VN') + ' ký tự';
                 const res = window.WordToTexPreview.renderExTestPreview(tex, {
@@ -700,9 +856,30 @@
                 }
             };
 
-            $('latexEditor').addEventListener('input', schedulePreview);
+            $('latexEditor').addEventListener('input', function () {
+                if (state.directEditMode) setDirectEditMode(false);
+                schedulePreview();
+            });
+            $('latexEditor').addEventListener('paste', function (e) {
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type && items[i].type.startsWith('image/')) {
+                        e.preventDefault();
+                        const f = items[i].getAsFile();
+                        if (f) insertImageAtTexCursor(f);
+                        return;
+                    }
+                }
+            });
+
             ['optSchool', 'optExamTitle', 'optSubject', 'optDuration', 'optExamCode'].forEach(function (id) {
                 $(id).addEventListener('input', schedulePreview);
+            });
+            $('chkShowExamCode').addEventListener('change', function () {
+                $('optExamCode').disabled = !$('chkShowExamCode').checked;
+                $('optExamCode').classList.toggle('opacity-50', !$('chkShowExamCode').checked);
+                renderPreviewNow();
             });
             $('chkShowSolutions').addEventListener('change', renderPreviewNow);
             $('chkHighlightTrue').addEventListener('change', renderPreviewNow);
@@ -713,17 +890,97 @@
                 renderPreviewNow();
             });
 
+            // Direct A4 editing & image controls
+            $('btnDirectEdit').onclick = function () {
+                setDirectEditMode(!state.directEditMode);
+            };
+            $('btnSyncFromTex').onclick = function () {
+                setDirectEditMode(false);
+                renderPreviewNow();
+                showStatus('Đã dựng lại trang A4 từ mã LaTeX bên trái.', 'ok');
+            };
+            $('directEditBar').querySelectorAll('button[data-cmd]').forEach(function (btn) {
+                btn.onclick = function () {
+                    document.execCommand(btn.getAttribute('data-cmd'), false, null);
+                    state.directDirty = true;
+                };
+            });
+            $('btnInsertImgTex').onclick = function () { $('imgTexInput').click(); };
+            $('imgTexInput').onchange = function (e) {
+                if (e.target.files && e.target.files[0]) {
+                    insertImageAtTexCursor(e.target.files[0]);
+                    e.target.value = '';
+                }
+            };
+            $('btnInsertImgDirect').onclick = function () { $('imgDirectInput').click(); };
+            $('imgDirectInput').onchange = function (e) {
+                if (e.target.files && e.target.files[0]) {
+                    insertImageAtDirectCursor(e.target.files[0]);
+                    e.target.value = '';
+                }
+            };
+            $('a4PreviewSheet').addEventListener('input', function () {
+                if (state.directEditMode) state.directDirty = true;
+            });
+            $('a4PreviewSheet').addEventListener('paste', function (e) {
+                if (!state.directEditMode) return;
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type && items[i].type.startsWith('image/')) {
+                        e.preventDefault();
+                        const f = items[i].getAsFile();
+                        if (f) insertImageAtDirectCursor(f);
+                        return;
+                    }
+                }
+            });
+            $('a4PreviewSheet').addEventListener('click', function (e) {
+                if (e.target && e.target.tagName === 'IMG' && e.target.classList.contains('wt-exam-img')) {
+                    selectPreviewImage(e.target);
+                } else {
+                    selectPreviewImage(null);
+                }
+            });
+            $('imgToolsBar').querySelectorAll('button[data-img-width]').forEach(function (btn) {
+                btn.onclick = function () {
+                    if (!state.selectedImgEl) return;
+                    state.selectedImgEl.style.maxWidth = btn.getAttribute('data-img-width');
+                    state.selectedImgEl.style.maxHeight = 'none';
+                    state.directDirty = true;
+                };
+            });
+            $('imgToolsBar').querySelectorAll('button[data-img-align]').forEach(function (btn) {
+                btn.onclick = function () {
+                    if (!state.selectedImgEl) return;
+                    const wrap = state.selectedImgEl.closest('.wt-img-wrap') || state.selectedImgEl.parentElement;
+                    if (wrap) wrap.style.textAlign = btn.getAttribute('data-img-align');
+                    state.directDirty = true;
+                };
+            });
+            $('btnDeleteSelectedImg').onclick = function () {
+                if (!state.selectedImgEl) return;
+                const wrap = state.selectedImgEl.closest('.wt-img-wrap');
+                if (wrap) wrap.remove();
+                else state.selectedImgEl.remove();
+                selectPreviewImage(null);
+                state.directDirty = true;
+            };
+
             $('btnReconvert').onclick = function () {
                 if (state.lastFile) processDocxFile(state.lastFile);
             };
             $('btnLoadSample').onclick = loadSampleExam;
 
             $('btnPrintPdf').onclick = function () {
-                if (!$('latexEditor').value.trim()) {
+                if (!$('latexEditor').value.trim() && !$('a4PreviewSheet').textContent.trim()) {
                     showStatus('Chưa có nội dung đề thi để xuất PDF.', 'warn');
                     return;
                 }
-                renderPreviewNow();
+                selectPreviewImage(null);
+                if (!state.directDirty) {
+                    renderPreviewNow();
+                }
                 window.print();
             };
 
