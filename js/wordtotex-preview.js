@@ -8,8 +8,8 @@
     'use strict';
 
     const KATEX_MACROS = {
-        '\\heva': '\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',
-        '\\hoac': '\\left[\\begin{aligned}#1\\end{aligned}\\right.',
+        '\\heva': '\\begin{cases}#1\\end{cases}',
+        '\\hoac': '\\left[\\begin{array}{l}#1\\end{array}\\right.',
         '\\wideparen': '\\overset{\\frown}{#1}',
         '\\immini': '#1 #2',
         '\\True': ''

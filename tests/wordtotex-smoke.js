@@ -232,7 +232,7 @@ function buildMinimalOle2WithEquationNative(payload) {
     assert.ok(htmlPage.includes('js/wordtotex-mathtype.js'), 'wordtotex.html missing mathtype script');
     assert.ok(htmlPage.includes('js/wordtotex-extest.js'), 'wordtotex.html missing extest script');
     assert.ok(htmlPage.includes('js/wordtotex-preview.js'), 'wordtotex.html missing preview script');
-    assert.ok(htmlPage.includes('vendor/katex.min.js'), 'wordtotex.html missing local katex');
+    assert.ok(htmlPage.includes('katex.min.js'), 'wordtotex.html missing katex');
     assert.ok(htmlPage.includes('access-control.js'), 'wordtotex.html missing access-control.js');
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

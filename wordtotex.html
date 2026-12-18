@@ -7,8 +7,8 @@
     <title>Word → LaTeX (ex_test) &amp; PDF — 100% Trình Duyệt</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="vendor/katex.min.css">
-    <script src="vendor/katex.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onerror="var s=document.createElement('script');s.src='vendor/katex.min.js';document.head.appendChild(s);"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="js/wordtotex-omml.js"></script>
     <script src="js/wordtotex-mathtype.js"></script>
@@ -120,8 +120,8 @@
         .wt-choices-1 { grid-template-columns: 1fr; }
         .wt-choice {
             display: flex;
-            align-items: baseline;
-            gap: 4px;
+            align-items: center;
+            gap: 5px;
         }
         .wt-opt-lbl {
             font-weight: 700;
@@ -503,7 +503,7 @@
 
             function schedulePreview() {
                 clearTimeout(state.renderTimer);
-                state.renderTimer = setTimeout(renderPreviewNow, 180);
+                state.renderTimer = setTimeout(renderPreviewNow, 260);
             }
 
             function renderWarnings(warnings) {
@@ -554,10 +554,14 @@
                 state.lastFile = file;
                 state.lastFileName = file.name.replace(/\.docx$/i, '');
                 $('fileInfo').textContent = 'Đang xử lý: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB)...';
-                showStatus('Đang giải nén .docx và biên dịch công thức Equation / MathType sang LaTeX ex_test...', 'info');
+                showStatus('⏳ Đang chuẩn bị giải nén tệp ' + file.name + '...', 'info');
+                // Yield 1 frame so browser paints status bar before heavy unzip/parse
+                await new Promise(function (resolve) { requestAnimationFrame(function () { setTimeout(resolve, 16); }); });
 
                 try {
-                    const result = await window.WordToTexExTest.convertDocxFile(file, getOptions(), window.JSZip);
+                    const result = await window.WordToTexExTest.convertDocxFile(file, getOptions(), window.JSZip, function (stepMsg) {
+                        showStatus('⏳ ' + stepMsg, 'info');
+                    });
                     state.images = result.images || [];
                     state.warnings = result.warnings || [];
 
@@ -570,6 +574,8 @@
                     $('btnReconvert').classList.remove('hidden');
 
                     renderWarnings(state.warnings);
+                    showStatus('⏳ Đang dựng bản xem trước công thức KaTeX...', 'info');
+                    await new Promise(function (resolve) { setTimeout(resolve, 0); });
                     renderPreviewNow();
 
                     const warnNote = state.warnings.length > 0

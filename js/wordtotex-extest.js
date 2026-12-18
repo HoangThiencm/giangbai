@@ -255,16 +255,18 @@
     function handleOleObject(objNode, tokens, ctx) {
         const oles = findAllDesc(objNode, 'OLEObject');
         const imgDatas = findAllDesc(objNode, 'imagedata');
-        let previewDataUrl = '';
-        if (imgDatas.length > 0) {
+
+        function getLazyPreviewUrl() {
+            if (imgDatas.length === 0) return '';
             const imgRid = getAttr(imgDatas[0], 'id');
             const imgRel = ctx.rels[imgRid];
             if (imgRel && ctx.media[imgRel.target]) {
                 const mime = guessMime(imgRel.target);
                 if (mime !== 'image/x-wmf' && mime !== 'image/x-emf') {
-                    previewDataUrl = 'data:' + mime + ';base64,' + uint8ToBase64(ctx.media[imgRel.target]);
+                    return 'data:' + mime + ';base64,' + uint8ToBase64(ctx.media[imgRel.target]);
                 }
             }
+            return '';
         }
 
         if (oles.length > 0) {
@@ -284,7 +286,7 @@
                             index: ctx.warnings.length + 1,
                             latex: res.latex,
                             warning: res.warning,
-                            previewDataUrl: previewDataUrl
+                            previewDataUrl: getLazyPreviewUrl()
                         });
                     }
                     return;
@@ -295,7 +297,7 @@
                     index: warnIdx,
                     latex: placeholder,
                     warning: res.warning || 'Không giải mã được công thức MathType, cần kiểm tra lại.',
-                    previewDataUrl: previewDataUrl
+                    previewDataUrl: getLazyPreviewUrl()
                 });
                 tokens.push({ type: 'math_inline', value: placeholder });
                 return;
@@ -885,32 +887,48 @@
         };
     }
 
-    async function convertDocxFile(fileOrBuffer, options, JSZipLib) {
+    function yieldToUi() {
+        return new Promise(function (resolve) { setTimeout(resolve, 0); });
+    }
+
+    async function convertDocxFile(fileOrBuffer, options, JSZipLib, onProgress) {
         const JSZipImpl = JSZipLib || (typeof JSZip !== 'undefined' ? JSZip : null);
         if (!JSZipImpl) {
             throw new Error('Thiếu thư viện JSZip để giải nén tệp .docx.');
         }
+        const report = typeof onProgress === 'function' ? onProgress : function () {};
+        report('Đang giải nén tệp .docx...');
         const zip = await JSZipImpl.loadAsync(fileOrBuffer);
         const docEntry = zip.file('word/document.xml');
         if (!docEntry) {
             throw new Error('Tệp .docx không hợp lệ (thiếu word/document.xml).');
         }
-        const documentXml = await docEntry.async('text');
         const relsEntry = zip.file('word/_rels/document.xml.rels');
-        const relsXml = relsEntry ? await relsEntry.async('text') : '';
+        const [documentXml, relsXml] = await Promise.all([
+            docEntry.async('text'),
+            relsEntry ? relsEntry.async('text') : Promise.resolve('')
+        ]);
 
         const embeddings = {};
         const media = {};
         const fileNames = Object.keys(zip.files);
+        const tasks = [];
         for (let i = 0; i < fileNames.length; i++) {
             const fname = fileNames[i];
             if (zip.files[fname].dir) continue;
             if (fname.startsWith('word/embeddings/')) {
-                embeddings[fname] = await zip.files[fname].async('uint8array');
+                tasks.push(zip.files[fname].async('uint8array').then(function (u8) { embeddings[fname] = u8; }));
             } else if (fname.startsWith('word/media/')) {
-                media[fname] = await zip.files[fname].async('uint8array');
+                tasks.push(zip.files[fname].async('uint8array').then(function (u8) { media[fname] = u8; }));
             }
         }
+        if (tasks.length > 0) {
+            report('Đang đọc ' + tasks.length + ' đối tượng công thức / hình ảnh...');
+            await Promise.all(tasks);
+        }
+
+        report('Đang biên dịch công thức Equation / MathType sang ex_test...');
+        await yieldToUi();
 
         return convertDocxParts({
             documentXml: documentXml,
