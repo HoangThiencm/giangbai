@@ -408,6 +408,9 @@
                     <button id="btnCopyTex" class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-semibold transition">
                         <i class="fa-regular fa-copy mr-1"></i> Sao chép .tex
                     </button>
+                    <button id="btnExportPdfBar" class="rounded-lg bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 text-xs font-bold shadow-sm transition">
+                        <i class="fa-solid fa-file-pdf mr-1"></i> Xuất PDF
+                    </button>
                     <button id="btnDownloadTex" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-bold transition">
                         <i class="fa-solid fa-download mr-1"></i> Tải .tex
                     </button>
@@ -457,6 +460,9 @@
                         <button id="btnDirectEdit" type="button" class="rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold transition">
                             <i class="fa-solid fa-pen-to-square mr-1"></i> Bật sửa trực tiếp trên đề
                         </button>
+                        <button id="btnExportPdfPreview" type="button" class="rounded-lg bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 text-xs font-bold shadow-sm transition">
+                            <i class="fa-solid fa-file-pdf mr-1"></i> Xuất PDF
+                        </button>
                         <span id="previewSummary"></span>
                     </div>
                 </div>
@@ -473,6 +479,9 @@
                         <input id="imgDirectInput" type="file" accept="image/*" class="hidden">
                     </div>
                     <div class="flex items-center gap-1.5">
+                        <button id="btnSyncToTex" type="button" class="rounded bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 font-bold" title="Dịch ngược toàn bộ chỉnh sửa trực tiếp sang mã .tex bên trái">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Đồng bộ sang .tex
+                        </button>
                         <button id="btnSyncFromTex" type="button" class="rounded bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-2.5 py-1 font-semibold" title="Hủy sửa trực tiếp và dựng lại từ mã .tex">
                             <i class="fa-solid fa-rotate-left mr-1"></i> Dựng lại từ .tex
                         </button>
@@ -518,6 +527,7 @@
                 images: [],
                 warnings: [],
                 renderTimer: null,
+                reverseSyncTimer: null,
                 directEditMode: false,
                 directDirty: false,
                 selectedImgEl: null
@@ -563,13 +573,32 @@
                 const btn = $('btnDirectEdit');
                 if (state.directEditMode) {
                     btn.className = 'rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 text-xs font-bold transition';
-                    btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Đang sửa trực tiếp (Bấm để khóa)';
-                    showStatus('Đang bật chế độ Sửa trực tiếp trên trang A4. Bạn có thể gõ sửa chữ, dán ảnh (Ctrl+V) hoặc bấm vào ảnh để chỉnh kích thước rồi bấm "Xuất PDF".', 'info');
+                    btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Đang sửa trực tiếp (Tự đồng bộ → .tex)';
+                    showStatus('Đang bật Sửa trực tiếp trên trang A4: mọi chỉnh sửa chữ, ảnh (chèn/cỡ/xóa) sẽ tự động dịch ngược sang mã LaTeX bên trái.', 'info');
                 } else {
+                    if (state.directDirty) syncDirectToTex(false);
                     btn.className = 'rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold transition';
                     btn.innerHTML = '<i class="fa-solid fa-pen-to-square mr-1"></i> Bật sửa trực tiếp trên đề';
                     selectPreviewImage(null);
                 }
+            }
+
+            function syncDirectToTex(showToast) {
+                const updated = window.WordToTexPreview.domToExTestLatex($('a4PreviewSheet'), $('latexEditor').value);
+                if (updated && updated !== $('latexEditor').value) {
+                    $('latexEditor').value = updated;
+                    $('editorCharCount').textContent = updated.length.toLocaleString('vi-VN') + ' ký tự';
+                }
+                if (showToast) {
+                    showStatus('Đã dịch ngược toàn bộ chỉnh sửa trên trang A4 sang mã LaTeX ex_test bên trái.', 'ok');
+                }
+            }
+
+            function scheduleReverseSync() {
+                clearTimeout(state.reverseSyncTimer);
+                state.reverseSyncTimer = setTimeout(function () {
+                    syncDirectToTex(false);
+                }, 350);
             }
 
             function selectPreviewImage(imgEl) {
@@ -630,7 +659,7 @@
                 const imgObj = await addImageFileToState(file);
                 const sheet = $('a4PreviewSheet');
                 sheet.focus();
-                const html = '<div class="wt-img-wrap"><img src="' + imgObj.dataUrl + '" alt="' + imgObj.name + '" class="wt-exam-img" style="max-width:50%;"></div>';
+                const html = '<div class="wt-img-wrap"><img src="' + imgObj.dataUrl + '" alt="' + imgObj.name + '" data-img-path="' + imgObj.path + '" class="wt-exam-img" style="max-width:50%;"></div>';
                 const sel = window.getSelection();
                 if (sel && sel.rangeCount > 0 && sheet.contains(sel.anchorNode)) {
                     document.execCommand('insertHTML', false, html);
@@ -638,7 +667,8 @@
                     sheet.insertAdjacentHTML('beforeend', html);
                 }
                 state.directDirty = true;
-                showStatus('Đã chèn ảnh ' + imgObj.name + ' trực tiếp lên trang A4. Bấm vào ảnh để chỉnh kích thước/căn lề.', 'ok');
+                syncDirectToTex(false);
+                showStatus('Đã chèn ảnh ' + imgObj.name + ' trực tiếp lên trang A4 và tự động cập nhật sang mã .tex.', 'ok');
             }
 
             function renderPreviewNow() {
@@ -894,7 +924,11 @@
             $('btnDirectEdit').onclick = function () {
                 setDirectEditMode(!state.directEditMode);
             };
+            $('btnSyncToTex').onclick = function () {
+                syncDirectToTex(true);
+            };
             $('btnSyncFromTex').onclick = function () {
+                state.directDirty = false;
                 setDirectEditMode(false);
                 renderPreviewNow();
                 showStatus('Đã dựng lại trang A4 từ mã LaTeX bên trái.', 'ok');
@@ -903,6 +937,7 @@
                 btn.onclick = function () {
                     document.execCommand(btn.getAttribute('data-cmd'), false, null);
                     state.directDirty = true;
+                    scheduleReverseSync();
                 };
             });
             $('btnInsertImgTex').onclick = function () { $('imgTexInput').click(); };
@@ -920,7 +955,10 @@
                 }
             };
             $('a4PreviewSheet').addEventListener('input', function () {
-                if (state.directEditMode) state.directDirty = true;
+                if (state.directEditMode) {
+                    state.directDirty = true;
+                    scheduleReverseSync();
+                }
             });
             $('a4PreviewSheet').addEventListener('paste', function (e) {
                 if (!state.directEditMode) return;
@@ -934,6 +972,7 @@
                         return;
                     }
                 }
+                scheduleReverseSync();
             });
             $('a4PreviewSheet').addEventListener('click', function (e) {
                 if (e.target && e.target.tagName === 'IMG' && e.target.classList.contains('wt-exam-img')) {
@@ -948,6 +987,7 @@
                     state.selectedImgEl.style.maxWidth = btn.getAttribute('data-img-width');
                     state.selectedImgEl.style.maxHeight = 'none';
                     state.directDirty = true;
+                    syncDirectToTex(false);
                 };
             });
             $('imgToolsBar').querySelectorAll('button[data-img-align]').forEach(function (btn) {
@@ -956,6 +996,7 @@
                     const wrap = state.selectedImgEl.closest('.wt-img-wrap') || state.selectedImgEl.parentElement;
                     if (wrap) wrap.style.textAlign = btn.getAttribute('data-img-align');
                     state.directDirty = true;
+                    syncDirectToTex(false);
                 };
             });
             $('btnDeleteSelectedImg').onclick = function () {
@@ -965,6 +1006,7 @@
                 else state.selectedImgEl.remove();
                 selectPreviewImage(null);
                 state.directDirty = true;
+                syncDirectToTex(false);
             };
 
             $('btnReconvert').onclick = function () {
@@ -972,17 +1014,26 @@
             };
             $('btnLoadSample').onclick = loadSampleExam;
 
-            $('btnPrintPdf').onclick = function () {
+            function exportPdfNow() {
                 if (!$('latexEditor').value.trim() && !$('a4PreviewSheet').textContent.trim()) {
                     showStatus('Chưa có nội dung đề thi để xuất PDF.', 'warn');
                     return;
                 }
                 selectPreviewImage(null);
-                if (!state.directDirty) {
+                if (state.directEditMode) {
+                    syncDirectToTex(false);
+                } else if (!state.directDirty) {
                     renderPreviewNow();
                 }
+                const prevTitle = document.title;
+                document.title = state.lastFileName || 'de_thi_ex_test';
                 window.print();
-            };
+                setTimeout(function () { document.title = prevTitle; }, 500);
+            }
+
+            $('btnPrintPdf').onclick = exportPdfNow;
+            $('btnExportPdfBar').onclick = exportPdfNow;
+            $('btnExportPdfPreview').onclick = exportPdfNow;
 
             $('btnCopyTex').onclick = async function () {
                 const tex = $('latexEditor').value;

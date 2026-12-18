@@ -96,7 +96,7 @@
                 if (img.isWmf) {
                     return '<div class="wt-img-placeholder">[Hình ảnh WMF/EMF: ' + escapeHtml(img.name) + ' — sẽ hiển thị khi biên dịch LaTeX]</div>';
                 }
-                return '<div class="wt-img-wrap"><img src="' + img.dataUrl + '" alt="' + escapeHtml(img.name) + '" class="wt-exam-img"></div>';
+                return '<div class="wt-img-wrap"><img src="' + img.dataUrl + '" alt="' + escapeHtml(img.name) + '" data-img-path="' + escapeHtml(img.path) + '" class="wt-exam-img"></div>';
             }
             return '<div class="wt-img-placeholder">[Hình ảnh: ' + escapeHtml(key) + ']</div>';
         });
@@ -374,16 +374,16 @@
             const parsed = parseQuestionEnv(inner);
             const label = envName === 'bt' ? ('Bài ' + (++btCounter) + '.') : ('Câu ' + (++exCounter) + '.');
 
-            let qHtml = '<div class="wt-question">';
-            qHtml += '<div class="wt-q-stem"><span class="wt-q-label">' + label + '</span> ' + renderRichBlock(parsed.stem, ctx) + '</div>';
+            let qHtml = '<div class="wt-question" data-env="' + envName + '">';
+            qHtml += '<div class="wt-q-stem"><span class="wt-q-label" contenteditable="false">' + label + '</span> ' + renderRichBlock(parsed.stem, ctx) + '</div>';
 
             if (parsed.choiceType === 'mc' && parsed.choices.length > 0) {
                 const letters = ['A', 'B', 'C', 'D'];
-                qHtml += '<div class="wt-choices wt-choices-' + parsed.choiceCols + '">';
+                qHtml += '<div class="wt-choices wt-choices-' + parsed.choiceCols + '" data-cols="' + parsed.choiceCols + '">';
                 for (let i = 0; i < parsed.choices.length; i++) {
                     const c = parsed.choices[i];
                     const cls = (highlightTrue && c.isTrue) ? 'wt-choice wt-choice-true' : 'wt-choice';
-                    qHtml += '<div class="' + cls + '"><span class="wt-opt-lbl">' + letters[i] + '.</span> <span>' + renderInlineLatex(c.text, ctx) + '</span></div>';
+                    qHtml += '<div class="' + cls + '" data-true="' + (c.isTrue ? '1' : '0') + '"><span class="wt-opt-lbl" contenteditable="false">' + letters[i] + '.</span> <span class="wt-opt-body">' + renderInlineLatex(c.text, ctx) + '</span></div>';
                 }
                 qHtml += '</div>';
             } else if (parsed.choiceType === 'tf' && parsed.choices.length > 0) {
@@ -392,19 +392,21 @@
                 for (let i = 0; i < parsed.choices.length; i++) {
                     const c = parsed.choices[i];
                     const cls = (highlightTrue && c.isTrue) ? 'wt-tf-item wt-choice-true' : 'wt-tf-item';
-                    const badge = highlightTrue ? (c.isTrue ? ' <span class="wt-tf-badge wt-tf-true">[Đúng]</span>' : ' <span class="wt-tf-badge wt-tf-false">[Sai]</span>') : '';
-                    qHtml += '<div class="' + cls + '"><span class="wt-opt-lbl">' + letters[i] + ')</span> <span>' + renderInlineLatex(c.text, ctx) + badge + '</span></div>';
+                    const badge = highlightTrue ? (c.isTrue ? ' <span class="wt-tf-badge wt-tf-true" contenteditable="false">[Đúng]</span>' : ' <span class="wt-tf-badge wt-tf-false" contenteditable="false">[Sai]</span>') : '';
+                    qHtml += '<div class="' + cls + '" data-true="' + (c.isTrue ? '1' : '0') + '"><span class="wt-opt-lbl" contenteditable="false">' + letters[i] + ')</span> <span class="wt-opt-body">' + renderInlineLatex(c.text, ctx) + '</span>' + badge + '</div>';
                 }
                 qHtml += '</div>';
             } else if (parsed.shortAns !== '') {
                 const ansView = (highlightTrue || showSolutions)
                     ? '<strong class="wt-short-val">' + renderInlineLatex(parsed.shortAns, ctx) + '</strong>'
                     : '<span class="wt-short-dots">..............................</span>';
-                qHtml += '<div class="wt-shortans">Đáp số: ' + ansView + '</div>';
+                qHtml += '<div class="wt-shortans" data-shortans="' + escapeHtml(parsed.shortAns) + '">Đáp số: ' + ansView + '</div>';
             }
 
             if (showSolutions && parsed.solution) {
-                qHtml += '<div class="wt-solution"><div class="wt-solution-title">Lời giải.</div>' + renderRichBlock(parsed.solution, ctx) + '</div>';
+                qHtml += '<div class="wt-solution"><div class="wt-solution-title" contenteditable="false">Lời giải.</div><div class="wt-solution-body">' + renderRichBlock(parsed.solution, ctx) + '</div></div>';
+            } else if (parsed.solution) {
+                qHtml += '<div class="wt-solution-hidden" style="display:none" data-hidden-sol="' + escapeHtml(parsed.solution) + '"></div>';
             }
 
             qHtml += '</div>';
@@ -427,9 +429,212 @@
         };
     }
 
+    function escapePlainForLatex(str) {
+        return String(str || '')
+            .replace(/\u00A0/g, ' ')
+            .replace(/([%#&_])/g, '\\$1');
+    }
+
+    function domNodeToLatex(node) {
+        if (!node) return '';
+        if (node.nodeType === 3) {
+            return escapePlainForLatex(node.textContent || '');
+        }
+        if (node.nodeType !== 1) return '';
+
+        const el = node;
+        const cls = el.classList;
+
+        // Skip non-content labels/badges
+        if (cls && (cls.contains('wt-q-label') || cls.contains('wt-opt-lbl') || cls.contains('wt-tf-badge') || cls.contains('wt-solution-title') || cls.contains('wt-enum-lbl'))) {
+            return '';
+        }
+
+        // KaTeX display math
+        if (cls && (cls.contains('wt-display-math') || cls.contains('katex-display'))) {
+            const ann = el.querySelector('annotation[encoding="application/x-tex"]');
+            if (ann) return '\n\\[' + ann.textContent.trim() + '\\]\n';
+        }
+
+        // KaTeX inline math
+        if (cls && cls.contains('katex')) {
+            const ann = el.querySelector('annotation[encoding="application/x-tex"]');
+            if (ann) return '$' + ann.textContent.trim() + '$';
+            return el.textContent || '';
+        }
+
+        // Fallback math spans (when KaTeX not loaded)
+        if (cls && cls.contains('wt-math-fallback')) {
+            return el.textContent || '';
+        }
+
+        // Embedded image
+        if (el.tagName === 'IMG' || (cls && cls.contains('wt-img-wrap'))) {
+            const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+            if (!img) return '';
+            const imgPath = img.getAttribute('data-img-path') || ('images/' + (img.getAttribute('alt') || 'hinh.png'));
+            const mw = (img.style && img.style.maxWidth) || '';
+            let widthRatio = '0.45';
+            if (mw.endsWith('%')) {
+                const pct = parseFloat(mw);
+                if (!isNaN(pct) && pct > 5 && pct <= 100) {
+                    widthRatio = (pct / 100).toFixed(2).replace(/0$/, '');
+                }
+            }
+            return '\n\\begin{center}\\includegraphics[width=' + widthRatio + '\\textwidth]{' + imgPath + '}\\end{center}\n';
+        }
+
+        // Enumerate list
+        if (cls && cls.contains('wt-enum')) {
+            const items = Array.from(el.children).filter(function (c) { return c.classList && c.classList.contains('wt-enum-item'); });
+            const lines = ['\n    \\begin{enumerate}[a)]'];
+            for (let i = 0; i < items.length; i++) {
+                const body = Array.from(items[i].childNodes).map(domNodeToLatex).join('').trim();
+                lines.push('        \\item ' + body);
+            }
+            lines.push('    \\end{enumerate}');
+            return lines.join('\n');
+        }
+
+        // Table
+        if (el.tagName === 'TABLE') {
+            const rows = Array.from(el.querySelectorAll('tr'));
+            if (!rows.length) return '';
+            const cols = Math.max.apply(null, rows.map(function (r) { return r.querySelectorAll('td,th').length; }));
+            const spec = '|' + new Array(cols).fill('c').join('|') + '|';
+            const body = rows.map(function (r) {
+                const cells = Array.from(r.querySelectorAll('td,th')).map(function (td) {
+                    return Array.from(td.childNodes).map(domNodeToLatex).join('').trim();
+                });
+                return '    ' + cells.join(' & ') + ' \\\\ \\hline';
+            }).join('\n');
+            return '\n\\begin{center}\n\\begin{tabular}{' + spec + '}\n    \\hline\n' + body + '\n\\end{tabular}\n\\end{center}\n';
+        }
+
+        const tag = el.tagName;
+        if (tag === 'BR') return '\\\\ ';
+
+        const inner = Array.from(el.childNodes).map(domNodeToLatex).join('');
+        if (tag === 'STRONG' || tag === 'B') return inner.trim() ? '\\textbf{' + inner + '}' : '';
+        if (tag === 'EM' || tag === 'I') return inner.trim() ? '\\textit{' + inner + '}' : '';
+        if (tag === 'U') return inner.trim() ? '\\underline{' + inner + '}' : '';
+        if (tag === 'DIV' || tag === 'P') return inner.trim() ? ('\n    ' + inner.trim()) : '';
+        return inner;
+    }
+
+    function domToExTestLatex(sheetEl, originalTex) {
+        if (!sheetEl) return originalTex || '';
+        const src = String(originalTex || '');
+        const docIdx = src.indexOf('\\begin{document}');
+        let prefix = '';
+        if (docIdx >= 0) {
+            const headerEndMatch = src.slice(docIdx).match(/% === TIÊU ĐỀ ĐỀ THI ===[\s\S]*?\\vspace\{[^}]*\}/);
+            if (headerEndMatch) {
+                const endPos = docIdx + headerEndMatch.index + headerEndMatch[0].length;
+                prefix = src.slice(0, endPos).trimEnd() + '\n\n';
+            } else {
+                prefix = src.slice(0, docIdx + 16) + '\n';
+            }
+        } else {
+            prefix = '\\documentclass[12pt,a4paper]{article}\n\\usepackage[utf8]{vietnam}\n\\usepackage{amsmath,amssymb,amsfonts}\n\\usepackage{graphicx}\n\\usepackage{enumerate}\n\\usepackage[dethi]{ex_test}\n\\begin{document}\n\n';
+        }
+
+        const out = [];
+        const children = Array.from(sheetEl.children);
+        for (let i = 0; i < children.length; i++) {
+            const el = children[i];
+            if (el.classList.contains('wt-a4-header') || el.classList.contains('wt-empty')) continue;
+
+            if (el.classList.contains('wt-section-title')) {
+                const secTxt = Array.from(el.childNodes).map(domNodeToLatex).join('').trim();
+                if (secTxt) {
+                    out.push('\\noindent\\textbf{' + secTxt + '}');
+                    out.push('');
+                }
+                continue;
+            }
+
+            if (el.classList.contains('wt-question')) {
+                const env = el.getAttribute('data-env') || 'ex';
+                out.push('\\begin{' + env + '}');
+
+                const stemEl = el.querySelector('.wt-q-stem');
+                if (stemEl) {
+                    const stemTex = Array.from(stemEl.childNodes).map(domNodeToLatex).join('').trim();
+                    if (stemTex) out.push('    ' + stemTex);
+                }
+
+                // Multiple choice
+                const mcEl = el.querySelector('.wt-choices');
+                if (mcEl) {
+                    const cols = mcEl.getAttribute('data-cols') || '4';
+                    const cmd = cols === '2' ? '\\choice[2]' : (cols === '1' ? '\\choice[1]' : '\\choice');
+                    out.push('    ' + cmd);
+                    const opts = Array.from(mcEl.querySelectorAll('.wt-choice'));
+                    for (let k = 0; k < opts.length; k++) {
+                        const isTrue = opts[k].getAttribute('data-true') === '1' || opts[k].classList.contains('wt-choice-true');
+                        const bodyEl = opts[k].querySelector('.wt-opt-body') || opts[k];
+                        const optTex = Array.from(bodyEl.childNodes).map(domNodeToLatex).join('').trim();
+                        out.push('    {' + (isTrue ? '\\True ' : '') + optTex + '}');
+                    }
+                }
+
+                // True/False
+                const tfEl = el.querySelector('.wt-choices-tf');
+                if (tfEl) {
+                    out.push('    \\choiceTF');
+                    const opts = Array.from(tfEl.querySelectorAll('.wt-tf-item'));
+                    for (let k = 0; k < opts.length; k++) {
+                        const isTrue = opts[k].getAttribute('data-true') === '1' || opts[k].classList.contains('wt-choice-true');
+                        const bodyEl = opts[k].querySelector('.wt-opt-body') || opts[k];
+                        const optTex = Array.from(bodyEl.childNodes).map(domNodeToLatex).join('').trim();
+                        out.push('    {' + (isTrue ? '\\True ' : '') + optTex + '}');
+                    }
+                }
+
+                // Short answer
+                const saEl = el.querySelector('.wt-shortans');
+                if (saEl) {
+                    const valEl = saEl.querySelector('.wt-short-val');
+                    const saTex = valEl
+                        ? Array.from(valEl.childNodes).map(domNodeToLatex).join('').trim()
+                        : (saEl.getAttribute('data-shortans') || '');
+                    out.push('    \\shortans{' + saTex + '}');
+                }
+
+                // Solution (visible or preserved hidden)
+                const solEl = el.querySelector('.wt-solution');
+                const hiddenSolEl = el.querySelector('.wt-solution-hidden');
+                if (solEl) {
+                    const solBody = solEl.querySelector('.wt-solution-body') || solEl;
+                    const solTex = Array.from(solBody.childNodes).map(domNodeToLatex).join('').trim();
+                    if (solTex) {
+                        out.push('    \\loigiai{');
+                        out.push('        ' + solTex);
+                        out.push('    }');
+                    }
+                } else if (hiddenSolEl) {
+                    const hSol = hiddenSolEl.getAttribute('data-hidden-sol') || '';
+                    if (hSol) {
+                        out.push('    \\loigiai{');
+                        out.push('        ' + hSol);
+                        out.push('    }');
+                    }
+                }
+
+                out.push('\\end{' + env + '}');
+                out.push('');
+            }
+        }
+
+        if (out.length === 0) return originalTex || '';
+        return prefix + out.join('\n') + '\\end{document}';
+    }
+
     return {
         renderExTestPreview: renderExTestPreview,
         parseQuestionEnv: parseQuestionEnv,
-        renderInlineLatex: renderInlineLatex
+        renderInlineLatex: renderInlineLatex,
+        domToExTestLatex: domToExTestLatex
     };
 });
