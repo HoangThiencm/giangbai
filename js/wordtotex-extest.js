@@ -99,6 +99,14 @@
         return map[ext] || 'application/octet-stream';
     }
 
+    function createImageDisplayUrl(bytes, mime) {
+        if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' && typeof Blob !== 'undefined') {
+            try {
+                return URL.createObjectURL(new Blob([bytes], { type: mime }));
+            } catch (e) { /* fallback below */ }
+        }
+        return 'data:' + mime + ';base64,' + uint8ToBase64(bytes);
+    }
     function uint8ToBase64(bytes) {
         if (typeof Buffer !== 'undefined') {
             return Buffer.from(bytes).toString('base64');
@@ -263,7 +271,7 @@
             if (imgRel && ctx.media[imgRel.target]) {
                 const mime = guessMime(imgRel.target);
                 if (mime !== 'image/x-wmf' && mime !== 'image/x-emf') {
-                    return 'data:' + mime + ';base64,' + uint8ToBase64(ctx.media[imgRel.target]);
+                    return createImageDisplayUrl(ctx.media[imgRel.target], mime);
                 }
             }
             return '';
@@ -357,14 +365,13 @@
             const imgNum = ctx.images.length + 1;
             const name = 'hinh_' + imgNum + '.' + ext;
             const mime = guessMime(rel.target);
-            const b64 = uint8ToBase64(bytes);
+            const displayUrl = createImageDisplayUrl(bytes, mime);
             ctx.images.push({
                 name: name,
                 path: 'images/' + name,
                 mime: mime,
                 bytes: bytes,
-                base64: b64,
-                dataUrl: 'data:' + mime + ';base64,' + b64,
+                dataUrl: displayUrl,
                 isWmf: ext === 'wmf' || ext === 'emf'
             });
             ctx.stats.imageCount++;
@@ -920,18 +927,78 @@
         return new Promise(function (resolve) { setTimeout(resolve, 0); });
     }
 
+    async function convertDocxPartsAsync(parts, options, onProgress) {
+        const opts = Object.assign({ useHeva: true }, options || {});
+        const report = typeof onProgress === 'function' ? onProgress : function () {};
+        report(42, 'Đang phân tích cấu trúc XML tài liệu Word...');
+        await yieldToUi();
+
+        const doc = OMML.parseXml(parts.documentXml || '');
+        const body = findAllDesc(doc, 'body')[0] || doc;
+        const ctx = {
+            rels: parseRelationships(parts.relsXml || ''),
+            embeddings: parts.embeddings || {},
+            media: parts.media || {},
+            options: opts,
+            images: [],
+            warnings: [],
+            stats: {
+                ommlCount: 0,
+                mathTypeTotal: 0,
+                mathTypeSuccess: 0,
+                imageCount: 0,
+                questionCount: 0
+            }
+        };
+
+        const blocks = [];
+        const children = elementChildren(body);
+        const total = Math.max(1, children.length);
+        const CHUNK = 35;
+
+        for (let i = 0; i < children.length; i++) {
+            const name = localName(children[i]);
+            if (name === 'p') {
+                blocks.push(extractParagraph(children[i], ctx));
+            } else if (name === 'tbl') {
+                blocks.push(extractTable(children[i], ctx));
+            }
+            if ((i + 1) % CHUNK === 0 || i === children.length - 1) {
+                const pct = 45 + Math.round(((i + 1) / total) * 33);
+                report(pct, 'Đang biên dịch đoạn & công thức (' + (i + 1) + '/' + total + ')...');
+                await yieldToUi();
+            }
+        }
+
+        report(82, 'Đang phân loại câu hỏi & sinh mã LaTeX ex_test...');
+        await yieldToUi();
+
+        const parsed = parseExamStructure(blocks, opts);
+        const generated = generateExTestLatex(parsed);
+        ctx.stats.questionCount = generated.totalQuestions;
+
+        return {
+            latex: generated.latex,
+            images: ctx.images,
+            warnings: ctx.warnings,
+            stats: ctx.stats,
+            parsed: parsed
+        };
+    }
+
     async function convertDocxFile(fileOrBuffer, options, JSZipLib, onProgress) {
         const JSZipImpl = JSZipLib || (typeof JSZip !== 'undefined' ? JSZip : null);
         if (!JSZipImpl) {
             throw new Error('Thiếu thư viện JSZip để giải nén tệp .docx.');
         }
         const report = typeof onProgress === 'function' ? onProgress : function () {};
-        report('Đang giải nén tệp .docx...');
+        report(10, 'Đang giải nén tệp .docx...');
         const zip = await JSZipImpl.loadAsync(fileOrBuffer);
         const docEntry = zip.file('word/document.xml');
         if (!docEntry) {
             throw new Error('Tệp .docx không hợp lệ (thiếu word/document.xml).');
         }
+        report(20, 'Đang đọc nội dung chính word/document.xml...');
         const relsEntry = zip.file('word/_rels/document.xml.rels');
         const [documentXml, relsXml] = await Promise.all([
             docEntry.async('text'),
@@ -941,30 +1008,31 @@
         const embeddings = {};
         const media = {};
         const fileNames = Object.keys(zip.files);
-        const tasks = [];
-        for (let i = 0; i < fileNames.length; i++) {
-            const fname = fileNames[i];
-            if (zip.files[fname].dir) continue;
-            if (fname.startsWith('word/embeddings/')) {
-                tasks.push(zip.files[fname].async('uint8array').then(function (u8) { embeddings[fname] = u8; }));
-            } else if (fname.startsWith('word/media/')) {
-                tasks.push(zip.files[fname].async('uint8array').then(function (u8) { media[fname] = u8; }));
-            }
-        }
-        if (tasks.length > 0) {
-            report('Đang đọc ' + tasks.length + ' đối tượng công thức / hình ảnh...');
-            await Promise.all(tasks);
+        const assetNames = fileNames.filter(function (f) {
+            return !zip.files[f].dir && (f.startsWith('word/embeddings/') || f.startsWith('word/media/'));
+        });
+        if (assetNames.length > 0) {
+            let doneAssets = 0;
+            report(25, 'Đang trích xuất 0/' + assetNames.length + ' công thức MathType & hình ảnh...');
+            await Promise.all(assetNames.map(function (fname) {
+                return zip.files[fname].async('uint8array').then(function (u8) {
+                    if (fname.startsWith('word/embeddings/')) embeddings[fname] = u8;
+                    else media[fname] = u8;
+                    doneAssets++;
+                    if (doneAssets === assetNames.length || doneAssets % 10 === 0) {
+                        const pct = 25 + Math.round((doneAssets / assetNames.length) * 15);
+                        report(pct, 'Đang trích xuất ' + doneAssets + '/' + assetNames.length + ' công thức MathType & hình ảnh...');
+                    }
+                });
+            }));
         }
 
-        report('Đang biên dịch công thức Equation / MathType sang ex_test...');
-        await yieldToUi();
-
-        return convertDocxParts({
+        return convertDocxPartsAsync({
             documentXml: documentXml,
             relsXml: relsXml,
             embeddings: embeddings,
             media: media
-        }, options);
+        }, options, report);
     }
 
     return {

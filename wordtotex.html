@@ -10,10 +10,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onerror="var s=document.createElement('script');s.src='vendor/katex.min.js';document.head.appendChild(s);"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="js/wordtotex-omml.js?v=20261218"></script>
-    <script src="js/wordtotex-mathtype.js?v=20261218"></script>
-    <script src="js/wordtotex-extest.js?v=20261218"></script>
-    <script src="js/wordtotex-preview.js?v=20261218"></script>
+    <script src="js/wordtotex-omml.js?v=20261218b"></script>
+    <script src="js/wordtotex-mathtype.js?v=20261218b"></script>
+    <script src="js/wordtotex-extest.js?v=20261218b"></script>
+    <script src="js/wordtotex-preview.js?v=20261218b"></script>
     <style>
         body {
             background: #f1f5f9;
@@ -39,12 +39,19 @@
             background: #ffffff;
             color: #111827;
             font-family: 'Times New Roman', Times, serif;
-            font-size: 13pt;
-            line-height: 1.55;
-            padding: 18mm 16mm;
+            font-size: 12pt;
+            line-height: 1.42;
+            padding: 14mm 15mm;
             min-height: 297mm;
             box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
             border: 1px solid #e2e8f0;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent calc(271mm - 1px),
+                rgba(148, 163, 184, 0.45) calc(271mm - 1px),
+                rgba(148, 163, 184, 0.45) 271mm
+            );
         }
         .wt-a4-header {
             display: flex;
@@ -98,12 +105,29 @@
         }
         .wt-section-title {
             font-weight: 700;
-            margin: 14px 0 8px;
-            font-size: 13pt;
+            margin: 10px 0 6px;
+            font-size: 12pt;
+            break-after: avoid;
+            page-break-after: avoid;
         }
         .wt-question {
-            margin-bottom: 11px;
+            margin-bottom: 8px;
+        }
+        .wt-question[data-env="ex"] {
             break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .wt-question[data-env="bt"] {
+            break-inside: auto;
+            page-break-inside: auto;
+        }
+        .wt-q-stem {
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+        .wt-enum-item, .wt-img-wrap, .wt-table, .wt-choices {
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
         .wt-q-label {
             font-weight: 700;
@@ -235,29 +259,42 @@
         /* === Print / Vector PDF === */
         @page {
             size: A4 portrait;
-            margin: 14mm 14mm 16mm 16mm;
+            margin: 12mm 14mm 14mm 14mm;
         }
         @media print {
-            body {
+            html, body {
                 background: #ffffff !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
             }
             .no-print {
                 display: none !important;
             }
-            #printWrapper {
+            main, main > section, #printWrapper {
                 display: block !important;
                 width: 100% !important;
                 max-width: none !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                overflow: visible !important;
             }
             #a4PreviewSheet {
                 box-shadow: none !important;
                 border: none !important;
                 padding: 0 !important;
                 min-height: auto !important;
+                background-image: none !important;
+                font-size: 11.5pt !important;
+                line-height: 1.38 !important;
+            }
+            .wt-a4-header {
+                padding-bottom: 7px !important;
+                margin-bottom: 10px !important;
+            }
+            .wt-exam-img {
+                max-height: 210px !important;
             }
             .wt-q-label {
                 color: #000000 !important;
@@ -265,6 +302,7 @@
             .wt-solution {
                 background: transparent !important;
                 border-left: 2px solid #334155 !important;
+                break-inside: auto !important;
             }
         }
     </style>
@@ -333,6 +371,17 @@
                         <div class="text-[11px] uppercase tracking-wide text-amber-700 font-semibold">Hình ảnh</div>
                         <div id="statImages" class="text-xl font-extrabold text-amber-800">0</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Real-time Progress Bar -->
+            <div id="progressPanel" class="hidden rounded-xl bg-slate-50 border border-teal-200 p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold text-teal-800">
+                    <span id="progressLabel"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Đang xử lý...</span>
+                    <span id="progressPct" class="tabular-nums">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="progressFill" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-150 ease-out" style="width: 0%"></div>
                 </div>
             </div>
 
@@ -515,6 +564,18 @@
         <input type="hidden" name="snip_name" value="de_thi_ex_test.tex">
     </form>
 
+    <!-- Completion Toast Notification -->
+    <div id="toastNotify" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md rounded-2xl bg-slate-900 text-white shadow-2xl border border-emerald-500/50 px-4 py-3.5 flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+            <div id="toastTitle" class="text-sm font-bold text-emerald-300">Hoàn tất biên dịch!</div>
+            <div id="toastBody" class="text-xs text-slate-200 mt-0.5 leading-relaxed"></div>
+        </div>
+        <button id="toastClose" type="button" class="text-slate-400 hover:text-white text-sm leading-none">&times;</button>
+    </div>
+
     <script>
         (function () {
             'use strict';
@@ -532,6 +593,68 @@
                 directDirty: false,
                 selectedImgEl: null
             };
+
+            let toastTimer = null;
+            function showToast(title, body) {
+                $('toastTitle').textContent = title;
+                $('toastBody').textContent = body;
+                $('toastNotify').classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    $('toastNotify').classList.add('hidden');
+                }, 6000);
+            }
+            $('toastClose').onclick = function () { $('toastNotify').classList.add('hidden'); };
+
+            function setProgress(pct, label) {
+                const panel = $('progressPanel');
+                if (pct === null) {
+                    panel.classList.add('hidden');
+                    return;
+                }
+                const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+                panel.classList.remove('hidden');
+                $('progressPct').textContent = clamped + '%';
+                $('progressFill').style.width = clamped + '%';
+                const icon = clamped >= 100
+                    ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>'
+                    : '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>';
+                $('progressLabel').innerHTML = icon + label;
+            }
+
+            function updateHeaderDomInPlace() {
+                const sheet = $('a4PreviewSheet');
+                const hdr = sheet.querySelector('.wt-a4-header');
+                if (!hdr) return false;
+                const opts = getOptions();
+                const schoolEl = hdr.querySelector('.wt-school');
+                if (schoolEl) schoolEl.textContent = opts.school;
+                const titleEl = hdr.querySelector('.wt-exam-title');
+                if (titleEl) titleEl.textContent = opts.examTitle;
+                const subEl = hdr.querySelector('.wt-exam-sub');
+                if (subEl) subEl.innerHTML = '<strong>' + opts.subject.replace(/</g, '&lt;') + '</strong> — <em>' + opts.duration.replace(/</g, '&lt;') + '</em>';
+                const rightCol = hdr.querySelector('.wt-a4-header-right');
+                let codeEl = hdr.querySelector('.wt-exam-code');
+                if (opts.showExamCode && opts.examCode) {
+                    if (!codeEl && rightCol) {
+                        codeEl = document.createElement('div');
+                        codeEl.className = 'wt-exam-code';
+                        rightCol.appendChild(codeEl);
+                    }
+                    if (codeEl) codeEl.textContent = 'Mã đề: ' + opts.examCode;
+                } else if (codeEl) {
+                    codeEl.remove();
+                }
+                return true;
+            }
+
+            function revokeOldImages() {
+                for (let i = 0; i < state.images.length; i++) {
+                    if (state.images[i].dataUrl && state.images[i].dataUrl.startsWith('blob:')) {
+                        try { URL.revokeObjectURL(state.images[i].dataUrl); } catch (e) {}
+                    }
+                }
+            }
 
             function showStatus(msg, tone) {
                 const bar = $('statusBar');
@@ -739,17 +862,22 @@
 
                 state.lastFile = file;
                 state.lastFileName = file.name.replace(/\.docx$/i, '');
+                const t0 = performance.now();
                 $('fileInfo').textContent = 'Đang xử lý: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB)...';
-                showStatus('⏳ Đang chuẩn bị giải nén tệp ' + file.name + '...', 'info');
-                // Yield 1 frame so browser paints status bar before heavy unzip/parse
+                showStatus('', 'info');
+                setProgress(5, 'Đang chuẩn bị đọc tệp ' + file.name + '...');
                 await new Promise(function (resolve) { requestAnimationFrame(function () { setTimeout(resolve, 16); }); });
 
                 try {
-                    const result = await window.WordToTexExTest.convertDocxFile(file, getOptions(), window.JSZip, function (stepMsg) {
-                        showStatus('⏳ ' + stepMsg, 'info');
+                    revokeOldImages();
+                    const result = await window.WordToTexExTest.convertDocxFile(file, getOptions(), window.JSZip, function (pct, stepMsg) {
+                        setProgress(pct, stepMsg);
                     });
                     state.images = result.images || [];
                     state.warnings = result.warnings || [];
+
+                    setProgress(90, 'Đang nạp mã LaTeX ex_test & dựng bản xem trước A4...');
+                    await new Promise(function (resolve) { setTimeout(resolve, 0); });
 
                     $('latexEditor').value = result.latex;
                     $('statQuestions').textContent = String(result.stats.questionCount);
@@ -760,15 +888,21 @@
                     $('btnReconvert').classList.remove('hidden');
 
                     renderWarnings(state.warnings);
-                    showStatus('⏳ Đang dựng bản xem trước công thức KaTeX...', 'info');
-                    await new Promise(function (resolve) { setTimeout(resolve, 0); });
                     renderPreviewNow();
 
+                    const elapsedSec = ((performance.now() - t0) / 1000).toFixed(2);
+                    setProgress(100, 'Hoàn tất biên dịch trong ' + elapsedSec + ' giây!');
+                    const summaryText = 'Đã chuyển ' + result.stats.questionCount + ' câu hỏi, ' +
+                        result.stats.ommlCount + ' Equation, ' +
+                        result.stats.mathTypeSuccess + '/' + result.stats.mathTypeTotal + ' MathType, ' +
+                        result.stats.imageCount + ' hình ảnh (' + elapsedSec + 's).';
                     const warnNote = state.warnings.length > 0
-                        ? ' Có ' + state.warnings.length + ' công thức MathType cần rà soát ở khung màu vàng.'
+                        ? ' Có ' + state.warnings.length + ' công thức MathType cần rà soát.'
                         : '';
-                    showStatus('Biên dịch hoàn tất 100% trên trình duyệt!' + warnNote, state.warnings.length ? 'warn' : 'ok');
+                    showStatus('✅ Biên dịch hoàn tất! ' + summaryText + warnNote, state.warnings.length ? 'warn' : 'ok');
+                    showToast('Biên dịch hoàn tất (' + elapsedSec + 's)', summaryText + warnNote);
                 } catch (err) {
+                    setProgress(null);
                     showStatus('Lỗi đọc tệp .docx: ' + (err && err.message ? err.message : String(err)), 'err');
                     $('fileInfo').textContent = 'Không đọc được tệp: ' + file.name;
                 }
@@ -903,8 +1037,10 @@
                 }
             });
 
-            ['optSchool', 'optExamTitle', 'optSubject', 'optDuration', 'optExamCode'].forEach(function (id) {
-                $(id).addEventListener('input', schedulePreview);
+            ['optSchool', 'optExamTitle', 'optSubject', 'optDuration'].forEach(function (id) {
+                $(id).addEventListener('input', function () {
+                    if (!updateHeaderDomInPlace()) schedulePreview();
+                });
             });
             function syncExamCodeInTex() {
                 const ed = $('latexEditor');
@@ -931,11 +1067,11 @@
                 $('optExamCode').disabled = !show;
                 $('optExamCode').classList.toggle('opacity-50', !show);
                 syncExamCodeInTex();
-                renderPreviewNow();
+                if (!updateHeaderDomInPlace()) renderPreviewNow();
             });
             $('optExamCode').addEventListener('input', function () {
                 syncExamCodeInTex();
-                schedulePreview();
+                if (!updateHeaderDomInPlace()) schedulePreview();
             });
             $('chkShowSolutions').addEventListener('change', renderPreviewNow);
             $('chkHighlightTrue').addEventListener('change', renderPreviewNow);

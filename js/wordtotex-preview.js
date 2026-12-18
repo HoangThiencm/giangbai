@@ -61,18 +61,26 @@
         };
     }
 
+    const MATH_CACHE = new Map();
+
     function renderMath(tex, displayMode, katexLib) {
         const cleanTex = String(tex || '').trim();
         if (!cleanTex) return '';
         const k = katexLib || (typeof katex !== 'undefined' ? katex : null);
         if (k && typeof k.renderToString === 'function') {
+            const cacheKey = (displayMode ? 'D:' : 'I:') + cleanTex;
+            const cached = MATH_CACHE.get(cacheKey);
+            if (cached !== undefined) return cached;
             try {
-                return k.renderToString(cleanTex, {
+                const rendered = k.renderToString(cleanTex, {
                     displayMode: !!displayMode,
                     throwOnError: false,
                     strict: false,
                     macros: KATEX_MACROS
                 });
+                if (MATH_CACHE.size > 1500) MATH_CACHE.clear();
+                MATH_CACHE.set(cacheKey, rendered);
+                return rendered;
             } catch (err) {
                 return '<span class="wt-math-err" title="' + escapeHtml(err.message) + '">' + escapeHtml(cleanTex) + '</span>';
             }
@@ -88,36 +96,53 @@
         // Strip LaTeX comments (unescaped %)
         src = src.replace(/(^|[^\\])%[^\n]*/g, '$1');
 
-        // Extract images first
+        // Stash images as tiny placeholders BEFORE math tokenizing (avoids scanning large URLs)
+        const imgSlots = [];
         src = src.replace(/\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}/g, function (_, imgPath) {
             const key = imgPath.trim();
             const img = ctx.imageMap[key] || ctx.imageMap[key.replace(/^images\//, '')];
+            let html;
             if (img) {
                 if (img.isWmf) {
-                    return '<div class="wt-img-placeholder">[Hình ảnh WMF/EMF: ' + escapeHtml(img.name) + ' — sẽ hiển thị khi biên dịch LaTeX]</div>';
+                    html = '<div class="wt-img-placeholder">[Hình ảnh WMF/EMF: ' + escapeHtml(img.name) + ' — sẽ hiển thị khi biên dịch LaTeX]</div>';
+                } else {
+                    html = '<div class="wt-img-wrap"><img src="' + img.dataUrl + '" alt="' + escapeHtml(img.name) + '" data-img-path="' + escapeHtml(img.path) + '" class="wt-exam-img"></div>';
                 }
-                return '<div class="wt-img-wrap"><img src="' + img.dataUrl + '" alt="' + escapeHtml(img.name) + '" data-img-path="' + escapeHtml(img.path) + '" class="wt-exam-img"></div>';
+            } else {
+                html = '<div class="wt-img-placeholder">[Hình ảnh: ' + escapeHtml(key) + ']</div>';
             }
-            return '<div class="wt-img-placeholder">[Hình ảnh: ' + escapeHtml(key) + ']</div>';
+            const idx = imgSlots.length;
+            imgSlots.push(html);
+            return '@@WTIMGSLOT_' + idx + '@@';
         });
 
-        // Tokenize math segments (\[...\], $$...$$, $...$) so we don't mangle LaTeX inside math
+        // Fast O(N) slice-based math tokenizer (\[...\], $$...$$, $...$)
         const tokens = [];
         let pos = 0;
+        let textStart = 0;
+        function flushText(endPos) {
+            if (endPos > textStart) {
+                tokens.push({ type: 'text', val: src.slice(textStart, endPos) });
+            }
+        }
         while (pos < src.length) {
-            if (src.startsWith('\\[', pos)) {
+            if (src[pos] === '\\' && src[pos + 1] === '[') {
                 const close = src.indexOf('\\]', pos + 2);
                 if (close >= 0) {
+                    flushText(pos);
                     tokens.push({ type: 'display', val: src.slice(pos + 2, close) });
                     pos = close + 2;
+                    textStart = pos;
                     continue;
                 }
             }
-            if (src.startsWith('$$', pos)) {
+            if (src[pos] === '$' && src[pos + 1] === '$') {
                 const close = src.indexOf('$$', pos + 2);
                 if (close >= 0) {
+                    flushText(pos);
                     tokens.push({ type: 'display', val: src.slice(pos + 2, close) });
                     pos = close + 2;
+                    textStart = pos;
                     continue;
                 }
             }
@@ -128,19 +153,16 @@
                     end++;
                 }
                 if (end < src.length && src[end] === '$') {
+                    flushText(pos);
                     tokens.push({ type: 'inline', val: src.slice(pos + 1, end) });
                     pos = end + 1;
+                    textStart = pos;
                     continue;
                 }
             }
-            // Accumulate plain text
-            if (tokens.length > 0 && tokens[tokens.length - 1].type === 'text') {
-                tokens[tokens.length - 1].val += src[pos];
-            } else {
-                tokens.push({ type: 'text', val: src[pos] });
-            }
             pos++;
         }
+        flushText(src.length);
 
         return tokens.map(function (tk) {
             if (tk.type === 'display') {
@@ -149,17 +171,7 @@
             if (tk.type === 'inline') {
                 return renderMath(tk.val, false, ctx.katex);
             }
-            // Format text commands outside math
-            let html = tk.val;
-            // Preserve already-rendered HTML placeholders for images
-            const imgSlots = [];
-            html = html.replace(/<div class="wt-img-[^"]*"[\s\S]*?<\/div>/g, function (m) {
-                imgSlots.push(m);
-                return '@@IMGSLOT_' + (imgSlots.length - 1) + '@@';
-            });
-
-            html = escapeHtml(html);
-            html = html
+            let html = escapeHtml(tk.val)
                 .replace(/\\textbf\{([^{}]*)\}/g, '<strong>$1</strong>')
                 .replace(/\\textit\{([^{}]*)\}/g, '<em>$1</em>')
                 .replace(/\\underline\{([^{}]*)\}/g, '<u>$1</u>')
@@ -174,8 +186,10 @@
                 .replace(/\n{2,}/g, '<br>')
                 .replace(/\n/g, ' ');
 
-            for (let i = 0; i < imgSlots.length; i++) {
-                html = html.replace('@@IMGSLOT_' + i + '@@', imgSlots[i]);
+            if (imgSlots.length > 0) {
+                html = html.replace(/@@WTIMGSLOT_(\d+)@@/g, function (_, i) {
+                    return imgSlots[parseInt(i, 10)] || '';
+                });
             }
             return html;
         }).join('');
