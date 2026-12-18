@@ -179,6 +179,7 @@
                 .replace(/\\centering\b/g, '')
                 .replace(/\\begin\{center\}|\\end\{center\}/g, '')
                 .replace(/\\vspace\{[^}]*\}/g, '')
+                .replace(/\\(?:newpage|pagebreak)\b/g, '<div class="wt-page-break" contenteditable="false"><span>Ngắt trang A4</span></div>')
                 .replace(/\\\\/g, '<br>')
                 .replace(/\\([%#&_{}])/g, '$1')
                 .replace(/---/g, '—')
@@ -482,6 +483,11 @@
             return el.textContent || '';
         }
 
+        // Page break marker
+        if (cls && cls.contains('wt-page-break')) {
+            return '\n\\newpage\n';
+        }
+
         // Embedded image
         if (el.tagName === 'IMG' || (cls && cls.contains('wt-img-wrap'))) {
             const img = el.tagName === 'IMG' ? el : el.querySelector('img');
@@ -532,7 +538,16 @@
         if (tag === 'STRONG' || tag === 'B') return inner.trim() ? '\\textbf{' + inner + '}' : '';
         if (tag === 'EM' || tag === 'I') return inner.trim() ? '\\textit{' + inner + '}' : '';
         if (tag === 'U') return inner.trim() ? '\\underline{' + inner + '}' : '';
-        if (tag === 'DIV' || tag === 'P') return inner.trim() ? ('\n    ' + inner.trim()) : '';
+        if (tag === 'SUP') return inner.trim() ? '\\textsuperscript{' + inner + '}' : '';
+        if (tag === 'SUB') return inner.trim() ? '\\textsubscript{' + inner + '}' : '';
+        if (tag === 'DIV' || tag === 'P') {
+            const trimmed = inner.trim();
+            if (!trimmed) return '';
+            const align = (el.style && el.style.textAlign) || el.getAttribute('align') || '';
+            if (align === 'center') return '\n\\begin{center}\n    ' + trimmed + '\n\\end{center}\n';
+            if (align === 'right') return '\n\\begin{flushright}\n    ' + trimmed + '\n\\end{flushright}\n';
+            return '\n    ' + trimmed;
+        }
         return inner;
     }
 
@@ -558,6 +573,12 @@
         for (let i = 0; i < children.length; i++) {
             const el = children[i];
             if (el.classList.contains('wt-a4-header') || el.classList.contains('wt-empty')) continue;
+
+            if (el.classList.contains('wt-page-break')) {
+                out.push('\\newpage');
+                out.push('');
+                continue;
+            }
 
             if (el.classList.contains('wt-section-title')) {
                 const secTxt = Array.from(el.childNodes).map(domNodeToLatex).join('').trim();
@@ -649,6 +670,7 @@
         renderExTestPreview: renderExTestPreview,
         parseQuestionEnv: parseQuestionEnv,
         renderInlineLatex: renderInlineLatex,
+        renderMath: renderMath,
         domToExTestLatex: domToExTestLatex
     };
 });

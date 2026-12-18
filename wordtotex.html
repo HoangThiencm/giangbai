@@ -10,10 +10,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onerror="var s=document.createElement('script');s.src='vendor/katex.min.js';document.head.appendChild(s);"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="js/wordtotex-omml.js?v=20261218b"></script>
-    <script src="js/wordtotex-mathtype.js?v=20261218b"></script>
-    <script src="js/wordtotex-extest.js?v=20261218b"></script>
-    <script src="js/wordtotex-preview.js?v=20261218b"></script>
+    <script src="js/wordtotex-omml.js?v=20261218c"></script>
+    <script src="js/wordtotex-mathtype.js?v=20261218c"></script>
+    <script src="js/wordtotex-extest.js?v=20261218c"></script>
+    <script src="js/wordtotex-preview.js?v=20261218c"></script>
     <style>
         body {
             background: #f1f5f9;
@@ -247,6 +247,34 @@
             border: 1px solid #334155;
             padding: 4px 10px;
             text-align: center;
+            min-width: 36px;
+        }
+        .wt-page-break {
+            margin: 14px 0;
+            border-top: 2px dashed #0284c7;
+            text-align: center;
+            position: relative;
+            height: 12px;
+            user-select: none;
+        }
+        .wt-page-break span {
+            position: relative;
+            top: -11px;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid #7dd3fc;
+        }
+        #a4PreviewSheet.wt-direct-editing .katex {
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        #a4PreviewSheet.wt-direct-editing .katex:hover {
+            background: rgba(14, 165, 233, 0.14);
         }
         .wt-empty {
             color: #64748b;
@@ -303,6 +331,16 @@
                 background: transparent !important;
                 border-left: 2px solid #334155 !important;
                 break-inside: auto !important;
+            }
+            .wt-page-break {
+                border: none !important;
+                margin: 0 !important;
+                height: 0 !important;
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+            .wt-page-break span {
+                display: none !important;
             }
         }
     </style>
@@ -515,26 +553,60 @@
                         <span id="previewSummary"></span>
                     </div>
                 </div>
-                <!-- Direct Edit Toolbar -->
-                <div id="directEditBar" class="no-print hidden mb-2 rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <!-- Sticky Direct Edit Toolbar -->
+                <div id="directEditBar" class="no-print hidden sticky top-2 z-30 mb-2 rounded-xl bg-blue-50/95 backdrop-blur border border-blue-300 shadow-md px-2.5 py-2 space-y-2 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button type="button" data-cmd="undo" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1" title="Hoàn tác (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
+                            <button type="button" data-cmd="redo" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1" title="Làm lại (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
+                            <span class="text-blue-200 mx-0.5">|</span>
+                            <button type="button" data-cmd="bold" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 font-bold" title="In đậm (Ctrl+B)">B</button>
+                            <button type="button" data-cmd="italic" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 italic" title="In nghiêng (Ctrl+I)">I</button>
+                            <button type="button" data-cmd="underline" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 underline" title="Gạch chân (Ctrl+U)">U</button>
+                            <button type="button" data-cmd="superscript" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-1.5 py-1 font-semibold" title="Chỉ số trên">x<sup>2</sup></button>
+                            <button type="button" data-cmd="subscript" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-1.5 py-1 font-semibold" title="Chỉ số dưới">x<sub>2</sub></button>
+                            <span class="text-blue-200 mx-0.5">|</span>
+                            <button type="button" data-cmd="justifyLeft" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1" title="Căn lề trái"><i class="fa-solid fa-align-left"></i></button>
+                            <button type="button" data-cmd="justifyCenter" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1" title="Căn giữa"><i class="fa-solid fa-align-center"></i></button>
+                            <button type="button" data-cmd="justifyRight" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1" title="Căn lề phải"><i class="fa-solid fa-align-right"></i></button>
+                            <button type="button" data-cmd="justifyFull" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1" title="Căn đều hai bên"><i class="fa-solid fa-align-justify"></i></button>
+                            <span class="text-blue-200 mx-0.5">|</span>
+                            <button id="btnToggleTablePicker" type="button" class="rounded bg-white border border-teal-300 hover:bg-teal-50 text-teal-800 px-2 py-1 font-bold" title="Chèn bảng tại vị trí con trỏ"><i class="fa-solid fa-table mr-1"></i>Bảng</button>
+                            <button id="btnInsertMathDirect" type="button" class="rounded bg-white border border-violet-300 hover:bg-violet-50 text-violet-800 px-2 py-1 font-bold" title="Chèn công thức Toán (hoặc nhấp đúp công thức bất kỳ để sửa)"><i class="fa-solid fa-square-root-variable mr-1"></i>Công thức</button>
+                            <button id="btnInsertImgDirect" type="button" class="rounded bg-teal-600 hover:bg-teal-700 text-white px-2 py-1 font-bold" title="Chèn ảnh đúng tại con trỏ (hoặc dán Ctrl+V)"><i class="fa-regular fa-image mr-1"></i>Ảnh</button>
+                            <button id="btnInsertPageBreak" type="button" class="rounded bg-white border border-sky-300 hover:bg-sky-50 text-sky-800 px-2 py-1 font-bold" title="Chèn ngắt trang A4 tại vị trí con trỏ"><i class="fa-solid fa-scissors mr-1"></i>Ngắt trang</button>
+                            <input id="imgDirectInput" type="file" accept="image/*" class="hidden">
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button id="btnSyncToTex" type="button" class="rounded bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-1 font-bold" title="Dịch ngược toàn bộ chỉnh sửa trực tiếp sang mã .tex bên trái">
+                                <i class="fa-solid fa-arrow-left mr-1"></i>→ .tex
+                            </button>
+                            <button id="btnSyncFromTex" type="button" class="rounded bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-2 py-1 font-semibold" title="Hủy sửa trực tiếp và dựng lại từ mã .tex">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Inline Insert Table Popover -->
+                    <div id="tablePickerBar" class="hidden pt-1.5 border-t border-blue-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-teal-900"><i class="fa-solid fa-table mr-1"></i>Chèn bảng mới:</span>
+                        <label class="inline-flex items-center gap-1">Số dòng <input id="tblRowsInput" type="number" min="1" max="20" value="2" class="w-12 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-center font-bold"></label>
+                        <label class="inline-flex items-center gap-1">Số cột <input id="tblColsInput" type="number" min="1" max="12" value="4" class="w-12 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-center font-bold"></label>
+                        <button id="btnConfirmInsertTable" type="button" class="rounded bg-teal-600 hover:bg-teal-700 text-white px-2.5 py-1 font-bold">Chèn ngay</button>
+                        <button id="btnCancelTablePicker" type="button" class="rounded bg-white border border-slate-300 hover:bg-slate-100 px-2 py-1">Đóng</button>
+                    </div>
+                </div>
+                <!-- Contextual Table Quick Tools Bar (appears when clicking inside a table) -->
+                <div id="tableToolsBar" class="no-print hidden mb-2 rounded-xl bg-sky-50 border border-sky-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="font-bold text-blue-900 mr-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Đang sửa trực tiếp:</span>
-                        <button type="button" data-cmd="bold" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 font-bold" title="In đậm">B</button>
-                        <button type="button" data-cmd="italic" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 italic" title="In nghiêng">I</button>
-                        <button type="button" data-cmd="underline" class="rounded bg-white border border-blue-200 hover:bg-blue-100 px-2 py-1 underline" title="Gạch chân">U</button>
-                        <button id="btnInsertImgDirect" type="button" class="rounded bg-teal-600 hover:bg-teal-700 text-white px-2.5 py-1 font-bold" title="Chèn ảnh đúng tại con trỏ trên trang A4 (cũng hỗ trợ dán Ctrl+V ảnh)">
-                            <i class="fa-regular fa-image mr-1"></i> Chèn ảnh tại con trỏ
-                        </button>
-                        <input id="imgDirectInput" type="file" accept="image/*" class="hidden">
+                        <span class="font-bold text-sky-900"><i class="fa-solid fa-table-cells mr-1"></i>Chỉnh bảng đang chọn:</span>
+                        <button id="btnTblAddRow" type="button" class="rounded bg-white border border-sky-200 hover:bg-sky-100 px-2 py-0.5 font-semibold">+ Thêm dòng</button>
+                        <button id="btnTblAddCol" type="button" class="rounded bg-white border border-sky-200 hover:bg-sky-100 px-2 py-0.5 font-semibold">+ Thêm cột</button>
+                        <button id="btnTblDelRow" type="button" class="rounded bg-white border border-amber-200 hover:bg-amber-100 text-amber-800 px-2 py-0.5 font-semibold">- Xóa dòng</button>
+                        <button id="btnTblDelCol" type="button" class="rounded bg-white border border-amber-200 hover:bg-amber-100 text-amber-800 px-2 py-0.5 font-semibold">- Xóa cột</button>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button id="btnSyncToTex" type="button" class="rounded bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 font-bold" title="Dịch ngược toàn bộ chỉnh sửa trực tiếp sang mã .tex bên trái">
-                            <i class="fa-solid fa-arrow-left mr-1"></i> Đồng bộ sang .tex
-                        </button>
-                        <button id="btnSyncFromTex" type="button" class="rounded bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-2.5 py-1 font-semibold" title="Hủy sửa trực tiếp và dựng lại từ mã .tex">
-                            <i class="fa-solid fa-rotate-left mr-1"></i> Dựng lại từ .tex
-                        </button>
-                    </div>
+                    <button id="btnTblDelete" type="button" class="rounded bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-0.5 font-bold">
+                        <i class="fa-solid fa-trash mr-1"></i> Xóa bảng
+                    </button>
                 </div>
                 <!-- Image Quick Resize/Align Bar (appears when clicking an image on A4) -->
                 <div id="imgToolsBar" class="no-print hidden mb-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -564,6 +636,40 @@
         <input type="hidden" name="snip_name" value="de_thi_ex_test.tex">
     </form>
 
+    <!-- Formula Insert/Edit Modal -->
+    <div id="mathModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
+            <div class="px-4 py-3 bg-gradient-to-r from-violet-700 to-indigo-700 text-white flex items-center justify-between">
+                <h3 id="mathModalTitle" class="font-bold text-sm"><i class="fa-solid fa-square-root-variable mr-1.5"></i>Chèn / Sửa công thức Toán</h3>
+                <button id="mathModalClose" type="button" class="text-white/80 hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-4 space-y-3">
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                    <button type="button" data-snip="\frac{a}{b}" class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1 font-mono">\frac</button>
+                    <button type="button" data-snip="\sqrt{x}" class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1 font-mono">\sqrt</button>
+                    <button type="button" data-snip="x^2" class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1 font-mono">x^2</button>
+                    <button type="button" data-snip="\heva{x+y=1 \\ 2x-y=5}" class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1 font-mono">\heva</button>
+                    <button type="button" data-snip="\widehat{ABC}" class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1 font-mono">\widehat</button>
+                    <button type="button" data-snip="\wideparen{AB}" class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1 font-mono">\wideparen</button>
+                    <button type="button" data-snip="\le " class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">≤</button>
+                    <button type="button" data-snip="\ge " class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">≥</button>
+                    <button type="button" data-snip="\ne " class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">≠</button>
+                    <button type="button" data-snip="^\circ" class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">°</button>
+                    <button type="button" data-snip="\triangle " class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">△</button>
+                    <button type="button" data-snip="\perp " class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">⊥</button>
+                    <button type="button" data-snip="\parallel " class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">∥</button>
+                    <button type="button" data-snip="\in " class="rounded border border-slate-200 bg-slate-50 hover:bg-violet-50 px-2 py-1">∈</button>
+                </div>
+                <textarea id="mathModalInput" rows="3" spellcheck="false" class="w-full rounded-xl border border-slate-300 p-2.5 font-mono text-sm focus:border-violet-500 outline-none" placeholder="Nhập công thức LaTeX, ví dụ: \frac{x+1}{2} = 3"></textarea>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 min-h-[54px] flex items-center justify-center text-base" id="mathModalPreview"></div>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button id="mathModalCancel" type="button" class="rounded-lg border border-slate-300 px-3.5 py-1.5 text-xs font-semibold hover:bg-slate-50">Hủy</button>
+                    <button id="mathModalApply" type="button" class="rounded-lg bg-violet-600 hover:bg-violet-700 text-white px-4 py-1.5 text-xs font-bold">Chèn / Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Completion Toast Notification -->
     <div id="toastNotify" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md rounded-2xl bg-slate-900 text-white shadow-2xl border border-emerald-500/50 px-4 py-3.5 flex items-start gap-3">
         <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -591,7 +697,10 @@
                 reverseSyncTimer: null,
                 directEditMode: false,
                 directDirty: false,
-                selectedImgEl: null
+                selectedImgEl: null,
+                selectedCellEl: null,
+                savedRange: null,
+                editingKatexEl: null
             };
 
             let toastTimer = null;
@@ -735,6 +844,65 @@
                 } else {
                     $('imgToolsBar').classList.add('hidden');
                 }
+            }
+
+            function selectTableCell(cellEl) {
+                state.selectedCellEl = cellEl || null;
+                $('tableToolsBar').classList.toggle('hidden', !state.selectedCellEl || !state.directEditMode);
+            }
+
+            function saveCurrentSelection() {
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && $('a4PreviewSheet').contains(sel.anchorNode)) {
+                    state.savedRange = sel.getRangeAt(0).cloneRange();
+                }
+            }
+
+            function restoreSavedSelection() {
+                const sheet = $('a4PreviewSheet');
+                sheet.focus();
+                if (state.savedRange) {
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(state.savedRange);
+                }
+            }
+
+            function insertHtmlAtDirectCursor(html) {
+                const sheet = $('a4PreviewSheet');
+                restoreSavedSelection();
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && sheet.contains(sel.anchorNode)) {
+                    document.execCommand('insertHTML', false, html);
+                } else {
+                    sheet.insertAdjacentHTML('beforeend', html);
+                }
+                state.directDirty = true;
+                syncDirectToTex(false);
+            }
+
+            function openMathModal(existingKatexEl) {
+                saveCurrentSelection();
+                state.editingKatexEl = existingKatexEl || null;
+                let initTex = '';
+                if (existingKatexEl) {
+                    const ann = existingKatexEl.querySelector('annotation[encoding="application/x-tex"]');
+                    if (ann) initTex = ann.textContent.trim();
+                    $('mathModalTitle').innerHTML = '<i class="fa-solid fa-square-root-variable mr-1.5"></i>Sửa công thức Toán';
+                } else {
+                    $('mathModalTitle').innerHTML = '<i class="fa-solid fa-square-root-variable mr-1.5"></i>Chèn công thức Toán mới';
+                }
+                $('mathModalInput').value = initTex;
+                updateMathModalPreview();
+                $('mathModal').classList.remove('hidden');
+                setTimeout(function () { $('mathModalInput').focus(); }, 30);
+            }
+
+            function updateMathModalPreview() {
+                const tex = $('mathModalInput').value.trim();
+                $('mathModalPreview').innerHTML = tex
+                    ? window.WordToTexPreview.renderMath(tex, false, window.katex)
+                    : '<span class="text-xs text-slate-400">Xem trước công thức sẽ hiện tại đây...</span>';
             }
 
             async function addImageFileToState(file) {
@@ -1142,7 +1310,146 @@
                 } else {
                     selectPreviewImage(null);
                 }
+                const td = e.target && e.target.closest ? e.target.closest('td,th') : null;
+                selectTableCell(td && $('a4PreviewSheet').contains(td) ? td : null);
             });
+            $('a4PreviewSheet').addEventListener('dblclick', function (e) {
+                if (!state.directEditMode) return;
+                const katexEl = e.target && e.target.closest ? e.target.closest('.katex') : null;
+                if (katexEl && $('a4PreviewSheet').contains(katexEl)) {
+                    e.preventDefault();
+                    openMathModal(katexEl);
+                }
+            });
+
+            // Table insert & contextual editing
+            $('btnToggleTablePicker').onclick = function () {
+                saveCurrentSelection();
+                $('tablePickerBar').classList.toggle('hidden');
+            };
+            $('btnCancelTablePicker').onclick = function () {
+                $('tablePickerBar').classList.add('hidden');
+            };
+            $('btnConfirmInsertTable').onclick = function () {
+                const rows = Math.max(1, Math.min(20, parseInt($('tblRowsInput').value, 10) || 2));
+                const cols = Math.max(1, Math.min(12, parseInt($('tblColsInput').value, 10) || 4));
+                let trs = '';
+                for (let r = 0; r < rows; r++) {
+                    let tds = '';
+                    for (let c = 0; c < cols; c++) tds += '<td>&nbsp;</td>';
+                    trs += '<tr>' + tds + '</tr>';
+                }
+                insertHtmlAtDirectCursor('<table class="wt-table"><tbody>' + trs + '</tbody></table><p></p>');
+                $('tablePickerBar').classList.add('hidden');
+                showStatus('Đã chèn bảng ' + rows + '×' + cols + ' tại vị trí con trỏ và đồng bộ sang .tex.', 'ok');
+            };
+            $('btnTblAddRow').onclick = function () {
+                const td = state.selectedCellEl;
+                const tr = td && td.closest('tr');
+                if (!tr) return;
+                const cols = tr.children.length;
+                const newTr = document.createElement('tr');
+                for (let i = 0; i < cols; i++) {
+                    const cell = document.createElement('td');
+                    cell.innerHTML = '&nbsp;';
+                    newTr.appendChild(cell);
+                }
+                tr.insertAdjacentElement('afterend', newTr);
+                state.directDirty = true;
+                syncDirectToTex(false);
+            };
+            $('btnTblAddCol').onclick = function () {
+                const td = state.selectedCellEl;
+                const tbl = td && td.closest('table');
+                if (!tbl) return;
+                const colIdx = td.cellIndex;
+                Array.from(tbl.querySelectorAll('tr')).forEach(function (row) {
+                    const cell = document.createElement('td');
+                    cell.innerHTML = '&nbsp;';
+                    const ref = row.children[colIdx];
+                    if (ref) ref.insertAdjacentElement('afterend', cell);
+                    else row.appendChild(cell);
+                });
+                state.directDirty = true;
+                syncDirectToTex(false);
+            };
+            $('btnTblDelRow').onclick = function () {
+                const td = state.selectedCellEl;
+                const tr = td && td.closest('tr');
+                const tbl = td && td.closest('table');
+                if (!tr || !tbl) return;
+                if (tbl.querySelectorAll('tr').length <= 1) {
+                    tbl.remove();
+                    selectTableCell(null);
+                } else {
+                    tr.remove();
+                    selectTableCell(null);
+                }
+                state.directDirty = true;
+                syncDirectToTex(false);
+            };
+            $('btnTblDelCol').onclick = function () {
+                const td = state.selectedCellEl;
+                const tbl = td && td.closest('table');
+                if (!tbl) return;
+                const colIdx = td.cellIndex;
+                const rows = Array.from(tbl.querySelectorAll('tr'));
+                if (rows[0] && rows[0].children.length <= 1) {
+                    tbl.remove();
+                } else {
+                    rows.forEach(function (row) {
+                        if (row.children[colIdx]) row.children[colIdx].remove();
+                    });
+                }
+                selectTableCell(null);
+                state.directDirty = true;
+                syncDirectToTex(false);
+            };
+            $('btnTblDelete').onclick = function () {
+                const tbl = state.selectedCellEl && state.selectedCellEl.closest('table');
+                if (tbl) tbl.remove();
+                selectTableCell(null);
+                state.directDirty = true;
+                syncDirectToTex(false);
+            };
+
+            // Page break & Math formula modal
+            $('btnInsertPageBreak').onclick = function () {
+                saveCurrentSelection();
+                insertHtmlAtDirectCursor('<div class="wt-page-break" contenteditable="false"><span>Ngắt trang A4</span></div><p></p>');
+                showStatus('Đã chèn ngắt trang A4 (\\newpage) tại vị trí con trỏ.', 'ok');
+            };
+            $('btnInsertMathDirect').onclick = function () { openMathModal(null); };
+            $('mathModalClose').onclick = function () { $('mathModal').classList.add('hidden'); };
+            $('mathModalCancel').onclick = function () { $('mathModal').classList.add('hidden'); };
+            $('mathModalInput').addEventListener('input', updateMathModalPreview);
+            $('mathModal').querySelectorAll('button[data-snip]').forEach(function (btn) {
+                btn.onclick = function () {
+                    const inp = $('mathModalInput');
+                    const snip = btn.getAttribute('data-snip') || '';
+                    const s = inp.selectionStart || inp.value.length;
+                    const e = inp.selectionEnd || s;
+                    inp.value = inp.value.slice(0, s) + snip + inp.value.slice(e);
+                    inp.focus();
+                    inp.setSelectionRange(s + snip.length, s + snip.length);
+                    updateMathModalPreview();
+                };
+            });
+            $('mathModalApply').onclick = function () {
+                const tex = $('mathModalInput').value.trim();
+                if (!tex) { $('mathModal').classList.add('hidden'); return; }
+                const html = window.WordToTexPreview.renderMath(tex, false, window.katex);
+                if (state.editingKatexEl) {
+                    const tmp = document.createElement('span');
+                    tmp.innerHTML = html;
+                    if (tmp.firstChild) state.editingKatexEl.replaceWith(tmp.firstChild);
+                    state.directDirty = true;
+                    syncDirectToTex(false);
+                } else {
+                    insertHtmlAtDirectCursor(html + '&nbsp;');
+                }
+                $('mathModal').classList.add('hidden');
+            };
             $('imgToolsBar').querySelectorAll('button[data-img-width]').forEach(function (btn) {
                 btn.onclick = function () {
                     if (!state.selectedImgEl) return;
