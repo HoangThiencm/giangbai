@@ -382,6 +382,7 @@
                 const pNodes = elementChildren(tcs[c]).filter(function (n) { return localName(n) === 'p'; });
                 const paras = pNodes.map(function (p) { return extractParagraph(p, ctx); });
                 cells.push({
+                    paragraphs: paras,
                     raw: paras.map(function (p) { return p.raw.trim(); }).filter(Boolean).join('\n'),
                     latex: paras.map(function (p) { return p.latex.trim(); }).filter(Boolean).join(' \\\\ '),
                     hasAnswerSignal: paras.some(function (p) { return p.hasAnswerSignal; }),
@@ -541,16 +542,22 @@
                     for (let r = 0; r < b.rows.length; r++) {
                         for (let c = 0; c < b.rows[r].length; c++) {
                             const cell = b.rows[r][c];
-                            if (cell.latex.trim()) {
-                                const cellLines = cell.latex.trim().split(/\s*\\\\\s*|\n+/);
-                                for (let cl = 0; cl < cellLines.length; cl++) {
-                                    const part = cellLines[cl].trim();
+                            const cellParas = Array.isArray(cell.paragraphs) && cell.paragraphs.length
+                                ? cell.paragraphs
+                                : [{ latex: cell.latex, raw: cell.raw, hasAnswerSignal: cell.hasAnswerSignal, markedText: cell.markedText }];
+                            for (let pi = 0; pi < cellParas.length; pi++) {
+                                const cp = cellParas[pi];
+                                const trimmed = (cp.latex || '').trim();
+                                if (!trimmed) continue;
+                                const subParts = trimmed.split(/\n+/);
+                                for (let sp = 0; sp < subParts.length; sp++) {
+                                    const part = subParts[sp].trim();
                                     if (!part) continue;
                                     lines.push({
                                         latex: part,
-                                        raw: cell.raw.trim(),
-                                        hasAnswerSignal: cl === 0 ? cell.hasAnswerSignal : false,
-                                        markedText: cl === 0 ? cell.markedText : ''
+                                        raw: (cp.raw || '').trim(),
+                                        hasAnswerSignal: sp === 0 ? !!cp.hasAnswerSignal : false,
+                                        markedText: sp === 0 ? (cp.markedText || '') : ''
                                     });
                                 }
                             }
