@@ -2862,6 +2862,7 @@
                 hostingPages = Object.assign({}, hostingPages, data.pages || {});
                 cachedUsers = data.users || [];
                 cachedKey = key;
+                window.cachedKey = key;
 
                 document.getElementById('loginSection').classList.add('hidden');
                 document.getElementById('dashboardSection').classList.remove('hidden');
@@ -3995,7 +3996,17 @@
 
                 const saved = localStorage.getItem('admin_active_tab');
                 const fallbackTab = saved === 'lessons' ? 'accounts' : saved;
-                activate(TAB_DEFS.some(([id]) => id === fallbackTab) ? fallbackTab : 'accounts');
+                const targetTab = TAB_DEFS.some(([id]) => id === fallbackTab) ? fallbackTab : 'accounts';
+                if (!nav.dataset.initializedTab) {
+                    nav.dataset.initializedTab = '1';
+                    activate(targetTab);
+                } else {
+                    const accountStats = $('statTotal')?.closest('.grid');
+                    accountStats?.classList.toggle('hidden', targetTab === 'tranphu');
+                    document.querySelectorAll('.admin-tab-panel').forEach(node => {
+                        node.classList.toggle('hidden', node.id !== `adminTab_${targetTab}`);
+                    });
+                }
 
                 if (typeof window.refreshAiQuickTestPanel === 'function') {
                     setTimeout(() => window.refreshAiQuickTestPanel(false), 0);
@@ -4028,10 +4039,12 @@
         (function () {
             const panelLoad = window.loadAiStats;
             window.loadAiStats = function (force = false) {
-                const key = typeof cachedKey !== 'undefined' ? cachedKey : '';
+                const key = (typeof window.cachedKey === 'string' && window.cachedKey)
+                    ? window.cachedKey
+                    : (typeof cachedKey !== 'undefined' ? cachedKey : '');
                 const adminKey = key || document.getElementById('adminKey')?.value || '';
-                if (!adminKey || typeof panelLoad !== 'function') return;
-                return panelLoad(force, { adminKey, useSession: false });
+                if (typeof panelLoad !== 'function') return;
+                return panelLoad(force, { adminKey, useSession: !adminKey });
             };
         })();
     </script>

@@ -574,15 +574,26 @@
         if (content) content.classList.add('hidden');
         if (compactMount) compactMount.classList.add('hidden');
 
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 18000) : null;
+
         try {
             const headers = {};
             if (adminKey) headers['X-Admin-Key'] = adminKey;
             const res = await fetch('api/ai_stats.php', {
                 headers,
                 credentials: adminKey ? 'same-origin' : 'include',
-                cache: 'no-store'
+                cache: 'no-store',
+                signal: controller ? controller.signal : undefined
             });
-            const data = normalizeStatsPayload(await res.json());
+            const rawText = await res.text();
+            let parsed = {};
+            try {
+                parsed = JSON.parse(rawText);
+            } catch {
+                throw new Error(res.ok ? 'Dữ liệu thống kê AI không hợp lệ.' : `Lỗi máy chủ (${res.status}).`);
+            }
+            const data = normalizeStatsPayload(parsed);
             if (!res.ok) throw new Error(data.error || 'Không tải được thống kê AI.');
             if (isCompact) {
                 renderAiStatsCompact(data, compactMount);
@@ -591,11 +602,15 @@
                 renderAiStats(data, ids);
             }
         } catch (err) {
-            loading.innerHTML = `<span class="text-rose-700"><i class="fas fa-triangle-exclamation mr-2"></i>${escapeHtml(err.message || 'Không tải được thống kê AI.')}</span>`;
+            const msg = err?.name === 'AbortError'
+                ? 'Quá thời gian chờ tải thống kê AI (18 giây). Vui lòng bấm Tải lại.'
+                : (err.message || 'Không tải được thống kê AI.');
+            loading.innerHTML = `<span class="text-rose-700"><i class="fas fa-triangle-exclamation mr-2"></i>${escapeHtml(msg)}</span>`;
             loading.classList.remove('hidden');
             if (content) content.classList.add('hidden');
             if (compactMount) compactMount.classList.add('hidden');
         } finally {
+            if (timer) clearTimeout(timer);
             if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-rotate-right mr-2"></i>Tải lại';
