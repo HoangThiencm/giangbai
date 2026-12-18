@@ -115,6 +115,9 @@
             </div>
         </section>
 
+        <!-- Expiry Alert Banner -->
+        <section id="expiryAlertBanner" class="hidden rounded-2xl border p-4 shadow-sm"></section>
+
         <!-- Action & Filter Bar -->
         <section class="glass-card rounded-2xl border border-slate-200 p-4 shadow-sm">
             <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -128,10 +131,17 @@
                     <select id="statusFilter" class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none">
                         <option value="all">Tất cả trạng thái</option>
                         <option value="active">Đang hoạt động</option>
-                        <option value="expiring">Sắp hết hạn (≤ 30 ngày)</option>
+                        <option value="expiring">Sắp hết hạn</option>
                         <option value="expired">Đã hết hạn</option>
                         <option value="has_slot">Còn chỗ trống</option>
                         <option value="paused">Tạm dừng</option>
+                    </select>
+
+                    <select id="warnDaysSelect" title="Ngưỡng cảnh báo trước khi hết hạn" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none">
+                        <option value="7">Cảnh báo trước 7 ngày</option>
+                        <option value="15">Cảnh báo trước 15 ngày</option>
+                        <option value="30" selected>Cảnh báo trước 30 ngày</option>
+                        <option value="60">Cảnh báo trước 60 ngày</option>
                     </select>
                 </div>
 
@@ -560,23 +570,101 @@
             return Math.ceil((end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
         }
 
+        function getWarnDays() {
+            const val = Number(localStorage.getItem('nhom_gemini_warn_days') || 30);
+            return [7, 15, 30, 60].includes(val) ? val : 30;
+        }
+
         function computeGroupLifecycle(group) {
             if (group.status === 'paused') {
                 return { code: 'paused', label: 'Tạm dừng', badgeClass: 'bg-slate-100 text-slate-700 border-slate-200', daysLeft: getDaysRemaining(group.endDate) };
             }
             const daysLeft = getDaysRemaining(group.endDate);
+            const warnDays = getWarnDays();
             if (group.status === 'expired' || (daysLeft !== null && daysLeft < 0)) {
-                return { code: 'expired', label: daysLeft !== null ? `Hết hạn ${Math.abs(daysLeft)} ngày` : 'Đã hết hạn', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', daysLeft };
+                return { code: 'expired', label: daysLeft !== null ? `Đã hết hạn ${Math.abs(daysLeft)} ngày` : 'Đã hết hạn', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', daysLeft };
             }
-            if (daysLeft !== null && daysLeft <= 30) {
-                return { code: 'expiring', label: `Còn ${daysLeft} ngày`, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', daysLeft };
+            if (daysLeft !== null && daysLeft <= warnDays) {
+                return { code: 'expiring', label: daysLeft === 0 ? 'Hết hạn hôm nay!' : `Sắp hết hạn · Còn ${daysLeft} ngày`, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', daysLeft };
             }
             return {
                 code: 'active',
-                label: daysLeft !== null ? `Còn ${daysLeft} ngày` : 'Đang hoạt động',
+                label: daysLeft !== null ? `Còn ${daysLeft} ngày` : 'Không giới hạn',
                 badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
                 daysLeft
             };
+        }
+
+        function computeTimelineProgress(startDate, endDate) {
+            if (!startDate || !endDate) return null;
+            const start = new Date(startDate + 'T00:00:00');
+            const end = new Date(endDate + 'T23:59:59');
+            if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end <= start) return null;
+            const totalMs = end.getTime() - start.getTime();
+            const elapsedMs = Math.max(0, Math.min(totalMs, Date.now() - start.getTime()));
+            const totalDays = Math.max(1, Math.round(totalMs / (1000 * 60 * 60 * 24)));
+            const usedDays = Math.round(elapsedMs / (1000 * 60 * 60 * 24));
+            const pct = Math.min(100, Math.max(0, Math.round((elapsedMs / totalMs) * 100)));
+            return { totalDays, usedDays, pct };
+        }
+
+        function renderExpiryBanner() {
+            const banner = document.getElementById('expiryAlertBanner');
+            if (!banner) return;
+            const expired = [];
+            const expiring = [];
+            STATE.groups.forEach(g => {
+                const life = computeGroupLifecycle(g);
+                if (life.code === 'expired') expired.push({ g, life });
+                else if (life.code === 'expiring') expiring.push({ g, life });
+            });
+
+            if (expired.length === 0 && expiring.length === 0) {
+                banner.classList.add('hidden');
+                banner.innerHTML = '';
+                return;
+            }
+
+            const isCritical = expired.length > 0;
+            banner.className = isCritical
+                ? 'rounded-2xl border border-rose-200 bg-rose-50/90 p-4 shadow-sm'
+                : 'rounded-2xl border border-amber-200 bg-amber-50/90 p-4 shadow-sm';
+
+            const items = [...expired, ...expiring].map(({ g, life }) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/90 px-3.5 py-2 border ${life.code === 'expired' ? 'border-rose-200' : 'border-amber-200'}">
+                    <div class="text-xs sm:text-sm">
+                        <span class="font-bold text-slate-900">${escapeHtml(g.name)}</span>
+                        <span class="mx-1.5 text-slate-300">•</span>
+                        <span class="text-slate-600">Kết thúc: <strong>${formatDateVi(g.endDate)}</strong></span>
+                        <span class="ml-2 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold ${life.badgeClass}">${escapeHtml(life.label)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="quickRenewGroup('${escapeHtml(g.id)}', 12)" class="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700">
+                            <i class="fas fa-rotate mr-1"></i>Gia hạn +1 năm
+                        </button>
+                        <button type="button" onclick="openGroupModal('${escapeHtml(g.id)}')" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                            Sửa hạn
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            banner.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isCritical ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white'}">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="flex-1 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm font-extrabold ${isCritical ? 'text-rose-900' : 'text-amber-900'}">
+                                Cảnh báo thời hạn kết thúc (${expired.length} đã hết hạn, ${expiring.length} sắp hết hạn trong ${getWarnDays()} ngày tới)
+                            </h3>
+                        </div>
+                        <div class="space-y-1.5">${items}</div>
+                    </div>
+                </div>
+            `;
+            banner.classList.remove('hidden');
         }
 
         function countOccupiedSlots(group) {
@@ -819,9 +907,25 @@
 
                                 <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-600">
                                     <span><i class="fas fa-calendar-day mr-1 text-slate-400"></i> Bắt đầu: <strong>${formatDateVi(g.startDate)}</strong></span>
-                                    <span><i class="fas fa-calendar-check mr-1 text-slate-400"></i> Hết hạn: <strong>${formatDateVi(g.endDate)}</strong> (${escapeHtml(g.billingCycle || '—')})</span>
+                                    <span><i class="fas fa-calendar-check mr-1 text-slate-400"></i> Kết thúc: <strong class="${life.code === 'expired' ? 'text-rose-600' : (life.code === 'expiring' ? 'text-amber-700' : 'text-slate-800')}">${formatDateVi(g.endDate)}</strong> (${escapeHtml(g.billingCycle || '—')})</span>
                                     ${Number(g.price) > 0 ? `<span><i class="fas fa-tag mr-1 text-slate-400"></i> Giá gói: <strong class="text-slate-800">${formatMoney(g.price)}</strong></span>` : ''}
                                 </div>
+                                ${(() => {
+                                    const tl = computeTimelineProgress(g.startDate, g.endDate);
+                                    if (!tl) return '';
+                                    const barColor = life.code === 'expired' ? 'bg-rose-500' : (life.code === 'expiring' ? 'bg-amber-500' : 'bg-emerald-500');
+                                    return `
+                                        <div class="max-w-md pt-1">
+                                            <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                                                <span>Tiến độ thời hạn: ${tl.usedDays}/${tl.totalDays} ngày (${tl.pct}%)</span>
+                                                <span class="font-semibold ${life.code === 'expired' ? 'text-rose-600' : (life.code === 'expiring' ? 'text-amber-700' : 'text-emerald-700')}">${escapeHtml(life.label)}</span>
+                                            </div>
+                                            <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                                                <div class="h-full rounded-full ${barColor} transition-all" style="width: ${tl.pct}%"></div>
+                                            </div>
+                                        </div>
+                                    `;
+                                })()}
                                 ${g.note ? `<p class="text-xs text-slate-500 italic"><i class="fas fa-sticky-note mr-1 text-slate-400"></i>${escapeHtml(g.note)}</p>` : ''}
                             </div>
 
@@ -913,6 +1017,7 @@
 
         function renderAll() {
             renderKpis();
+            renderExpiryBanner();
             renderGroups();
         }
 
@@ -966,6 +1071,20 @@
             document.getElementById('grpStartDate').value = start;
             document.getElementById('grpEndDate').value = addMonthsIso(start, months);
         }
+
+        function syncEndDateFromBillingCycle() {
+            const cycle = document.getElementById('grpBillingCycle')?.value;
+            const start = document.getElementById('grpStartDate')?.value || todayIso();
+            const map = { '1 tháng': 1, '3 tháng': 3, '6 tháng': 6, '12 tháng': 12 };
+            if (map[cycle]) {
+                document.getElementById('grpEndDate').value = addMonthsIso(start, map[cycle]);
+            } else if (cycle === 'Không giới hạn') {
+                document.getElementById('grpEndDate').value = '';
+            }
+        }
+
+        document.getElementById('grpBillingCycle')?.addEventListener('change', syncEndDateFromBillingCycle);
+        document.getElementById('grpStartDate')?.addEventListener('change', syncEndDateFromBillingCycle);
 
         function openGroupModal(groupId = null) {
             const modal = document.getElementById('groupModal');
@@ -1294,6 +1413,15 @@
         document.getElementById('addGroupBtn')?.addEventListener('click', () => openGroupModal());
         document.getElementById('searchInput')?.addEventListener('input', renderGroups);
         document.getElementById('statusFilter')?.addEventListener('change', renderGroups);
+
+        const warnDaysSelect = document.getElementById('warnDaysSelect');
+        if (warnDaysSelect) {
+            warnDaysSelect.value = String(getWarnDays());
+            warnDaysSelect.addEventListener('change', () => {
+                localStorage.setItem('nhom_gemini_warn_days', warnDaysSelect.value);
+                renderAll();
+            });
+        }
 
         // Close modal on backdrop click
         document.getElementById('groupModal')?.addEventListener('click', (e) => {
