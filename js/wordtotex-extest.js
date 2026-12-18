@@ -616,14 +616,19 @@
             const txt = line.latex.trim();
             if (!txt) continue;
 
-            // Detect section header
-            if (/^(?:PHẦN\s+[IVX1-4]+|[IVX]+\.\s*(?:TRẮC\s*NGHIỆM|TỰ\s*LUẬN|ĐÚNG|TRẢ\s*LỜI))/i.test(txt)) {
+            // Detect section header (supports "PHẦN I...", "I. PHẦN TRẮC NGHIỆM", "II. PHẦN TỰ LUẬN", "A. TRẮC NGHIỆM", "B. TỰ LUẬN"...)
+            if (/^(?:PHẦN\s+(?:[IVX1-4A-D]+|TRẮC\s*NGHIỆM|TỰ\s*LUẬN|ĐÚNG|TRẢ\s*LỜI)|[IVX1-4A-D]+\s*[.:)]\s*(?:PHẦN\s+)?(?:TRẮC\s*NGHIỆM|TỰ\s*LUẬN|ĐÚNG\s*[/\-–]?\s*SAI|TRẢ\s*LỜI\s*NGẮN))/i.test(txt)) {
                 pushQuestion();
                 if (currentSection.questions.length > 0 || currentSection.title) {
                     sections.push(currentSection);
                 }
                 const detectedMode = detectSectionMode(txt) || 'mc';
                 currentSection = { title: txt, mode: detectedMode, questions: [] };
+                continue;
+            }
+
+            // Skip exam footer lines like "--- HẾT ---" or "Cán bộ coi thi không giải thích gì thêm"
+            if (/^[-–—\s]*(?:HẾT|---+\s*HẾT\s*---+)[\s\-–—.]*$/i.test(txt) || /giám\s*thị|cán\s*bộ\s*coi\s*thi.*không\s*giải\s*thích/i.test(txt)) {
                 continue;
             }
 
