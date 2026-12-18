@@ -57,7 +57,8 @@ async function accessControlMain() {
         'game-crossword.html': 'smartquiz',
         'game-racing.html': 'smartquiz',
         'game-bell.html': 'smartquiz',
-        'sualoichinhta.html': 'sualoichinhta'
+        'sualoichinhta.html': 'sualoichinhta',
+        'wordtotex.html': 'wordtotex'
     };
     const pageUrls = {
         lotrinh: 'lotrinhtoan6.html',
@@ -87,7 +88,7 @@ async function accessControlMain() {
         soankhbd: 'soankhbd.html',
         thoikhoabieu: 'thoikhoabieu.html',
         phancongtochuyenmon: 'phancongtochuyenmon.html',
-        xaydungphuluc: 'xaydungphuluc.html', duyetgiaoan: 'duyetgiaoan.html', duyetde: 'duyetde.html', nghiencuubaihoc: 'nghiencuubaihoc.html', taovideo: 'taovideo/index.html', sualoichinhta: 'sualoichinhta.html'
+        xaydungphuluc: 'xaydungphuluc.html', duyetgiaoan: 'duyetgiaoan.html', duyetde: 'duyetde.html', nghiencuubaihoc: 'nghiencuubaihoc.html', taovideo: 'taovideo/index.html', sualoichinhta: 'sualoichinhta.html', wordtotex: 'wordtotex.html'
     };
     const lotrinhPageKeys = new Set(['lotrinh', 'lotrinhtoan4', 'lotrinhtoan5', 'lotrinhtoan6', 'lotrinhtoan7', 'lotrinhtoan8', 'lotrinhtoan9']);
     const lotrinhRouteOrder = ['lotrinhtoan4', 'lotrinhtoan5', 'lotrinhtoan6', 'lotrinhtoan7', 'lotrinhtoan8', 'lotrinhtoan9'];

@@ -363,6 +363,18 @@
             background: radial-gradient(circle, rgba(255,255,255,.42), transparent 68%);
         }
 
+        .tool-tile--wordtotex {
+            background: linear-gradient(135deg, #0f766e 0%, #059669 55%, #0284c7 100%);
+            box-shadow: 0 14px 36px rgba(13, 148, 136, 0.24);
+        }
+        .tool-tile--wordtotex .tool-tile-glow {
+            width: 160px;
+            height: 160px;
+            right: -30px;
+            top: -45px;
+            background: radial-gradient(circle, rgba(255,255,255,.42), transparent 68%);
+        }
+
         .tool-tile--soankhbd .tool-tile-glow {
             width: 160px;
             height: 160px;
@@ -968,6 +980,7 @@
             gslides: 'gslides.html',
             vehinh: 'vehinh.html',
             sualoichinhta: 'sualoichinhta.html',
+            wordtotex: 'wordtotex.html',
             smartquiz: 'https://www.hoangthiencm.id.vn/trochoi.html',
             tronde: 'tronde.html',
             kttx: 'kttx.html',
@@ -1401,6 +1414,17 @@
                             <span class="tool-tile-eyebrow">Soạn đề</span>
                             <h3 class="tool-tile-title">Trộn đề thi</h3>
                             <p class="tool-tile-desc">Xáo trộn câu từ Word/PDF, giữ công thức Toán.</p>
+                        </div>
+                        <span class="tool-tile-go"><i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="wordtotex.html" data-tool="wordtotex" class="tool-tile tool-tile--colored tool-tile--wordtotex">
+                        <span class="tool-tile-glow"></span>
+                        <span class="tool-tile-watermark"><i class="fas fa-file-code"></i></span>
+                        <div class="tool-tile-content">
+                            <span class="tool-tile-eyebrow">Soạn đề · 100% Trình duyệt</span>
+                            <h3 class="tool-tile-title">Word → LaTeX &amp; PDF</h3>
+                            <p class="tool-tile-desc">Chuyển đề Toán Word (Equation &amp; MathType) sang ex_test và xuất PDF.</p>
                         </div>
                         <span class="tool-tile-go"><i class="fas fa-arrow-right"></i></span>
                     </a>

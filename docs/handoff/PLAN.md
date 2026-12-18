@@ -2,202 +2,181 @@
 
 ## Hiện trạng
 
-Khi người dùng ở Tuần 12 (đã có Thời khóa biểu mới của Tuần 12) quay lại tab **5. Sổ Dạy Thay - Bù** chọn ngày thuộc Tuần 11 để nhập bổ sung lượt dạy thay bị quên, hệ thống vẫn hiển thị TKB của Tuần 12 mà không lấy được dữ liệu TKB của Tuần 11 từ CSDL. Khảo sát mã nguồn thực tế (`phancongtochuyenmon.html` và `api/phancong.php`) xác định **6 nguyên nhân gốc rễ**:
+Khảo sát trực tiếp mã nguồn dự án `giangbai` (`C:\Users\HoangThien\Documents\GitHub\giangbai`) cho thấy:
 
-1. **CSDL MySQL (`api/phancong.php`) chỉ lưu đè 1 bản ghi duy nhất, chưa lưu lịch sử TKB theo tuần trên CSDL và tắt auto-save khi lưu TKB tuần:**
-   - Bảng `phancong_chuyenmon` (dòng 131–147, 374–380 của `api/phancong.php`) chỉ có 1 dòng `data_json` cho mỗi `(owner_id, plan_key)`. Mỗi lần lưu ở Tuần 12 là `UPDATE` ghi đè thẳng lên `data_json` cũ mà không có bảng CSDL lưu riêng từng tuần (`W1..W35`) và không tự động archive bản TKB đang lưu của tuần trước (`W11`) trước khi ghi đè.
-   - Tại `phancongtochuyenmon.html` dòng 7321 (`saveTimetableForSelectedWeek`) và dòng 7363 (`persistAndSaveTimetableLocal`), hệ thống gọi `saveToLocal({ autoSave: false })`, khiến thao tác sửa TKB hoặc bấm **Lưu TKB tuần này** chỉ lưu ở `localStorage` máy cục bộ mà không tự động đồng bộ lên CSDL MySQL.
-
-2. **Tab `2. Thời khoá biểu GV` giấu hộp chọn tuần trong `<details>` đóng kín và mặc định `selectedTimetableWeekKey = ''` (ghi đè toàn đợt):**
-   - `<select id="tt-apply-week">` (dòng 2017) nằm ẩn bên trong `<details id="tt-import-details">` (mặc định thu gọn), trên thanh tiêu đề `#tt-workspace-header` không hiển thị đang xem/sửa TKB của tuần nào.
-   - Biến `selectedTimetableWeekKey` khởi tạo bằng `''` (`"Theo Đợt hiện tại (mặc định)"`, dòng 6891). Khi người dùng nạp TKB ở Tuần 11 rồi sang Tuần 12 nạp TKB mới (bằng Word `.docx`, ảnh AI, JSON AI hoặc sửa ô trực tiếp) mà không mở `<details>` chọn tuần, `saveTimetableForTeacherWeek` (dòng 7297) gặp `if (!weekKey) { persistTeacherTimetable(...); return; }` nên **ghi đè thẳng TKB Tuần 12 lên TKB Tuần 11** trong `teacher.timetable` và `phase_assignments[current_phase_id]`, không hề lưu `W11` hay `W12` vào `state.weekly_timetables`.
-
-3. **Lỗi chụp snapshot `snapshotPreviousWeekBeforeOverride` và lỗi che khuất (shadowing) trong `weekly_timetables`:**
-   - Tại dòng 7282–7294, `snapshotPreviousWeekBeforeOverride(teacherId, targetWeekNum)` kiểm tra `hasEarlier` trên toàn bộ `W1..W(targetWeekNum - 1)` và chỉ lưu vào `W1`. Nếu từ đầu năm đã có bất kỳ bản lưu tuần nào (ví dụ `W1` hoặc `W5`), thì khi sang `W12` lưu TKB mới, `hasEarlier === true` làm hàm này **bỏ qua không chụp lại TKB của `W11` (`W(targetWeekNum - 1)`)**.
-   - Ngược lại, nếu trong `weekly_timetables` đã có một tuần cũ (ví dụ `W1`), sau đó người dùng sửa TKB ở chế độ mặc định (`weekKey = ''`), `persistTeacherTimetable` chỉ cập nhật `teacher.timetable` trong khi `getTeacherTimetableForDate` (dòng 3501–3507) luôn ưu tiên quét lùi `weekly_timetables` trước `phaseTimetableForDate` và `teacher.timetable`, gây lệch dữ liệu giữa các tuần/đợt.
-
-4. **Lỗi tra cứu TKB theo Đợt (`phaseTimetableForDate`, `normalizeState`, `openQuickNewPhaseModal`, `submitQuickNewPhase`):**
-   - Dữ liệu CSDL của các tổ tạo từ bộ mẫu cũ `DEFAULT_PHASES` (dòng 3220–3225) vẫn mang ngày năm `2025` (`2025-09-05`..`2026-01-10`) dù `school_year` là `2026 - 2027`; `normalizeState` chưa chuẩn hóa lại năm cho các đợt mẫu lệch năm này, khiến khi chọn ngày `2026-11-16` (Tuần 11) không khớp đợt nào và rơi thẳng về `teacher.timetable` (Tuần 12).
-   - Các đợt khai báo trong `Khai báo tổ -> 2. Các Đợt Phân Công` (`renderConfigPhasesTable`, dòng 10539) chỉ nhập `Số tuần` mà để trống `Từ ngày`/`Đến ngày` bị `phaseTimetableForDate` bỏ qua hoàn toàn.
-   - `openQuickNewPhaseModal` (dòng 5009) gán `qp-date-start` bằng ngày hiện tại giữa tuần (ví dụ Thứ Năm `2026-11-26`) thay vì Thứ Hai đầu tuần (`2026-11-23`), và `submitQuickNewPhase` không đóng `date_end` của đợt liền trước dẫn tới chồng lấn khoảng ngày; `phaseTimetableForDate` lại duyệt xuôi từ `index = 0` nên khớp nhầm đợt khi các đợt lồng nhau.
-
-5. **Lỗi giữ kẹt tiết cũ trên lưới Sổ Dạy Thay và thiếu kết nối nguồn CSDL tuần trên `#view-daythay`:**
-   - Trong `onDayThayAbsentContextChange()` -> `renderAbsentTeacherSchedulePreview()` (dòng 6798–6805, 9485–9494): khi mở Sổ Dạy Thay ở Tuần 12 (đã nạp tiết của Tuần 12 vào `#period-slots-builder`), rồi đổi `#new-sub-date` về một ngày thuộc Tuần 11 mà ngày đó GV nghỉ không có tiết (`autoSession === ''`) hoặc không kích hoạt `onDayThaySessionChange`, lưới `#period-slots-builder` không được làm mới nên **vẫn giữ nguyên các tiết/lớp của Tuần 12**.
-   - Bấm nút `TKB Giáo viên` (`openTeacherTimetableModal`, dòng 2224 & 7331) khi đang chọn ngày Tuần 11 ở Sổ Dạy Thay không truyền tuần của `#new-sub-date` sang Tab TKB, khiến Tab TKB mở ra vẫn hiển thị TKB hiện hành của Tuần 12.
-   - Khung xem trước lịch dạy trong Sổ Dạy Thay chưa cho người dùng biết dữ liệu đang lấy từ **bản CSDL riêng của Tuần 11**, **kế thừa từ tuần/đợt nào**, hay **đang fallback tạm về TKB hiện hành (Tuần 12) do Tuần 11 chưa có bản lưu riêng trên CSDL**; đồng thời chưa có công cụ chọn nguồn TKB tuần/đợt/kế hoạch CSDL hoặc mở nhập bổ sung đúng TKB Tuần 11 ngay từ Sổ Dạy Thay.
-
-6. **Lỗi hiển thị danh sách GV ở Tab TKB & đồng bộ phân công khi nhập bù TKB tuần quá khứ:**
-   - Danh sách giáo viên bên trái Tab TKB (`filteredTimetableTeachers` dòng 7372, `renderTimetableTeacherList` dòng 7407, 7417–7418, `goToNextTimetableTeacher` dòng 7791) luôn kiểm tra `t.timetable` thay vì TKB hiệu lực của tuần đang chọn (`selectedTimetableWeekKey`).
-   - Khi đang ở Tuần 12 nhưng chọn `Tuần 11 (W11)` để nạp lại file Word/AI/JSON khôi phục TKB Tuần 11, lệnh `applyTimetableToAssignments` (dòng 7113, 7130, 8397) vẫn tự chạy làm ảnh hưởng phân công hiện hành của Tuần 12 hoặc đọc nhầm `teacher.timetable`.
+1. **Kiến trúc ứng dụng & tích hợp trang công cụ mới:**
+   - Dự án là web tĩnh HTML/JS kết hợp API PHP nhẹ (`api/*.php`), chạy trên hosting chia sẻ (không cần Python, không cần cài TeX Live).
+   - Thư viện client-side đã có sẵn trong repo/CDN chuẩn của hệ thống: `vendor/katex.min.js`, `vendor/katex.min.css`, `JSZip 3.10.1` (đã dùng ở `sualoichinhta.html`, `canvas_soanbaigiang.html`, `canvas_soankhbd.html`), Tailwind CSS, Font Awesome.
+   - Cơ chế đăng ký một trang công cụ độc lập mới (đối chiếu từ công cụ `sualoichinhta.html` và `tronde.html`) gồm đúng **4 điểm tích hợp**:
+     1. `index.html`: style `.tool-tile--<key>` (vùng dòng 359–365), khai báo trong `TOOL_PAGE_LINKS` (vùng dòng 965–990), và thẻ `<a href="<file>.html" data-tool="<key>" ...>` trong `#mainToolsGrid` (vùng dòng 1375–1418).
+     2. `access-control.js`: ánh xạ trong `pageKeys` (dòng 10–61) và `pageUrls` (dòng 62–91).
+     3. `admin.html`: checkbox bật/tắt `#cfg_<key>` (vùng dòng 164–190), mảng `CLIENT_FEATURE_CHECKS` (dòng 903–907), `FEATURE_NAMES` (dòng 909–935), `hostingPages` (dòng 2015–2040), và nhóm `Công cụ giảng dạy` trong `teacherFeatureGroups` (dòng 2069–2072).
+     4. `api/helpers.php`: khai báo trong `page_catalog()` (dòng 28–64), `teacher_workspace_page_ids()` (dòng 66–94), và `teacher_feature_keys_for_pages()` (dòng 109–136).
+2. **Hiện trạng xử lý file Word (`.docx`) & công thức Toán trong dự án:**
+   - Hiện chưa có trang `wordtotex.html` và chưa có công cụ chuyển đổi đề thi `.docx` (gồm cả Word Equation OMML và MathType OLE) sang mã LaTeX chuẩn gói `ex_test` kèm xuất PDF.
+   - Các hàm đọc `.docx` hiện có trong `js/khbd-app.js` (dòng 6621–6628) và `sualoichinhta.html` (dòng 22–25) mới chỉ giải nén `word/document.xml` để lấy text thô hoặc gán placeholder `[CÔNG THỨC]` / `[CÔNG THỨC MathType]`, chưa giải mã OMML (`m:oMath`) hay nhị phân MathType (`word/embeddings/oleObject*.bin` / MTEF).
+3. **Ràng buộc hạ tầng từ người dùng:**
+   - Hosting chỉ có 3GB dung lượng, **không cài được Python**, **không cài được TeX Live / MiKTeX**.
+   - Yêu cầu chạy **100% trên trình duyệt** (client-side), tích hợp thành trang mới `wordtotex.html` trong `giangbai`, hỗ trợ cả **Word Equation (OMML)** và **MathType**, xuất mã LaTeX theo gói **`ex_test`** và xuất ra **PDF**.
+   - Giải pháp khả thi 100% client-side (~150–300 KB mã tĩnh trên hosting): dùng JS thuần giải nén `.docx` (JSZip), parse OMML + giải mã CFBF/MTEF cho MathType, tách cấu trúc đề Toán THCS ra chuẩn `ex_test`, đồng thời dựng bộ biên dịch/xem trước `ex_test` → HTML/KaTeX chuẩn A4 để xuất **PDF vector sắc nét** trực tiếp bằng trình duyệt (`@media print` / `window.print()`), kèm tải `.tex` / `.zip` (`main.tex` + `images/`) và nút mở nhanh trên Overleaf nếu người dùng muốn biên dịch bằng `pdflatex` thật.
 
 ## Phạm vi
 
-1. **Tầng CSDL (`api/phancong.php`):**
-   - Bổ sung bảng MySQL `phancong_weekly_timetables` lưu độc lập bản chụp TKB của từng tuần (`owner_id`, `plan_key`, `week_key`, `week_num`, `start_date`, `end_date`, `timetables_json`, `updated_at`).
-   - Tự động bảo vệ lịch sử trên server khi `action=save`: trước khi ghi đè `phancong_chuyenmon`, nếu dữ liệu cũ trên CSDL có TKB giáo viên và tuần tương ứng với thời điểm cập nhật cũ (`oldWeekKey`) chưa có trong `phancong_weekly_timetables`, tự động lưu trữ bản TKB cũ đó vào `phancong_weekly_timetables` để không bao giờ mất TKB tuần trước trên CSDL.
-   - Đồng bộ 2 chiều giữa `phancong_weekly_timetables` và `data_json.weekly_timetables` khi `action=get` / `action=save`, đồng thời thêm action đọc TKB từ một kế hoạch/tuần CSDL đã lưu (`action=get_week_timetable`) khi người dùng muốn nạp/khôi phục chéo.
-2. **Tầng Quản lý TKB theo Tuần & Đợt (`phancongtochuyenmon.html`):**
-   - Đưa thanh chọn **Tuần áp dụng TKB** ra ngay đầu khu vực làm việc `#tt-workspace-header` (hiển thị rõ khoảng ngày, trạng thái đã lưu CSDL riêng hay kế thừa), đồng bộ với `#tt-apply-week`, và mặc định chọn **Tuần học hiện tại** (ví dụ `W12`) khi mở Tab TKB để mọi thao tác nhập mới ở Tuần 12 không ghi đè mất Tuần 11.
-   - Bật tự động lưu CSDL (`saveToLocal()` có `autoSave: true`) cho toàn bộ thao tác lưu/nhập/chỉnh sửa TKB theo tuần.
-   - Sửa chuẩn xác `snapshotPreviousWeekBeforeOverride` (chụp đúng trạng thái hiệu lực của `W(week - 1)` trước khi ghi `W<week>`), xử lý không để tuần cũ che khuất khi cập nhật theo Đợt, và chuẩn hóa tra cứu ngày/đợt (`normalizeState`, `phaseTimetableForDate`, `resolveTeacherTimetableForDate` trả kèm thông tin nguồn dữ liệu).
-   - Khi chọn xem/nhập một tuần quá khứ (`week < currentWeek`, ví dụ quay về `W11` để nạp lại TKB Tuần 11): hiển thị đúng số tiết của `W11` trên danh sách GV bên trái, bảo toàn nguyên vẹn TKB `W12`, và không ghi đè phân công lớp hiện hành của `W12`.
-3. **Tầng Sổ Dạy Thay - Bù (`#view-daythay` trong `phancongtochuyenmon.html`):**
-   - Đảm bảo khi chọn/đổi ngày thuộc Tuần 11, toàn bộ preview lịch dạy của GV nghỉ, gợi ý tự động lưới tiết `#period-slots-builder`, danh sách gợi ý GV dạy thay rảnh/trùng lịch và kiểm tra lưu bản ghi đều lấy đúng TKB của Tuần 11 (xóa sạch tiết cũ của Tuần 12 trên lưới nếu ngày/buổi ở Tuần 11 không có tiết hoặc khác tiết).
-   - Hiển thị rõ badge **Nguồn CSDL TKB đang áp dụng** ngay trên khung lịch Sổ Dạy Thay (VD: `✓ CSDL TKB Tuần 11`, `↪ Kế thừa TKB Tuần X / Đợt ...`, hoặc cảnh báo màu cam nếu Tuần 11 chưa có CSDL riêng mà đang tạm dùng TKB hiện hành) kèm:
-     + Hộp chọn nhanh **Nguồn TKB áp dụng cho lượt này** (`Tự động theo ngày (Tuần 11)` hoặc chọn đích danh một Tuần `W1..W35` / Đợt / Kế hoạch CSDL khác đã lưu nếu cần đối chiếu/lấy lịch).
-     + Nút 1 chạm **`Nhập / Sửa TKB Tuần 11`** mở thẳng Tab TKB đã chọn sẵn đúng `Tuần 11` và giáo viên đó.
-4. **Kiểm thử tự động:** Cập nhật và mở rộng `tests/daythay-suggest-smoke.js` và `tests/timetable-render-smoke.js`.
+1. **Xây dựng trang công cụ mới `wordtotex.html` (100% client-side, 0 backend Python/TeX):**
+   - Giao diện 2 cột trực quan (trái: tải `.docx`, tùy chọn cấu trúc đề & trình soạn thảo mã LaTeX `ex_test`; phải: bản xem trước trang A4 render trực tiếp từ mã `ex_test` bằng KaTeX + bảng kiểm tra công thức cần rà soát).
+   - Tích hợp `js/security-guard.js`, `access-control.js`, sử dụng `vendor/katex.min.css` & `vendor/katex.min.js` có sẵn trong dự án.
+2. **Engine giải mã công thức Word Equation (OMML) sang LaTeX (`js/wordtotex-omml.js`):**
+   - Chuyển đổi đệ quy đầy đủ các thẻ OMML thường gặp trong đề Toán THCS: phân số (`m:f`), căn bậc 2/bậc n (`m:rad`), lũy thừa/chỉ số (`m:sSup`, `m:sSub`, `m:sSubSup`), dấu ngoặc/giá trị tuyệt đối/hệ phương trình (`m:d`, `m:eqArr`, `m:m`), ký hiệu góc `\widehat{...}`, cung tròn `\wideparen{...}`, đoạn thẳng/số gạch đầu `\overline{...}`, vectơ `\vec{...}` (`m:acc`, `m:bar`), hàm số/giới hạn/tổng (`m:func`, `m:nary`, `m:limLow`, `m:limUpp`), bảng ánh xạ ký hiệu Toán Unicode THCS (`±`, `≤`, `≥`, `≠`, `≈`, `∈`, `∉`, `⊂`, `∪`, `∩`, `∅`, `°`, `△`, `⊥`, `∥`, `∠`, `π`, `⇒`, `⇔`...).
+3. **Engine giải mã công thức MathType (OLE/MTEF) sang LaTeX (`js/wordtotex-mathtype.js`):**
+   - Viết bộ đọc nhị phân **OLE2 / CFBF** thuần JS (trích stream `Equation Native` từ `word/embeddings/oleObject*.bin`) và hỗ trợ đọc MTEF nhúng trong `AppsMFCC` của file WMF nếu có.
+   - Viết bộ giải mã **MTEF v3/v5** thuần JS hỗ trợ các record lõi của Toán THCS: `LINE`, `CHAR` (kèm bảng ánh xạ font `Symbol`, `MT Extra`, `Euclid`, `Times` / MTCode), `TMPL` (phân số, căn, chỉ số, ngoặc/trị tuyệt đối/hệ phương trình, mũ góc/gạch đầu/cung/vectơ, ma trận/pile), `PILE`, `MATRIX`, `EMBELL`.
+   - Cơ chế an toàn: nếu gặp công thức MathType lạ/lỗi giải mã, đánh dấu rõ `[MT_CHECK_#n]` kèm ảnh preview đi kèm từ `v:imagedata` để giáo viên đối chiếu & sửa trực tiếp 1 chạm.
+4. **Engine phân tích đề thi Toán THCS & sinh mã LaTeX `ex_test` (`js/wordtotex-extest.js`):**
+   - Đọc tuần tự đoạn văn, bảng biểu (`w:tbl`), danh sách đánh số, hình ảnh (`word/media/*`, bỏ qua ảnh preview của MathType), giữ đúng vị trí công thức inline `$...$` và display `\[...\]`.
+   - Nhận diện cấu trúc đề Toán THCS (cả mẫu truyền thống & mẫu mới CV 7991):
+     - Trắc nghiệm nhiều lựa chọn (`Câu 1.`, `A.`, `B.`, `C.`, `D.` kể cả dạng bảng 1×4, 2×2 hoặc phân tách bằng Tab) → `\begin{ex} ... \choice ... \end{ex}`; tự nhận diện đáp án đúng từ gạch chân (`w:u`), chữ đỏ (`w:color`), tô nền (`w:highlight`/`w:shd`) hoặc bảng đáp án cuối đề để gắn `\True`.
+     - Trắc nghiệm Đúng/Sai (`a)`, `b)`, `c)`, `d)`) → `\choiceTF`.
+     - Trả lời ngắn → `\shortans{...}`.
+     - Tự luận (`Bài 1.`, `Câu ...` không có phương án) → `\begin{bt}...\end{bt}` hoặc `\begin{ex}...\end{ex}` có chia ý `a)`, `b)`, `c)` và tách `\loigiai{...}` khi đề có phần đáp án/hướng dẫn giải.
+   - Sinh đầy đủ phần đầu tài liệu (preamble) chuẩn `ex_test` tiếng Việt với tùy chọn `[dethi]` / `[loigiai]` / `[solcolor]`, thông tin Trường/Kỳ thi/Lớp/Thời gian/Mã đề.
+5. **Engine xem trước chuẩn `ex_test` & xuất PDF vector 100% trên trình duyệt (`js/wordtotex-preview.js`):**
+   - Parse trực tiếp mã LaTeX `ex_test` trong trình soạn thảo, render ra trang A4 có tiêu đề đề thi 2 cột, đánh số câu tự động, chia cột phương án (`\choice`, `\choice[2]`, `\choice[4]`, `\choiceTF`, `\shortans`), ẩn/hiện lời giải và tô đỏ `\True`, render công thức bằng KaTeX, nhúng ảnh từ `.docx`.
+   - Xuất PDF chất lượng vector qua `@media print` + `window.print()` (không mờ, chọn được văn bản, không cần server).
+   - Hỗ trợ tải file `.tex`, tải gói `.zip` (`main.tex` + `images/`), sao chép mã LaTeX, và nút mở nhanh sang Overleaf (client-side form POST).
+6. **Tích hợp vào hệ thống `giangbai`:**
+   - Cập nhật `index.html`, `access-control.js`, `admin.html`, `api/helpers.php` để hiển thị ô công cụ mới **Word → LaTeX (`ex_test`) & PDF** và quản lý quyền hiển thị đồng bộ.
+7. **Kiểm thử tự động:**
+   - Thêm bộ smoke test Node.js `tests/wordtotex-smoke.js` kiểm tra OMML parser, MathType CFBF/MTEF parser, bộ tách đề `ex_test`, bộ render preview và kiểm tra tính nhất quán tích hợp trên 4 file hệ thống.
 
 ## Ngoài phạm vi
 
-- Không thay đổi giao diện hay thuật toán xếp TKB tự động của trang độc lập `thoikhoabieu.html` / `api/thoikhoabieu.php`.
-- Không thay đổi công thức tính định mức chuẩn, công thức quyết toán tăng giờ hay cấu trúc bảng chấm công tháng.
-- Không sửa các trang HTML/PHP khác ngoài danh sách file dự kiến tác động.
+- Không cài đặt Python, Pandoc, LibreOffice hay TeX Live / MiKTeX lên hosting.
+- Không xử lý file Word định dạng nhị phân cũ `.doc` (chỉ hỗ trợ `.docx`; giao diện sẽ thông báo hướng dẫn người dùng `Save As -> .docx` nếu chọn `.doc`).
+- Không biên dịch trực tiếp các hình vẽ phức tạp bằng mã `TikZ` / `tkz-euclide` sang vector bằng engine TeX trên trình duyệt (hình ảnh trong `.docx` được giữ nguyên dạng ảnh PNG/JPG/SVG nhúng vào `\includegraphics` và hiển thị trực tiếp trên bản PDF).
+- Không dùng AI bắt buộc để dịch công thức (chạy 100% cục bộ bằng parser xác định trên trình duyệt; không phụ thuộc API key).
 
 ## File dự kiến tác động
 
-1. `api/phancong.php`
-2. `phancongtochuyenmon.html`
-3. `tests/daythay-suggest-smoke.js`
-4. `tests/timetable-render-smoke.js`
+1. `wordtotex.html` (tạo mới — giao diện chính, luồng nạp `.docx`, editor LaTeX, khung xem trước A4 & xuất PDF/TEX/ZIP)
+2. `js/wordtotex-omml.js` (tạo mới — bộ chuyển đổi Word Equation OMML XML → LaTeX)
+3. `js/wordtotex-mathtype.js` (tạo mới — bộ đọc OLE2/CFBF & giải mã nhị phân MathType MTEF v3/v5 → LaTeX)
+4. `js/wordtotex-extest.js` (tạo mới — bộ đọc `.docx` qua JSZip, tách câu hỏi/đáp án/hình ảnh & sinh mã LaTeX `ex_test`)
+5. `js/wordtotex-preview.js` (tạo mới — bộ parse mã `ex_test` → HTML/KaTeX chuẩn A4 để live preview & in/xuất PDF vector)
+6. `index.html` (cập nhật — thêm CSS `.tool-tile--wordtotex`, `TOOL_PAGE_LINKS.wordtotex`, và thẻ công cụ trong `#mainToolsGrid`)
+7. `access-control.js` (cập nhật — đăng ký `wordtotex.html` trong `pageKeys` và `wordtotex` trong `pageUrls`)
+8. `admin.html` (cập nhật — thêm `cfg_wordtotex`, `CLIENT_FEATURE_CHECKS`, `FEATURE_NAMES`, `hostingPages`, `teacherFeatureGroups`)
+9. `api/helpers.php` (cập nhật — đăng ký `wordtotex` trong `page_catalog()`, `teacher_workspace_page_ids()`, `teacher_feature_keys_for_pages()`)
+10. `tests/wordtotex-smoke.js` (tạo mới — kiểm thử đơn vị & smoke test tích hợp)
 
 ## Các bước thực hiện
 
-### Bước 1: Bổ sung lưu trữ & tự động bảo toàn lịch sử TKB theo tuần trong CSDL (`api/phancong.php`)
-- Nâng `PHANCONG_SCHEMA_VERSION` lên `'20261126-v4'`. Trong `phancong_ensure_schema(PDO $pdo)`, tạo bảng `phancong_weekly_timetables`:
-  - Các cột: `id INT AUTO_INCREMENT PRIMARY KEY`, `owner_id INT NOT NULL`, `plan_key VARCHAR(80) NOT NULL DEFAULT 'default'`, `school_year VARCHAR(40) NOT NULL DEFAULT ''`, `week_key VARCHAR(16) NOT NULL`, `week_num INT NOT NULL DEFAULT 0`, `start_date VARCHAR(10) NOT NULL DEFAULT ''`, `end_date VARCHAR(10) NOT NULL DEFAULT ''`, `timetables_json LONGTEXT NOT NULL`, `updated_by INT DEFAULT NULL`, `created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP`, `updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`.
-  - Khóa duy nhất `UNIQUE KEY uq_phancong_owner_plan_week (owner_id, plan_key, week_key)` và index `(owner_id, plan_key, week_num)`.
-- Viết hàm phụ trợ PHP:
-  - `phancong_infer_week_key(array $stateData, string $isoDate): string`: tính `W<n>` (`1..45`) từ `bao_giang.start_date`, hoặc `phases` hợp lệ cùng năm học `info.school_year`, hoặc mốc khai giảng Thứ Hai tuần `05/09` của năm bắt đầu năm học.
-  - `phancong_extract_teacher_timetables(array $stateData): array`: trích map `[ (string)$teacherId => $timetable ]` của các giáo viên có tiết học thực sự trong `morning`/`afternoon`.
-  - `phancong_load_weekly_timetables(PDO $pdo, int $ownerId, string $planKey): array`: đọc toàn bộ các dòng từ `phancong_weekly_timetables` của `(owner_id, plan_key)` trả về `['map' => [ 'W11' => [...], ... ], 'meta' => [ 'W11' => ['updated_at' => ..., 'start_date' => ..., 'end_date' => ..., 'teacher_count' => ... ] ]]`.
-  - `phancong_sync_weekly_timetables(PDO $pdo, int $ownerId, string $planKey, string $schoolYear, array $weeklyMap, int $userId): void`: upsert từng `week_key` hợp lệ (`/^W([1-9]\d?)$/`) có dữ liệu vào bảng `phancong_weekly_timetables`; nếu một tuần trong `weeklyMap` bị xóa rỗng hoàn toàn (`empty`), đồng bộ xóa bản ghi tuần đó khi client gửi cờ xác nhận.
-- Trong `action === 'save'`:
-  1. Trước khi `UPDATE phancong_chuyenmon`, đọc `data_json` và `updated_at` hiện có của `(owner_id, plan_key)`.
-  2. Nếu bản ghi cũ tồn tại, trích `$oldTimetables = phancong_extract_teacher_timetables($oldState)` và xác định `$oldWeekKey = $oldState['info']['active_timetable_week'] ?? phancong_infer_week_key($oldState, substr((string)$existing['updated_at'], 0, 10))`.
-  3. Nếu `$oldWeekKey !== ''` và `$oldTimetables` không rỗng, kiểm tra nếu cả bảng `phancong_weekly_timetables` lẫn `$incomingState['weekly_timetables'][$oldWeekKey]` chưa có dữ liệu cho `$oldWeekKey` (trong khi TKB mới gửi lên đã thay đổi khác `$oldTimetables`), tự động chèn bản chụp `$oldTimetables` vào `$incomingState['weekly_timetables'][$oldWeekKey]` và lưu xuống `phancong_weekly_timetables`.
-  4. Merge thêm các tuần đã có trong `phancong_weekly_timetables` mà client chưa gửi xóa để không bao giờ làm rơi rụng lịch sử tuần cũ, sau đó lưu `data_json` và gọi `phancong_sync_weekly_timetables(...)`.
-- Trong `action === 'get'`:
-  - Tải thêm `phancong_load_weekly_timetables($pdo, $ownerId, $planKey)`, hợp nhất vào `$parsedData['weekly_timetables']` (ưu tiên dữ liệu hợp lệ đầy đủ cho từng `week_key` + `teacher_id`), và trả thêm trường `'weekly_meta' => $loadedWeeks['meta']` trong JSON phản hồi.
-- Bổ sung `action === 'get_week_timetable'`:
-  - Cho phép truyền `plan_key` và `week_key` (hoặc `source_plan_key` từ một kế hoạch khác của cùng `owner_id`) để lấy trực tiếp TKB từ CSDL khi người dùng muốn nạp/khôi phục TKB cho một tuần cụ thể.
-- Trong `action === 'reset'`: xóa kèm các dòng tương ứng của `(owner_id, plan_key)` trong `phancong_weekly_timetables`.
+### Bước 1: Xây dựng module chuyển đổi Word Equation (OMML) → LaTeX (`js/wordtotex-omml.js`)
+- Xuất API dùng chung được cho cả trình duyệt (`window.WordToTexOMML`) và Node.js (`module.exports`) để phục vụ unit test.
+- Cài đặt parser đệ quy xử lý các node OMML (`oMathPara`, `oMath`, `f`, `rad`, `sSup`, `sSub`, `sSubSup`, `sPre`, `d`, `eqArr`, `m`, `acc`, `bar`, `box`, `func`, `nary`, `limLow`, `limUpp`, `groupChr`, `r`/`t`).
+- Xử lý đặc thù Toán THCS:
+  - Phân biệt `m:d` có 1 phần tử ngoặc nhọn trái + `m:eqArr` bên trong → `\heva{...}` hoặc `\begin{cases}...\end{cases}` (theo tùy chọn `ex_test`).
+  - Xử lý `m:acc` với ký tự mũ góc (`^`, `\u0302`, `\u2303`) → `\widehat{...}`, cung tròn (`\u23DC`, `\u2312`) → `\wideparen{...}`, gạch ngang (`\u0304`, `\u0305`) → `\overline{...}`, mũi tên (`\u2192`, `\u20D7`) → `\vec{...}`.
+  - Chuẩn hóa bảng ánh xạ ký tự Unicode Toán học sang lệnh LaTeX chuẩn và dọn dẹp khoảng trắng/dấu ngoặc thừa.
 
-### Bước 2: Chuẩn hóa giải thuật xác định mốc tuần, Đợt phân công và tra cứu TKB kèm nguồn dữ liệu (`phancongtochuyenmon.html`)
-- **Lưu ý kỹ thuật bắt buộc cho các bài smoke test hiện hữu:** Các file test trong `tests/*.js` dùng hàm `declaration(name)` cắt từ `function <name>(` đến `\n        function ` tiếp theo và chạy trong `vm.createContext` tối giản. Vì vậy:
-  - Mọi biến cấp module phải khai báo ở vùng biến đầu `<script>`, không đặt `let`/`const` xen giữa các hàm cấp cao.
-  - Giữ đúng thụt lề 8 dấu cách `        function tênHàm(` cho tất cả các hàm top-level.
-  - Khi gọi hàm phụ trợ mới bên trong các hàm cũ đang được unit-test cô lập (`renderTimetableView`, `selectTimetableTeacher`, `getTimetableDaySlots`, `renderAbsentTeacherSchedulePreview`, `renderDayThaySuggestions`, `computeDayThayTeacherAvailability`), luôn kiểm tra `typeof ... === 'function'` để tương thích ngược 100% với sandbox `vm`.
-- Trong `normalizeState(s)`:
-  - Nếu `s.phases` đang chứa bộ ngày mẫu năm `2025` (`2025-09-05`, `2025-11-06`, `2026-01-12`, `2026-03-23`) trong khi `s.info.school_year` hoặc `s.bao_giang.start_date` xác định năm học bắt đầu khác `2025` (ví dụ `2026 - 2027` -> năm bắt đầu `2026`), tự động dịch năm của các đợt mẫu chưa chỉnh sửa sang đúng năm học thực tế (`+ (startYear - 2025)`).
-- Viết hàm `resolvePhaseDateRanges(phases)`:
-  - Tính khoảng `[from, to, fromWeek, toWeek]` đầy đủ cho mọi phần tử trong `state.phases`:
-    + Nếu đợt có `date_start` / `date_end`: dùng trực tiếp; nếu thiếu một đầu nhưng có `from_week` / `to_week` thì suy ra qua `baoGiangSchoolWeekRange`.
-    + Nếu đợt để trống cả `date_start` và `from_week` nhưng có `weeks_count > 0`: tự động nối tiếp tuần tuần tự bắt đầu từ Tuần 1 (hoặc sau tuần kết thúc của đợt liền trước trong cùng năm học) để các đợt khai báo kiểu "Đợt 1: 11 tuần, Đợt 2: 7 tuần" luôn có khoảng ngày hiệu lực chính xác.
-    + Nếu `from` có mà `to` trống: lấy ngày liền trước `from` của đợt kế tiếp có `from > current.from`, hoặc `'9999-12-31'`.
-- Cải tiến `phaseTimetableForDate(teacher, iso)` và tách hàm `resolvePhaseTimetableInfoForDate(teacher, iso)`:
-  - Lọc tất cả các đợt có `from <= iso && iso <= to` mà giáo viên có TKB khác rỗng; nếu có nhiều đợt chồng lấn khoảng ngày, **chọn đợt có `from` lớn nhất (mới nhất nhưng `<= iso`), nếu trùng `from` thì chọn đợt đứng sau (tạo muộn hơn)** thay vì lấy đợt đầu tiên `index = 0`.
-  - Trả về `{ timetable, phase, from, to, startWeek }` (hàm `phaseTimetableForDate(teacher, iso)` giữ nguyên chữ ký trả về `timetable | null`).
-- Viết hàm `resolveTeacherTimetableForDate(teacher, dateValue, overrideSource = '')`:
-  - Hỗ trợ `overrideSource` tùy chọn (ví dụ `'W11'`, `'phase:phase_hk1_d1'`, `'current'`) khi người dùng chủ động chọn nguồn trên giao diện.
-  - Khi tra tự động theo `dateValue` (`iso`, `weekKey = timetableWeekKeyForDate(iso)`, `weekNum`):
-    1. **Ưu tiên 1 (Lưu riêng đúng tuần):** Nếu `weekKey` tồn tại và `weeklyTimetableSaved(weekKey, teacher.id)` có dữ liệu -> trả về `{ timetable, sourceType: 'week_exact', weekKey, label: 'CSDL TKB Tuần ' + weekNum }`.
-    2. **Tìm thông tin Đợt chứa ngày `iso`:** `phaseInfo = resolvePhaseTimetableInfoForDate(teacher, iso)` (có `phaseStartWeek`).
-    3. **Ưu tiên 2 (Kế thừa tuần gần nhất trước đó trong phạm vi hợp lệ):** Duyệt lùi `w = weekNum - 1` về `Math.max(1, phaseInfo?.startWeek || 1)`: nếu `weeklyTimetableSaved('W' + w, teacher.id)` -> trả về `{ timetable, sourceType: 'week_inherited', weekKey: 'W' + w, targetWeekKey: weekKey, label: 'Kế thừa TKB Tuần ' + w }`.
-    4. **Ưu tiên 3 (TKB của Đợt phân công chứa ngày đó):** Nếu `phaseInfo?.timetable` tồn tại -> trả về `{ timetable: phaseInfo.timetable, sourceType: 'phase', phaseId: phaseInfo.phase.id, phaseName: phaseInfo.phase.name, label: 'TKB ' + phaseInfo.phase.name }`.
-    5. **Ưu tiên 4 (Kế thừa tuần cũ hơn trước Đợt nếu Đợt chưa có TKB riêng):** Duyệt lùi phần còn lại về `W1`.
-    6. **Ưu tiên 5 (Fallback cuối cùng về `teacher.timetable` hiện hành):** Kiểm tra xem có bất kỳ bản lưu tuần nào ở tương lai (`w > weekNum`, ví dụ đang tra `W11` mà chỉ có `W12` đã lưu hoặc `teacher.timetable.updated_at > weekEndDate`) hay không; trả về `{ timetable: normalizeTeacherTimetable(teacher?.timetable), sourceType: 'fallback_current', isFallbackFromNewer: Boolean(...), label: 'TKB hiện hành (chưa có bản lưu riêng cho ' + (weekKey ? 'Tuần ' + weekNum : 'ngày này') + ')' }`.
-  - Hàm `getTeacherTimetableForDate(teacher, dateValue)` gọi `resolveTeacherTimetableForDate(teacher, dateValue).timetable` để giữ nguyên 100% chữ ký trả về `timetable`.
-- Cải tiến `openQuickNewPhaseModal()` và `submitQuickNewPhase()`:
-  - Trong `openQuickNewPhaseModal()`: tự tính tuần hiện tại `curWeek` từ hôm nay; điền gợi ý `qp-from-week = curWeek`, và đặt `qp-date-start` là **Thứ Hai đầu tuần hiện tại** (`baoGiangSchoolWeekRange(curWeek)?.start`) thay vì ngày lẻ giữa tuần.
-  - Trong `submitQuickNewPhase()`: trước khi push đợt mới có `date_start`, nếu đợt liền trước chưa có `date_end` hoặc có `date_end >= date_start` (và `phase.date_start < date_start`), tự động cắt `phase.date_end` của đợt trước thành ngày liền trước `date_start` để hai đợt nối tiếp sạch sẽ, không chồng lấn.
+### Bước 2: Xây dựng module giải mã MathType OLE/MTEF → LaTeX (`js/wordtotex-mathtype.js`)
+- Xuất API dùng chung `window.WordToTexMathType` / `module.exports`.
+- Cài đặt trình đọc **OLE2 Compound File Binary Format (CFBF)** từ `Uint8Array`: đọc header (sector size, FAT, directory entries), tìm stream `Equation Native` (hỗ trợ cả mini-stream < 4096 bytes và regular stream).
+- Cài đặt bộ đọc header `EQNOLEFILEHDR` (28 bytes) + giải mã luồng **MTEF v3/v5**:
+  - Hỗ trợ đầy đủ các loại record: `END (0)`, `LINE (1)`, `CHAR (2)`, `TMPL (3)`, `PILE (4)`, `MATRIX (5)`, `EMBELL (6)`, `RULER (7)`, `FONT_STYLE_DEF (8)`, `SIZE (9)`, `FULL/SUB/SUB2/SYM/SUBSYM (10–14)`, `COLOR/COLOR_DEF (15–16)`, `FONT_DEF (17)`, `EQN_PREFS (18)`, `ENCODING_DEF (19)`.
+  - Xây dựng bảng ánh xạ `MTCode` / `Symbol` / `MT Extra` → LaTeX cho toàn bộ ký hiệu Toán THCS (`\pm`, `\times`, `\div`, `\le`, `\ge`, `\ne`, `\approx`, `\in`, `\notin`, `\subset`, `\cup`, `\cap`, `\varnothing`, `\infty`, `^\circ`, `\triangle`, `\perp`, `\parallel`, `\angle`, `\Rightarrow`, `\Leftrightarrow`, chữ Hy Lạp...).
+  - Hỗ trợ các template toán học chính: phân số, căn bậc 2/n, chỉ số trên/dưới, ngoặc đơn/vuông/nhọn/trị tuyệt đối/hệ phương trình (`\heva{}`), gạch đầu/mũ góc/cung tròn/vectơ, tổng/tích phân, ma trận.
+  - Bổ sung bộ trích MTEF từ bản ghi comment `AppsMFCC` trong ảnh `.wmf` (trường hợp file `.docx` lưu MathType qua WMF).
+  - Trả về `{ ok, latex, warning }` để tầng trên tự động gắn cảnh báo & hiển thị ảnh gốc nếu gặp công thức dị biệt.
 
-### Bước 3: Nâng cấp toàn diện luồng lưu/chọn TKB theo Tuần ở Tab `2. Thời khoá biểu GV` (`phancongtochuyenmon.html`)
-- **Hiển thị nổi bật bộ chọn Tuần ngay trên `#tt-workspace-header`:**
-  - Trong `renderTimetableWorkspace()`, bổ sung thanh điều khiển tuần cố định, trực quan ngay trên đầu bảng TKB (đồng bộ 2 chiều với `#tt-apply-week`):
-    + Dropdown chọn `Tuần 1` .. `Tuần 35` (kèm khoảng ngày `dd/mm – dd/mm` và dấu `✓ Đã lưu CSDL riêng`) + tùy chọn `Theo Đợt hiện tại (áp dụng chung cả đợt)`.
-    + Badge trạng thái rõ ràng cho giáo viên đang chọn: `✓ Đã lưu CSDL riêng cho Tuần X`, `↪ Đang kế thừa từ Tuần Y / Đợt Z`, hoặc `⚠️ Đang sửa tuần quá khứ (không ảnh hưởng TKB Tuần hiện tại)`.
-    + Nút nhanh `Sao chép TKB tuần khác sang tuần này` (cho phép copy TKB của cả tổ hoặc GV đang chọn từ một tuần/đợt/kế hoạch CSDL khác sang tuần đang chọn).
-- **Mặc định chọn Tuần học hiện tại khi mở Tab TKB:**
-  - Trong `renderTimetableView()`, nếu `selectedTimetableWeekKey` đang rỗng lần đầu mở trong phiên (`!timetableWeekInitialized`), tự động khởi tạo `selectedTimetableWeekKey = timetableWeekKeyForDate(baoGiangIso(new Date())) || ''` (ví dụ hôm nay ở Tuần 12 sẽ mặc định chọn sẵn `W12`), giúp người dùng dán ảnh / nạp Word / sửa ô ở Tuần 12 tự động lưu vào `W12` và bảo toàn `W11`! (Vẫn cho phép người dùng chủ động chọn về `""` nếu muốn sửa gốc của cả Đợt).
-- **Sửa triệt để `snapshotPreviousWeekBeforeOverride` và `saveTimetableForTeacherWeek`:**
-  - Trong `snapshotPreviousWeekBeforeOverride(teacherId, targetWeekNum)`:
-    + Lấy TKB đang có hiệu lực thực tế ở tuần liền trước `prevWeek = targetWeekNum - 1` (trước khi ghi TKB mới) qua `prevRange ? getTeacherTimetableForDate(teacher, prevRange.start) : teacher?.timetable`.
-    + Nếu `!weeklyTimetableSaved('W' + prevWeek, teacherId)` và bản TKB trước đó có tiết học (`timetableHasLessons(prevTt)`), lưu bản chụp đó vào **`state.weekly_timetables['W' + prevWeek][String(teacherId)]`** (và nếu từ `W1..W(prevWeek)` chưa có tuần nào được lưu thì lưu thêm mốc gốc `W1` để các tuần `1..prevWeek` đều có lịch!). Nhờ đó dù trước đó `W1` hay `W5` đã có dữ liệu hay chưa, `W11` luôn giữ đúng TKB của Tuần 11 trước khi sang `W12`!
-  - Trong `saveTimetableForTeacherWeek(teacherId, timetable, weekKey = selectedTimetableWeekKey)`:
-    + Lưu `state.info.active_timetable_week = weekKey || timetableWeekKeyForDate(baoGiangIso(new Date())) || ''` để backend biết mốc tuần hiện hành.
-    + Khi `weekKey === ''` (người dùng chủ động chọn `"Theo Đợt hiện tại"`): nếu `currentWeek > 1` và `teacher.timetable` cũ có tiết học khác với `timetable` mới, đồng thời `teacher.timetable.updated_at` thuộc một tuần `< currentWeek` mà tuần đó chưa lưu riêng, tự động snapshot bản cũ vào tuần cũ trước khi `persistTeacherTimetable`; nếu tuần hiện tại `W<currentWeek>` đã có bản lưu riêng trong `weekly_timetables` thì đồng bộ cập nhật luôn `W<currentWeek>` để không bị tuần cũ che khuất.
-    + Khi `weekKey` là một tuần quá khứ (`currentWeek && week < currentWeek`, ví dụ đang ở Tuần 12 quay lại chọn `W11` để nhập TKB Tuần 11):
-      * Tự động chốt bản TKB hiện hành của giáo viên vào `W<currentWeek>` (`W12`) nếu `W12` chưa lưu riêng (bảo vệ tuyệt đối TKB Tuần 12!).
-      * Ghi TKB mới vào `state.weekly_timetables['W11'][String(teacherId)]`.
-      * **Không** gọi `persistTeacherTimetable` đè lên `teacher.timetable` của Tuần 12.
-- **Bật Auto-save CSDL & cô lập đồng bộ phân công khi nạp tuần quá khứ:**
-  - Trong `persistAndSaveTimetableLocal()` và `saveTimetableForSelectedWeek()`: đổi `saveToLocal({ autoSave: false })` thành `saveToLocal()` để tự động lưu lên CSDL MySQL (`performSaveToDB`).
-  - Trong `applyWordTimetableDirectly()`, `importTimetableFromJson()`, `applyAiTimetableResult()` và `finishTimetableDragSave()`:
-    + Kiểm tra `isEditingPastWeek = Boolean(selectedTimetableWeekKey && currentWeek && Number(selectedTimetableWeekKey.slice(1)) < currentWeek)`.
-    + Chỉ tự động gọi `applyTimetableToAssignments(...)` khi `!isEditingPastWeek` (nếu đang nhập bổ sung TKB quá khứ `W11` phục vụ Sổ Dạy Thay thì giữ nguyên phân công chuyên môn hiện hành của `W12`, thông báo toast rõ: `Đã lưu TKB riêng cho Tuần 11 lên CSDL (giữ nguyên TKB & phân công hiện hành của Tuần 12)`).
-  - Trong `filteredTimetableTeachers()`, `renderTimetableTeacherList()`, `selectAllTimetableTeachers()`, `goToNextTimetableTeacher()`:
-    + Đánh giá `const effectiveTt = getTeacherTimetableForWeekKey(t, selectedTimetableWeekKey);` thay cho `t.timetable` để danh sách giáo viên bên trái phản ánh chính xác số tiết và trạng thái TKB của đúng tuần đang chọn (`W11` vs `W12`).
+### Bước 3: Xây dựng module phân tích `.docx` & sinh mã LaTeX `ex_test` (`js/wordtotex-extest.js`)
+- Dùng `JSZip` đọc `word/document.xml`, `word/_rels/document.xml.rels`, `word/numbering.xml` (nếu có), `word/embeddings/*`, `word/media/*`.
+- Viết hàm duyệt node theo đúng thứ tự xuất hiện trong từng đoạn `<w:p>` và bảng `<w:tbl>`:
+  - `<w:r>` text (bảo toàn thông tin định dạng: đậm, nghiêng, gạch chân, màu chữ, highlight để phát hiện đáp án đúng).
+  - `<m:oMath>` / `<m:oMathPara>` → gọi `WordToTexOMML`.
+  - `<w:object>` chứa `<o:OLEObject ProgID="Equation.DSMT4" | "Equation.3">` → tra `r:id` lấy file `.bin` trong `word/embeddings/` → gọi `WordToTexMathType`; đồng thời bỏ qua `<v:imagedata>` preview của chính OLE đó khỏi danh sách hình vẽ đề bài (chỉ giữ link preview làm ảnh đối chiếu khi cần rà soát).
+  - `<w:drawing>` / `<w:pict>` (không phải MathType) → trích xuất ảnh vào mảng `images[]` và sinh `\includegraphics[width=0.45\textwidth]{images/<name>}`.
+- Viết bộ phân loại & tái cấu trúc đề thi Toán THCS:
+  - Nhận diện phần mở đầu (tiêu đề đề thi), các phần (`PHẦN I`, `PHẦN II`, `PHẦN III`, `PHẦN IV`, `I. TRẮC NGHIỆM`, `II. TỰ LUẬN`).
+  - Tách từng câu (`Câu 1.`, `Câu 2:`, `Bài 1.`...), nhận diện bảng phương án 4 cột / 2×2 hoặc dòng chứa `A. ... B. ... C. ... D. ...`.
+  - Nhận diện đáp án đúng (gạch chân / màu đỏ / highlight / bảng đáp án ở cuối file) để đặt `\True`.
+  - Tách phần `Lời giải` / `Hướng dẫn giải` / `Đáp án` vào `\loigiai{...}`.
+  - Sinh tài liệu LaTeX hoàn chỉnh chuẩn gói `ex_test` (`\documentclass[12pt,a4paper]{article}`, `\usepackage[utf8]{vietnam}` hoặc `inputenc`/`babel`, `\usepackage[dethi]{ex_test}` / `[loigiai]` / `[solcolor]`, `\begin{ex}...\end{ex}`, `\begin{bt}...\end{bt}`, `\choice`, `\choiceTF`, `\shortans`, `\heva`, `\hoac`).
+  - Hỗ trợ tùy chọn định dạng (chế độ đề thi / lời giải, số cột phương án tự động hoặc cố định, tiêu đề trường/kỳ thi/mã đề).
 
-### Bước 4: Sửa dứt điểm Sổ Dạy Thay - Bù (`#view-daythay`) và kết nối nguồn CSDL tuần
-- Bổ sung biến trạng thái nhẹ `daythayTimetableSourceOverride = ''` (mặc định `''` = Tự động tra chuẩn theo `Ngày dạy`; cho phép người dùng chọn ghi đè tạm nguồn TKB tuần `W1..W35` hoặc Đợt nếu muốn ép lấy lịch từ một tuần/đợt cụ thể). Reset về `''` mỗi khi người dùng đổi `#new-sub-date` sang tuần khác hoặc bấm `Làm mới`.
-- Cập nhật `getTimetableDaySlots(teacher, session, dayNum, dateValue = '')`:
-  - Sử dụng `resolveTeacherTimetableForDate(teacher, dateValue, daythayTimetableSourceOverride)` (với kiểm tra `typeof` an toàn cho unit test).
-- Sửa lỗi kẹt tiết cũ trong `onDayThayAbsentContextChange()` và `renderAbsentTeacherSchedulePreview()`:
-  - Trong `onDayThayAbsentContextChange()`: khi cặp `(date, teacherId)` thay đổi và `!editingSubId`, reset `extraPeriodSlots = []`, `hiddenPeriodSlots = new Set()`.
-  - Trong `renderAbsentTeacherSchedulePreview()`:
-    + Khi `!editingSubId && daythaySessionAuto.scope === scope && !daythaySessionAuto.manual && !daythaySessionAuto.applied`:
-      * Nếu `autoSession` có tiết (`'morning'`, `'afternoon'`, `'all_day'`): cập nhật `sessionEl.value = autoSession`, đánh dấu `daythaySessionAuto.applied = true`, và **luôn gọi `onDayThaySessionChange({ auto: true })`** (kể cả khi `sessionEl.value` trước đó đã trùng `autoSession`, để bắt buộc nạp lại `#period-slots-builder` theo đúng tiết/lớp của ngày mới ở Tuần 11 thay vì giữ tiết của Tuần 12!).
-      * Nếu `!autoSession` (ngày đó ở Tuần 11 giáo viên nghỉ không có tiết nào): đánh dấu `daythaySessionAuto.applied = true` và gọi `initPeriodSlotsBuilder([])` để **xóa sạch các tiết cũ của Tuần 12** khỏi `#period-slots-builder`!
-- Minh bạch hóa nguồn CSDL TKB ngay trên khung `#daythay-absent-schedule-preview` và cạnh ô `Ngày dạy`:
-  - Hiển thị nhãn tuần ngay dưới `#new-sub-date` (`#new-sub-weekday`): ví dụ `Thứ Tư · Tuần 11 (16/11 – 22/11/2026)`.
-  - Trên đầu khung `#daythay-absent-schedule-preview`, hiển thị rõ **Badge Nguồn CSDL TKB**:
-    + Nếu `sourceType === 'week_exact'`: badge xanh lá `✓ Đang lấy CSDL: TKB Tuần 11 (đã lưu riêng)`.
-    + Nếu `sourceType === 'week_inherited'` hoặc `'phase'`: badge xanh lam `ℹ️ Đang lấy CSDL: ${sourceInfo.label}`.
-    + Nếu `sourceType === 'fallback_current'` (đặc biệt khi `isFallbackFromNewer` là `true`, tức ngày chọn ở Tuần 11 nhưng CSDL chưa có bản lưu Tuần 11 mà đang có bản mới hơn ở Tuần 12): hiển thị hộp cảnh báo màu cam nổi bật:
-      `⚠️ CSDL chưa có bản TKB lưu riêng cho Tuần 11 (đang hiển thị tạm theo TKB hiện hành). Nếu Tuần 11 có TKB khác Tuần 12, hãy bấm "Nhập / Khôi phục TKB Tuần 11" bên dưới để nạp đúng TKB Tuần 11 lên CSDL.`
-  - Ngay trong thanh công cụ nhỏ của khung lịch xem trước, cung cấp:
-    + Dropdown nhỏ `Nguồn TKB: [ Tự động theo ngày (Tuần 11) ▾ ]` liệt kê các bản TKB tuần đã lưu trong CSDL (`state.weekly_timetables`) và các Đợt (`state.phases`) để người dùng có thể đổi/đối chiếu tức thì.
-    + Nút **`Nhập / Sửa TKB Tuần X`** gọi `openTeacherTimetableForDate(teacher.id, date)`: chuyển sang Tab `2. Thời khoá biểu GV`, tự động gán `selectedTimetableWeekKey = 'W11'` và chọn đúng giáo viên đó để nạp file Word/ảnh TKB của Tuần 11 chỉ trong 1 bước.
-- Cập nhật nút `TKB Giáo viên` trên thanh công cụ Sổ Dạy Thay (`openTeacherTimetableModal(teacherId)`):
-  - Nếu đang mở từ Sổ Dạy Thay và `#new-sub-date` có ngày hợp lệ, tự động đồng bộ `selectedTimetableWeekKey = timetableWeekKeyForDate(newSubDate)` trước khi chuyển sang `view-timetable` để luôn mở đúng TKB của tuần tương ứng với ngày dạy thay đang chọn!
-- Đồng bộ nốt `baoGiangTeacherHasTimetable(teacher)`, `buildSelectedTeachersTimetableEmail`, và `buildTeacherIndividualTimetableEmail` (phần plain text và kiểm tra có tiết) dùng `getTeacherTimetableForDate` khi có `weekRange`.
+### Bước 4: Xây dựng module xem trước `ex_test` & xuất PDF vector (`js/wordtotex-preview.js`)
+- Viết bộ phân tích ngược từ mã LaTeX `ex_test` trong khung soạn thảo để hỗ trợ **Live Preview** (giáo viên sửa tay LaTeX → bản xem trước và PDF cập nhật tức thì):
+  - Parse các môi trường `\begin{ex}...\end{ex}`, `\begin{bt}...\end{bt}`, `\begin{enumerate}...\end{enumerate}`, `\begin{tabular}...\end{tabular}`, `\begin{center}...\end{center}`.
+  - Parse các lệnh `\choice`, `\choice[2]`, `\choice[4]`, `\choiceTF`, `\shortans{...}`, `\True`, `\loigiai{...}`, `\includegraphics[...]{...}`, định dạng `\textbf{}`, `\textit{}`, `\underline{}`, lệnh viết tắt phổ biến của `ex_test` như `\heva{...}`, `\hoac{...}`.
+  - Render toàn bộ công thức Toán bằng `katex.renderToString` (kèm macro map cho `\heva`, `\hoac`, `\wideparen`, `\widehat`, `\True`...).
+- Dựng khung trang A4 mô phỏng sát bố cục in của gói `ex_test` (tiêu đề 2 cột Trường/Kỳ thi, khung Mã đề, in đậm `Câu 1.`, `Bài 1.`, căn lưới phương án 1/2/4 cột, công tắc ẩn/hiện lời giải và đáp án đỏ, trang in `@media print` sạch không dính thanh công cụ).
 
-### Bước 5: Bổ sung kiểm thử tự động toàn diện (`tests/daythay-suggest-smoke.js`, `tests/timetable-render-smoke.js`)
-- Trong `tests/daythay-suggest-smoke.js`:
-  - Kiểm chứng kịch bản thực tế End-to-End: Người dùng mở Sổ Dạy Thay ở Tuần 12 (`2026-11-26`, lưới tiết đã nạp tiết của Tuần 12), sau đó đổi `#new-sub-date` về ngày thuộc Tuần 11 (`2026-11-16` hoặc ngày không có tiết ở Tuần 11):
-    1. Cùng buổi Sáng nhưng khác tiết/lớp giữa Tuần 12 và Tuần 11 -> `#period-slots-builder`, `#daythay-absent-schedule-preview` và `computeDayThayTeacherAvailability` đều tự động nạp lại đúng tiết/lớp và GV rảnh của **Tuần 11**, không còn sót tiết của Tuần 12.
-    2. Ngày ở Tuần 11 GV nghỉ không có tiết -> `#period-slots-builder` tự xóa sạch tiết đã tick của Tuần 12.
-    3. Khung preview hiển thị đúng nguồn CSDL (`TKB Tuần 11` khi đã lưu `W11`, hoặc cảnh báo rõ khi fallback).
-- Trong `tests/timetable-render-smoke.js`:
-  - Kiểm chứng `snapshotPreviousWeekBeforeOverride` khi đã có `W1` (TKB đầu năm), `W5` (TKB giữa kỳ), sang `W12` nạp TKB mới -> `W11` được chụp lại chính xác, không bị bỏ sót bởi `hasEarlier`.
-  - Kiểm chứng khi mở Tab TKB ở Tuần 12 mặc định chọn `W12`, nạp TKB mới không làm mất `W11`; và khi đang ở Tuần 12 chọn `W11` nạp bù TKB Word/AI cho Tuần 11 thì `W12` và phân công lớp của `W12` được giữ nguyên 100%, đồng thời danh sách GV bên trái hiển thị đúng số tiết của tuần đang chọn (`W11` vs `W12`).
-  - Kiểm chứng cú pháp PHP (`php -l api/phancong.php` nếu môi trường có PHP) và cú pháp toàn bộ inline `<script>` trong `phancongtochuyenmon.html`, chạy lại các bài smoke test liên quan (`baogiang-teacher-month-smoke.js`, `attendance-autosync-smoke.js`) đảm bảo không hồi quy.
+### Bước 5: Xây dựng giao diện `wordtotex.html`
+- Bố cục hiện đại, đồng bộ ngôn ngữ thiết kế của `giangbai` (Tailwind CSS + Font Awesome + `vendor/katex.min.css` + `access-control.js` + nút quay về `index.html`).
+- Các khối chức năng:
+  - Thanh tải file `.docx` (kéo-thả hoặc chọn tệp) + thống kê nhanh: số câu hỏi nhận diện được, số công thức OMML, số công thức MathType (thành công / cần rà soát), số hình ảnh trích xuất.
+  - Thanh tùy chọn nhanh: Chế độ xuất (`Đề thi [dethi]` / `Có lời giải [loigiai]` / `Tô màu đáp án`), Số cột `\choice` (`Tự động` / `4 cột` / `2 cột` / `1 cột`), Thông tin tiêu đề đề thi (Trường, Kỳ thi, Môn/Lớp, Thời gian, Mã đề).
+  - Khu vực làm việc 2 cột (có thể đổi tỷ lệ hoặc chuyển tab trên màn hình nhỏ):
+    - Cột trái: Trình soạn thảo mã LaTeX `ex_test` + danh sách cảnh báo công thức MathType cần rà soát (kèm ảnh preview gốc để đối chiếu sửa nhanh).
+    - Cột phải: Bản xem trước A4 theo thời gian thực.
+  - Thanh thao tác xuất:
+    - **Xuất PDF (In A4 Vector)** (`window.print()`).
+    - **Tải `.tex`** (`de_thi_ex_test.tex`).
+    - **Tải gói `.zip`** (`main.tex` + `images/`).
+    - **Sao chép mã LaTeX**.
+    - **Mở trên Overleaf** (tùy chọn biên dịch `pdflatex` online miễn phí nếu cần file PDF biên dịch từ TeX gốc).
+
+### Bước 6: Tích hợp vào dự án `giangbai`
+- `index.html`:
+  - Thêm CSS `.tool-tile--wordtotex` và `.tool-tile--wordtotex .tool-tile-glow`.
+  - Thêm `wordtotex: 'wordtotex.html'` vào `TOOL_PAGE_LINKS`.
+  - Thêm thẻ công cụ `<a href="wordtotex.html" data-tool="wordtotex" class="tool-tile tool-tile--colored tool-tile--wordtotex">` trong `#mainToolsGrid` (eyebrow `Soạn đề`, cạnh `tronde.html`).
+- `access-control.js`:
+  - Thêm `'wordtotex.html': 'wordtotex'` vào `pageKeys` và `wordtotex: 'wordtotex.html'` vào `pageUrls`.
+- `admin.html`:
+  - Thêm checkbox `#cfg_wordtotex` trong lưới cấu hình tính năng.
+  - Thêm `'wordtotex'` vào `CLIENT_FEATURE_CHECKS`, `FEATURE_NAMES`, `hostingPages`, và nhóm `Công cụ giảng dạy` của `teacherFeatureGroups`.
+- `api/helpers.php`:
+  - Thêm `'wordtotex'` vào `page_catalog()`, `teacher_workspace_page_ids()`, và `teacher_feature_keys_for_pages()`.
+
+### Bước 7: Viết và chạy bộ kiểm thử tự động (`tests/wordtotex-smoke.js`)
+- Tạo các fixture test tổng hợp trong bộ test (XML OMML mẫu chứa phân số, căn, lũy thừa, hệ phương trình, góc `\widehat`, cung `\wideparen`; buffer CFBF/MTEF mẫu chứa phân số & ký hiệu Toán; cấu trúc đề Word có câu TN 4 phương án, đáp án gạch chân/đỏ, câu Đúng/Sai, câu tự luận + lời giải).
+- Kiểm tra đầu ra LaTeX đúng cú pháp `ex_test`, kiểm tra bộ preview render không lỗi, và kiểm tra 4 file tích hợp (`index.html`, `access-control.js`, `admin.html`, `api/helpers.php`) đều đăng ký nhất quán khóa `wordtotex`.
 
 ## Rủi ro
 
-1. **Rủi ro dữ liệu của người dùng đã bị ghi đè mất TKB Tuần 11 trước thời điểm cập nhật bản vá:** Nếu trên CSDL hiện tại chỉ còn duy nhất TKB Tuần 12 (do lần lưu trước đã ghi đè `data_json`), không hệ thống nào tự đoán lại được tiết cũ nếu chưa từng lưu. -> **Giảm thiểu:** Hiển thị cảnh báo minh bạch ngay trên Sổ Dạy Thay khi chọn ngày Tuần 11 kèm nút 1 chạm **`Nhập / Sửa TKB Tuần 11`** (hỗ trợ nạp lại file Word `.docx` toàn tổ cho riêng `Tuần 11` trong vài giây mà không ảnh hưởng gì đến `Tuần 12`); từ bản vá này trở đi, cả frontend lẫn `api/phancong.php` đều tự động snapshot lịch sử tuần vào bảng `phancong_weekly_timetables` trước mọi thao tác ghi đè.
-2. **Rủi ro tương thích với cách cắt hàm `declaration(name)` trong bộ smoke test Node `vm`:** Các test cũ cắt chuỗi hàm theo `\n        function ` và truyền context tối giản. -> **Giảm thiểu:** Tuân thủ nghiêm quy tắc thụt lề 8 dấu cách cho hàm top-level, không đặt biến `let`/`const` xen giữa các hàm, và dùng `typeof ... === 'function'` cho mọi lời gọi chéo mới trong các hàm được test đơn lẻ.
-3. **Rủi ro quyền ALTER/CREATE TABLE trên MySQL hosting:** Một số shared hosting giới hạn quyền DDL lặp lại. -> **Giảm thiểu:** Đặt `CREATE TABLE IF NOT EXISTS phancong_weekly_timetables` trong `phancong_ensure_schema` được bọc bởi `schema_is_ready('phancong_chuyenmon', PHANCONG_SCHEMA_VERSION)` và `try/catch` an toàn giống hệt cơ chế hiện hành của `phancong_chuyenmon`.
+1. **Độ đa dạng của định dạng nhị phân MathType (MTEF):**
+   - MathType có nhiều phiên bản (MTEF v3, v5) và nhiều kiểu font tùy biến (VNI, Euclid, MT Extra, Symbol) trong các đề thi cũ của giáo viên. Một số cấu trúc hiếm (ma trận phức tạp, ký hiệu đặc biệt ít gặp, bảng tùy biến trong MathType) có thể dịch chưa hoàn hảo 100%.
+   - *Giảm thiểu:* Ưu tiên phủ 95%+ mẫu Toán THCS phổ biến (phân số, căn, mũ, hệ phương trình, trị tuyệt đối, góc, cung, tam giác, song song, vuông góc, tập hợp), đồng thời hiển thị ảnh preview gốc (`v:imagedata`) ngay cạnh mục cảnh báo để giáo viên sửa thủ công trực tiếp trong editor.
+2. **Định dạng đề Word không đồng nhất giữa các giáo viên:**
+   - Có đề dùng bảng ẩn cho 4 phương án, có đề dùng Tab, có đề dùng số thứ tự tự động Word (`w:numPr`), có đề đánh dấu đáp án bằng tô vàng hoặc bảng đáp án cuối trang.
+   - *Giảm thiểu:* Hỗ trợ nhiều heuristic nhận diện (cả text lẫn `w:numPr`, bảng 1×4/2×2, gạch chân/màu đỏ/highlight/bảng đáp án cuối đề) và cho phép chỉnh sửa trực tiếp mã LaTeX ở cột trái với live preview tức thì.
+3. **Khác biệt giữa xuất PDF qua trình duyệt (KaTeX + `@media print`) và biên dịch `pdflatex` + `ex_test.sty` gốc:**
+   - Bản PDF xuất 100% trên trình duyệt dùng KaTeX + CSS A4 sẽ đạt thẩm mỹ rất gần `ex_test` và nét chữ vector chuẩn, nhưng không thể thay thế 100% các macro TeX tùy biến sâu nếu người dùng tự gõ thêm mã `TikZ` phức tạp.
+   - *Giảm thiểu:* Cung cấp song song cả **Xuất PDF trực tiếp 100% trình duyệt** lẫn **Tải `.tex` / `.zip` & Mở trên Overleaf** để dùng `ex_test.sty` gốc bất cứ khi nào cần.
+4. **File `.doc` cũ hoặc ảnh WMF/EMF trong Word:**
+   - Trình duyệt không hiển thị trực tiếp ảnh `.wmf`/`.emf` trong thẻ `<img>` nếu hình vẽ hình học được chèn dưới dạng WMF thuần.
+   - *Giảm thiểu:* Thông báo rõ các ảnh WMF/EMF chưa được trình duyệt hỗ trợ hiển thị trực tiếp (vẫn đóng gói đầy đủ vào `.zip` khi xuất LaTeX), đồng thời hiển thị mượt toàn bộ PNG/JPG/SVG/GIF/WebP.
 
 ## Cách kiểm thử
 
-1. Chạy kiểm thử tự động Sổ Dạy Thay & TKB theo tuần:
-   - `node tests/daythay-suggest-smoke.js`
-   - `node tests/timetable-render-smoke.js`
-2. Chạy kiểm thử hồi quy các phân hệ liên quan trong Quản lý Tổ Chuyên Môn:
-   - `node tests/baogiang-teacher-month-smoke.js`
-   - `node tests/baogiang-weekday-segment-smoke.js`
-   - `node tests/attendance-autosync-smoke.js`
-3. Kiểm tra cú pháp `api/phancong.php` (bằng `php -l api/phancong.php` nếu có PHP CLI, hoặc kiểm tra cấu trúc PHP) và toàn bộ thẻ `<script>` trong `phancongtochuyenmon.html`.
+1. **Kiểm thử tự động (Node.js):**
+   - Chạy `node tests/wordtotex-smoke.js` kiểm tra:
+     - OMML → LaTeX (phân số lồng nhau, căn bậc 2/3, lũy thừa, hệ phương trình, `\widehat{ABC}`, `\wideparen{AB}`, ký hiệu Toán THCS).
+     - MathType CFBF/MTEF → LaTeX (trích stream `Equation Native` từ buffer OLE2, giải mã phân số, căn, mũ, ký hiệu).
+     - Bộ sinh `ex_test` (tách đúng `\begin{ex}` + `\choice` + `\True`, `\choiceTF`, `\shortans`, `\begin{bt}`, `\loigiai`).
+     - Bộ preview HTML/KaTeX không lỗi cú pháp, giữ đúng cấu trúc đề.
+     - Kiểm tra tĩnh 4 file tích hợp (`index.html`, `access-control.js`, `admin.html`, `api/helpers.php`) đều chứa đủ khóa `wordtotex`.
+2. **Kiểm thử thực tế trên trình duyệt (Chrome/Edge):**
+   - Mở `index.html`, xác nhận thẻ **Word → LaTeX (`ex_test`) & PDF** hiển thị và điều hướng đúng sang `wordtotex.html`.
+   - Kiểm tra phân quyền bật/tắt trong `admin.html` (`cfg_wordtotex`).
+   - Nạp ít nhất 2 đề thi Word Toán THCS thật: 1 đề dùng **Word Equation (OMML)** và 1 đề dùng **MathType**, có đủ Trắc nghiệm + Tự luận + Hình vẽ.
+   - Xác minh mã LaTeX sinh ra đúng chuẩn `ex_test`, sửa thử trên editor thấy bản xem trước cập nhật live, bấm **Xuất PDF** → kiểm tra file PDF A4 đầu ra sắc nét, không vỡ dòng, công thức chuẩn, không dính giao diện nút bấm; bấm **Tải `.tex` / `.zip`** xác nhận giải nén hợp lệ.
 
 ## Tiêu chí nghiệm thu
 
-1. **CSDL lưu trữ độc lập TKB theo tuần:** Bảng `phancong_weekly_timetables` trong `api/phancong.php` tự động lưu và hợp nhất TKB từng tuần (`W1..W35`), tự động archive TKB tuần cũ trên server trước khi ghi đè `phancong_chuyenmon`, và mọi thao tác lưu/sửa TKB ở giao diện đều tự động đẩy lên CSDL (`autoSave` hoạt động đầy đủ).
-2. **Không bao giờ mất TKB tuần trước khi sang tuần mới:** Mở Tab `2. Thời khoá biểu GV` hiển thị ngay thanh chọn **Tuần áp dụng TKB** (mặc định là tuần hiện hành, ví dụ `Tuần 12`). Khi nạp/sửa TKB cho `Tuần 12`, TKB của `Tuần 11` (dù trước đó đã có `W1`, `W5` hay chưa) vẫn được bảo toàn nguyên vẹn.
-3. **Quay lại nhập Dạy thay ở Tuần 11 lấy đúng CSDL Tuần 11:** Tại thời điểm Tuần 12, vào `5. Sổ Dạy Thay - Bù` chọn bất kỳ ngày nào thuộc Tuần 11:
-   - Khung xem trước lịch dạy của GV nghỉ, lưới tiết `#period-slots-builder` (kể cả khi cùng buổi với Tuần 12 hoặc khi ngày ở Tuần 11 không có tiết), danh sách đề xuất GV dạy thay và điều kiện lưu bản ghi đều phản ánh **100% TKB của Tuần 11**, tuyệt đối không còn hiển thị hay kẹt lại tiết của Tuần 12.
-   - Hiển thị rõ nguồn CSDL đang áp dụng (`TKB Tuần 11`, kế thừa tuần/đợt, hoặc cảnh báo kèm nút 1 chạm `Nhập / Sửa TKB Tuần 11` nếu Tuần 11 chưa có dữ liệu riêng).
-   - Khi chuyển ngày sang Tuần 12, lập tức hiển thị đúng TKB của Tuần 12.
-4. **Hỗ trợ nạp bù TKB tuần quá khứ an toàn tuyệt đối:** Đang ở Tuần 12 có thể chọn `Tuần 11` (từ Tab TKB hoặc bấm từ Sổ Dạy Thay) để nạp lại TKB của Tuần 11 (Word/AI/JSON/chỉnh ô) và lưu lên CSDL mà không làm mất TKB `Tuần 12` cũng như không làm xáo trộn bảng phân công lớp của `Tuần 12`.
-5. Toàn bộ các bài smoke test nêu trong mục Cách kiểm thử chạy **PASS 100%**.
+- [ ] Trang `wordtotex.html` chạy **100% trên trình duyệt**, không yêu cầu Python hay cài đặt TeX trên hosting, tổng dung lượng mã mới dưới 500 KB.
+- [ ] Tích hợp hoàn chỉnh vào `giangbai` (`index.html`, `access-control.js`, `admin.html`, `api/helpers.php`), mở được trực tiếp từ trang chủ dự án.
+- [ ] Đọc được file `.docx` chứa cả **Word Equation (OMML)** và **MathType (OLE/MTEF)**, chuyển chính xác các công thức Toán THCS sang LaTeX; có cảnh báo rõ kèm ảnh đối chiếu nếu gặp công thức MathType lạ.
+- [ ] Xuất mã LaTeX đúng chuẩn gói **`ex_test`** (`\begin{ex}`, `\choice`, `\choiceTF`, `\shortans`, `\True`, `\loigiai`, preamble tiếng Việt) và tải được `.tex` / `.zip` (kèm ảnh).
+- [ ] Xem trước trực tiếp chuẩn A4 bằng KaTeX và xuất được **PDF vector** sắc nét ngay trên trình duyệt, tùy chọn ẩn/hiện lời giải và đáp án.
+- [ ] `node tests/wordtotex-smoke.js` đạt PASS 100%, không làm hỏng các trang/test hiện hữu của `giangbai`.
