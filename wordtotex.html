@@ -10,10 +10,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onerror="var s=document.createElement('script');s.src='vendor/katex.min.js';document.head.appendChild(s);"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="js/wordtotex-omml.js"></script>
-    <script src="js/wordtotex-mathtype.js"></script>
-    <script src="js/wordtotex-extest.js"></script>
-    <script src="js/wordtotex-preview.js"></script>
+    <script src="js/wordtotex-omml.js?v=20261218"></script>
+    <script src="js/wordtotex-mathtype.js?v=20261218"></script>
+    <script src="js/wordtotex-extest.js?v=20261218"></script>
+    <script src="js/wordtotex-preview.js?v=20261218"></script>
     <style>
         body {
             background: #f1f5f9;
@@ -358,13 +358,13 @@
                     <input id="optDuration" type="text" value="Thời gian làm bài: 90 phút" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-teal-500 outline-none">
                 </div>
                 <div>
-                    <label class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
                         <span>Mã đề &amp; Chế độ</span>
-                        <label class="inline-flex items-center gap-1 cursor-pointer text-teal-700 font-bold">
-                            <input id="chkShowExamCode" type="checkbox" checked class="rounded text-teal-600">
+                        <label for="chkShowExamCode" class="inline-flex items-center gap-1 cursor-pointer text-teal-700 font-bold select-none">
+                            <input id="chkShowExamCode" type="checkbox" checked class="rounded text-teal-600 cursor-pointer">
                             Hiện mã đề
                         </label>
-                    </label>
+                    </div>
                     <div class="flex gap-1.5">
                         <input id="optExamCode" type="text" value="101" class="w-16 rounded-lg border border-slate-300 px-2 py-1.5 text-xs focus:border-teal-500 outline-none" title="Mã đề">
                         <select id="optMode" class="flex-1 min-w-0 rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white focus:border-teal-500 outline-none">
@@ -906,10 +906,36 @@
             ['optSchool', 'optExamTitle', 'optSubject', 'optDuration', 'optExamCode'].forEach(function (id) {
                 $(id).addEventListener('input', schedulePreview);
             });
+            function syncExamCodeInTex() {
+                const ed = $('latexEditor');
+                let tex = ed.value;
+                if (!tex) return;
+                const show = $('chkShowExamCode').checked;
+                const code = $('optExamCode').value.trim();
+                const codeLineRe = /\n?[ \t]*\\fbox\{\\textbf\{Mã đề:[^}]*\}\}/g;
+                if (!show || !code) {
+                    tex = tex.replace(codeLineRe, '');
+                } else {
+                    const line = '\n    \\fbox{\\textbf{Mã đề: ' + code + '}}';
+                    if (codeLineRe.test(tex)) {
+                        tex = tex.replace(codeLineRe, line);
+                    } else {
+                        tex = tex.replace(/(\\textit\{[^}]*\}\\\\)/, '$1' + line);
+                    }
+                }
+                if (tex !== ed.value) ed.value = tex;
+            }
+
             $('chkShowExamCode').addEventListener('change', function () {
-                $('optExamCode').disabled = !$('chkShowExamCode').checked;
-                $('optExamCode').classList.toggle('opacity-50', !$('chkShowExamCode').checked);
+                const show = $('chkShowExamCode').checked;
+                $('optExamCode').disabled = !show;
+                $('optExamCode').classList.toggle('opacity-50', !show);
+                syncExamCodeInTex();
                 renderPreviewNow();
+            });
+            $('optExamCode').addEventListener('input', function () {
+                syncExamCodeInTex();
+                schedulePreview();
             });
             $('chkShowSolutions').addEventListener('change', renderPreviewNow);
             $('chkHighlightTrue').addEventListener('change', renderPreviewNow);
