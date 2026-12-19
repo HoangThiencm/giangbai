@@ -425,55 +425,92 @@
             return base.toISOString().slice(0, 10);
         }
 
-        function createDefaultSeedGroups() {
-            const start1 = todayIso(-45);
+        function createGroup1RealData() {
+            const start1 = todayIso();
             const end1 = addMonthsIso(start1, 12);
+            return {
+                id: 'grp_family_01',
+                name: 'Gemini pro Nhóm 1-TP',
+                plan: 'Google One AI Premium (2TB + Gemini Advanced)',
+                billingCycle: '12 tháng',
+                startDate: start1,
+                endDate: end1,
+                price: 0,
+                maxSlots: 6,
+                status: 'active',
+                owner: {
+                    name: 'Chủ nhóm 1-TP',
+                    email: 'tinhquankimquangthua@gmail.com',
+                    phone: '',
+                    note: 'Chủ nhóm Google Family'
+                },
+                members: [
+                    {
+                        id: 'mem_g1_1',
+                        name: 'Bùi Thị Kiều Trang',
+                        email: 'kieutrang.thcstranphu@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start1,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g1_2',
+                        name: 'Nguyễn Ngọc Nam',
+                        email: 'nguyenngocnam140381@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start1,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g1_3',
+                        name: 'Đinh Văn Đông',
+                        email: 'dongcammy@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start1,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g1_4',
+                        name: 'Lê Thị Bình',
+                        email: 'lethibinh201608@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start1,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g1_5',
+                        name: 'Vũ Thị Thu Vân',
+                        email: 'vuthuvan297@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start1,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    }
+                ],
+                note: 'Nhóm 1 THCS Trần Phú (đủ 6/6 chỗ)',
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function createDefaultSeedGroups() {
             const start2 = todayIso(-10);
             const end2 = addMonthsIso(start2, 12);
             return [
-                {
-                    id: 'grp_family_01',
-                    name: 'Nhóm Family 01 - Gemini Advanced',
-                    plan: 'Google One AI Premium (2TB + Gemini Advanced)',
-                    billingCycle: '12 tháng',
-                    startDate: start1,
-                    endDate: end1,
-                    price: 5800000,
-                    maxSlots: 6,
-                    status: 'active',
-                    owner: {
-                        name: localStorage.getItem('userName') || 'Chủ nhóm 01 (Bấm Sửa để cập nhật)',
-                        email: localStorage.getItem('userEmail')?.includes('@') ? localStorage.getItem('userEmail') : 'chunhom1@gmail.com',
-                        phone: '',
-                        note: 'Tài khoản quản lý chính nhóm 01'
-                    },
-                    members: [
-                        {
-                            id: 'mem_demo_1',
-                            name: 'Thầy/Cô Thành viên 1 (mẫu)',
-                            email: 'giaovien1@gmail.com',
-                            phone: '',
-                            department: 'Tổ Toán - Tin',
-                            joinedAt: start1,
-                            status: 'active',
-                            feePaid: true,
-                            note: 'Bấm biểu tượng bút để sửa thông tin thật'
-                        },
-                        {
-                            id: 'mem_demo_2',
-                            name: 'Thầy/Cô Thành viên 2 (mẫu)',
-                            email: 'giaovien2@gmail.com',
-                            phone: '',
-                            department: 'Tổ KHTN',
-                            joinedAt: start1,
-                            status: 'active',
-                            feePaid: false,
-                            note: ''
-                        }
-                    ],
-                    note: 'Nhóm 1 hiện tại — bấm Sửa hoặc + Thêm thành viên để cập nhật danh sách thầy cô.',
-                    updatedAt: new Date().toISOString()
-                },
+                createGroup1RealData(),
                 {
                     id: 'grp_family_02',
                     name: 'Nhóm Family 02 - Gemini Advanced',
@@ -676,6 +713,20 @@
             return 1 + activeMembers; // 1 chủ nhóm + các thành viên chưa rời nhóm
         }
 
+        function upgradeDemoGroup1IfNeeded(groups) {
+            if (!Array.isArray(groups)) return false;
+            const idx = groups.findIndex(g =>
+                g.id === 'grp_family_01'
+                && g.name === 'Nhóm Family 01 - Gemini Advanced'
+                && (g.members || []).some(m => m.email === 'giaovien1@gmail.com')
+            );
+            if (idx >= 0) {
+                groups[idx] = createGroup1RealData();
+                return true;
+            }
+            return false;
+        }
+
         async function loadData() {
             let localGroups = null;
             try {
@@ -695,9 +746,12 @@
                             STATE.useServer = true;
                             if (data.initialized || (Array.isArray(data.groups) && data.groups.length > 0)) {
                                 STATE.groups = data.groups || [];
+                                const upgraded = upgradeDemoGroup1IfNeeded(STATE.groups);
                                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(STATE.groups));
+                                if (upgraded) await persistData(true);
                             } else {
                                 STATE.groups = localGroups && localGroups.length > 0 ? localGroups : createDefaultSeedGroups();
+                                upgradeDemoGroup1IfNeeded(STATE.groups);
                                 await persistData(true);
                             }
                             setSyncBadge('server', 'Đã đồng bộ máy chủ');
@@ -710,6 +764,7 @@
 
             STATE.useServer = false;
             STATE.groups = localGroups && localGroups.length > 0 ? localGroups : createDefaultSeedGroups();
+            upgradeDemoGroup1IfNeeded(STATE.groups);
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(STATE.groups));
             setSyncBadge('local', 'Lưu cục bộ trình duyệt');
             renderAll();
