@@ -195,7 +195,7 @@
                         <div>
                             <label class="mb-1 block text-xs font-semibold text-slate-700">Gói đăng ký</label>
                             <select id="grpPlanSelect" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
-                                <option value="Google Drive 5TB + Gemini Pro">Google Drive 5TB + Gemini Pro</option>
+                                <option value="Google Drive 5TB + Gemini Pro 18 tháng">Google Drive 5TB + Gemini Pro 18 tháng</option>
                                 <option value="Google One AI Premium (2TB + Gemini Advanced)">Google One AI Premium (2TB + Gemini Advanced)</option>
                                 <option value="Google Workspace / Gemini Education">Google Workspace / Gemini Education</option>
                                 <option value="Google One Family 2TB">Google One Family 2TB</option>
@@ -431,12 +431,12 @@
 
         function createGroup1RealData() {
             const start1 = todayIso();
-            const end1 = addMonthsIso(start1, 12);
+            const end1 = addMonthsIso(start1, 18);
             return {
                 id: 'grp_family_01',
                 name: 'Gemini pro Nhóm 1-TP',
-                plan: 'Google Drive 5TB + Gemini Pro',
-                billingCycle: '12 tháng',
+                plan: 'Google Drive 5TB + Gemini Pro 18 tháng',
+                billingCycle: '18 tháng',
                 startDate: start1,
                 endDate: end1,
                 price: 0,
@@ -512,12 +512,12 @@
 
         function createGroup2RealData() {
             const start2 = todayIso();
-            const end2 = addMonthsIso(start2, 12);
+            const end2 = addMonthsIso(start2, 18);
             return {
                 id: 'grp_family_02',
                 name: 'Gemini pro Nhóm 2-TP',
-                plan: 'Google Drive 5TB + Gemini Pro',
-                billingCycle: '12 tháng',
+                plan: 'Google Drive 5TB + Gemini Pro 18 tháng',
+                billingCycle: '18 tháng',
                 startDate: start2,
                 endDate: end2,
                 price: 0,
@@ -593,12 +593,12 @@
 
         function createGroup3RealData() {
             const start3 = todayIso();
-            const end3 = addMonthsIso(start3, 12);
+            const end3 = addMonthsIso(start3, 18);
             return {
                 id: 'grp_family_03',
                 name: 'Gemini pro Nhóm3-TP',
-                plan: 'Google Drive 5TB + Gemini Pro',
-                billingCycle: '12 tháng',
+                plan: 'Google Drive 5TB + Gemini Pro 18 tháng',
+                billingCycle: '18 tháng',
                 startDate: start3,
                 endDate: end3,
                 price: 0,
@@ -895,10 +895,13 @@
                     changed = true;
                 }
             }
+            const tpOwners = ['tinhquankimquangthua@gmail.com', 'tinhquan1209@gmail.com', 'hoangthienxd87@gmail.com'];
             groups.forEach(g => {
-                if (['grp_family_01', 'grp_family_02', 'grp_family_03'].includes(g.id)
-                    && g.plan === 'Google One AI Premium (2TB + Gemini Advanced)') {
-                    g.plan = 'Google Drive 5TB + Gemini Pro';
+                const ownerEmail = (g?.owner?.email || '').toLowerCase();
+                if (tpOwners.includes(ownerEmail) && g.plan === 'Google One AI Premium (2TB + Gemini Advanced)' && g.billingCycle === '12 tháng') {
+                    g.plan = 'Google Drive 5TB + Gemini Pro 18 tháng';
+                    g.billingCycle = '18 tháng';
+                    g.endDate = addMonthsIso(g.startDate || todayIso(), 18);
                     changed = true;
                 }
             });
