@@ -506,43 +506,91 @@
             };
         }
 
-        function createDefaultSeedGroups() {
-            const start2 = todayIso(-10);
+        function createGroup2RealData() {
+            const start2 = todayIso();
             const end2 = addMonthsIso(start2, 12);
+            return {
+                id: 'grp_family_02',
+                name: 'Gemini pro Nhóm 2-TP',
+                plan: 'Google One AI Premium (2TB + Gemini Advanced)',
+                billingCycle: '12 tháng',
+                startDate: start2,
+                endDate: end2,
+                price: 0,
+                maxSlots: 6,
+                status: 'active',
+                owner: {
+                    name: 'Chủ nhóm 2-TP',
+                    email: 'tinhquan1209@gmail.com',
+                    phone: '',
+                    note: 'Chủ nhóm Google Family'
+                },
+                members: [
+                    {
+                        id: 'mem_g2_1',
+                        name: 'Lê Anh Tuấn',
+                        email: 'leanhtuan2131979@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start2,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g2_2',
+                        name: 'Nguyễn Thị Thảo',
+                        email: 'nguyenthaohanoi@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start2,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g2_3',
+                        name: 'Trần Thị Minh Nguyệt',
+                        email: 'hoalan1981985@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start2,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g2_4',
+                        name: 'Lê Cường',
+                        email: 'haiduongto@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start2,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g2_5',
+                        name: 'Hoàng Xuân Ánh',
+                        email: 'hoangxuananh1977@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start2,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    }
+                ],
+                note: 'Nhóm 2 THCS Trần Phú (đủ 6/6 chỗ)',
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function createDefaultSeedGroups() {
             return [
                 createGroup1RealData(),
-                {
-                    id: 'grp_family_02',
-                    name: 'Nhóm Family 02 - Gemini Advanced',
-                    plan: 'Google One AI Premium (2TB + Gemini Advanced)',
-                    billingCycle: '12 tháng',
-                    startDate: start2,
-                    endDate: end2,
-                    price: 5800000,
-                    maxSlots: 6,
-                    status: 'active',
-                    owner: {
-                        name: 'Chủ nhóm 02 (Bấm Sửa để cập nhật)',
-                        email: 'chunhom2@gmail.com',
-                        phone: '',
-                        note: 'Tài khoản quản lý chính nhóm 02'
-                    },
-                    members: [
-                        {
-                            id: 'mem_demo_3',
-                            name: 'Thầy/Cô Thành viên 3 (mẫu)',
-                            email: 'giaovien3@gmail.com',
-                            phone: '',
-                            department: 'Tổ Ngữ văn',
-                            joinedAt: start2,
-                            status: 'invited',
-                            feePaid: false,
-                            note: 'Đang chờ thầy/cô chấp nhận lời mời Google Family'
-                        }
-                    ],
-                    note: 'Nhóm 2 hiện tại — bấm Sửa để cập nhật thông tin chủ nhóm và thành viên.',
-                    updatedAt: new Date().toISOString()
-                }
+                createGroup2RealData()
             ];
         }
 
@@ -715,16 +763,26 @@
 
         function upgradeDemoGroup1IfNeeded(groups) {
             if (!Array.isArray(groups)) return false;
-            const idx = groups.findIndex(g =>
+            let changed = false;
+            const idx1 = groups.findIndex(g =>
                 g.id === 'grp_family_01'
                 && g.name === 'Nhóm Family 01 - Gemini Advanced'
                 && (g.members || []).some(m => m.email === 'giaovien1@gmail.com')
             );
-            if (idx >= 0) {
-                groups[idx] = createGroup1RealData();
-                return true;
+            if (idx1 >= 0) {
+                groups[idx1] = createGroup1RealData();
+                changed = true;
             }
-            return false;
+            const idx2 = groups.findIndex(g =>
+                g.id === 'grp_family_02'
+                && g.name === 'Nhóm Family 02 - Gemini Advanced'
+                && (g.members || []).some(m => m.email === 'giaovien3@gmail.com')
+            );
+            if (idx2 >= 0) {
+                groups[idx2] = createGroup2RealData();
+                changed = true;
+            }
+            return changed;
         }
 
         async function loadData() {
