@@ -860,11 +860,23 @@
             if (!Array.isArray(groups)) return false;
             let changed = false;
 
-            const hasRealG1 = groups.some(g => (g.owner?.email || '').toLowerCase() === 'tinhquankimquangthua@gmail.com');
-            if (!hasRealG1) {
-                const idx1 = groups.findIndex(g => g.id === 'grp_family_01' || isDemoOrEmptyGroup(g));
-                if (idx1 >= 0) {
-                    groups[idx1] = createGroup1RealData();
+            const idx1 = groups.findIndex(g => (g.owner?.email || '').toLowerCase() === 'tinhquankimquangthua@gmail.com');
+            if (idx1 >= 0) {
+                const g1 = groups[idx1];
+                const hasTrang = (g1.members || []).some(m => (m.email || '').toLowerCase() === 'kieutrang.thcstranphu@gmail.com');
+                if (!hasTrang) {
+                    const fresh1 = createGroup1RealData();
+                    fresh1.startDate = g1.startDate || fresh1.startDate;
+                    fresh1.endDate = addMonthsIso(fresh1.startDate, 18);
+                    fresh1.price = g1.price || fresh1.price;
+                    fresh1.owner.name = g1.owner?.name || fresh1.owner.name;
+                    groups[idx1] = fresh1;
+                    changed = true;
+                }
+            } else {
+                const idxOld1 = groups.findIndex(g => g.id === 'grp_family_01' || isDemoOrEmptyGroup(g));
+                if (idxOld1 >= 0) {
+                    groups[idxOld1] = createGroup1RealData();
                     changed = true;
                 } else {
                     groups.unshift(createGroup1RealData());
@@ -872,11 +884,22 @@
                 }
             }
 
-            const hasRealG2 = groups.some(g => (g.owner?.email || '').toLowerCase() === 'tinhquan1209@gmail.com');
-            if (!hasRealG2) {
-                const idx2 = groups.findIndex(g => (g.id === 'grp_family_02' || isDemoOrEmptyGroup(g)) && (g.owner?.email || '').toLowerCase() !== 'tinhquankimquangthua@gmail.com');
-                if (idx2 >= 0) {
-                    groups[idx2] = createGroup2RealData();
+            const idx2 = groups.findIndex(g => (g.owner?.email || '').toLowerCase() === 'tinhquan1209@gmail.com');
+            if (idx2 >= 0) {
+                const g2 = groups[idx2];
+                const hasTuan = (g2.members || []).some(m => (m.email || '').toLowerCase() === 'leanhtuan2131979@gmail.com');
+                if (!hasTuan) {
+                    const fresh2 = createGroup2RealData();
+                    fresh2.startDate = g2.startDate || fresh2.startDate;
+                    fresh2.endDate = addMonthsIso(fresh2.startDate, 18);
+                    fresh2.price = g2.price || fresh2.price;
+                    groups[idx2] = fresh2;
+                    changed = true;
+                }
+            } else {
+                const idxOld2 = groups.findIndex(g => (g.id === 'grp_family_02' || isDemoOrEmptyGroup(g)) && (g.owner?.email || '').toLowerCase() !== 'tinhquankimquangthua@gmail.com');
+                if (idxOld2 >= 0) {
+                    groups[idxOld2] = createGroup2RealData();
                     changed = true;
                 } else {
                     groups.push(createGroup2RealData());
@@ -898,7 +921,7 @@
             const tpOwners = ['tinhquankimquangthua@gmail.com', 'tinhquan1209@gmail.com', 'hoangthienxd87@gmail.com'];
             groups.forEach(g => {
                 const ownerEmail = (g?.owner?.email || '').toLowerCase();
-                if (tpOwners.includes(ownerEmail) && g.plan === 'Google One AI Premium (2TB + Gemini Advanced)' && g.billingCycle === '12 tháng') {
+                if (tpOwners.includes(ownerEmail) && g.plan !== 'Google Drive 5TB + Gemini Pro 18 tháng') {
                     g.plan = 'Google Drive 5TB + Gemini Pro 18 tháng';
                     g.billingCycle = '18 tháng';
                     g.endDate = addMonthsIso(g.startDate || todayIso(), 18);
