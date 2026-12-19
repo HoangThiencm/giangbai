@@ -149,6 +149,9 @@
                     <button id="addGroupBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700 transition">
                         <i class="fas fa-plus"></i> Thêm nhóm mới
                     </button>
+                    <button id="restoreDefault3GroupsBtn" type="button" title="Nạp đầy đủ 3 nhóm TP (Nhóm 1, 2, 3)" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">
+                        <i class="fas fa-rotate-left"></i> Nạp 3 nhóm TP
+                    </button>
                     <button id="exportCsvBtn" type="button" title="Xuất danh sách ra file CSV (Excel)" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                         <i class="fas fa-file-csv text-emerald-600"></i> Xuất Excel/CSV
                     </button>
@@ -843,31 +846,53 @@
             return 1 + activeMembers; // 1 chủ nhóm + các thành viên chưa rời nhóm
         }
 
+        function isDemoOrEmptyGroup(g) {
+            if (!g) return false;
+            const ownerEmail = (g.owner?.email || '').toLowerCase();
+            const members = Array.isArray(g.members) ? g.members : [];
+            const hasDemoEmail = ownerEmail.startsWith('chunhom')
+                || members.some(m => ['giaovien1@gmail.com', 'giaovien2@gmail.com', 'giaovien3@gmail.com'].includes((m.email || '').toLowerCase()));
+            return hasDemoEmail || members.length === 0;
+        }
+
         function upgradeDemoGroup1IfNeeded(groups) {
             if (!Array.isArray(groups)) return false;
             let changed = false;
-            const idx1 = groups.findIndex(g =>
-                g.id === 'grp_family_01'
-                && g.name === 'Nhóm Family 01 - Gemini Advanced'
-                && (g.members || []).some(m => m.email === 'giaovien1@gmail.com')
-            );
-            if (idx1 >= 0) {
-                groups[idx1] = createGroup1RealData();
-                changed = true;
+
+            const hasRealG1 = groups.some(g => (g.owner?.email || '').toLowerCase() === 'tinhquankimquangthua@gmail.com');
+            if (!hasRealG1) {
+                const idx1 = groups.findIndex(g => g.id === 'grp_family_01' || isDemoOrEmptyGroup(g));
+                if (idx1 >= 0) {
+                    groups[idx1] = createGroup1RealData();
+                    changed = true;
+                } else {
+                    groups.unshift(createGroup1RealData());
+                    changed = true;
+                }
             }
-            const idx2 = groups.findIndex(g =>
-                g.id === 'grp_family_02'
-                && g.name === 'Nhóm Family 02 - Gemini Advanced'
-                && (g.members || []).some(m => m.email === 'giaovien3@gmail.com')
-            );
-            if (idx2 >= 0) {
-                groups[idx2] = createGroup2RealData();
-                changed = true;
+
+            const hasRealG2 = groups.some(g => (g.owner?.email || '').toLowerCase() === 'tinhquan1209@gmail.com');
+            if (!hasRealG2) {
+                const idx2 = groups.findIndex(g => (g.id === 'grp_family_02' || isDemoOrEmptyGroup(g)) && (g.owner?.email || '').toLowerCase() !== 'tinhquankimquangthua@gmail.com');
+                if (idx2 >= 0) {
+                    groups[idx2] = createGroup2RealData();
+                    changed = true;
+                } else {
+                    groups.push(createGroup2RealData());
+                    changed = true;
+                }
             }
-            const hasGroup3 = groups.some(g => g.id === 'grp_family_03' || (g.name || '').toLowerCase().includes('nhóm3-tp') || (g.name || '').toLowerCase().includes('nhóm 3-tp'));
-            if (!hasGroup3) {
-                groups.push(createGroup3RealData());
-                changed = true;
+
+            const hasRealG3 = groups.some(g => (g.owner?.email || '').toLowerCase() === 'hoangthienxd87@gmail.com');
+            if (!hasRealG3) {
+                const idx3 = groups.findIndex(g => g.id === 'grp_family_03');
+                if (idx3 >= 0 && isDemoOrEmptyGroup(groups[idx3])) {
+                    groups[idx3] = createGroup3RealData();
+                    changed = true;
+                } else if (idx3 < 0) {
+                    groups.push(createGroup3RealData());
+                    changed = true;
+                }
             }
             return changed;
         }
@@ -1615,6 +1640,13 @@
         });
 
         document.getElementById('addGroupBtn')?.addEventListener('click', () => openGroupModal());
+        document.getElementById('restoreDefault3GroupsBtn')?.addEventListener('click', async () => {
+            if (!confirm('Nạp lại đầy đủ danh sách 3 nhóm TP (Nhóm 1, Nhóm 2, Nhóm 3) cùng toàn bộ thành viên?')) return;
+            STATE.groups = createDefaultSeedGroups();
+            STATE.collapsedGroups.clear();
+            renderAll();
+            await persistData();
+        });
         document.getElementById('searchInput')?.addEventListener('input', renderGroups);
         document.getElementById('statusFilter')?.addEventListener('change', renderGroups);
 
