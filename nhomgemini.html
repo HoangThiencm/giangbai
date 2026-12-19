@@ -587,10 +587,92 @@
             };
         }
 
+        function createGroup3RealData() {
+            const start3 = todayIso();
+            const end3 = addMonthsIso(start3, 12);
+            return {
+                id: 'grp_family_03',
+                name: 'Gemini pro Nhóm3-TP',
+                plan: 'Google One AI Premium (2TB + Gemini Advanced)',
+                billingCycle: '12 tháng',
+                startDate: start3,
+                endDate: end3,
+                price: 0,
+                maxSlots: 6,
+                status: 'active',
+                owner: {
+                    name: 'Hoàng Thiên (Chủ nhóm 3-TP)',
+                    email: 'hoangthienxd87@gmail.com',
+                    phone: '',
+                    note: 'Chủ nhóm Google Family'
+                },
+                members: [
+                    {
+                        id: 'mem_g3_1',
+                        name: 'Hồ Đăng Danh',
+                        email: 'hodangdanh200568@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start3,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g3_2',
+                        name: 'Phùng Việt Ngân',
+                        email: 'phungvietngan@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start3,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g3_3',
+                        name: 'Dương Quang Tùng',
+                        email: 'tungduong13368@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start3,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g3_4',
+                        name: 'Trương Tuấn',
+                        email: 'tuantruongminh1977@gmail.com',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start3,
+                        status: 'active',
+                        feePaid: false,
+                        note: ''
+                    },
+                    {
+                        id: 'mem_g3_5',
+                        name: 'Lương Quang Dũng',
+                        email: '',
+                        phone: '',
+                        department: 'THCS Trần Phú',
+                        joinedAt: start3,
+                        status: 'pending',
+                        feePaid: false,
+                        note: 'Đang chờ cập nhật email'
+                    }
+                ],
+                note: 'Nhóm 3 THCS Trần Phú (đủ 6/6 chỗ, đang chờ email thầy Lương Quang Dũng)',
+                updatedAt: new Date().toISOString()
+            };
+        }
+
         function createDefaultSeedGroups() {
             return [
                 createGroup1RealData(),
-                createGroup2RealData()
+                createGroup2RealData(),
+                createGroup3RealData()
             ];
         }
 
@@ -780,6 +862,11 @@
             );
             if (idx2 >= 0) {
                 groups[idx2] = createGroup2RealData();
+                changed = true;
+            }
+            const hasGroup3 = groups.some(g => g.id === 'grp_family_03' || (g.name || '').toLowerCase().includes('nhóm3-tp') || (g.name || '').toLowerCase().includes('nhóm 3-tp'));
+            if (!hasGroup3) {
+                groups.push(createGroup3RealData());
                 changed = true;
             }
             return changed;
