@@ -6,6 +6,7 @@
 <title>Phòng Thí Nghiệm Ảo: Tính Đối Xứng Hình Phẳng - Toán 6 (SGK KNTT)</title>
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  html { scrollbar-gutter: stable; overflow-y: scroll; }
   body { margin: 0; background: #f8fafc; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; }
   header {
     background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 11px 20px;
@@ -54,7 +55,7 @@
   .slider-row { display: flex; align-items: center; gap: 12px; }
   .slider-row label { font-weight: 700; min-width: 145px; font-size: 0.88rem; }
   input[type="range"] { flex: 1; accent-color: #2563eb; height: 8px; cursor: pointer; }
-  .deg { font-weight: 800; color: #1d4ed8; min-width: 48px; text-align: right; font-size: 1.02rem; }
+  .deg { font-weight: 800; color: #1d4ed8; min-width: 52px; text-align: right; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
 
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .btn { border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
@@ -64,6 +65,7 @@
   .result {
     border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; line-height: 1.46;
     border-left: 5px solid #94a3b8; background: #f1f5f9; color: #334155;
+    min-height: 72px; font-variant-numeric: tabular-nums;
   }
   .result.ok { background: #dcfce7; border-left-color: #16a34a; color: #14532d; }
   .result.fail { background: #fee2e2; border-left-color: #dc2626; color: #7f1d1d; }
@@ -680,8 +682,9 @@ function updateResult() {
   const sh = getShape();
   if (mode === 'fold') {
     if (angle < 180) {
+      const degInt = Math.round(angle);
       box.className = 'result';
-      box.innerHTML = `<b>Góc gấp: ${angle}°</b> — Kéo nút cam xoay đường gấp <b>d</b> theo hướng bạn dự đoán, rồi nhấn <b>Gấp tự động 180°</b> để kiểm chứng.`;
+      box.innerHTML = `<b>Góc gấp: ${degInt}°</b> — Kéo nút cam xoay đường gấp <b>d</b> theo hướng bạn dự đoán, rồi nhấn <b>Gấp tự động 180°</b> để kiểm chứng.`;
       return;
     }
     const ok = isCurrentFoldSym();
