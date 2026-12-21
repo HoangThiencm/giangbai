@@ -369,17 +369,17 @@ const FOLD_SHAPES = [
   { id: 'trap', group: 'geo', name: 'Hình thang cân', kind: 'poly', totalAxes: 1, poly: [[-75,-85],[75,-85],[145,85],[-145,85]] },
   { id: 'eqtri', group: 'geo', name: 'Tam giác đều', kind: 'poly', totalAxes: 3, poly: [[0,-130],[112,65],[-112,65]] },
   { id: 'rhom', group: 'geo', name: 'Hình thoi', kind: 'poly', totalAxes: 2, poly: [[0,-120],[150,0],[0,120],[-150,0]] },
-  { id: 'circle', group: 'geo', name: '🟢 Đường tròn (Vô số)', kind: 'art', totalAxes: Infinity, anyAxisThroughCenter: true, drawFn: drawCircleSGK, symAxes: [] },
-  { id: 'para', group: 'geo', name: 'Hình bình hành (Bẫy)', kind: 'poly', totalAxes: 0, poly: [[-100,-80],[160,-80],[100,80],[-160,80]] },
-  { id: 'letA', group: 'real', name: '🔤 Chữ A (1 trục)', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('A'), symAxes: [Math.PI/2] },
-  { id: 'letB', group: 'real', name: '🔤 Chữ B (1 trục)', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('B'), symAxes: [0] },
-  { id: 'letG', group: 'real', name: '🔤 Chữ G (Bẫy)', kind: 'art', totalAxes: 0, drawFn: drawAxisLetter('G'), symAxes: [] },
-  { id: 'letH', group: 'real', name: '🔤 Chữ H (2 trục)', kind: 'art', totalAxes: 2, drawFn: drawAxisLetter('H'), symAxes: [0, Math.PI/2] },
-  { id: 'letE', group: 'real', name: '🔤 Chữ E (1 trục)', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('E'), symAxes: [0] },
-  { id: 'letF', group: 'real', name: '🔤 Chữ F (Bẫy)', kind: 'art', totalAxes: 0, drawFn: drawAxisLetter('F'), symAxes: [] },
-  { id: 'butterfly', group: 'real', name: '🦋 Con bướm (Ảnh thật)', kind: 'art', totalAxes: 1, drawFn: makePhotoDrawer('real_butterfly.png', 295), symAxes: [Math.PI/2] },
-  { id: 'leaf', group: 'real', name: '🍁 Lá phong (Ảnh thật)', kind: 'art', totalAxes: 1, drawFn: makePhotoDrawer('real_leaf.png', 285), symAxes: [Math.PI/2] },
-  { id: 'snow', group: 'real', name: '❄️ Bông tuyết (Ảnh thật)', kind: 'art', totalAxes: 6, drawFn: makePhotoDrawer('real_snowflake.png', 280), symAxes: [0, Math.PI/6, Math.PI/3, Math.PI/2, 2*Math.PI/3, 5*Math.PI/6] },
+  { id: 'circle', group: 'geo', name: '🟢 Đường tròn', kind: 'art', totalAxes: Infinity, anyAxisThroughCenter: true, drawFn: drawCircleSGK, symAxes: [] },
+  { id: 'para', group: 'geo', name: 'Hình bình hành', kind: 'poly', totalAxes: 0, poly: [[-100,-80],[160,-80],[100,80],[-160,80]] },
+  { id: 'letA', group: 'real', name: '🔤 Chữ A', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('A'), symAxes: [Math.PI/2] },
+  { id: 'letB', group: 'real', name: '🔤 Chữ B', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('B'), symAxes: [0] },
+  { id: 'letG', group: 'real', name: '🔤 Chữ G', kind: 'art', totalAxes: 0, drawFn: drawAxisLetter('G'), symAxes: [] },
+  { id: 'letH', group: 'real', name: '🔤 Chữ H', kind: 'art', totalAxes: 2, drawFn: drawAxisLetter('H'), symAxes: [0, Math.PI/2] },
+  { id: 'letE', group: 'real', name: '🔤 Chữ E', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('E'), symAxes: [0] },
+  { id: 'letF', group: 'real', name: '🔤 Chữ F', kind: 'art', totalAxes: 0, drawFn: drawAxisLetter('F'), symAxes: [] },
+  { id: 'butterfly', group: 'real', name: '🦋 Con bướm', kind: 'art', totalAxes: 1, drawFn: makePhotoDrawer('real_butterfly.png', 295), symAxes: [Math.PI/2] },
+  { id: 'leaf', group: 'real', name: '🍁 Lá phong', kind: 'art', totalAxes: 1, drawFn: makePhotoDrawer('real_leaf.png', 285), symAxes: [Math.PI/2] },
+  { id: 'snow', group: 'real', name: '❄️ Bông tuyết', kind: 'art', totalAxes: 6, drawFn: makePhotoDrawer('real_snowflake.png', 280), symAxes: [0, Math.PI/6, Math.PI/3, Math.PI/2, 2*Math.PI/3, 5*Math.PI/6] },
   { id: 'star5', group: 'real', name: '⭐ Ngôi sao 5 cánh', kind: 'art', totalAxes: 5, drawFn: drawStar5, symAxes: [0,1,2,3,4].map(k => -Math.PI/2 + k*Math.PI/5) }
 ];
 
@@ -391,18 +391,18 @@ const ROTATE_SHAPES = [
   { id: 'rect', group: 'geo', name: 'Hình chữ nhật', kind: 'poly', poly: [[-145,-85],[145,-85],[145,85],[-145,85]], hasCenter: true, samplePt: [-145, -85], note: 'HĐ4 tr.105: Giao điểm O của hai đường chéo là tâm đối xứng.' },
   { id: 'rhom', group: 'geo', name: 'Hình thoi', kind: 'poly', poly: [[0,-118],[150,0],[0,118],[-150,0]], hasCenter: true, samplePt: [0, -118], note: 'HĐ4 tr.105: Giao điểm O của hai đường chéo là tâm đối xứng của hình thoi.' },
   { id: 'hex', group: 'geo', name: 'Lục giác đều', kind: 'poly', poly: Array.from({length:6},(_,i)=>[125*Math.cos(i*Math.PI/3),125*Math.sin(i*Math.PI/3)]), hasCenter: true, samplePt: [125, 0], note: 'HĐ4 tr.105: Giao điểm O của các đường chéo chính là tâm đối xứng.' },
-  { id: 'letterN', group: 'geo', name: 'Chữ N (LT1)', kind: 'art', drawFn: drawLetter('N', 'rgba(2,132,199,0.85)'), hasCenter: true, samplePt: [-72, -92], note: 'LT1 tr.104: Chữ H, N, X có tâm đối xứng tại chính giữa.' },
-  { id: 'letterM', group: 'geo', name: 'Chữ M (Bẫy LT1)', kind: 'art', drawFn: drawLetter('M', 'rgba(217,119,6,0.85)'), hasCenter: false, samplePt: [-74, -82], note: 'LT1 tr.104: Quay chữ M nửa vòng 180° thành chữ W → Chữ M KHÔNG có tâm đối xứng!' },
-  { id: 'eqtri', group: 'geo', name: 'Tam giác đều (Bẫy)', kind: 'poly', poly: [[0,-130],[112,65],[-112,65]], hasCenter: false, samplePt: [0, -130], note: 'Trang 106 SGK: Hình tam giác đều không có tâm đối xứng (quay 180° bị lộn ngược đỉnh)!' },
+  { id: 'letterN', group: 'geo', name: '🔤 Chữ N', kind: 'art', drawFn: drawLetter('N', 'rgba(2,132,199,0.85)'), hasCenter: true, samplePt: [-72, -92], note: 'LT1 tr.104: Chữ H, N, X có tâm đối xứng tại chính giữa.' },
+  { id: 'letterM', group: 'geo', name: '🔤 Chữ M', kind: 'art', drawFn: drawLetter('M', 'rgba(217,119,6,0.85)'), hasCenter: false, samplePt: [-74, -82], note: 'LT1 tr.104: Quay chữ M nửa vòng 180° thành chữ W → Chữ M KHÔNG có tâm đối xứng!' },
+  { id: 'eqtri', group: 'geo', name: 'Tam giác đều', kind: 'poly', poly: [[0,-130],[112,65],[-112,65]], hasCenter: false, samplePt: [0, -130], note: 'Trang 106 SGK: Hình tam giác đều không có tâm đối xứng (quay 180° bị lộn ngược đỉnh)!' },
   // Hình thực tế chuẩn 100% SGK Toán 6 KNTT Bài 22 (tr.103-107)
-  { id: 'pw2', group: 'real', name: '🔴 Chong chóng 2 cánh (HĐ1)', kind: 'art', drawFn: drawPinwheel2SGK, hasCenter: true, samplePt: [52, -132], note: 'HĐ1 Hình 5.6 tr.103: Quay đúng nửa vòng 180° quanh điểm ghim O, chong chóng 2 cánh khớp với viền ban đầu!' },
-  { id: 'pw3', group: 'real', name: '⚠️ Chong chóng 3 cánh (HĐ2)', kind: 'art', drawFn: drawPinwheel3SGK, hasCenter: false, samplePt: [25, -125], note: 'HĐ2 Hình 5.7b tr.104: Chong chóng 3 cánh quay nửa vòng 180° KHÔNG chồng khít → KHÔNG có tâm đối xứng!' },
-  { id: 'pw4', group: 'real', name: '🌀 Chong chóng 4 cánh (HĐ2)', kind: 'art', drawFn: makePhotoDrawer('real_pinwheel.png', 290), hasCenter: true, samplePt: [-95, -95], note: 'HĐ2 Hình 5.7c tr.104: Chong chóng 4 cánh quay nửa vòng 180° chồng khít hoàn toàn → CÓ tâm đối xứng!' },
-  { id: 'clover4', group: 'real', name: '🍀 Cỏ bốn lá (SGK tr.103)', kind: 'art', drawFn: drawClover4SGK, hasCenter: true, samplePt: [-82, -82], note: 'Trang 103 & Bài 5.5a tr.107: Cỏ bốn lá vừa có 4 trục đối xứng, vừa có tâm đối xứng tại O!' },
-  { id: 'sign_ok', group: 'real', name: '🚫 Biển cấm đỗ (LT1-3a)', kind: 'art', drawFn: drawNoStoppingSignSGK, hasCenter: true, samplePt: [-88, -88], note: 'LT1 Hình 3a tr.104: Biển cấm dừng và đỗ xe có tâm đối xứng tại tâm hình tròn!' },
-  { id: 'sign_no', group: 'real', name: '⚠️ Biển cảnh báo (Bẫy 3b)', kind: 'art', drawFn: drawDangerSignSGK, hasCenter: false, samplePt: [0, -122], note: 'LT1 Hình 3b tr.104: Biển cảnh báo tam giác quay 180° bị lộn ngược → KHÔNG có tâm đối xứng!' },
-  { id: 'star6', group: 'real', name: '✡️ Sao 6 cánh (SGK tr.106)', kind: 'art', drawFn: drawStar6SGK, hasCenter: true, samplePt: [0, -132], note: 'Thử thách nhỏ tr.106: Ngôi sao sáu cánh có tâm đối xứng tại O!' },
-  { id: 'snow_r', group: 'real', name: '❄️ Bông tuyết (SGK tr.106)', kind: 'art', drawFn: makePhotoDrawer('real_snowflake.png', 280), hasCenter: true, samplePt: [0, -120], note: 'Thử thách nhỏ tr.106: Bông tuyết có tâm đối xứng tại chính giữa O!' }
+  { id: 'pw2', group: 'real', name: '🌀 Chong chóng 2 cánh', kind: 'art', drawFn: drawPinwheel2SGK, hasCenter: true, samplePt: [52, -132], note: 'HĐ1 Hình 5.6 tr.103: Quay đúng nửa vòng 180° quanh điểm ghim O, chong chóng 2 cánh khớp với viền ban đầu!' },
+  { id: 'pw3', group: 'real', name: '🌀 Chong chóng 3 cánh', kind: 'art', drawFn: drawPinwheel3SGK, hasCenter: false, samplePt: [25, -125], note: 'HĐ2 Hình 5.7b tr.104: Chong chóng 3 cánh quay nửa vòng 180° KHÔNG chồng khít → KHÔNG có tâm đối xứng!' },
+  { id: 'pw4', group: 'real', name: '🌀 Chong chóng 4 cánh', kind: 'art', drawFn: makePhotoDrawer('real_pinwheel.png', 290), hasCenter: true, samplePt: [-95, -95], note: 'HĐ2 Hình 5.7c tr.104: Chong chóng 4 cánh quay nửa vòng 180° chồng khít hoàn toàn → CÓ tâm đối xứng!' },
+  { id: 'clover4', group: 'real', name: '🍀 Cỏ bốn lá', kind: 'art', drawFn: drawClover4SGK, hasCenter: true, samplePt: [-82, -82], note: 'Trang 103 & Bài 5.5a tr.107: Cỏ bốn lá vừa có 4 trục đối xứng, vừa có tâm đối xứng tại O!' },
+  { id: 'sign_ok', group: 'real', name: '🚫 Biển cấm đỗ', kind: 'art', drawFn: drawNoStoppingSignSGK, hasCenter: true, samplePt: [-88, -88], note: 'LT1 Hình 3a tr.104: Biển cấm dừng và đỗ xe có tâm đối xứng tại tâm hình tròn!' },
+  { id: 'sign_no', group: 'real', name: '🚧 Biển cảnh báo', kind: 'art', drawFn: drawDangerSignSGK, hasCenter: false, samplePt: [0, -122], note: 'LT1 Hình 3b tr.104: Biển cảnh báo tam giác quay 180° bị lộn ngược → KHÔNG có tâm đối xứng!' },
+  { id: 'star6', group: 'real', name: '✡️ Sao 6 cánh', kind: 'art', drawFn: drawStar6SGK, hasCenter: true, samplePt: [0, -132], note: 'Thử thách nhỏ tr.106: Ngôi sao sáu cánh có tâm đối xứng tại O!' },
+  { id: 'snow_r', group: 'real', name: '❄️ Bông tuyết', kind: 'art', drawFn: makePhotoDrawer('real_snowflake.png', 280), hasCenter: true, samplePt: [0, -120], note: 'Thử thách nhỏ tr.106: Bông tuyết có tâm đối xứng tại chính giữa O!' }
 ];
 
 let mode = 'fold', shapeId = 'rect', angle = 0, animId = null;
