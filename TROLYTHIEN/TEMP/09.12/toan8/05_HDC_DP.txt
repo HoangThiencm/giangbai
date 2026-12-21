@@ -1,0 +1,32 @@
+=== HDC_TOAN8_KiemtraCK_1 đề dự phòng.docx | oMath=64, OLE=0, Img=1, paras=4, tables=4 ===
+P0: I. TRẮC NGHIỆM (3,0 điểm) (Mỗi câu trả lời đúng được 0,25 điểm)
+P1: II. TỰ LUẬN (7,0 điểm)
+P2: Chú thích: Trên đây là hướng dẫn chấm chung. Học sinh làm cách khác mà đúng thì vẫn đạt điểm tương ứng của hướng dẫn này.
+
+--- TABLE 0 (1x2) ---
+  R0: ['TRƯỜNG THCS TRẦN PHÚ', 'KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I | NĂM HỌC 2026 – 2027 | HƯỚNG DẪN CHẤM TOÁN 8 | ĐỀ DỰ PHÒNG']
+
+--- TABLE 1 (2x13) ---
+  R0: ['Câu', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+  R1: ['Đáp án', 'A', 'B', 'D', 'B', 'D', 'C', 'C', 'D', 'B', 'A', 'C', 'D']
+
+--- TABLE 2 (14x3) ---
+  R0: ['Bài', 'Đáp án', 'Điểm']
+  R1: ['Bài 1\n(2,25đ)', 'a.', '0,5đ']
+  R2: ['Bài 1\n(2,25đ)', 'b. Các biểu thức là đơn thức: ; | (Viết đúng 1 đơn thức được 0,25đ)', '0,5đ']
+  R3: ['Bài 1\n(2,25đ)', 'c. | = | (đúng mỗi hạng tử được 0,25đ)', '0,5đ']
+  R4: ['Bài 1\n(2,25đ)', 'd.', '0,5đ\n0,25đ']
+  R5: ['Bài 2\n(1,25đ)', 'a.', '0,5đ']
+  R6: ['Bài 2\n(1,25đ)', 'b. | = | = | =', '0,25đ | 0,25đ | 0,25đ']
+  R7: ['Bài 3\n(1,0đ)', 'a. Loại rừng chiếm tỉ lệ lớn nhất trong tổng diện tích rừng của tỉnh đó là: Rừng sản xuất (với ).', '0,5đ']
+  R8: ['Bài 3\n(1,0đ)', 'b. Diện tích rừng phòng hộ của tỉnh đó là: | = .', '0,5đ']
+  R9: ['Bài 4\n(2,0đ)', '4.1. Xét  có:  là trung điểm của  (gt),  là trung điểm của  (gt) | Do đó:  là đường trung bình của . | Do đó: . Vậy .', '0,25đ | 0,25đ']
+  R10: ['Bài 4\n(2,0đ)', '4.2. Vẽ hình đúng, chính xác đến câu a', '0,25đ']
+  R11: ['Bài 4\n(2,0đ)', 'a. Xét tứ giác  có: | là trung điểm của  (gt) | là trung điểm của  (vì  nằm trên tia đối của tia  và ) | Mà  và  là hai đường chéo cắt nhau tại . | Do đó: tứ giác  là hình bình hành.', '0,25đ | 0,25đ | 0,25đ']
+  R12: ['Bài 4\n(2,0đ)', 'b. Vì  là hình bình hành (chứng minh trên) nên  và  (1) | Mà  là trung điểm của  (do  là đường trung tuyến của ) nên  (2) | Từ (1) và (2) suy ra . | Xét tứ giác  có:  (vì ) và  (cmt) | Do đó tứ giác  là hình bình hành.', '0,25đ\n\n0,25đ']
+  R13: ['Bài 5\n(0,5đ)', 'Xét  có  là đường phân giác của  (). | Áp dụng tính chất đường phân giác trong tam giác, ta có: | Áp dụng tính chất dãy tỉ số bằng nhau: | . Vậy cột đèn số 4 cách cột đèn số 3 là .', '0,25đ | 0,25đ']
+
+--- TABLE 3 (3x3) ---
+  R0: ['Tổ chuyên môn', '', 'Giáo viên ra đề']
+  R1: ['Hoàng Tấn Thiên', '', 'Lê Thị Bình                Trần Long Hải']
+  R2: ['', 'BAN GIÁM HIỆU', '']

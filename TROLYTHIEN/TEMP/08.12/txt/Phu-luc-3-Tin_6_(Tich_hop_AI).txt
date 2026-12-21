@@ -1,0 +1,54 @@
+=== TABLE 1 (1 rows) ===
+R0: TRƯỜNG THCS TRẦN PHÚ / TỔ TOÁN – TIN | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập - Tự do - Hạnh phúc
+=== END TABLE ===
+KẾ HOẠCH GIÁO DỤC CỦA GIÁO VIÊN (PHỤ LỤC III)
+MÔN HỌC/HOẠT ĐỘNG GIÁO DỤC MÔN: TIN HỌC - KHỐI 6
+NĂM HỌC: 2026-2027
+Căn cứ Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018 về ban hành chương trình giáo dục phổ thông;
+Căn cứ công văn 5512/BGDĐT-GDTrH ngày 18/12/2020 về việc xây dựng và tổ chức thực hiện kế hoạch giáo dục của nhà trường;
+Căn cứ công văn 5555/BGDĐT-GDPT ngày 8 tháng 8 năm 2026 về việc hướng dẫn tổ chức và hoạt động của cơ sở giáo dục mầm non, phổ thông công lập sau sắp xếp;
+Căn cứ Quyết định số 2322/QĐ-UBND ngày 19/8/2026 của ủy ban nhân dân Thành phố Đồng Nai về ban hành kế hoạch thời gian năm học 2026-2027 đối với giáo dục mầm non, giáo dục phổ thông và giáo dục thường xuyên trên địa bàn Thành phố Đồng Nai.
+Căn cứ công văn số 4200/SGDĐT-GDPT&GDTX ngày 22/8/2026 của Sở Giáo dục và Đào tạo (GD&ĐT) về hướng dẫn thực hiện nhiệm vụ giáo dục trung học cơ sở năm học 2026-2027.
+Căn cứ vào chỉ đạo của nhà trường về công tác chuyên môn năm học 2026-2027.
+Theo sự thống nhất của giáo viên trong nhóm bộ môn, xây dựng kế hoạch giáo dục môn Tin lớp 6, năm học 2026-2027 như sau:
+Cả năm: 35 tuần (35 tiết)
+Học kỳ I: 18 tuần (18 tiết)
+Học kỳ II: 17 tuần (17tiết)
+I. Phân phối chương trình
+=== TABLE 2 (25 rows) ===
+R0: Bài học | Số tiết | Tiết CT | Tuần | Thiết bị dạy học (*) | Địa điểm dạy học (**) | Ghi chú
+R1: Bài 1: Thông tin và dữ liệu | 2 | 1, 2 | 1,2 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học | - Năng lực số: 1.2.TC1a : Đánh giá độ tin cậy, tính chính xác và tính hợp lý của dữ liệu, thông tin số thu thập được phục vụ bài Thông tin và dữ liệu. / - Năng lực AI: 6.A1.1 : Giải thích được AI là sản phẩm do con người tạo ra, lập trình và điều khiển để thực hiện nhiệm vụ tra cứu dữ liệu thống kê mở; học sinh làm sạch số liệu và biểu diễn trên biểu đồ (Áp dụng: tiết 1, 2).
+R2: Bài 2: Xử lí thông tin | 2 | 3, 4 | 3, 4 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học | - Năng lực số: 5.3.TC1a : Sử dụng phần mềm học tập và công cụ số tương tác để thực hành nội dung Xử lí thông tin. / - Năng lực AI: 6.A1.1 : Giải thích vai trò của con người khi lập trình, điều khiển AI và kiểm chứng kết quả liên quan bài Xử lí thông tin; học sinh đối chiếu kết quả với SGK (Áp dụng: tiết 1, 2).
+R3: Bài 3: Thông tin trong máy tính | 2 | 5, 6 | 5,6 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R4: Bài 4: Mạng máy tính | 1 | 7 | 7 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học | 
+R5: Bài 5: Internet | 1 | 8 | 8 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học | 
+R6: Ôn tập | 1 | 9 | 9 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học | 
+R7: Kiểm tra giữa kỳ I | 1 | 10 | 10 | Máy tính kết nối Internet, Thiết bị mạng | Phòng máy | 
+R8: Bài 6: Mạng thông tin toàn cầu | 2 | 11, 12 | 11, 12 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R9: Bài 7: Tìm kiếm thông tin trên Internet | 2 | 13, 14 | 13, 14 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | - Năng lực AI: 6.A3.1 : Thực hành ra quyết định chọn lọc từ khóa tìm kiếm với sự hỗ trợ gợi ý của trợ lý AI; học sinh cân nhắc lựa chọn kết quả tìm kiếm kèm lý do và đối chiếu SGK (Áp dụng: tiết 1, 2).
+R10: Bài 8: Thư điện tử | 2 | 15, 16 | 15, 16 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R11: Ôn tập cuối học kì I | 1 | 17 | 17 | Đề cương |  | 
+R12: Kiểm tra cuối kỳ I | 1 | 18 | 18 | Đề - đáp án |  | 
+R13: Bài 9: An toàn thông tin trên Internet | 1 | 19 | 19 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học | - Năng lực số: Lựa chọn được những cách thức đơn giản để bảo vệ dữ liệu cá nhân và quyền riêng tư trong môi trường số. / - Năng lực AI 6.A1.2: Nêu được một số cách con người kiểm soát hệ thống AI để bảo đảm an toàn (kiểm chứng thông tin bảo mật tài khoản do AI tạo ra).
+R14: Bài 10: Sơ đồ tư duy | 2 | 20, 21 | 20, 21 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | - Năng lực AI: 6.B2.1 : Ứng dụng công cụ AI hỗ trợ gợi ý các nhánh từ khóa cho sơ đồ tư duy; học sinh tự thiết kế, vẽ sơ đồ và chịu trách nhiệm về tính logic của sản phẩm (Áp dụng: tiết 1, 2).
+R15: Bài 11: Định dạng văn bản | 2 | 22, 23 | 22, 23 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R16: Bài 12: Trình bày thông tin ở dạng bảng | 2 | 24, 25 | 24, 25 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R17: Bài 13: Thực hành: Tìm kiếm và thay thế | 1 | 26 | 26 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R18: Bài 14: Thực hành tổng hợp: Hoàn thiện hồ sơ lưu niệm / ÔN TẬP | 1 | 27 | 27 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R19: Kiểm tra giữa kỳ II | 1 | 28 | 28 | Máy tính kết nối Internet, Thiết bị mạn | Phòng máy | 
+R20: Bài 15: Thuật toán | 1 | 29 | 29 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học | - Năng lực số: 3.1.TC1a : Sử dụng phần mềm số để sơ đồ hóa kiến thức thuật toán và trình bày sản phẩm học tập bài Thuật toán. / - Năng lực AI: 6.A1.1 : Giải thích vai trò của con người khi thiết lập các bước thuật toán để điều khiển AI; học sinh đối chiếu các bước giải với SGK (Áp dụng: tiết 1, 2).
+R21: Bài 16: Các cấu trúc điều khiển | 2 | 30, 31 | 30, 31 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | 
+R22: Bài 17: Chương trình máy tính | 2 | 32, 33 | 32, 33 | Máy tính kết nối Internet, Thiết bị mạng | Lớp học/ Phòng máy | - Năng lực AI: 6.B2.1 : Ứng dụng công cụ AI hỗ trợ gợi ý các khối lệnh lập trình; học sinh đối chiếu kết quả chạy chương trình với SGK để kiểm chứng tính chính xác (Áp dụng: tiết 1, 2).
+R23: Ôn tập cuối học kì II | 1 | 34 | 34 | Đề cương | Phòng máy | 
+R24: Kiểm tra cuối kỳ II | 1 | 35 | 35 | Đề - đáp án | Phòng máy | 
+=== END TABLE ===
+Ghi chú:
+1. (*) Tùy thuộc vào nội dung bài học mà giáo viên lựa chọn các thiết bị dạy học thích hợp để mang lại hiệu quả tốt nhất.
+2. (**) Địa điểm dạy học tại lớp học, phòng tin học,...
+3. Kiểm tra thường xuyên thời gian dưới 45 phút (Có thể viết, hoặc vấn đáp, hoặc sản phẩm học tập, hoặc hoạt động trải nghiệm...)
+Xuân Đông, ngày 03 tháng 09 năm 2026
+=== TABLE 3 (3 rows) ===
+R0: TỔ CHUYÊN MÔN |  | GIÁO VIÊN
+R1: Hoàng Tấn Thiên |  | Dương Quang Tùng
+R2:  | BAN GIÁM HIỆU | 
+=== END TABLE ===

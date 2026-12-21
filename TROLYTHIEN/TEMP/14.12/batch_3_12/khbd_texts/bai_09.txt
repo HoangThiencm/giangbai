@@ -1,0 +1,98 @@
+Bài 9. Thực hành vận dụng AI giải quyết vấn đề, tạo ra sản phẩm đơn giản
+Môn học/HĐGD: Giáo dục Trí tuệ nhân tạo; Lớp: 9
+(Thời gian thực hiện: 1 tiết)
+I. MỤC TIÊU
+1. Về kiến thức
+Quy trình 4 bước đề xuất ý tưởng ứng dụng AI: Xác định vấn đề -> Thu thập dữ liệu -> Công nghệ AI xử lý -> Kết quả đầu ra.
+Yếu tố sáng tạo và nguyên tắc khả thi khi thiết kế giải pháp ứng dụng AI.
+Giải pháp AI ứng dụng trong các bài toán thực tế: Thư viện thông minh, Phao nổi thông minh xử lý rác thải, Bảo tồn chim hoang dã.
+2. Về năng lực
+9.C2.1. Đề xuất được ý tưởng mới, sáng tạo để giải quyết một vấn đề bằng AI.
+3. Về phẩm chất
+Trách nhiệm và Rèn luyện tư duy thực tế: Chú ý đến nguyên tắc khả thi của ý tưởng (không đưa ra các giải pháp AI viễn tưởng, thiếu tính thực tế về dữ liệu thu thập và năng lực xử lý của máy tính).
+II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU
+Giáo viên: Máy tính, máy chiếu, bài trình chiếu Slide, SGK Giáo dục Trí tuệ nhân tạo 9 (trang 29-31), video/hình ảnh minh họa về ứng dụng thị giác máy tính và robot thu gom rác tự động.
+Học sinh: SGK Giáo dục Trí tuệ nhân tạo 9, vở ghi, bút viết, giấy nháp/giấy A4 để hoạt động nhóm.
+III. TIẾN TRÌNH DẠY HỌC
+1. Hoạt động 1: Tìm hiểu quy trình đề xuất ý tưởng AI qua mô hình “Thư viện thông minh” (12 phút)
+a) Mục tiêu
+Trình bày được quy trình 4 bước để đề xuất ý tưởng ứng dụng AI giải quyết một vấn đề thực tế.
+Nhận biết được cách áp dụng công nghệ Thị giác máy tính vào mô hình “Thư viện thông minh”.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV trình chiếu hình ảnh Mở đầu (trang 29 SGK) và giới thiệu tình huống ùn tắc, mất thời gian khi mượn/trả sách vào giờ ra chơi tại thư viện trường. GV thuyết trình ngắn gọn (2 phút) dẫn dắt vào bảng quy trình 4 bước (trang 30 SGK).
+GV giao nhiệm vụ cho học sinh:
+Học sinh đọc nội dung bảng ở mục 1 (trang 30 SGK) và làm việc theo cặp để thực hiện các yêu cầu sau:1. Trình bày ngắn gọn 4 bước trong quy trình xây dựng ý tưởng ứng dụng AI.2. Trong dự án “Thư viện thông minh”, công nghệ Thị giác máy tính được sử dụng để thu thập và xử lý những dữ liệu nào? Kết quả đầu ra thu được là gì?
+Bước 2: Học sinh thực hiện nhiệm vụ
+Học sinh làm việc theo cặp (thời gian thực hiện: 3 phút).
+GV quan sát các cặp thảo luận, hỗ trợ học sinh gặp khó khăn trong việc phân biệt giữa “Dữ liệu đầu vào” (ảnh khuôn mặt, mã QR, tình trạng sách) và “Công nghệ xử lý” (Thị giác máy tính).
+Bước 3: Báo cáo kết quả và thảo luận
+GV gọi 2 cặp đại diện trình bày câu trả lời.
+GV phát triển câu hỏi thảo luận mở rộng: “Nếu một học sinh mượn một cuốn sách đã bị rách từ trước, làm thế nào để hệ thống AI nhận biết và không đổ lỗi cho người trả sau đó?”
+Học sinh thảo luận nhanh và đưa ra ý kiến (Dữ liệu lưu trữ trạng thái sách lúc mượn đối sánh với lúc trả).
+Bước 4: Kết luận, nhận định
+GV đánh giá kết quả trả lời của các cặp học sinh.
+GV chốt lại quy trình 4 bước chuẩn để đề xuất ý tưởng AI và cho học sinh ghi chép:
+Bước 1: Xác định vấn đề.
+Bước 2: Thu thập dữ liệu.
+Bước 3: Công nghệ AI xử lý.
+Bước 4: Kết quả đầu ra.
+2. Hoạt động 2: Phân tích ý tưởng “Phao nổi thông minh” và các nguyên tắc đề xuất ý tưởng AI (13 phút)
+a) Mục tiêu
+Đề xuất và phân tích được các thành tố của ý tưởng “Phao nổi thông minh” dựa trên tình huống thực tế rác thải hồ nước.
+Nêu được yếu tố sáng tạo và nguyên tắc khả thi khi xây dựng giải pháp AI.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV thuyết trình (2 phút) giới thiệu tình huống rác thải trôi nổi ở hồ nước sau mưa lớn (trang 31 SGK) và giải thích ngắn gọn khung kiến thức Ghi nhớ (Yếu tố sáng tạo & Nguyên tắc khả thi).
+GV giao nhiệm vụ cho học sinh:
+Các nhóm (4-6 học sinh) nghiên cứu tình huống “Phao nổi thông minh” (trang 31 SGK) và thảo luận hoàn thành các câu hỏi gợi ý sau:1. Vấn đề cần giải quyết ở đây là gì?2. Dữ liệu đầu vào chiếc phao cần thu thập là gì? Công nghệ AI nào được sử dụng?3. Hành động thông minh tiếp theo của phao sau khi phát hiện rác là gì?4. Giải pháp này đảm bảo “nguyên tắc khả thi” ở điểm nào?
+Bước 2: Học sinh thực hiện nhiệm vụ
+Học sinh thảo luận nhóm và ghi kết quả vào giấy A4 (thời gian: 4 phút).
+GV quan sát, gợi ý cho các nhóm về hành động thông minh của phao (di chuyển đến tọa độ có rác, bật bộ vớt rác, phát tín hiệu cảnh báo về trung tâm).
+Bước 3: Báo cáo kết quả và thảo luận
+GV đại diện 1 nhóm trình bày kết quả, các nhóm khác bổ sung.
+GV phát triển tình huống thảo luận: “Nếu phao nổi gặp vật cản là động vật thủy sinh (ví dụ: cá, vịt bơi trên hồ), làm sao để AI không nhầm lẫn đó là rác thải?”
+Học sinh suy nghĩ tư duy phản biện: Phải huấn luyện tập dữ liệu hình ảnh AI có phân loại giữa rác thải nhân tạo và sinh vật sống.
+Bước 4: Kết luận, nhận định
+GV nhận xét đánh giá sản phẩm làm việc của các nhóm.
+GV chốt kiến thức quan trọng:
+Ý tưởng AI phải đảm bảo Nguyên tắc khả thi: Dữ liệu đầu vào phải thu thập được và bài toán xử lý phù hợp với khả năng của máy tính.
+Sáng tạo phải đi đôi với tối ưu vận hành và tiết kiệm năng lượng.
+3. Hoạt động 3: Luyện tập - Đề xuất ý tưởng AI bảo tồn chim hoang dã (12 phút)
+a) Mục tiêu
+Đề xuất được ý tưởng ứng dụng AI hoàn chỉnh theo quy trình 4 bước để giải quyết bài toán bảo tồn các loài chim hoang dã.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV thuyết trình ngắn (1.5 phút) gợi ý về bài toán bảo tồn thiên nhiên tại các khu bảo tồn tự nhiên, các khó khăn khi theo dõi chim hoang dã bằng phương pháp thủ công.
+GV giao nhiệm vụ Luyện tập (SGK trang 31):
+Học sinh làm việc cá nhân, nghiên cứu bài toán “Bảo tồn các loài chim hoang dã tại khu bảo tồn thiên nhiên” và hoàn thành phương án trả lời cho 3 câu hỏi vào vở:1. Hệ thống của em thu thập loại dữ liệu đầu vào nào?2. AI cần sử dụng công nghệ gì để nhận biết và xử lý vấn đề?3. AI sẽ xử lý dữ liệu đó để đưa ra cảnh báo hoặc hành động bảo vệ nào?
+Bước 2: Học sinh thực hiện nhiệm vụ
+Học sinh làm việc cá nhân (thời gian: 3 phút).
+GV theo dõi, nhắc nhở học sinh áp dụng đúng sơ đồ 4 bước đã học ở Hoạt động 1.
+Bước 3: Báo cáo kết quả và thảo luận
+GV gọi 3 học sinh ngẫu nhiên trình bày ý tưởng của mình.
+GV đặt câu hỏi thảo luận sâu: “Nếu chim hoang dã di chuyển vào ban đêm hoặc bị che khuất bởi tán lá rậm rạp, dữ liệu hình ảnh (Thị giác máy tính) bị hạn chế thì em sẽ bổ sung thêm loại dữ liệu đầu vào nào cho AI?”
+Học sinh thảo luận: Thu thập dữ liệu âm thanh (tiếng hót/tiếng kêu của chim) kết hợp công nghệ xử lý âm thanh/tần số sóng âm.
+Bước 4: Kết luận, nhận định
+GV tổng kết các ý tưởng hay, đánh giá khả năng vận dụng quy trình 4 bước của học sinh.
+GV chốt lại đáp án chuẩn cho bài luyện tập:
+Dữ liệu đầu vào: Hình ảnh/video từ camera giám sát, dữ liệu âm thanh (tiếng hót), vị trí GPS.
+Công nghệ AI: Thị giác máy tính (nhận diện loài chim), Xử lý âm thanh (phân tích tiếng kêu).
+Kết quả/Hành động: Thống kê số lượng cá thể, phát hiện hành vi săn bắt trái phép, gửi cảnh báo tức thì cho kiểm lâm.
+4. Hoạt động 4: Vận dụng thực tiễn và Giao nhiệm vụ về nhà (8 phút)
+a) Mục tiêu
+Vận dụng được kiến thức và quy trình đề xuất ý tưởng AI để giải quyết một vấn đề nhỏ thực tế xung quanh môi trường sống hoặc học tập của học sinh.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV thuyết trình (1.5 phút) gợi mở một số vấn đề thực tế tại trường học (như: phân loại rác tại nhà ăn, điểm danh lớp học, quản lý xe đạp ở bãi xe) hoặc tại gia đình.
+GV giao nhiệm vụ về nhà:
+Hãy chọn một vấn đề em nhận thấy còn tồn tại trong trường học hoặc tại địa phương em sống. Đề xuất một ý tưởng ứng dụng AI để giải quyết vấn đề đó và trình bày ra giấy A4/vở bài tập theo đúng khung 4 bước:1. Tên ý tưởng và Vấn đề cần giải quyết.2. Dữ liệu đầu vào AI cần thu thập.3. Công nghệ AI xử lý.4. Kết quả đầu ra và Hành động thông minh.
+Bước 2: Học sinh thực hiện nhiệm vụ
+Học sinh lắng nghe, ghi chép yêu cầu nhiệm vụ vào vở.
+Học sinh có 2 phút phác thảo nhanh tên ý tưởng dự kiến chọn tại lớp.
+Bước 3: Báo cáo kết quả và thảo luận
+GV mời 2-3 học sinh chia sẻ nhanh tên ý tưởng vừa nghĩ ra.
+Ví dụ học sinh chọn: “AI nhận diện và phân loại rác tái chế tại thùng rác trường học”, “AI cảnh báo học sinh không đội mũ bảo hiểm khi ra khỏi cổng trường”.
+Bước 4: Kết luận, nhận định
+GV nhận xét về tính thực tế và độ khả thi của các ý tưởng học sinh vừa nêu nhanh.
+GV dặn dò học sinh hoàn thiện sản phẩm chi tiết ở nhà và chuẩn bị cho bài học tiếp theo.

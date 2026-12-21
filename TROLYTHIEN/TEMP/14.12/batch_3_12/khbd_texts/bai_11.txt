@@ -1,0 +1,95 @@
+Bài 11. Con người dẫn dắt AI
+Môn học/HĐGD: Giáo dục Trí tuệ nhân tạo; Lớp: 9
+(Thời gian thực hiện: 1 tiết)
+I. Mục tiêu
+1. Về kiến thức
+Vai trò của con người trong thiết kế và khởi tạo AI; Vai trò của con người trong vận hành, điều phối và kiểm soát AI; Vai trò của con người trong phát triển và hoàn thiện AI.
+2. Về năng lực
+Trình bày được vai trò của con người là người đồng sáng tạo và dẫn dắt trong việc thiết kế, vận hành và phát triển các hệ thống, công cụ AI.
+3. Về phẩm chất
+Trách nhiệm: Thể hiện ý thức cẩn trọng và có trách nhiệm khi thẩm định, kiểm soát kết quả do AI tạo ra; không ỷ lại hay phụ thuộc thụ động vào các công cụ AI trong học tập và đời sống.
+II. Thiết bị dạy học và học liệu
+Thiết bị dạy học: Máy tính, máy chiếu, bảng nhóm, bút dạ.
+Học liệu: SGK Trí tuệ nhân tạo 9 (Bài 11), hình ảnh minh họa về ứng dụng AI (thùng rác thông minh, xe tự lái), phiếu học tập cho các nhóm.
+III. Tiến trình dạy học
+1. Hoạt động 1: Khởi động (5 phút)
+a) Mục tiêu
+Nhận biết được vai trò chủ đạo của con người trong mối quan hệ tương tác với AI; tạo tâm thế hứng thú bước vào bài học mới.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV giảng và chiếu hình ảnh mở đầu (SGK trang 36): “AI hiện nay đang phát triển rất mạnh mẽ với khả năng xử lý thông tin vượt trội. Tuy nhiên, AI không thể tự nhiên xuất hiện hay tự định hướng phát triển nếu không có sự can thiệp của con người.”
+GV giao nhiệm vụ cho học sinh:
+Quan sát bức tranh trang 36 SGK và suy ngẫm câu hỏi: Trong thời đại số, con người có bị AI thay thế hoàn toàn không? Con người đóng vai trò gì khi làm việc cùng các công cụ AI?
+Bước 2: Thực hiện nhiệm vụ
+Học sinh làm việc cá nhân, suy nghĩ và ghi nhanh ý kiến ra giấy nháp (1 phút).
+GV quan sát, dự kiến trước một số học sinh có thể trả lời sai lệch như “AI sẽ thay thế con người ở mọi việc” để chuẩn bị điều chỉnh ở Bước 4.
+Bước 3: Báo cáo, thảo luận
+GV chỉ định 2 - 3 học sinh phát biểu ý kiến.
+GV phát triển câu hỏi thảo luận: “Nếu không có con người đưa ra yêu cầu và dữ liệu đầu vào, AI có thể tự sinh ra câu trả lời hay giải pháp hay không?”
+Bước 4: Kết luận, nhận định
+GV phân tích câu trả lời của học sinh: AI là công cụ mạnh mẽ nhưng con người mới là người làm chủ, đồng sáng tạo và định hướng cho AI.
+GV chốt kiến thức mở đầu và dẫn dắt vào Bài 11. Học sinh lắng nghe và ghi tên bài học vào vở.
+2. Hoạt động 2: Khám phá vai trò của con người trong thiết kế, vận hành và phát triển AI (20 phút)
+a) Mục tiêu
+Trình bày và phân tích được vai trò dẫn dắt của con người trong cả 3 giai đoạn: Thiết kế & khởi tạo; Vận hành & kiểm soát; Phát triển & hoàn thiện AI thông qua việc giải quyết bài tập tình huống thực tế.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV thuyết trình ngắn (5 phút) cung cấp lý thuyết cốt lõi (SGK trang 37):- Giai đoạn Thiết kế & khởi tạo: Con người xác định mục tiêu, thu thập, làm sạch, gán nhãn dữ liệu và viết thuật toán.- Giai đoạn Vận hành & kiểm soát: Con người đưa ra câu lệnh (prompt), điều hướng ngữ cảnh và là người thẩm định kết quả cuối cùng.- Giai đoạn Phát triển & hoàn thiện: Con người thiết lập nguyên tắc đạo đức, phát hiện sai sót và đưa ra phản hồi để AI học tập liên tục.
+Sau đó, GV giao nhiệm vụ làm việc nhóm (5 phút thực hiện):
+Đọc tình huống “Thùng rác thông minh tích hợp thị giác máy tính AI” (SGK trang 37 - 38) và hoàn thành các yêu cầu sau vào phiếu học tập:
+Chỉ ra hành động của con người thuộc giai đoạn Thiết kế & khởi tạo trong dự án này.
+Chỉ ra nguyên nhân khiến AI nhận diện nhầm ở tuần thử nghiệm đầu tiên và hành động khắc phục của đội kỹ thuật thuộc giai đoạn nào?
+Nêu các vai trò vận hành và kiểm soát của con người được thể hiện trong tình huống.
+Bước 2: Thực hiện nhiệm vụ
+Học sinh thảo luận theo nhóm 4 - 6 em, phân công ghi chép và hoàn thành phiếu học tập.
+GV quan sát, hỗ trợ các nhóm. Lưu ý dự kiến: Học sinh dễ nhầm lẫn việc “nạp thêm dữ liệu ở tuần 1” thuộc giai đoạn thiết kế ban đầu thay vì phát triển/hoàn thiện. GV nhắc HS chú ý mốc thời gian “Trong tuần thử nghiệm đầu tiên…”.
+Bước 3: Báo cáo, thảo luận
+GV đại diện 1 nhóm lên trình bày, các nhóm khác theo dõi để phản biện.
+GV đặt câu hỏi thảo luận nâng cao dựa trên kết quả làm việc: “Nếu đội kỹ thuật không can thiệp điều chỉnh quy tắc (ngưỡng chắc chắn và chuyển sang thùng xám/cảnh báo học sinh), hệ thống AI sẽ tiếp tục hoạt động như thế nào và gây ra hậu quả gì?”
+Các nhóm thảo luận nhanh và đưa ra câu trả lời.
+Bước 4: Kết luận, nhận định
+GV đánh giá mức độ hoàn thành nhiệm vụ của các nhóm (khen thưởng nhóm phân tích chính xác).
+GV chốt lại đáp án tình huống:
+Thiết kế: Kết nối camera, cài đặt mô hình AI nhận diện vật thể để phân loại rác.
+Nhận diện nhầm & khắc phục: Do AI chỉ chú ý màu sắc/nước sốt mà bỏ qua chất liệu hộp xốp. Đội kỹ thuật nạp thêm dữ liệu và thêm quy tắc ngưỡng an toàn  Đây là giai đoạn Phát triển và hoàn thiện AI.
+Vận hành/kiểm soát: Cảnh báo để học sinh tự kiểm tra khi AI không chắc chắn.
+Ý nghĩa bài học: AI không tự thông minh lên nếu thiếu sự giám sát và tinh chỉnh liên tục từ con người.
+Yêu cầu ghi chép cho HS: Ghi chép 3 vai trò chính của con người (Khởi tạo/Thiết kế  Vận hành/Kiểm soát  Phát triển/Hoàn thiện).
+3. Hoạt động 3: Luyện tập (12 phút)
+a) Mục tiêu
+Củng cố kiến thức về vai trò kiểm soát của con người đối với AI; giải thích được lý do con người luôn đóng vai trò quyết định và phản biện các quan điểm sai lệch về việc AI thay thế con người.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV giảng giải ngắn (3 phút): “Trong thực tế, AI dù thông minh đến đâu vẫn có thể gặp phải các tình huống bất ngờ (edge cases) hoặc đưa ra thông tin sai lệch do định kiến dữ liệu. Do đó, vai trò kiểm soát của con người là bắt buộc.”
+GV giao nhiệm vụ Luyện tập (SGK trang 38):
+Làm việc theo cặp đôi và trả lời 2 câu hỏi sau:
+Trong giai đoạn thử nghiệm ô tô tự lái trên đường phố, tại sao các nhà sản xuất vẫn bắt buộc phải có một tài xế là con người? (Giải thích dựa trên vai trò kiểm soát của con người đối với AI).
+Có ý kiến cho rằng: “Trong tương lai, khi AI trở nên cực kỳ thông minh, chúng ta sẽ không cần đến các bác sĩ, kỹ sư hay thầy cô giáo nữa”. Em hãy đưa ra nhận xét của mình về ý kiến trên.
+Bước 2: Thực hiện nhiệm vụ
+Học sinh làm việc theo cặp đôi, trao đổi và thống nhất câu trả lời (3 phút).
+GV quan sát các cặp đôi. Lưu ý dự kiến: Học sinh có thể đồng tình với ý kiến 2 vì cho rằng AI giỏi hơn con người. GV gợi ý HS suy nghĩ về khía cạnh cảm xúc, đạo đức và trách nhiệm pháp lý.
+Bước 3: Báo cáo, thảo luận
+GV mời đại diện 2 cặp đôi trình bày câu trả lời cho 2 câu hỏi.
+GV phát triển câu hỏi thảo luận: “Nếu một chiếc ô tô tự lái hoặc một phần mềm chẩn đoán y tế AI gây ra lỗi nguy hiểm, công cụ AI đó có thể tự chịu trách nhiệm trước pháp luật được không? Ai sẽ là người chịu trách nhiệm chính?”
+Bước 4: Kết luận, nhận định
+GV nhận xét bài làm của học sinh và chốt đáp án:
+Câu 1: Cần tài xế con người vì AI có thể gặp tình huống ngoài dữ liệu huấn luyện (thời tiết xấu, sự cố bất ngờ); con người giữ vai trò kiểm soát và thẩm định an toàn cuối cùng để tránh tai nạn.
+Câu 2: Ý kiến đó là sai. AI chỉ là công cụ hỗ trợ. Bác sĩ, thầy cô, kỹ sư không chỉ cung cấp tri thức mà còn có sự thấu cảm, tư duy đạo đức, sáng tạo nghệ thuật và khả năng chịu trách nhiệm pháp lý - những điều AI không bao giờ có được.
+Học sinh hoàn thiện đáp án chuẩn vào vở ghi.
+4. Hoạt động 4: Vận dụng (8 phút)
+a) Mục tiêu
+Vận dụng kiến thức về vai trò dẫn dắt của con người để đề xuất quy trình sử dụng an toàn và có trách nhiệm một công cụ AI phổ biến trong học tập hoặc đời sống.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV thuyết trình (2 phút): “Hiện nay các em được tiếp xúc với rất nhiều công cụ AI như Chatbot tra cứu (ChatGPT, Gemini), phần mềm dịch thuật, phần mềm vẽ tranh. Để AI phục vụ hiệu quả và không làm chúng ta thụ động, con người phải thể hiện rõ vai trò dẫn dắt.”
+GV giao nhiệm vụ vận dụng (thực hiện tại lớp và hoàn thiện ở nhà):
+Hãy chọn một công cụ AI mà em thường dùng (hoặc biết đến) trong học tập. Mô tả ngắn gọn cách em thực hiện vai trò “người dẫn dắt” công cụ đó theo 3 bước:1. Đưa ra câu lệnh (Prompt): Em đặt câu lệnh như thế nào để AI hiểu đúng ngữ cảnh?2. Thẩm định kết quả: Em kiểm tra lại câu trả lời của AI bằng cách nào để đảm bảo tính chính xác?3. Phản hồi: Em sẽ làm gì nếu AI đưa ra thông tin chưa đúng hoặc chưa đầy đủ?
+Bước 2: Thực hiện nhiệm vụ
+Học sinh làm việc cá nhân (2 phút tại lớp để phác thảo ý tưởng).
+GV quan sát, nhắc nhở học sinh tập trung vào hành động thẩm định của bản thân (không chép nguyên văn kết quả của AI).
+Bước 3: Báo cáo, thảo luận
+GV gọi 1 - 2 học sinh chia sẻ nhanh ý tưởng ứng dụng của mình.
+GV đặt câu hỏi thảo luận ngắn: “Hành động nào của học sinh thể hiện việc bị AI ‘dẫn dắt’ thay vì mình ‘dẫn dắt’ AI?” (Ví dụ: Chép nguyên văn bài làm của AI mà không đọc lại/kiểm tra).
+Bước 4: Kết luận, nhận định
+GV tổng kết bài học: AI là người bạn đồng hành mạnh mẽ, nhưng con người luôn là người cầm lái. Việc nắm vững vai trò dẫn dắt giúp các em trở thành những người chủ công nghệ thông thái.
+GV dặn dò học sinh hoàn thiện bài viết vận dụng vào vở và chuẩn bị cho bài học tiếp theo.

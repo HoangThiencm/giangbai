@@ -1,0 +1,177 @@
+ĐỀ CƯƠNG TIN 6 HKI NĂM HỌC 2026-2027
+PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.
+Câu 1: Máy chiếu là thiết bị vào hay thiết bị ra?
+A.  Thiết bị vào.
+B. Thiết bị ra.
+C. Cả thiết bị vào và ra.
+D. Không phải cả hai.
+Câu 2: Màn hình cảm ứng (touch screen) có chức năng gì?
+A. Chỉ là thiết bị ra.
+B. Chỉ là thiết bị vào.
+C. Cả thiết bị vào và ra.
+D. Chỉ dùng để hiển thị hình ảnh.
+Câu 3: Hệ điều hành nào sau đây được thiết kế cho máy tính để bàn và máy tính xách tay?
+A. iOS
+B. Android
+C. Windows
+D. Cả ba lựa chọn trên
+Câu 4: Phát biểu nào sau đây mô tả đúng về mật khẩu mạnh?
+A. Mật khẩu chỉ bao gồm các chữ cái viết thường, không có ký tự đặc biệt.
+B. Mật khẩu dài ít nhất tám kí tự gồm chữ số, chữ hoa, chữ thường và kí hiệu đặc biệt.
+C. Mật khẩu là tên của người sử dụng hoặc ngày sinh.
+D. Mật khẩu càng ngắn càng tốt để dễ nhớ.
+Câu 5: Thông tin trên Internet có thể tồn tại dưới những dạng nào?
+A. Chỉ văn bản và hình ảnh.
+B. Chỉ âm thanh và video
+C. Văn bản, hình ảnh, âm thanh, video, phần mềm.
+D. Chỉ văn bản.
+Câu 6: Bạn có một tệp hình ảnh tên "IMG_001.jpg" trong thư mục "AnhChup". Bạn muốn đổi tên tệp này thành "AnhDep.jpg" để dễ nhận biết. Bạn sẽ làm thế nào?
+A. Mở tệp ảnh, sau đó chọn Save As và lưu với tên mới.
+B. Nháy đúp chuột vào tệp ảnh để đổi tên.
+C. Nháy nút phải chuột vào tệp ảnh, chọn Rename và nhập tên mới.
+D. Kéo tệp ảnh ra màn hình nền và đổi tên.
+Câu 7: Theo quy định phổ biến, độ tuổi tối thiểu để tham gia mạng xã hội là bao nhiêu?
+A. 10 tuổi.
+B. 13 tuổi.
+C. 15 tuổi.
+D. 18 tuổi.
+Câu 8: Khi gặp trang web có nội dung xấu, bạn nên làm gì ngay lập tức?
+A. Tiếp tục truy cập trang web đó.
+B. Đóng ngay trang web đó.
+C. Đề nghị bố mẹ, thầy cô ngăn chặn truy cập trang web đó.
+D. Gửi trang web đó cho bạn bè xem.
+Câu 9: Biểu hiện nào sau đây được coi là dấu hiệu của bệnh nghiện Internet?
+A. Sử dụng Internet để học tập và nghiên cứu.
+B. Chơi trò chơi điện tử quá nhiều và sử dụng mạng xã hội liên tục.
+C. Chỉ sử dụng Internet khi có sự giám sát của người lớn.
+D. Dành thời gian cho các hoạt động ngoại khóa.
+Câu 10: Điều gì có thể xảy ra nếu người dùng không "đóng ngay" các trang thông tin có nội dung xấu khi vô tình truy cập vào?
+A. Trang web sẽ tự động đóng sau một thời gian.
+B. Người dùng có thể bị tiếp xúc lâu hơn với nội dung độc hại và bị ảnh hưởng tiêu cực.
+C. Trang web sẽ tự động chuyển hướng đến nội dung an toàn hơn.
+D. Người dùng sẽ nhận được phần thưởng từ trang web đó.
+Câu 11: Một học sinh nhận được một tin nhắn có nội dung kích động bạo lực. Hành động nào sau đây là không nên làm?
+A. Xóa tin nhắn ngay lập tức.
+B. Báo cáo tin nhắn đó cho người lớn.
+C. Chia sẻ tin nhắn đó với bạn bè để cùng xem.
+D. Không trả lời tin nhắn đó.
+Câu 12: Trong hình ảnh, vùng dữ liệu được đánh dấu có địa chỉ là gì?
+A. B4:E11.
+B. A1:G14.
+C. B4:E4.
+D. B11:E11.
+Câu 13: Khi nhập dữ liệu số vào một ô, phần mềm bảng tính thường tự động căn chỉnh như thế nào?
+A. Căn giữa ô.
+B. Căn phải ô.
+C. Căn trái ô.
+Câu 14: Khi nhập dữ liệu văn bản vào một ô, phần mềm bảng tính thường tự động căn chỉnh như thế nào?
+A. Căn giữa ô.
+B. Căn phải ô.
+C. Căn trái ô.
+D. Căn đều hai bên.
+Câu 15: Hàm AVERAGE trong bảng tính có ý nghĩa gì?
+A. Tìm giá trị lớn nhất trong một dãy số.
+B. Tính tổng các giá trị số trong một vùng dữ liệu.
+C. Tính giá trị trung bình cộng của các giá trị số.
+D. Đếm số lượng các ô có dữ liệu số.
+Câu 16: Nếu ô E4 chứa công thức =C4*D4 được sao chép sang ô E6, công thức trong ô E6 sẽ là gì?
+A. =C4*D4
+B. =250
+C. =C5*D5
+D. =C6*D6.
+Câu 17: Công thức nào sau đây là cú pháp đúng của hàm tính tổng?
+A. SUM(A1;B5)
+B. =SUM(A1:B5)
+C. SUM A1:B5
+D. =SUN(A1:B5)
+Câu 18: Kết quả của hàm “=COUNT(1, 3, 5, 7)” là bao nhiêu?
+A. 16.
+B. 4.
+C. 0.
+D. Lỗi.
+Câu 19: Kết quả của hàm “=AVERAGE(10,12,2)” là bao nhiêu?
+A. 12
+B. 8
+C. 24
+D. 2
+Câu 20: Để tìm ra lớp có số lượng “Hoa Hồng” nhiều nhất, ta sử dụng công thức nào và lớp nào đạt số lượng đó?
+A. =COUNT(D8:J8), Lớp 7H.
+B. =SUM(D8:J8),Lớp 7H.
+C. =MIN(D8:J8), Lớp 7H.
+D. =MAX(D8:J8), Lớp 7H.
+Câu 21: Mạng xã hội là gì?
+A. Một cộng đồng cùng chung sở thích.
+B. Một cộng đồng trực tuyến.
+C. Một cộng đồng cùng chung mục đích.
+D. Tất cả đáp án trên
+Câu 22: Chọn phát biểu sai?
+A. Thư điện tử, diễn đàn, mạng xã hội, … là những kênh trao đổi thông tin thông dụng trên Internet.
+B. Mạng xã hội giúp người sử dụng kết nối, giao lưu, chia sẻ và thảo luận các vấn đề mà họ quan tâm.
+C. Mạng xã hội chỉ có một mặt tốt vì có rất nhiều nhược điểm.
+D. Cách thức tổ chức mạng xã hội phổ biến nhất để người sử dụng tham gia là dưới dạng các website.
+Câu 23: Chọn phương án sai
+A. Thông tin trên mạng là thông tin được chia sẻ cho tất cả mọi người nên em có thể sử dụng tuỳ ý.
+B. Thông tin trên mạng có cả thông tin tốt và thông tin xấu, không nên sử dụng và chia sẻ tuỳ tiện.
+C. Sử dụng và chia sẻ thông tin vào mục đích sai trái có thể phải chịu trách nhiệm trước pháp luật.
+D. Không nên đăng và chia sẻ thông tin giả, thông tin cá nhân của người khác khi chưa được sự cho phép
+Câu 24: Mục tiêu của giao tiếp qua mạng là gì?
+A. Giúp người khác hiểu em một cách rõ ràng.
+B. Hiểu người khác một cách rõ ràng.
+C. Giữ mối quan hệ tốt để có thể tiếp tục giao tiếp.
+D. Giữ mối quan hệ tốt trong giao tiếp giúp mọi người hiểu mình hơn
+Câu 25: Biểu thức toán học ab2+2a2b+b2 được biểu diễn trong chương trình bảng tính là:
+A. a*b*b+.2a*a*b+b*b
+B. abb+2aab+bb
+C. ab^2+2a^2b+b^2
+D. a*b^2+2*a^2*b+b^2
+PHẦN II. Câu trắc nghiệm đúng sai.
+Câu 4: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Đọc đoạn thông tin sau:
+Hùng rất thích xem các video hướng dẫn làm đồ thủ công trên YouTube. Cậu thường xuyên truy cập YouTube để tìm kiếm các video mới, học hỏi kỹ thuật và đôi khi còn bình luận về các video mà cậu yêu thích. YouTube cho phép người dùng tải lên video của riêng họ, điều này giúp Hùng có thể chia sẻ những sản phẩm thủ công của mình với cộng đồng. Hùng nhận thấy YouTube là một nguồn tài nguyên phong phú để học hỏi và giải trí.
+a) YouTube chỉ cho phép xem video, không cho phép tải lên.
+b) Người dùng có thể bình luận về các video trên YouTube.
+c) YouTube không phải là nguồn tài nguyên để học hỏi.
+d) Hùng không thể chia sẻ sản phẩm của mình trên YouTube.
+Câu 2: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một bạn học sinh đang lắp đặt một máy tính để bàn mới và gặp khó khăn trong việc kết nối các thiết bị ngoại vi vào đúng cổng. Máy tính có nhiều loại cổng khác nhau như cổng USB, cổng mạng, cổng âm thanh, cổng màn hình, và mỗi loại thiết bị lại có đầu nối riêng. Việc cắm đúng cổng là rất quan trọng để đảm bảo thiết bị hoạt động chính xác.
+a) Cổng (7) trong hình là chuẩn kết nối USB.
+b) Đầu nối tai nghe (e) có thể cắm vào bất kỳ cổng nào trên máy tính.
+c) Việc cắm nhầm đầu kết nối khác vào cổng USB có thể gây chập điện.
+d) Dây nguồn (f) cần được lắp vào cổng (8).
+Câu 3: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Đọc đoạn thông tin sau:
+Hệ điều hành là phần mềm bắt buộc phải có để máy tính có thể khởi động và hoạt động. Nó tạo ra một môi trường nền tảng cho mọi thứ khác. Ngược lại, phần mềm ứng dụng không bắt buộc phải có để máy tính hoạt động, mà chỉ được cài đặt khi người dùng có nhu cầu cụ thể. Một máy tính không có phần mềm ứng dụng vẫn có thể khởi động và hiển thị màn hình nền, nhưng không thể thực hiện các tác vụ như soạn thảo văn bản hay xem phim.
+a) Một máy tính không có phần mềm ứng dụng sẽ không thể khởi động.
+b) Hệ điều hành có thể được cài đặt tùy theo nhu cầu sử dụng của người dùng.
+c) Sự có mặt của phần mềm ứng dụng là điều kiện tiên quyết để máy tính hoạt động.
+d) Máy tính vẫn có thể khởi động và hiển thị giao diện cơ bản mà không cần phần mềm ứng dụng.
+Câu 4: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Đọc đoạn thông tin sau:
+Mạng xã hội là một cộng đồng trực tuyến nơi mọi người có thể tương tác với nhau thông qua nhiều hình thức khác nhau. Các trang mạng xã hội thường được tổ chức dưới dạng website, cho phép người dùng tạo hồ sơ cá nhân, kết nối bạn bè, và chia sẻ nội dung. Mục đích sử dụng của các mạng xã hội rất đa dạng, từ việc giao lưu bạn bè, chia sẻ ảnh, video, đến thảo luận học tập hay chơi trò chơi trực tuyến.
+a) Mạng xã hội chỉ là nơi để chia sẻ hình ảnh và video.
+b) Tất cả các mạng xã hội đều có mục đích sử dụng giống nhau.
+c) Mạng xã hội là một cộng đồng trực tuyến.
+d) Người dùng mạng xã hội không thể tương tác với nhau.
+PHẦN III. Câu hỏi tự luận.
+Câu 1: Nêu cú pháp nhập hàm? Các tham số của hàm có thể là gì?
+Giải thích:
+= <Tên hàm>(<các tham số>)
+Các tham số của hàm có thể là dãy bao gồm
+Các số
+Địa chỉ ô
+Địa chỉ vùng
+Câu 2. Nêu cú pháp, ý nghĩa hàm SUM. Ví dụ về hàm SUM
+Giải thích:
+=SUM(v1, v2,…)
+Ý nghĩa: Tính tổng các giá trị số có trong các ô, vùng hoặc số có trong danh sách v1, v2, ….
+Ví dụ: SUM(A1:A7) - Tính tổng các giá trị số có trong vùng A1:A7
+Câu 3: Cho bảng tính sau
+Nếu công thức ở ô E5 là =SUM(B5:D5)
+Khi sao chép công thức từ ô E5 sang ô E6 thì công thức ô E6 là gì?     (0.5 điểm)
+Khi sao chép công thức từ ô E5 sang ô F6 thì công thức ô F6 là gì?     (0.5 điểm)
+Khi sao chép công thức từ ô E5 sang ô G7 thì công thức ô G7 là gì?     (0.5 điểm)
+Giải thích:
+Nếu công thức ở ô E5 là =SUM(B5:D5) Thì:
+Công thức ô E6 là =SUM(B6:D6)
+Công thức ô F6 là =SUM(C6:E6)
+Công thức ô G9 là =SUM(D9:F9)

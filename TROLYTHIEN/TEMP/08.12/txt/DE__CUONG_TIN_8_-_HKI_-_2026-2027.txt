@@ -1,0 +1,186 @@
+ĐỀ CƯƠNG TIN 8 HKI NĂM HỌC 2026-2027
+PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.
+Câu 1: Ai được coi là “cha đẻ của công nghệ máy tính” nhờ ý tưởng về máy tính đa năng và tự động?
+A. Blaise Pascal
+B. Gottfried Leibniz
+C. Charles Babbage
+D. John Von Neumann
+Câu 2: Thành phần điện tử chính của máy tính thế hệ thứ nhất là gì?
+A. Bóng bán dẫn
+B. Mạch tích hợp IC
+C. Đèn điện tử chân không
+D. Bộ vi xử lí
+Câu 3: Bộ nhớ chính của máy tính thế hệ thứ nhất thường là loại nào?
+A. Lõi từ
+B. Băng từ
+C. Trống từ
+D. Đĩa từ
+Câu 4: Công nghệ nào tạo nên những bộ xử lí nguyên khối chứa hàng chục nghìn đến hàng triệu linh kiện bán dẫn trong máy tính thế hệ thứ tư?
+A. Mạch tích hợp cỡ siêu lớn (ULSI)
+B. Mạch tích hợp cỡ rất lớn (VLSI)
+C. Mạch tích hợp (IC)
+D. Bóng bán dẫn
+Câu 5: Một bệnh viện muốn cải thiện việc theo dõi sức khỏe bệnh nhân từ xa. Dựa trên thông tin về ứng dụng máy tính trong y tế, giải pháp nào sau đây sẽ hiệu quả nhất?
+A. Sử dụng máy tính thế hệ thứ nhất để lưu trữ và quản lý hồ sơ bệnh án của bệnh nhân.
+B. Triển khai các thiết bị nhỏ gọn có khả năng theo dõi sức khỏe và phát hiện bất thường.
+C. Tập trung chủ yếu vào phương thức liên lạc trực tuyến để hỏi thăm tình hình bệnh nhân.
+D. Yêu cầu bệnh nhân phải đến bệnh viện một cách thường xuyên nhất có thể để kiểm tra.
+Câu 6: Sự phát triển của máy tính đã làm thay đổi hành vi của con người để thích nghi với môi trường mới. Điều này thể hiện rõ nhất trong việc con người làm gì?
+A. Chỉ sử dụng máy tính cho công việc.
+B. Thay đổi cách học tập, làm việc, giải trí và giao tiếp.
+C. Tránh xa công nghệ để duy trì lối sống truyền thống.
+D. Chỉ tương tác với máy tính mà không tương tác với con người.
+Câu 7: Đặc điểm nào của thông tin số khiến việc xóa bỏ hoàn toàn trở nên khó khăn?
+A. Thông tin số dễ dàng được nhân bản và lan truyền.
+B. Thông tin số không thể sao chép một cách đơn giản.
+C. Thông tin số được bảo vệ bởi các quy định pháp luật.
+D. Thông tin số được lưu trữ trên một thiết bị duy nhất.
+Câu 8: Khi thông tin số được Khoa chia sẻ, An có thể truy cập thông tin đó từ xa qua phương tiện nào?
+A. Qua giao dịch thư tín truyền thống.
+B. Qua việc gọi điện thoại trực tiếp.
+C. Qua kết nối mạng trực tuyến.
+D. Qua việc dữ liệu từ đĩa CD.
+Câu 9: Bạn đang tìm hiểu về một công nghệ mới. Bạn tìm thấy một bài viết trên một trang web công nghệ được cập nhật thường xuyên và một bài viết khác trên một trang web đã không cập nhật từ 5 năm trước. Bạn nên tin tưởng nguồn nào hơn?
+A. Trang web không cập nhật từ lâu, vì thông tin đã được kiểm chứng qua thời gian nhưng có thể lỗi thời.
+B. Trang web được cập nhật thường xuyên, vì thông tin có tính thời sự và phản ánh những phát triển mới nhất.
+C. Cả hai nguồn đều có thể hữu ích nhưng cần đánh giá kỹ về độ tin cậy và tính cập nhật trước khi sử dụng.
+D. Không nên tin bất kỳ nguồn nào trên mạng nếu chưa xác minh tính xác thực và độ mới của thông tin.
+Câu 10: Bạn nhận được một tin nhắn trên ứng dụng chat nói rằng "Có một chương trình khuyến mãi cực lớn, hãy nhấp vào liên kết này để nhận quà". Bạn nên làm gì để kiểm tra tính xác thực của tin nhắn này?
+A. Nhấp vào liên kết ngay lập tức để xem quà mà không kiểm tra tính xác thực.
+B. Xác minh chương trình trên trang chính thức hoặc liên hệ trực tiếp với công ty.
+C. Chia sẻ tin nhắn này cho bạn bè mà chưa kiểm chứng tính xác thực, có thể gây lan truyền thông tin sai.
+D. Bỏ qua tin nhắn và không thực hiện bất kỳ hành động nào nếu chưa xác định được độ tin cậy.
+Câu 11: Khi sao chép công thức =C4*D4 từ ô E4 xuống ô E5, thì trong E5 sẽ hiện công thức nào?
+A. "=C4*D4".
+B. "=C5*D5".
+C. "=C4*D5".
+D. "=C5*D4".
+Câu 12: Công thức tại ô E4 là "=C4*D4". Nếu sao chép công thức này đến ô E6, công thức tại ô E6 sẽ là gì?
+A. "=C4*D6".
+B. "=C6*D4".
+C. "=C6*D6".
+D. "=C4*D4".
+Câu 13: Để mở hộp thoại Sort (Sắp xếp) trong phần mềm bảng tính, người dùng cần chọn thẻ nào trên thanh công cụ?
+A. Home.
+B. Insert.
+C. Data.
+D. Review.
+Câu 14: Khi sắp xếp dữ liệu, tùy chọn "My data has headers" (Dữ liệu của tôi có tiêu đề) có ý nghĩa gì?
+A. Bảng tính sẽ tự động thêm một hàng tiêu đề mới.
+B. Hàng đầu tiên của vùng dữ liệu sẽ được coi là tiêu đề và không bị sắp xếp.
+C. Tất cả các hàng, bao gồm cả hàng tiêu đề, đều sẽ bị sắp xếp.
+D. Cho phép sắp xếp dữ liệu nếu có ít nhất hai hàng tiêu đề.
+Câu 15: Hình ảnh sau đây mô tả hộp thoại nào trong phần mềm bảng tính?
+A. Hộp thoại Filter (Lọc).
+B. Hộp thoại Sort (Sắp xếp).
+C. Hộp thoại Find and Replace (Tìm và thay thế).
+D. Hộp thoại Data Validation (Kiểm tra dữ liệu).
+Câu 16:Trong hộp thoại được hiển thị, chức năng "Then by Họ đệm" được sử dụng để làm gì?
+A. Sắp xếp dữ liệu chỉ dựa trên cột "Họ đệm" mà không quan tâm đến cột khác.
+B. Xóa bỏ tiêu chí sắp xếp theo cột "Họ đệm".
+C. Thiết lập "Họ đệm" là tiêu chí sắp xếp chính cho toàn bộ bảng.
+D. Thiết lập "Họ đệm" là tiêu chí sắp xếp phụ, áp dụng khi tiêu chí chính có giá trị trùng lặp.
+Câu 17: Để áp dụng chức năng lọc dữ liệu, người dùng cần chọn lệnh nào trong nhóm Sort & Filter trên thẻ Data?
+A. Sort.
+B. Filter.
+C. Advanced.
+D. Subtotal.
+Câu 18: Biểu đồ trong hình dưới đây minh họa loại biểu đồ nào?
+A. Biểu đồ cột.
+B. Biểu đồ hình quạt tròn.
+C. Biểu đồ đoạn thẳng.
+D. Biểu đồ thanh.
+Câu 19: Để tạo biểu đồ trong phần mềm bảng tính, người dùng cần chọn thẻ nào trên thanh công cụ?
+A. Thẻ Home.
+B. Thẻ Insert.
+C. Thẻ Data.
+D. Thẻ Review.
+Câu 20: Loại biểu đồ nào hữu ích khi cần so sánh các phần với tổng thể?
+A. Biểu đồ cột.
+B. Biểu đồ đoạn thẳng.
+C. Biểu đồ hình quạt tròn.
+D. Biểu đồ đường.
+Câu 21:
+Dựa vào bảng dưới đây, nếu bạn muốn tạo biểu đồ cột để so sánh số học sinh quan tâm đến từng nội dung Tin học, bạn sẽ chọn vùng dữ liệu nào?
+A. A1:C8.
+B. B2:C8.
+C. A2:C8.
+D. C2:C8.
+Câu 22: Một trong những lợi ích chính của việc sử dụng danh sách dạng liệt kê trong văn bản là gì?
+A. Giảm dung lượng tệp tin của văn bản.
+B. Tăng tính bảo mật cho nội dung.
+C. Giúp văn bản trở nên rõ ràng và có tính thẩm mĩ.
+D. Tự động dịch văn bản sang ngôn ngữ khác.
+Câu 23. Để chuyển đổi giữa địa chỉ tương đối và địa chỉ tuyệt đối ta nhấn phím?
+A. F3                        B. F4                C. F2        D. Đáp án khác
+Câu 24. Công thức nào sau đây sẽ không thay đổi giá trị cột khi thực hiện sao chép?
+A. =SUM(A$1:A$4)		          B. =SUM($A1:$A4)
+C. =SUM(A1:$A4)			D. =SUM($A1:A4)
+Câu 25. Để chèn các đối tượng đồ họa ta chọn
+A. Insert  Imager                               B. Insert  Picture
+C. Insert  Shapes                                D. Insert  Symbol
+Câu 26. Để thêm đầu trang ta chọn lệnh?
+A. Footer                        C. Page Number
+B. Header                       D. Đáp án khác
+PHẦN II. Câu trắc nghiệm đúng sai.
+Câu 1: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một nhà thiết kế đồ họa đang tạo một poster quảng cáo cho một sự kiện. Cô ấy muốn chèn một hình ảnh lớn làm nền cho poster và sau đó đặt các đoạn văn bản và logo lên trên hình ảnh đó. Cô ấy đang tìm cách để quản lý các lớp của hình ảnh và văn bản một cách hiệu quả.
+a) Để đặt hình ảnh dưới văn bản cô ấy thực hiện chọn hình ảnh rồi mở "Format", tiếp theo chọn "Wrap Text" và chọn "Behind Text".
+b) Nếu cô ấy đặt hình ảnh "In Front of Text", văn bản sẽ tự động điều chỉnh để bao quanh hình ảnh mà không bị che khuất.
+c) Việc thay đổi thứ tự lớp của hình ảnh luôn phải thực hiện trước khi thêm bất kỳ văn bản nào vào poster.
+d) Nếu văn bản bị che bởi hình ảnh, cô ấy có thể thay đổi màu sắc của văn bản thành màu sáng để nó hiển thị rõ hơn.
+Câu 2: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một sinh viên khoa học máy tính đang nghiên cứu về kiến trúc Von Neumann, một khái niệm nền tảng trong thiết kế máy tính hiện đại. Sinh viên này tìm hiểu về các thành phần chính của kiến trúc này và cách chúng tương tác với nhau để xử lí dữ liệu. Kiến trúc này đã định hình cách thức hoạt động của hầu hết các máy tính ngày nay
+.
+a) Kiến trúc Von Neumann bao gồm các thành phần chính như bộ xử lí, bộ nhớ, và các cổng kết nối với thiết bị vào – ra.
+b) Trong kiến trúc Von Neumann, các lệnh của chương trình được lưu trữ trong bộ nhớ giống như dữ liệu.
+c) Để thực hiện một nhiệm vụ, chương trình tương ứng sẽ được tải vào bộ nhớ và các lệnh được nạp tuần tự vào bộ xử lí.
+d) Kiến trúc này chỉ phù hợp với máy tính điện – cơ và không áp dụng cho máy tính điện tử hiện đại.
+Câu 3: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một sinh viên đang tìm hiểu về thế hệ máy tính đầu tiên, được đánh dấu bằng sự ra đời của công nghệ đèn điện tử chân không. Thế hệ này đã mở ra kỷ nguyên máy tính điện tử, mặc dù các thiết bị còn rất lớn và tiêu tốn nhiều năng lượng. Sinh viên này đặc biệt quan tâm đến ENIAC, một trong những cỗ máy nổi bật nhất của thời kỳ này.
+a) Máy tính thế hệ thứ nhất sử dụng đèn điện tử chân không làm thành phần điện tử chính.
+b) Kích thước của máy tính thế hệ thứ nhất thường rất lớn, đủ để lấp đầy một phòng.
+c) Máy tính thế hệ thứ nhất ENIAC có thể tính 5000 phép cộng hoặc 350 phép nhân mỗi giây.
+d) Máy tính thế hệ thứ nhất chủ yếu dùng lõi từ làm bộ nhớ chính.
+Câu 4: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một bạn học sinh tên Minh muốn chia sẻ bức ảnh phong cảnh tuyệt đẹp mà bạn vừa chụp được bằng điện thoại thông minh cho bạn bè ở xa. Thay vì in ảnh ra và gửi qua bưu điện, Minh đã chọn cách gửi ảnh qua ứng dụng nhắn tin trực tuyến. Việc này giúp Minh chia sẻ ảnh một cách nhanh chóng và tiện lợi.
+a) Bức ảnh Minh chụp bằng điện thoại thông minh là một dạng thông tin số.
+b) Khi Minh gửi bức ảnh này cho bạn bè, Minh sẽ không còn giữ bản gốc của bức ảnh nữa.
+c) Bạn bè của Minh có thể nhận được bức ảnh này ngay cả khi không gặp trực tiếp Minh.
+d) Việc chia sẻ ảnh qua ứng dụng nhắn tin trực tuyến không tốn bất kỳ vật liệu nào.
+Câu 5: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Lan đang tìm hiểu về các đặc điểm của thông tin số so với thông tin truyền thống. Lan nhận thấy rằng thông tin số có nhiều ưu điểm vượt trội về khả năng thu thập, lưu trữ và xử lý. Tuy nhiên, Lan cũng băn khoăn về một số khía cạnh khác của thông tin số.
+a) Thông tin số thường rất đa dạng và phong phú cả về mặt định dạng và nội dung.
+b) Khối lượng thông tin số được thu thập ngày càng ít đi do hạn chế về công nghệ.
+c) Có nhiều công cụ hỗ trợ tìm kiếm và xử lý thông tin số một cách hiệu quả.
+d) Quyền tác giả đối với thông tin số không được pháp luật bảo hộ.
+Câu 6: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một nhóm bạn đang thảo luận về việc lưu trữ và chia sẻ thông tin trong thời đại công nghệ số. Một bạn cho rằng thông tin số rất tiện lợi vì có thể dễ dàng sao chép và gửi đi. Tuy nhiên, một bạn khác lại lo ngại về việc thông tin số có thể bị mất hoặc bị xóa hoàn toàn một cách dễ dàng.
+a) Thông tin số rất dễ dàng được nhân bản và truyền tải một cách dễ dàng.
+b) Khi thông tin số được chia sẻ, nó thường khó bị xóa bỏ hoàn toàn khỏi môi trường số.
+c) Thông tin số chỉ có thể được truy cập khi người dùng ở gần thiết bị lưu trữ.
+d) Các thiết bị được đồng bộ hóa có thể tự động lan truyền thông tin số.
+Câu 8: Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một giáo viên đang chuẩn bị bài giảng về các loại biểu đồ và mục đích sử dụng của chúng trong phần mềm bảng tính. Cô muốn nhấn mạnh rằng mỗi loại biểu đồ có cột ý nghĩa và ứng dụng riêng biệt. Cô đưa ra một số ví dụ để học sinh phân biệt.
+a) Biểu đồ cột thường được sử dụng hiệu quả để so sánh tỉ lệ phần trăm của các phần so với tổng thể.
+b) Biểu đồ đoạn thẳng rất phù hợp để quan sát xu hướng tăng giảm của dữ liệu theo thời gian hoặc quá trình.
+c) Biểu đồ hình quạt tròn là công cụ thích hợp nhất để minh họa mức độ quan tâm của học sinh đối với các môn học khác nhau.
+d) Biểu đồ hình quạt tròn phù hợp khi trình bày tỷ trọng của từng phần trong tổng thể để làm nổi bật mức độ quan trọng của từng phần.
+PHẦN III. Câu hỏi tự luận.
+Câu 1 Các bước sắp xếp dữ liệu
+Giải thích:
+B1. Chọn vùng dữ liệu cần sắp xếp
+B2. Chọn dải lệnh Data, trong nhóm lệnh Shoft & Filter, chọn lệnh Soft
+B3. Chọn cột cần sắp xếp ở Soft by
+Chọn thứ tự sắp xếp ở Order
+Tích chọn My data has headers để không sắp xếp dòng tiêu đề
+Câu 2. Các bước chèn hình ảnh
+Giải thích:
+B1. Chọn vị trí chèn
+B2. InsertPicture
+B3. Chọn hình  Insert
+Câu 3. Các bước tạo biểu đồ hình cột.
+Giải thích:
+B1. Chọn một ô trong bảng dữ liệu cần vẽ biểu đồ
+B2. Chọn dải lệnh Insert, trong nhóm lệnh Charts  chọn lệnh Insert Column or Bar Chart
+B3. Trong nhóm biểu đồ 2-D Column chọn kiểu Clustered Column

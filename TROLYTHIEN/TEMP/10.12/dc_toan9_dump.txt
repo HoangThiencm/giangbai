@@ -1,0 +1,197 @@
+MEDIA: ['image1.png', 'image6.png', 'image5.png', 'image9.png', 'image4.png', 'image8.png', 'image3.png', 'image2.png', 'image7.png']
+
+--- TABLE ---
+  | TRƯỜNG THCS TRẦN PHÚTỔ TOÁN – TIN | ĐỀ CƯƠNG ÔN TẬP CUỐI HỌC KÌ IMÔN: TOÁN – LỚP 9Năm học 2026 – 2027 |
+--- END TABLE ---
+P000: I. TRẮC NGHIỆM KHÁCH QUAN
+P001: Giáo viên đã đưa nội dung ôn tập và hệ thống câu hỏi trắc nghiệm lên nền tảng trực tuyến olm.vn. Học sinh đăng nhập tài khoản cá nhân để luyện tập và hoàn thành đầy đủ các bài tập được giao trước kì kiểm tra.
+P002: II. TỰ LUẬN
+P003: A. ĐẠI SỐ
+P004: Bài 1. Thực hiện phép tính và rút gọn các biểu thức sau:
+--- TABLE ---
+  | a) $A =\\sqrt{12}+\\sqrt{27}-\\sqrt{48}$ | b) $B =\\sqrt{18}- 2\\sqrt{8}+\\sqrt{50}$ |
+  | c) $C =\\sqrt{(2 -\\sqrt{5})^{2}}+\\sqrt{(2 +\\sqrt{5})^{2}}$ | d) $D =\\frac{6 + 2\\sqrt{3}}{\\sqrt{3}+ 1}-\\frac{2}{\\sqrt{3}- 2}+\\sqrt[3]{-27}$ |
+  | e) $E = 2\\sqrt{27}-\\sqrt{75}+\\sqrt[3]{64}$ | f) $F =\\sqrt{9x^{2}}- 2x+ 1$ (với $x< 0$) |
+  | g) $G =\\sqrt{x^{2}- 6x+ 9}+x$ (với $x≥ 3$) | h) $H =\\sqrt[3]{125a^{3}}+ 2a$ |
+--- END TABLE ---
+P005: Bài 2. Cho biểu thức $P =(\\frac{\\sqrt{x}}{\\sqrt{x}+ 2}-\\frac{4\\sqrt{x}}{4 -x}) :\\frac{\\sqrt{x}+ 2}{\\sqrt{x}- 2}$ (với $x≥ 0,x≠ 4$).
+P006: a) Rút gọn biểu thức $P$.          b) Tính giá trị của $P$ khi $x= 9$.          c) Tìm $x∈ Z$ để $P∈ Z$.
+P007: Bài 3. Cho biểu thức $Q =(\\frac{\\sqrt{x}}{\\sqrt{x}- 1}-\\frac{1}{x-\\sqrt{x}}) :\\frac{\\sqrt{x}+ 1}{\\sqrt{x}-1}$ (với $x> 0,x≠ 1$).
+P008: a) Rút gọn biểu thức $Q$.          b) Tính giá trị của $Q$ khi $x= 4$.          c) Tìm $x$ để $Q> 0$.
+P009: Bài 4. Giải các phương trình, bất phương trình và hệ phương trình sau:
+--- TABLE ---
+  | a) $(3x- 2)(2x+ 5) = 0$ | g) $\\frac{2x+ 3}{4}-\\frac{x- 1}{3}≥ 1$ |
+  | b) $x^{2}- 4x= 3x- 12$ | h) ${\\begin{cases} 2x - y= 3 \\\\ x + 2y= 4 \\end{cases}$ |
+  | c) $\\frac{2}{x+ 1}+\\frac{1}{x- 2}=\\frac{2x+ 1}{(x + 1)(x- 2)}$ | i) ${\\begin{cases} 3x + 2y= 7 \\\\ 2x - 3y= -4 \\end{cases}$ |
+  | d) $\\frac{x}{x- 1}-\\frac{2}{x+ 1}=\\frac{x^{2}+ 1}{x^{2}- 1}$ | j) ${\\begin{cases} 0,5x + 0,2y= 0,7 \\\\ 3x - 2y= 1 \\end{cases}$ |
+  | e) $3x- 5 ≤ 5x+ 3$ | k) ${\\begin{cases} 3x + 2y= 8 \\\\ 2x - y= 3 \\end{cases}$ |
+  | f) $\\frac{2x- 1}{3}-\\frac{x+ 2}{2}< 1$ | l) ${\\begin{cases} 2(x- 1) + 3(y+ 2) = 13 \\\\ 3(x- 1) - 2(y+ 2) = 0 \\end{cases}$ |
+--- END TABLE ---
+P010: Bài 5. Giải các bài toán thực tế sau:
+P011: a) Quãng đường TP.HCM – Cần Thơ dài 170 km. Một xe khách đi từ TP.HCM; sau 1 giờ 40 phút, một xe tải đi từ Cần Thơ về TP.HCM và gặp xe khách sau khi xe tải đi được 40 phút. Tính vận tốc của mỗi xe, biết xe khách nhanh hơn xe tải 15 km/h.
+P012: b) Lúc 7 giờ, một xe máy đi từ A. Sau 30 phút, một ô tô xuất phát từ A đuổi theo với vận tốc lớn hơn xe máy 20 km/h và đuổi kịp xe máy lúc 9 giờ. Tính vận tốc của mỗi xe.
+P013: c) Một ca nô xuôi dòng 60 km và ngược dòng 48 km hết tổng cộng 6 giờ; nếu xuôi dòng 40 km và ngược dòng 80 km thì hết 7 giờ. Tính vận tốc riêng của ca nô và vận tốc dòng nước.
+P014: d) Một người mua hai loại hàng và phải trả tổng cộng 21,7 triệu đồng, kể cả thuế VAT 10% đối với loại hàng thứ nhất và 8% đối với loại hàng thứ hai. Nếu thuế VAT là 9% cho cả hai loại hàng thì người đó phải trả 21,8 triệu đồng. Tính số tiền mỗi loại hàng khi chưa có thuế VAT.
+P015: e) Lớp 9A mua 45 vé tham quan gồm vé người lớn (50 000 đồng/vé) và vé học sinh (30 000 đồng/vé) hết tổng cộng 1 450 000 đồng. Tính số vé mỗi loại.
+P016: f) Trong tháng thứ nhất, hai tổ sản xuất làm được 800 chi tiết máy. Sang tháng thứ hai, tổ I làm vượt mức 15%, tổ II làm vượt mức 20% nên cả hai tổ làm được 945 chi tiết máy. Tính số chi tiết máy mỗi tổ làm được trong tháng thứ nhất.
+P017: g) Hai đội công nhân làm chung một đoạn đường trong 24 ngày thì xong. Nếu đội I làm 10 ngày và đội II làm 12 ngày thì hoàn thành được 45% công việc. Tính thời gian mỗi đội làm riêng để xong đoạn đường đó.
+P018: h) Một mảnh vườn hình chữ nhật có chu vi 64 m. Nếu tăng chiều dài thêm 2 m và tăng chiều rộng thêm 3 m thì diện tích mảnh vườn tăng thêm 88 m². Tính chiều dài và chiều rộng ban đầu của mảnh vườn.
+P019: i) Một hãng taxi có giá mở cửa là 12 nghìn đồng và giá cước 15 nghìn đồng cho mỗi kilômét tiếp theo. Hỏi với 200 nghìn đồng, hành khách đi được tối đa bao nhiêu kilômét (làm tròn đến hàng đơn vị)?
+P020: j) Tìm các hệ số $x, y$ để cân bằng các phương trình phản ứng hóa học:  1) $4Al +xO_{2}→yAl_{2}O_{3}$ ;   2) $xFe +yO_{2}→ 2Fe_{3}O_{4}$.
+P021: B. HÌNH HỌC
+P022: Bài 1. Cho △ABC vuông tại A có AB = 6 cm, AC = 8 cm. Tính độ dài cạnh huyền BC và các tỉ số lượng giác của góc B, góc C.
+P023: Bài 2. Giải △ABC vuông tại A, biết: a) BC = 10 cm, $\\widehat{B}= 35°$ ;   b) AB = 5 cm, AC = 12 cm.
+P024: Bài 3. a) Một chiếc thang dài 3,5 m dựa vào tường tạo với mặt đất một góc an toàn 65°. Tính khoảng cách từ chân thang đến chân tường (làm tròn đến chữ số thập phân thứ hai).b) Tia nắng mặt trời tạo với mặt đất một góc 34°, bóng của một cột cờ trên mặt đất dài 12 m. Tính chiều cao của cột cờ (làm tròn đến chữ số thập phân thứ nhất).
+--- TABLE ---
+  | Bài 4. Để đo chiều cao AB của một tòa nhà (như hình vẽ bên), một người đặt giác kế thẳng đứng tại điểm C cách chân tòa nhà A một khoảng CA = 20 m. Chiều cao của giác kế là CD = 1,6 m. Người đó ngắm thấy đỉnh B của tòa nhà dưới một góc nâng 38° so với phương nằm ngang DH. Tính chiều cao AB của tòa nhà (làm tròn kết quả đến chữ số thập phân thứ nhất). |  |
+  | Bài 5. Một khúc sông có hai bờ song song (như hình vẽ bên). Một người chèo thuyền xuất phát từ điểm B ở bờ bên này sang bờ bên kia theo hướng tạo với phương vuông góc AB một góc 35° và cập bến tại điểm C cách chân đường vuông góc A một khoảng AC = 140 m. Tính chiều rộng AB của khúc sông (làm tròn kết quả đến hàng đơn vị của mét). |  |
+--- END TABLE ---
+P025: Bài 6. a) Cho đường tròn (O; 6 cm) và góc ở tâm $\\widehat{AOB}= 120°$. Tính độ dài cung nhỏ AB và diện tích hình quạt tròn OAB (lấy π ≈ 3,14).b) Một chiếc bánh pizza hình tròn có đường kính 30 cm được cắt thành 8 miếng hình quạt bằng nhau. Tính diện tích mỗi miếng bánh (lấy π ≈ 3,14, làm tròn đến chữ số thập phân thứ nhất).
+--- TABLE ---
+  | Bài 7. Một bồn hoa ở sân trường có dạng hình vành khuyên giới hạn bởi hai đường tròn đồng tâm (O; R) và (O; r) với R = 45 cm, r = 15 cm (như hình vẽ bên). Biết chi phí trồng hoa là 400 000 đồng/$m^{2}$. Tính diện tích phần trồng hoa (theo $m^{2}$, làm tròn đến chữ số thập phân thứ hai) và tổng số tiền nhà trường cần chi trả (lấy π ≈ 3,14). |  |
+  | Bài 8. Một chiếc quạt giấy khi xòe hết cỡ có dạng một phần hình vành khuyên với góc ở tâm 150°, bán kính ngoài R = 30 cm và phần nan quạt không dán giấy có bán kính trong r = 10 cm (như hình vẽ bên). Tính diện tích phần giấy dùng để dán cả hai mặt của chiếc quạt (lấy π ≈ 3,14, làm tròn kết quả đến hàng đơn vị của $cm^{2}$). |  |
+  | Bài 9. Hình viên phân là phần hình tròn giới hạn bởi một cung tròn và dây cung tương ứng (Hình a). Người ta làm một họa tiết trang trí bằng cách ghép hai hình viên phân bằng nhau (Hình b), mỗi hình viên phân có góc ở tâm $\\widehat{AOB}= 90°$ và bán kính R = 2 dm. Tính diện tích của họa tiết trang trí đó (lấy π ≈ 3,14, làm tròn kết quả đến chữ số thập phân thứ hai). |  |
+--- END TABLE ---
+P026: Bài 10. a) Cho đường tròn (O; 5 cm) và đường thẳng a có khoảng cách từ O đến a bằng d. Xác định vị trí tương đối của đường thẳng a và đường tròn (O) khi:  1) d = 3 cm;   2) d = 5 cm;   3) d = 7 cm.b) Xác định vị trí tương đối của hai đường tròn (O; 5 cm) và (O'; 3 cm) trong các trường hợp khoảng cách hai tâm OO' bằng:  1) 8 cm;   2) 2 cm;   3) 6 cm;   4) 10 cm.
+P027: Bài 11. Cho đường tròn (O; 5 cm), dây AB = 8 cm. Kẻ OH ⊥ AB tại H.a) Tính độ dài đoạn thẳng OH.b) Tia OH cắt tiếp tuyến tại A của đường tròn (O) ở điểm M. Chứng minh MB là tiếp tuyến của đường tròn (O) và tính độ dài đoạn thẳng AM.
+P028: Bài 12. Từ điểm A nằm ngoài đường tròn (O; R) sao cho OA = 2R, vẽ hai tiếp tuyến AB, AC với đường tròn (B, C là các tiếp điểm) và đường kính BD.a) Chứng minh bốn điểm A, B, O, C cùng thuộc một đường tròn.b) Chứng minh OA ⊥ BC tại H và CD ⫽ OA.c) Tính chu vi và diện tích của △ABC theo R.
+P029: Bài 13. Cho nửa đường tròn (O; R) đường kính AB. Trên cùng một nửa mặt phẳng bờ AB chứa nửa đường tròn, vẽ hai tiếp tuyến Ax, By với nửa đường tròn. Lấy điểm M thuộc nửa đường tròn (M khác A, B), tiếp tuyến tại M cắt Ax, By lần lượt tại C và D.a) Chứng minh CD = AC + BD và $\\widehat{COD}= 90°$.b) Chứng minh tích $AC · BD =R^{2}$ không đổi khi M di chuyển trên nửa đường tròn.c) Gọi I là trung điểm của CD. Chứng minh đường thẳng AB là tiếp tuyến của đường tròn đường kính CD.
+P030: Bài 14. Cho đường tròn (O) đường kính AB, điểm C nằm giữa A và O. Vẽ đường tròn (O') đường kính CB. Kẻ dây DE của đường tròn (O) vuông góc với AC tại trung điểm H của AC.a) Tứ giác ADCE là hình gì? Vì sao?b) Gọi K là giao điểm của DB và đường tròn (O'). Chứng minh ba điểm E, C, K thẳng hàng.c) Chứng minh HK là tiếp tuyến của đường tròn (O').
+P031: Bài 15. Cho △ABC nhọn có ba đỉnh nằm trên đường tròn (O; R). Hai đường cao BE và CF cắt nhau tại H.a) Chứng minh bốn điểm B, F, E, C cùng thuộc một đường tròn và xác định tâm I của đường tròn đó.b) Chứng minh EF < BC.c) Vẽ đường kính AD của đường tròn (O). Chứng minh tứ giác BHCD là hình bình hành.
+P032: -------------------- HẾT --------------------
+P034: ĐỀ MINH HỌA 1
+P035: I. TRẮC NGHIỆM KHÁCH QUAN (3,0 điểm) — Chọn phương án trả lời đúng nhất (0,25 điểm/câu):
+P036: Câu 1. Phương trình nào sau đây là phương trình bậc nhất hai ẩn?
+--- TABLE ---
+  | A. $x^{2}-3y=1$ | B. $4x+5y=-2$ | C. $0x+0y=7$ | D. $2xy+y=3$ |
+--- END TABLE ---
+P037: Câu 2. Cặp số $(1;-2)$ là nghiệm của hệ phương trình nào sau đây?
+--- TABLE ---
+  | A. ${\\begin{cases} x+y=-1 \\\\ 2x-y=4 \\end{cases}$ | B. ${\\begin{cases} 3x+y=5 \\\\ x-2y=5 \\end{cases}$ |
+  | C. ${\\begin{cases} 2x+y=4 \\\\ x+3y=-5 \\end{cases}$ | D. ${\\begin{cases} x-y=-1 \\\\ 3x+2y=-1 \\end{cases}$ |
+--- END TABLE ---
+P038: Câu 3. Tập nghiệm của phương trình tích $(2x-4)(x+3)=0$ là:
+--- TABLE ---
+  | A. ${2;3}$ | B. ${-2;3}$ | C. ${2;-3}$ | D. ${-2;-3}$ |
+--- END TABLE ---
+P039: Câu 4. Nếu $a<b$, khẳng định nào sau đây đúng?
+--- TABLE ---
+  | A. $a+4>b+4$ | B. $-3a<-3b$ | C. $6a<6b$ | D. $2-a<2-b$ |
+--- END TABLE ---
+P040: Câu 5. Nghiệm của bất phương trình $-4x+12≥0$ là:
+--- TABLE ---
+  | A. $x≥3$ | B. $x≤3$ | C. $x≥-3$ | D. $x≤-3$ |
+--- END TABLE ---
+P041: Câu 6. Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?
+--- TABLE ---
+  | A. $0x-5>0$ | B. $x+2y≤4$ | C. $x^{2}+3x>0$ | D. $7-2x<0$ |
+--- END TABLE ---
+P042: Câu 7. Căn bậc hai số học của $81$ là:
+--- TABLE ---
+  | A. $9$ | B. $-9$ | C. $9$ và $-9$ | D. $81$ |
+--- END TABLE ---
+P043: Câu 8. Giá trị của biểu thức $\\sqrt[3]{-125}$ là:
+--- TABLE ---
+  | A. $5$ | B. $-5$ | C. $25$ | D. $-25$ |
+--- END TABLE ---
+P044: Câu 9. Điều kiện xác định của căn thức $\\sqrt{4x-8}$ là:
+--- TABLE ---
+  | A. $x>2$ | B. $x<2$ | C. $x≤2$ | D. $x≥2$ |
+--- END TABLE ---
+P045: Câu 10. Cho $△MNP$ vuông tại $M$. Tỉ số $cosP$ bằng:
+--- TABLE ---
+  | A. $\\frac{MN}{NP}$ | B. $\\frac{MP}{NP}$ |
+  | C. $\\frac{MN}{MP}$ | D. $\\frac{MP}{MN}$ |
+--- END TABLE ---
+P046: Câu 11. Cho đường tròn $(O;5cm)$ và dây $AB$. Khẳng định nào sau đây đúng?
+--- TABLE ---
+  | A. $AB≤5cm$ | B. $AB≤10cm$ | C. $AB=10cm$ | D. $AB<5cm$ |
+--- END TABLE ---
+P047: Câu 12. Hai đường tròn $(O;6cm)$ và $(O';2cm)$ có $OO'=4cm$. Vị trí tương đối của hai đường tròn là:
+--- TABLE ---
+  | A. Cắt nhau | B. Tiếp xúc ngoài | C. Tiếp xúc trong | D. Không giao nhau |
+--- END TABLE ---
+P048: II. TỰ LUẬN (7,0 điểm)
+P049: Bài 1 (2,0 điểm). 1) (0,5đ) Tính giá trị biểu thức: $A=\\sqrt{50}+3\\sqrt{18}-2\\sqrt{32}$.
+P050: 2) (0,5đ) Rút gọn biểu thức: $B=(\\frac{1}{\\sqrt{x}-2}-\\frac{1}{\\sqrt{x}+2})⋅\\frac{\\sqrt{x}+2}{4}$ với $x≥0$, $x≠4$.
+P051: 3) (1,0đ) Giải phương trình tích và hệ phương trình: a) $(3x-6)(2x+5)=0$;            b) ${\\begin{cases} 2x+3y=12 \\\\ 4x-y=3 \\end{cases}$.
+P052: Bài 2 (1,5 điểm). a) (0,75đ) Một cửa hàng bán hai loại trái cây là cam và xoài. Trong ngày khai trương, cửa hàng bán được tổng cộng $60kg$ hai loại trái cây này, thu được $2 100 000$ đồng. Biết giá cam là $30 000 đồng/kg$ và giá xoài là $45 000 đồng/kg$. Tính khối lượng mỗi loại cửa hàng đã bán.
+P053: b) (0,75đ) Giải bất phương trình: $\\frac{3x-1}{2}-\\frac{x+2}{3}>1$.
+P054: Bài 3 (2,5 điểm). Cho đường tròn $(O;R)$ và điểm $A$ nằm ngoài đường tròn. Kẻ hai tiếp tuyến $AB,AC$của đường tròn ($B,C$ là các tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$.
+P055: a) (0,5đ) Chứng minh bốn điểm $A,B,O,C$ cùng thuộc một đường tròn.
+P056: b) (1,0đ) Chứng minh $OA⊥BC$ tại $H$ và $OH⋅OA=R^{2}$.
+P057: c) (1,0đ) Vẽ đường kính $BD$ của $(O)$. Chứng minh $CD//OA$ và tính độ dài cung nhỏ $CD$ theo $R$ biết $\\widehat{AOB}=60^{∘}$.
+--- TABLE ---
+  | Bài 4 (0,5 điểm). Một người đứng tại vị trí $C$ trên bờ biển quan sát ngọn hải đăng $AB$ cao $45m$ (như hình vẽ bên). Người đó nhìn thấy đỉnh $A$ của ngọn hải đăng dưới góc nâng $\\widehat{ACB}=28^{∘}$ so với phương nằm ngang $CB$. Tính khoảng cách $CB$ từ người đó đến chân ngọn hải đăng (làm tròn kết quả đến hàng đơn vị của mét). |  |
+  | Bài 5 (0,5 điểm). Một sân chơi công viên có dạng hình vành khuyên được giới hạn bởi hai đường tròn đồng tâm $(O;R)$ và $(O;r)$ (như hình vẽ bên) với bán kính vòng ngoài $R=10m$ và bán kính vòng trong $r=6m$. Tính diện tích phần sân hình vành khuyên đó (lấy $π≈3,14$). |  |
+--- END TABLE ---
+P058: — HẾT —
+P059: ĐỀ MINH HỌA 2
+P060: I. TRẮC NGHIỆM KHÁCH QUAN (3,0 điểm) — Chọn phương án trả lời đúng nhất (0,25 điểm/câu):
+P061: Câu 1. Phương trình nào sau đây là phương trình bậc nhất hai ẩn?
+--- TABLE ---
+  | A. $0x-4y=8$ | B. $x^{2}+y^{2}=1$ |
+  | C. $0x+0y=0$ | D. $\\frac{1}{x}+y=2$ |
+--- END TABLE ---
+P062: Câu 2. Cặp số $(3;-1)$ là nghiệm của hệ phương trình nào?
+--- TABLE ---
+  | A. ${\\begin{cases} x+y=2 \\\\ 2x+y=5 \\end{cases}$ | B. ${\\begin{cases} x-2y=1 \\\\ 3x+2y=7 \\end{cases}$ |
+  | C. ${\\begin{cases} 2x-y=5 \\\\ x+3y=1 \\end{cases}$ | D. ${\\begin{cases} x+2y=1 \\\\ 3x-y=8 \\end{cases}$ |
+--- END TABLE ---
+P063: Câu 3. Tập nghiệm của phương trình tích $x(3x-9)=0$ là:
+--- TABLE ---
+  | A. ${3}$ | B. ${0;3}$ | C. ${0;-3}$ | D. ${0;9}$ |
+--- END TABLE ---
+P064: Câu 4. Cho $x<y$, bất đẳng thức nào sau đây sai?
+--- TABLE ---
+  | A. $x+7<y+7$ | B. $-5x>-5y$ | C. $3x-2<3y-2$ | D. $-2x+1<-2y+1$ |
+--- END TABLE ---
+P065: Câu 5. Nghiệm của bất phương trình $-5x+15<0$ là:
+--- TABLE ---
+  | A. $x<3$ | B. $x>3$ | C. $x>-3$ | D. $x<-3$ |
+--- END TABLE ---
+P066: Câu 6. Căn bậc hai số học của $144$ là:
+--- TABLE ---
+  | A. $-12$ | B. $12$ và $-12$ | C. $12$ | D. $72$ |
+--- END TABLE ---
+P067: Câu 7. Rút gọn biểu thức $\\sqrt{9a^{2}}$ với $a<0$ ta được:
+--- TABLE ---
+  | A. $3a$ | B. $-3a$ | C. $9a$ | D. $-9a$ |
+--- END TABLE ---
+P068: Câu 8. Giá trị của biểu thức $\\sqrt[3]{-27}+\\sqrt{25}$ là:
+--- TABLE ---
+  | A. $2$ | B. $-2$ | C. $8$ | D. $-8$ |
+--- END TABLE ---
+P069: Câu 9. Biểu thức $\\sqrt{6-2x}$ xác định khi:
+--- TABLE ---
+  | A. $x≥3$ | B. $x>3$ | C. $x≤3$ | D. $x<3$ |
+--- END TABLE ---
+P070: Câu 10. Cho $△ABC$ vuông tại $A$ có $AB=6cm$, $AC=8cm$. Khi đó $tanB$ bằng:
+--- TABLE ---
+  | A. $\\frac{3}{4}$ | B. $\\frac{4}{3}$ |
+  | C. $\\frac{3}{5}$ | D. $\\frac{4}{5}$ |
+--- END TABLE ---
+P071: Câu 11. Diện tích hình quạt tròn bán kính $R=6cm$, góc ở tâm $60^{∘}$ là:
+--- TABLE ---
+  | A. $2πcm^{2}$ | B. $4πcm^{2}$ | C. $6πcm^{2}$ | D. $12πcm^{2}$ |
+--- END TABLE ---
+P072: Câu 12. Đường thẳng $a$ và đường tròn $(O;5cm)$ cắt nhau khi khoảng cách $d$ từ $O$ đến $a$ thỏa mãn:
+--- TABLE ---
+  | A. $d=5cm$ | B. $d>5cm$ | C. $d<5cm$ | D. $d≥5cm$ |
+--- END TABLE ---
+P073: II. TỰ LUẬN (7,0 điểm)
+P074: Bài 1 (2,0 điểm). 1) (0,5đ) Tính giá trị biểu thức: $A=\\sqrt{45}-2\\sqrt{20}+\\frac{6}{\\sqrt{5}}$.
+P075: 2) (0,5đ) Rút gọn biểu thức: $B=(\\frac{1}{\\sqrt{x}+1}+\\frac{2}{x-1}):\\frac{\\sqrt{x}+2}{x-1}$ với $x≥0$, $x≠1$.
+P076: 3) (1,0đ) Giải phương trình đưa về phương trình tích và hệ phương trình:
+P077: a) $x(x-4)+3(x-4)=0$;                               b) ${\\begin{cases} 4x+y=7 \\\\ 3x-2y=8 \\end{cases}$.
+P078: Bài 2 (1,5 điểm). a) (0,75đ) Một mảnh đất hình chữ nhật có chu vi là $68m$. Nếu tăng chiều dài thêm $3m$ và giảm chiều rộng đi $2m$ thì diện tích mảnh đất tăng thêm $6m^{2}$. Tính chiều dài và chiều rộng ban đầu của mảnh đất.
+P079: b) (0,75đ) Một bạn học sinh có $120 000$ đồng để mua tập vở. Biết mỗi quyển vở có giá $9 500$ đồng. Hỏi bạn đó có thể mua được nhiều nhất bao nhiêu quyển vở?
+P080: Bài 3 (2,5 điểm). Cho đường tròn $(O;R)$ và một điểm $M$ nằm ngoài đường tròn sao cho $OM=2R$. Kẻ hai tiếp tuyến $MA,MB$ của đường tròn $(O)$ ($A,B$ là các tiếp điểm).
+P081: a) (0,5đ) Chứng minh bốn điểm $M,A,O,B$ cùng thuộc một đường tròn.
+P082: b) (1,0đ) Chứng minh $MO$ là đường trung trực của đoạn thẳng $AB$ và tính độ dài đoạn thẳng $MA$ theo $R$.
+P083: c) (1,0đ) Tính số đo $\\widehat{AOB}$ và diện tích hình quạt tròn giới hạn bởi hai bán kính $OA,OB$ và cung nhỏ $AB$ theo $R$.
+--- TABLE ---
+  | Bài 4 (1,0 điểm). Một khúc sông có hai bờ song song (như hình vẽ bên). Một chiếc thuyền chuyển động thẳng đều từ bến $B$ sang bờ bên kia theo hướng hợp với đường vuông góc $AB$ (bờ sông rộng $AB=150m$) một góc $\\widehat{ABC}=32^{∘}$, cập bến tại vị trí $C$. Tính quãng đường $BC$ mà thuyền đã đi (làm tròn kết quả đến chữ số thập phân thứ nhất). |  |
+--- END TABLE ---
+P084: — HẾT —
+P086:  [IMG: ['media/image9.png']]

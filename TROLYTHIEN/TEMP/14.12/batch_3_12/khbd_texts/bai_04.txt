@@ -1,0 +1,120 @@
+Bài 4. Định hướng học tập trong kỉ nguyên AI
+Môn học/HĐGD: Giáo dục Trí tuệ nhân tạo; Lớp: 9
+(Thời gian thực hiện: 1 tiết)
+I. MỤC TIÊU
+1. Về kiến thức
+Các năng lực con người cần rèn luyện trong kỉ nguyên AI (học cách học và tự học suốt đời, tư duy phản biện, sáng tạo và cảm xúc con người, hợp tác và giao tiếp); Mục tiêu học tập cá nhân trong thế giới có AI; Nguyên tắc “Người làm chủ – AI làm trợ lý” và quy trình 3 bước học cùng AI.
+2. Về năng lực
+Trình bày được những năng lực con người cần rèn luyện trong thế giới có AI, như biết học cách học (rèn luyện khả năng tự học, học suốt đời), phát triển tư duy phản biện (biết phân tích, đánh giá thông tin do AI cung cấp), giữ vững tính sáng tạo và cảm xúc con người (làm những việc AI không thể làm); nâng cao kĩ năng hợp tác và giao tiếp (làm việc hiệu quả với con người và AI).
+Xác định được mục tiêu học tập cá nhân trong thế giới có AI (ví dụ: học cách sử dụng AI để tìm kiếm và tóm tắt thông tin; sử dụng AI để rèn luyện kĩ năng viết, đọc, vẽ, tư duy logic; luyện tập giao tiếp hoặc học ngôn ngữ mới với công cụ AI; tự đặt mục tiêu phát triển kĩ năng mềm mà AI không thay thế được).
+3. Về phẩm chất
+Trách nhiệm và Trung thực: Rèn luyện thói quen tự giác học tập, chủ động kiểm chứng thông tin, không sao chép nguyên văn hoặc ỷ lại hoàn toàn vào AI để làm bài tập thay cho bản thân.
+II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU
+SGK Giáo dục Trí tuệ nhân tạo 9 (Bài 4, trang 14 - 16).
+Máy tính, máy chiếu/màn hình tương tác.
+Slide trình chiếu nội dung bài học, hình ảnh/video minh họa về “ảo giác AI” (AI Hallucination).
+SGK Giáo dục Trí tuệ nhân tạo 9.
+Vở ghi chép, bút viết.
+III. TIẾN TRÌNH DẠY HỌC
+1. Hoạt động 1: Khởi động và Khám phá các năng lực cần rèn luyện trong kỉ nguyên AI (12 phút)
+a) Mục tiêu
+Trình bày được 4 năng lực cốt lõi con người cần rèn luyện trong thế giới AI (học cách học/tự học, tư duy phản biện, tính sáng tạo & cảm xúc, hợp tác & giao tiếp).
+Nhận diện được hiện tượng “ảo giác AI” và hạn chế của việc lạm dụng AI qua tình huống thực tế.
+b) Tổ chức thực hiện
+Bước 1: GV giảng/thuyết trình mở đầu và chuyển giao nhiệm vụ (3 phút)
+GV dẫn dắt: Sự phát triển mạnh mẽ của AI giúp chúng ta tìm kiếm và xử lý thông tin vô cùng nhanh chóng. Tuy nhiên, nếu phụ thuộc hoàn toàn vào AI, con người sẽ đối mặt với nhiều rủi ro.
+GV giao nhiệm vụ cho HS (làm việc theo nhóm 2 học sinh):
+Đọc tình huống của bạn Nam và thông tin mục 2 trong SGK trang 15, thảo luận và trả lời các câu hỏi sau:1. Sai lầm của bạn Nam khi dùng AI làm bài tập Lịch sử là gì? Nguyên nhân do đâu?2. Trước khi nộp bài tập cho thầy giáo, bạn Nam nên làm gì để tránh sự cố trên?3. Kể tên 4 năng lực cốt lõi mà học sinh thế hệ số cần chủ động rèn luyện để không bị AI thay thế.
+Bước 2: HS thực hiện nhiệm vụ (3 phút)
+HS thảo luận theo cặp đôi, đọc thông tin SGK trang 15 để trả lời các câu hỏi.
+GV quan sát các nhóm, gợi ý cho HS chú ý chi tiết “AI trích dẫn sai mốc thời gian” và “Nam không hiểu sâu vấn đề”.
+Bước 3: Báo cáo kết quả và thảo luận (4 phút)
+GV mời đại diện 2 - 3 cặp đôi đứng tại chỗ trả lời.
+Kết quả dự kiến của HS:
+Nam sai vì dùng AI làm hộ toàn bộ bài tập mà không kiểm tra lại thông tin, không tự đọc hiểu bài.
+Nam nên kiểm tra chéo thông tin (các mốc thời gian) với SGK/tài liệu chuẩn và tự đọc hiểu bài để bảo vệ quan điểm.
+4 năng lực: Học cách học/tự học suốt đời; Tư duy phản biện; Giữ vững tính sáng tạo và cảm xúc; Hợp tác và giao tiếp.
+Phát triển thảo luận nâng cao: GV đặt câu hỏi mở rộng: “Vì sao AI là một hệ thống thông minh nhưng lại đưa ra mốc thời gian sai lệch?”
+HS suy luận và trả lời (do AI chỉ tổng hợp dữ liệu từ xác suất ngôn ngữ, có thể bị lỗi/nhầm lẫn thông tin - gọi là ảo giác AI).
+Bước 4: Kết luận và dặn dò (2 phút)
+GV nhận xét thái độ làm việc của các nhóm và chốt kiến thức.
+Nội dung HS ghi vở:
+Năng lực cần rèn luyện:
+Học cách học, tự học suốt đời: Tự xây dựng kế hoạch, chủ động tìm tri thức.
+Tư duy phản biện: Đặt câu hỏi nghi vấn, đối chiếu nhiều nguồn tài liệu để sàng lọc thông tin (tránh “ảo giác AI”).
+Giữ vững tính sáng tạo và cảm xúc: Trải nghiệm sống, lòng trắc ẩn, sự thấu cảm.
+Hợp tác và giao tiếp: Làm việc nhóm với con người và ra câu lệnh hiệu quả với AI.
+2. Hoạt động 2: Khám phá nguyên tắc và xác định mục tiêu học tập cá nhân cùng AI (15 phút)
+a) Mục tiêu
+Phân tích được nguyên tắc “Người làm chủ – AI làm trợ lý”.
+Hiểu và mô tả được Quy trình 3 bước học cùng AI.
+Xác định được các định hướng mục tiêu học tập cá nhân kết hợp với công cụ AI.
+b) Tổ chức thực hiện
+Bước 1: GV giảng/thuyết trình mở đầu và chuyển giao nhiệm vụ (4 phút)
+GV giảng: Nhận thức được các năng lực thôi chưa đủ, mỗi học sinh cần biến nhận thức thành mục tiêu cụ thể. Để sử dụng AI hiệu quả mà không bị thụ động, chúng ta phải tuân thủ nguyên tắc “Người làm chủ – AI làm trợ lý” và thực hiện đúng quy trình làm việc cùng AI.
+GV giao nhiệm vụ cho HS (thảo luận nhóm 4 học sinh):
+Đọc nội dung mục Khám phá (trang 16) và phần “AI Ghi nhớ” (trang 16), hãy thực hiện các yêu cầu sau:1. Liệt kê 4 định hướng xác định mục tiêu học tập cá nhân trong thế giới có AI.2. Phân tích nội dung và ý nghĩa của Quy trình 3 bước học cùng AI (Mình định hướng – AI hỗ trợ – Mình quyết định).3. Đề xuất cách bạn Nam ở tình huống trên áp dụng quy trình 3 bước này để làm lại bài tập Lịch sử.
+Bước 2: HS thực hiện nhiệm vụ (4 phút)
+HS làm việc theo nhóm 4 người, phân công ghi chép ý kiến vào giấy nháp.
+GV di chuyển giữa các nhóm, hỗ trợ giải thích rõ khái niệm “Mình định hướng” (nghĩa là phải suy nghĩ trước khi hỏi AI) và “Mình quyết định” (tự kiểm chứng lại).
+Bước 3: Báo cáo kết quả và thảo luận (4 phút)
+GV gọi đại diện 2 nhóm trình bày kết quả. Các nhóm khác lắng nghe và bổ sung.
+Kết quả dự kiến của HS:
+4 định hướng: Tìm kiếm/tóm tắt thông tin; Rèn kĩ năng viết/đọc/vẽ/logic; Luyện giao tiếp/ngôn ngữ; Phát triển kĩ năng mềm AI không thay thế được.
+Quy trình 3 bước:
+Bước 1: Mình định hướng (xác định mục tiêu, suy nghĩ góc nhìn trước).
+Bước 2: AI hỗ trợ (tìm ý tưởng, tóm tắt, rà soát).
+Bước 3: Mình quyết định (tự kiểm chứng, chịu trách nhiệm về kết quả cuối).
+Áp dụng cho Nam: Nam phải tự phác thảo dàn ý Lịch sử (Bước 1) -> Nhờ AI tìm gợi ý tư liệu (Bước 2) -> Tự đối chiếu SGK và chọn lọc thông tin đúng để học (Bước 3).
+Phát triển thảo luận nâng cao: GV đặt câu hỏi: “Nếu một bạn học sinh dùng AI viết một bài văn rất hay và nộp cho cô giáo đạt điểm 10, bạn đó có thực sự thành công không? Vì sao?”
+HS thảo luận: Không thành công, vì bạn không phát triển được kĩ năng của bản thân, vi phạm nguyên tắc “Người làm chủ”.
+Bước 4: Kết luận và dặn dò (3 phút)
+GV chốt lại kiến thức quan trọng.
+Nội dung HS ghi vở:
+Nguyên tắc cốt lõi: Người làm chủ – AI làm trợ lý.
+Quy trình 3 bước học cùng AI:
+Bước 1 - Mình định hướng: Tự xác định mục tiêu và suy nghĩ trước.
+Bước 2 - AI hỗ trợ: Tìm kiếm gợi ý, tóm tắt và rà soát.
+Bước 3 - Mình quyết định: Tự kiểm chứng và hoàn thiện kết quả cuối cùng.
+3. Hoạt động 3: Luyện tập phân tích và đề xuất mục tiêu cá nhân (10 phút)
+a) Mục tiêu
+Phân biệt rõ ràng sự khác nhau giữa việc “để AI làm thay bài tập” và “sử dụng AI làm trợ lý học tập”.
+Tự đặt được 2 mục tiêu cụ thể nhằm rèn luyện phẩm chất, kĩ năng mà AI không thể thay thế.
+b) Tổ chức thực hiện
+Bước 1: GV giảng/thuyết trình mở đầu và chuyển giao nhiệm vụ (2 phút)
+GV nhấn mạnh: Để khắc sâu nguyên tắc “Người làm chủ – AI làm trợ lý”, chúng ta sẽ cùng phân tích các hành vi học tập thực tế và tự đề ra mục tiêu cho chính bản thân mình.
+GV giao nhiệm vụ cho HS (làm việc cá nhân):
+Lập bảng so sánh và hoàn thành hai bài tập trong phần LUYỆN TẬP (SGK trang 16):1. So sánh sự khác nhau giữa việc “Để AI làm thay bài tập” và “Sử dụng AI làm trợ lý học tập” dựa trên các tiêu chí: Mục đích, Vai trò của người học, Kết quả nhận được.2. Nêu 2 mục tiêu cụ thể của bản thân em để rèn luyện những phẩm chất/kĩ năng mà AI không thể thay thế.
+Bước 2: HS thực hiện nhiệm vụ (3 phút)
+HS làm việc cá nhân vào vở ghi.
+GV quan sát, nhắc nhở HS viết mục tiêu cá nhân cần cụ thể (áp dụng cho môn học nào, kĩ năng nào).
+Bước 3: Báo cáo kết quả và thảo luận (3 phút)
+GV gọi 2 - 3 HS trình bày bảng so sánh.
+GV gọi 3 - 4 HS chia sẻ mục tiêu cá nhân vừa viết.
+Kết quả dự kiến:
+So sánh:
+“Làm thay”: Lười suy nghĩ, người học thụ động/ỷ lại, kết quả là kiến thức rỗng, dễ sai lầm.
+“Làm trợ lý”: Tìm gợi ý/rèn kĩ năng, người học làm chủ/tư duy, kết quả là bản thân giỏi lên và nắm vững kiến thức.
+Mục tiêu cá nhân ví dụ: (1) Rèn luyện tính trung thực và tư duy phản biện bằng cách luôn kiểm tra 2 nguồn sách chuẩn khi lấy thông tin từ AI; (2) Rèn luyện kĩ năng thuyết trình và thấu cảm bằng cách chủ động tương tác, lắng nghe các bạn trong bài thảo luận nhóm.
+Phát triển thảo luận nâng cao: GV mời HS khác nhận xét xem mục tiêu của bạn đã rõ ràng và khả thi chưa.
+Bước 4: Kết luận và dặn dò (2 phút)
+GV đánh giá câu trả lời của HS, chuẩn hóa bảng so sánh.
+Nội dung HS ghi vở:
+Học sinh chốt lại bảng so sánh vào vở và ghi nhận 2 mục tiêu cá nhân chuẩn mực.
+4. Hoạt động 4: Vận dụng - Xây dựng Kế hoạch học tập cá nhân tích hợp AI (8 phút)
+a) Mục tiêu
+Vận dụng được quy trình 3 bước học cùng AI và các năng lực cốt lõi để xây dựng một kế hoạch học tập thực tiễn cho một môn học cụ thể.
+Phát triển năng lực tự học, tư duy phản biện và ý thức làm chủ công nghệ trong cuộc sống.
+b) Tổ chức thực hiện
+Bước 1: GV giảng/thuyết trình mở đầu và chuyển giao nhiệm vụ (2 phút)
+GV giao nhiệm vụ vận dụng (thực hiện cá nhân tại lớp và hoàn thiện ở nhà):
+Hãy chọn một môn học mà em gặp khó khăn hoặc muốn cải thiện (ví dụ: Tiếng Anh, Ngữ văn, Toán,…), hãy lập một Kế hoạch học tập cá nhân ngắn hạn (trong 1 tuần) ứng dụng AI theo mẫu sau:1. Môn học & Mục tiêu cá nhân: (Ví dụ: Cải thiện kĩ năng viết đoạn văn Tiếng Anh).2. Năng lực người cần phát triển: (Ví dụ: Tư duy phản biện, kĩ năng viết).3. Phân công công việc theo quy trình 3 bước:- Bước 1 (Em làm): Tự viết trước đoạn văn theo ý tưởng của em.- Bước 2 (AI làm trợ lý): Dùng AI kiểm tra lỗi chính tả, ngữ pháp và gợi ý từ vựng nâng cao.- Bước 3 (Em quyết định): Tự tra từ điển kiểm tra lại các từ AI gợi ý, tự chỉnh sửa bài hoàn chỉnh.
+Bước 2: HS thực hiện nhiệm vụ (3 phút)
+HS phác thảo nhanh khung kế hoạch của mình vào vở.
+GV di chuyển hỗ trợ các em gặp khó khăn trong việc xác định vai trò của AI trong từng môn học.
+Bước 3: Báo cáo kết quả và thảo luận (2 phút)
+GV gọi 1 - 2 HS chia sẻ nhanh khung kế hoạch của mình trước lớp.
+GV tổ chức cho lớp góp ý ngắn về tính khả thi và xem bạn đã tuân thủ nguyên tắc “Người làm chủ” chưa.
+Bước 4: Kết luận và dặn dò (1 phút)
+GV tổng kết bài học: AI là công cụ mạnh mẽ, nhưng con người với tư duy phản biện, sự sáng tạo và trái tim cảm xúc mới là chủ nhân của tương lai.
+Dặn dò về nhà: Hoàn thiện Kế hoạch học tập cá nhân tích hợp AI vào vở; Áp dụng kế hoạch này trong tuần học tiếp theo.

@@ -1,0 +1,117 @@
+FILE: ĐỀ_CHÍNH_THỨC_HDC_CKI_TOÁN_6_2026_2027.docx | OMML=133 | IMG=4 | FLAGS=[]
+
+--- TABLE ---
+UBND XÃ XUÂN ĐÔNGTRƯỜNG THCS TRẦN PHÚĐỀ CHÍNH THỨC | KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ INăm học: 2026 – 2027Môn: Toán – Lớp 6Thời gian làm bài: 90 phút (không kể thời gian giao đề)
+--- END TABLE ---
+I. PHẦN TRẮC NGHIỆM (3,0 điểm)
+Em hãy khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất trong mỗi câu sau:
+Câu 1. Số phần tử của tập hợp [B={3;6;9;12;15;18;21}] là
+--- TABLE ---
+A. [6]. | B. [7]. | C. [8]. | D. [5].
+--- END TABLE ---
+Câu 2. Tập hợp các ước nguyên của 19 là
+--- TABLE ---
+A. {1; 19}. | B. {-1; -19}. | C. {-19; -1; 1; 19}. | D. {0; 19; 38; ...}.
+--- END TABLE ---
+Câu 3. Trong các số sau, số chia hết cho [9] là
+--- TABLE ---
+A. [325]. | B. [418]. | C. [1204]. | D. [738].
+--- END TABLE ---
+Câu 4. Số đối của [-27] là
+--- TABLE ---
+A. [27]. | B. [-27]. | C. [72]. | D. [-72].
+--- END TABLE ---
+Câu 5. Số liền trước của số nguyên [-24] là
+--- TABLE ---
+A. [-23]. | B. [-25]. | C. [23]. | D. [25].
+--- END TABLE ---
+Câu 6. Kết quả sắp xếp các số nguyên [-11;5;0;-4] theo thứ tự tăng dần là
+--- TABLE ---
+A. [-4;-11;0;5]. | B. [5;0;-4;-11].
+C. [-11;-4;0;5]. | D. [0;-4;-11;5].
+--- END TABLE ---
+Câu 7. Quan sát bốn hình vẽ sau, hình có tâm đối xứng là
+--- TABLE ---
+A. H1. | B. H2. | C. H3. | D. H4.
+--- END TABLE ---
+Câu 8. Trong các hình vẽ dưới đây, hình có dạng lục giác đều là
+--- TABLE ---
+A. Hình 1. | B. Hình 2. | C. Hình 3. | D. Hình 4.
+--- END TABLE ---
+Câu 9. Trong các chữ cái in hoa sau (viết theo nét chuẩn đối xứng), chữ cái không có trục đối xứng là
+--- TABLE ---
+A. Chữ A. | B. Chữ Z. | C. Chữ M. | D. Chữ T.
+--- END TABLE ---
+Câu 10. Phân tích số [180] ra thừa số nguyên tố ta được kết quả là
+--- TABLE ---
+A. [2^2·3^2·5]. | B. [2^3·3·5]. | C. [2·3^2·10]. | D. [4·9·5].
+--- END TABLE ---
+Câu 11. Một sân cầu lông hình chữ nhật có chiều dài [14 m] và chiều rộng [6 m]. Chu vi của sân cầu lông đó là
+--- TABLE ---
+A. [84 m^2]. | B. [84 m]. | C. [40 m^2]. | D. [40 m].
+--- END TABLE ---
+Câu 12. Nhiệt độ tại một đỉnh núi lúc [18] giờ là [2^∘C]. Đến [23] giờ, nhiệt độ giảm xuống [7^∘C]. Nhiệt độ tại đỉnh núi lúc [23] giờ là
+--- TABLE ---
+A. [9^∘C]. | B. [5^∘C]. | C. [-5^∘C]. | D. [-9^∘C].
+--- END TABLE ---
+II. PHẦN TỰ LUẬN (7,0 điểm)
+Bài 1. (1,5 điểm)
+a) Viết tập hợp [A={x∈N∣6<x≤12}] bằng cách liệt kê các phần tử.
+b) Sắp xếp các số nguyên sau theo thứ tự tăng dần: [-17;24;0;-29;-5;8].
+c) Tìm số đối của các số nguyên sau: [35] và [-58].
+Bài 2. (2,0 điểm)
+a) Tính hợp lí: [(-37)·46+37·(-54)+200].
+b) Thực hiện phép tính: [5^7:5^5+2^3·[55-(11-4)^2]-2026^0].
+c) Quan sát các hình vẽ sau, hãy cho biết hình nào có trục đối xứng, hình nào có tâm đối xứng?
+d) Viết tập hợp [E] gồm các số nguyên [x] thỏa mãn [-4<x≤2] bằng cách liệt kê các phần tử, rồi chỉ ra số nguyên nhỏ nhất và số nguyên lớn nhất của tập hợp [E].
+Bài 3. (1,0 điểm) Câu lạc bộ Đọc sách của một trường THCS quyên góp được một số quyển truyện thiếu nhi trong khoảng từ [320] đến [400] quyển. Nếu xếp số truyện đó thành từng bó [10] quyển, [12] quyển hoặc [15] quyển thì đều vừa đủ (không thừa quyển nào). Tính số quyển truyện mà câu lạc bộ đã quyên góp được.
+--- TABLE ---
+Bài 4. (1,5 điểm) Một mảnh đất hình chữ nhật [ABCD] có chiều dài [AB=20 m] và chiều rộng [BC=12 m]. Ở giữa mảnh đất, người ta thiết kế một bồn hoa hình thoi [MNPQ] có độ dài hai đường chéo là [MP=10 m] và [NQ=6 m] (như hình vẽ). Phần đất còn lại xung quanh bồn hoa được lát gạch làm sân chơi. / a) Tính chu vi và diện tích của mảnh đất hình chữ nhật [ABCD]. / b) Tính diện tích bồn hoa hình thoi [MNPQ] và diện tích phần đất lát gạch làm sân chơi. / c) Biết chi phí lát gạch là [120 000] đồng/[m^2] và chi phí trồng hoa trong bồn là [80 000] đồng/[m^2]. Tính tổng số tiền cần dùng để hoàn thiện sân chơi và bồn hoa đó. | 
+--- END TABLE ---
+Bài 5. (1,0 điểm) Trong cuộc thi “Đấu trường Toán học” gồm [25] câu hỏi, ban tổ chức quy định cách tính điểm như sau: mỗi câu trả lời đúng được [+5] điểm, mỗi câu trả lời sai bị [-2] điểm, mỗi câu không trả lời được [0] điểm.
+a) Bạn Lan trả lời đúng [16] câu, trả lời sai [6] câu và không trả lời [3] câu. Tính tổng số điểm bạn Lan đạt được.
+b) Bạn Minh đã trả lời hết cả [25] câu (không bỏ qua câu nào) và đạt tổng cộng [69] điểm. Hỏi bạn Minh đã trả lời đúng bao nhiêu câu và trả lời sai bao nhiêu câu?
+————— HẾT —————
+(Học sinh không được sử dụng tài liệu; giám thị không giải thích gì thêm)
+--- TABLE ---
+UBND XÃ XUÂN ĐÔNG / TRƯỜNG THCS TRẦN PHÚ / ĐỀ CHÍNH THỨC | ĐỀ KIỂM TRA ĐÁNH GIÁ CUỐI HKI / Năm học: 2026 – 2027 / HƯỚNG DẪN CHẤM TOÁN 6
+--- END TABLE ---
+I. PHẦN TRẮC NGHIỆM (3,0 điểm — Mỗi câu trả lời đúng được 0,25 điểm)
+--- TABLE ---
+Câu | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+Đáp án | B | C | D | A | B | C | D | A | B | A | D | C
+--- END TABLE ---
+II. PHẦN TỰ LUẬN (7,0 điểm)
+--- TABLE ---
+Bài / Ý | Nội dung đáp án chi tiết | Điểm
+Bài 1a(0,5 đ) | [A={7;8;9;10;11;12}] | 0,50
+Bài 1b(0,5 đ) | Sắp xếp theo thứ tự tăng dần: [-29;-17;-5;0;8;24]. | 0,50
+Bài 1c(0,5 đ) | Số đối của [35] là [-35]. | 0,25
+ | Số đối của [-58] là [58]. | 0,25
+Bài 2a(0,5 đ) | [(-37)·46+37·(-54)+200=37·(-46)+37·(-54)+200=37·[(-46)+(-54)]+200] | 0,25
+ | [=37·(-100)+200=-3700+200=-3500] | 0,25
+Bài 2b(0,5 đ) | [5^7:5^5+2^3·[55-(11-4)^2]-2026^0=5^2+8·[55-7^2]-1] | 0,25
+ | [=25+8·[55-49]-1=25+8·6-1=25+48-1=72] | 0,25
+Bài 2c(0,5 đ) | Các hình có trục đối xứng là: Hình 1, Hình 3, Hình 4. / Các hình có tâm đối xứng là: Hình 2, Hình 4. | 0,5
+ | Chỉ tìm đúng 3- 4 hình trong đáp án đúng được 0,25 điểm | 
+Bài 2d(0,5 đ) | [E={-3;-2;-1;0;1;2}] | 0,25
+ | Số nguyên nhỏ nhất của tập hợp [E] là [-3]; số nguyên lớn nhất của tập hợp [E] là [2]. | 0,25
+Bài 3(1,0 đ) | Gọi số quyển truyện câu lạc bộ đã quyên góp được là [x] ([x∈N^*], [320≤x≤400]). / Vì xếp thành từng bó [10;12;15] quyển đều vừa đủ nên [x⋮10], [x⋮12], [x⋮15⇒x∈BC(10,12,15)]. | 0,25
+ | Ta có: [10=2·5]; [12=2^2·3]; [15=3·5]. / Suy ra [BCNN(10,12,15)=2^2·3·5=60]. / (HS chỉ tìm[ BCNN(10,12,15)=2^2·3·5=60] vẫn ghi điểm tối đa 0,25 ) | 0,25
+ | Do đó [BC(10,12,15)=B(60)={0;60;120;180;240;300;360;420;…}]. | 0,25
+ | Vì [320≤x≤400] nên [x=360]. / Vậy câu lạc bộ đã quyên góp được [360] quyển truyện. | 0,25
+Bài 4a(0,5 đ) | Chu vi mảnh đất hình chữ nhật [ABCD] là: [2·(20+12)=64 (m)]. | 0,25
+ | Diện tích mảnh đất hình chữ nhật [ABCD] là: [20·12=240 (m^2)]. | 0,25
+Bài 4b(0,5 đ) | Diện tích bồn hoa hình thoi [MNPQ] là: [(1)/(2)·10·6=30 (m^2)]. | 0,25
+ | Diện tích phần đất lát gạch làm sân chơi là: [240-30=210 (m^2)]. | 0,25
+Bài 4c(0,5 đ) | Số tiền lát gạch sân chơi là: [210·120 000=25 200 000] (đồng). / Số tiền trồng hoa trong bồn là: [30·80 000=2 400 000] (đồng). | 0,25
+ | Tổng số tiền cần dùng là: [25 200 000+2 400 000=27 600 000] (đồng). | 0,25
+Bài 5a(0,5 đ) | Tổng số điểm bạn Lan đạt được là: / [16·5+6·(-2)+3·0=80+(-12)+0=68] (điểm). | 0,25 / 0,25
+Bài 5b(0,5 đ) | Giả sử bạn Minh trả lời đúng cả [25] câu thì tổng số điểm là: [25·5=125] (điểm). / Số điểm thực tế của bạn Minh ít hơn giả sử là: [125-69=56] (điểm). / Mỗi lần thay [1] câu trả lời đúng bằng [1] câu trả lời sai, tổng số điểm bị giảm đi là: / [5-(-2)=7] (điểm). / Số câu bạn Minh trả lời sai là: [56:7=8] (câu). / Số câu bạn Minh trả lời đúng là: [25-8=17] (câu). / Vậy bạn Minh trả lời đúng [17] câu và trả lời sai [8] câu. / (HS tìm ra đáp án đúng mà không lập luận được 0,25 điểm) | 0,25 / 0,25
+TỔNG ĐIỂM PHẦN TỰ LUẬN | 7,0 đ
+--- END TABLE ---
+Lưu ý chung: Học sinh trình bày theo cách khác nhưng lập luận chặt chẽ, kết quả chính xác vẫn cho điểm tối đa tương ứng từng phần.
+--- TABLE ---
+DUYỆT CỦA TỔ TRƯỞNG |  | GIÁO VIÊN
+Hoàng Tấn Thiên | DUYỆT CỦA BGH | Nguyễn Thị Thảo
+--- END TABLE ---

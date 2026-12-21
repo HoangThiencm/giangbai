@@ -1,0 +1,34 @@
+FILE: TOAN 7/HDC_TOAN7_KiemtraCK_1 đề chính thức.docx
+OMML: 0 | MEDIA: 26 (['image23.wmf', 'image1.wmf', 'image2.wmf', 'image3.wmf', 'image4.wmf', 'image5.wmf', 'image6.wmf', 'image7.wmf']) | FLAGS: ['WMF/EMF=22']
+
+--- TABLE ---
+TRƯỜNG THCS TRẦN PHÚ | KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I / NĂM HỌC 2026 – 2027 / HƯỚNG DẪN CHẤM TOÁN 7 / ĐỀ CHÍNH THỨC
+--- END TABLE ---
+I. TRẮC NGHIỆM. (3,0 điểm)
+Mỗi phương án chọn đúng đạt 0,25 điểm ( Tổng 3,0đ).
+--- TABLE ---
+Câu | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+Đáp án | A | B | A | D | C | B | B | D | A | B | B | C
+--- END TABLE ---
+II. TỰ LUẬN (7,0 điểm)
+--- TABLE ---
+Bài | Lời giải | Điểm
+1 / 1,5đ | a. | 0,25đ / 0,25đ / 0,25đ
+ |  | 0,25đ / 0,25đ +0,25đ
+2 / 1,0đ | Diện tích bìa trước của sách giáo khoa là: 26,5. 19 = 503,5 (cm²). / Làm tròn kết quả với độ chính xác d = 0,5 là (cm²). | 0,5 / 0,5
+3 / 1,5đ | a.  Dãy số liệu là: Số bạn nữ tự đánh giá nấu ăn: 1; 7; 4; 3 | 0,5đ
+ | b. Dữ liệu trên không đại diện cho khả năng tự nấu ăn của các bạn học sinh lớp 7A  được. / Vì các dữ liệu trên chỉ được thu thập từ việc khảo sát các bạn nữ, thiếu dữ liệu của các bạn nam. | 0,25đ / 0,25đ
+ | c. Số bạn nữ nấu ăn không đạt chiếm tỉ lệ phần trăm so với số bạn học sinh nữ của lớp 7A là: % | 0,5đ
+4 / 1,0đ | a. Điền vào dấu chấm là: thì bằng nhau | 0,5đ
+ | b. Vì  và  là hai góc kề bù nên ta có: / Suy ra: / Hay: | 0,25đ / 0,25đ
+5 / 1,5đ | Vẽ hình đúng, chính xác đến câu a | 0,25đ
+ | a. Chứng minh rằng . / Xét  và có / (vì  là tia phân giác ) / BE cạnh chung / Do đó:  ( ch – gn). | 0,25đ / 0,25đ / 0,25đ
+ | b. Chứng minh: AH = KC. / Do  (câu a) / Suy ra: AE = KE ( hai cạnh tương ứng) / Xét  và  có / AE = KE ( c/m trên) / (đđ) / Do đó: ( g.c.g) / Suy ra: AH = KC ( hai cạnh tương ứng) | 0,25đ / 0,25đ
+6 / 0,5đ | Số tiền lãi sau khi Bác Nhi gửi 1 năm là: 60.6,5% =60. = 3,9 ( triệu đồng) / Tổng số tiền cả gốc và lãi của Bác Nhi sau khi gửi 1 năm là: / 60 + 3,9  = 63,9  ( triệu đồng) / Số tiền Bác Nhi rút ra là:    63,9. =  21,3 ( triệu đồng) / Số tiền còn lại của Bác Nhi trong ngân hàng là : 63,9 – 21,3 = 42,6 ( triệu đồng) / Vậy số tiền còn lại của Bác Nhi trong ngân hàng là 42,6 triệu đồng. | 0,25đ / 0,25đ
+--- END TABLE ---
+Chú thích: Trên đây là hướng dẫn chấm chung. Học sinh làm cách khác mà đúng thì vẫn đạt điểm tương ứng của hướng dẫn này.
+--- TABLE ---
+Tổ chuyên môn |  | Giáo viên ra đề
+Hoàng Tấn Thiên |  | Lê Thị Bình             Hoàng Xuân Ánh
+ | BAN GIÁM HIỆU | 
+--- END TABLE ---

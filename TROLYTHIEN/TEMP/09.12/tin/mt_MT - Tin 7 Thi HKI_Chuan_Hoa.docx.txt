@@ -1,0 +1,40 @@
+=== MT - Tin 7 Thi HKI_Chuan_Hoa.docx | oMath=0, OLE=0, Img=0, paras=6, tables=3 ===
+P0: UBND XÃ XUÂN ĐÔNG										KHUNG MA TRẬN ĐỀ KIỂM TRA CUỐI HỌC KỲ I
+P1: TRƯỜNG THCS TRẦN PHÚ																	MÔN: TIN HỌC 7
+P2: Năm học: 2026 - 2027
+P4: BẢNG ĐẶC TẢ ĐỀ KIỂM TRA CUỐI HỌC KỲ I
+P5: Môn: TIN HỌC 7 - Thời gian: 45 phút
+
+--- TABLE 0 (14x21) ---
+  R0: ['TT', 'Nội dung kiến thức', 'Đơn vị kiến thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Mức độ nhận thức', 'Tổng', 'Tổng', 'Tổng', 'Tổng', 'Tổng', 'Tổng', '%Tổng điểm', '%Tổng điểm']
+  R1: ['TT', 'Nội dung kiến thức', 'Đơn vị kiến thức', 'Nhận biết', 'Nhận biết', 'Thông hiểu', 'Thông hiểu', 'Vận dụng', 'Vận dụng', 'Vận dụng', 'Vận dụng cao', 'Vận dụng cao', 'Vận dụng cao', 'Số CH', 'Số CH', 'Số CH', 'Số CH', 'Thời gian (phút)', 'Thời gian (phút)', '%Tổng điểm', '%Tổng điểm']
+  R2: ['TT', 'Nội dung kiến thức', 'Đơn vị kiến thức', 'Số CH', 'Thời gian (phút)', 'Số CH', 'Thời gian (phút)', 'Số CH', 'Thời gian (phút)', 'Số CH', 'Số CH', 'Thời gian (phút)', 'TN', 'TN', 'TL', 'TL', '', '', '', '']
+  R3: ['1', 'Chủ đề 1: Máy tính và cộng đồng', 'Thiết bị vào ra', '2TN', '2p', '1TNĐS', '2p', '', '', '', '', '', '3', '3', '', '', '4p', '4p', '30%', '30%']
+  R4: ['1', 'Chủ đề 1: Máy tính và cộng đồng', 'Phần mềm máy tính', '2TN', '2p', '1TNĐS', '2p', '', '', '', '', '', '3', '3', '', '', '4p', '4p', '30%', '30%']
+  R5: ['1', 'Chủ đề 1: Máy tính và cộng đồng', 'Quản lí dữ liệu trong máy tính', '1TN', '1p', '1TNĐS', '2p', '1TN', '1p', '', '', '', '3', '3', '', '', '4p', '4p', '30%', '30%']
+  R6: ['2', 'Chủ đề 2: | Tổ chức dữ liệu, tìm kiếm và trao đổi thông tin', 'Một số kênh trao đổi thông tin trên Internet', '2TN', '2p', '1TNĐS', '2p', '', '', '', '', '', '3', '3', '', '', '4p', '4p', '10%', '10%']
+  R7: ['3', 'Chủ đề 3: | Đạo đức, pháp luật và văn hóa trong môi trường số', 'Ứng xử trên không gian mạng', '2TN', '2p', '1TN', '1p', '1TN', '1p', '', '', '', '4', '4', '', '', '4p', '4p', '10%', '10%']
+  R8: ['4', 'Chủ đề 4: | Ứng dụng Tin học', 'Làm quen với phần mềm bảng tính', '1TN', '1p', '2TN', '2p', '', '', '', '', '', '3', '3', '', '', '3p', '3p', '50%', '50%']
+  R9: ['4', 'Chủ đề 4: | Ứng dụng Tin học', 'Tính toán tự động trên bảng tính', '', '', '1TN', '1p', '', '', '', '', '', '1', '1', '', '', '1p', '1p', '50%', '50%']
+  R10: ['4', 'Chủ đề 4: | Ứng dụng Tin học', 'Công cụ hỗ trợ tính toán', '2TN', '2p', '2TN', '2p', '1TL', '10p', '1TL', '1TL', '7p', '4', '4', '2', '2', '21p', '21p', '50%', '50%']
+  R11: ['Tổng', 'Tổng', 'Tổng', '12', '12', '10', '14', '3', '12', '1', '1', '7', '24', '24', '2', '2', '45', '45', '10', '10']
+  R12: ['Tỉ lệ (%)', 'Tỉ lệ (%)', 'Tỉ lệ (%)', '30', '30', '35', '35', '20', '20', '20', '15', '15', '15', '70', '70', '30', '30', '100', '100', '100%', '100%']
+  R13: ['Tỉ lệ chung (%)', 'Tỉ lệ chung (%)', 'Tỉ lệ chung (%)', '65', '65', '65', '65', '35', '35', '35', '35', '35', '35', '70', '70', '30', '30', '100', '100', '100%', '100%']
+
+--- TABLE 1 (13x8) ---
+  R0: ['STT', 'Chủ đề', 'Nội dung', 'Mức độ đánh giá', 'Số câu hỏi theo mức độ nhận thức', 'Số câu hỏi theo mức độ nhận thức', 'Số câu hỏi theo mức độ nhận thức', 'Số câu hỏi theo mức độ nhận thức']
+  R1: ['STT', 'Chủ đề', 'Nội dung', 'Mức độ đánh giá', 'Nhận biết', 'Thông hiểu', 'Vận dụng', 'Vận dụng cao']
+  R2: ['1', 'Chủ đề 1 (A)', 'Bài 1. Thiết bị vào ra', 'Nhận biết | – Biết và nhận ra được các thiết bị vào ra trong mô hình thiết bị máy tính, tính đa dạng và hình dạng của các thiết bị. (Chuột, bàn phím, màn hình, loa, màn hình cảm ứng, máy quét, camera,…)  | – Biết được chức năng của một số thiết bị vào ra trong thu thập, lưu trữ, xử lí và truyền thông tin. (Chuột, bàn phím, màn hình, loa, màn hình cảm ứng, máy quét, camera,…)  | Thông hiểu | Phân biệt được các thiết bị vào ra.', '2(TN)', '1TNĐS', '', '']
+  R3: ['1', 'Chủ đề 1 (A)', 'Bài 2. Phần mềm máy tính', 'Nhận biết | Phân biệt được hệ điều hành với phần mềm ứng dụng.  | Nêu được tên một số phần mềm ứng dụng đã sử dụng.  | Thông hiểu | Giải thích được sơ lược chức năng điều khiển và quản lí của hệ điều hành.', '2(TN)', '1TNĐS', '', '']
+  R4: ['1', 'Chủ đề 1 (A)', 'Bài 3. Quản lí dữ liệu trong máy tính', 'Nhận biết  | – Biết được tệp chương trình cũng là dữ liệu, có thể được lưu trữ trong máy tính.  | – Nêu được tên một số phần mềm ứng dụng đã sử dụng (Phần mềm luyện gõ phím, Word, Paint, …..)  | Thông hiểu | – Phân biệt được loại tệp thông qua phần mở rộng.  | - Hiểu lợi ích của việc tổ chức lưu trữ tệp trên máy tính. | Vận dụng: | – Thực hiện được các thao tác quản lí tệp và thư mục (đổi tên, sao chép, di chuyển, xóa) trong tình huống thực tế.', '1(TN)', '1TNĐS', '1(TN)', '']
+  R5: ['2', 'Chủ đề 2 (C)', 'Bài 4. Một số kênh trao đổi thông tin trên Internet', 'Nhận biết | – Nhận biết một số website là mạng xã hội (Facebook, YouTube, Zalo,Instagram,…) | – Nêu được một số chức năng cơ bản của mạng xã hội: kết nối, giao lưu, chia sẻ, thảo luận và trao đổi thông tin…  | Thông hiểu | – Nêu được ví dụ cụ thể về hậu quả của việc sử dụng thông tin vào mục đích sai trái.', '2(TN)', '1TNĐS', '', '']
+  R6: ['3', 'Chủ đề 3 (D)', 'Bài 5. Ứng xử trên không gian mạng', 'Nhận biết | – Biết được tác hại của bệnh nghiện Internet.  | – Nêu được cách ứng xử hợp lí khi gặp trên mạng hoặc các kênh truyền thông tin số những thông tin có nội dung xấu, thông tin không phù hợp lứa tuổi.  | Thông hiểu | – Nêu được một số ví dụ truy cập không hợp lệ vào các nguồn thông tin và kênh truyền thông tin.  | Vận dụng | - Biết cách xử lý khi bị bắt nạt trên mạng   | – Lựa chọn được các biện pháp phòng tránh bệnh nghiện internet.', '2(TN)', '1 (TN)', '1(TN)', '']
+  R7: ['', '', 'Bài 6. Làm quen với phần mềm bảng tính', 'Nhận biết | Nêu được một số chức năng cơ bản của phần mềm bảng tính.  | Thông hiểu | - Hiểu được các thao tác định dạng dữ liệu của bảng tính', '1(TN)', '2 (TN)', '', '']
+  R8: ['4', 'Chủ đề 4 | (E)', 'Bài 7. Tính toán tự động trên bảng tính', 'Nhận biết | Nhận biết được các kiểu dữ liệu cơ bản trong chương trình bảng tính.  | Biết cách nhập công thức vào ô tính.  | Thông hiểu | Hiểu được cách sao chép ô chứa công thức, tính được vị trí tương đối của các ô tham chiếu trong công thức', '', '1 (TN)', '', '']
+  R9: ['4', 'Chủ đề 4 | (E)', 'Bài 8 Công cụ hỗ trợ tính toán', 'Nhận biết | Nhận biết được các hàm cơ bản trong chương trình bảng tính.  | Biết cách nhập hàm vào ô tính.  | Thông hiểu | Một số hàm tính toán đơn giản  | Vận dụng | - Biết sử dụng hàm để tính toán | Vận dụng cao: | – Vận dụng linh hoạt các hàm tính toán để giải quyết bài toán thực tế trên trang tính.', '2(TN)', '2 (TN)', '1(TL)', '1(TL)']
+  R10: ['Tổng', 'Tổng', 'Tổng', '', '12 TN', '10TN', '2TN | 1TL', '1TL']
+  R11: ['Tỷ lệ %', 'Tỷ lệ %', 'Tỷ lệ %', '', '30%', '35%', '20%', '15%']
+  R12: ['Tỷ lệ chung', 'Tỷ lệ chung', 'Tỷ lệ chung', '', '65%', '65%', '35%', '35%']
+
+--- TABLE 2 (1x2) ---
+  R0: ['TỔ CHUYÊN MÔN |  |  |  |  | Hoàng Tấn Thiên', 'GVBM |  |  |  |  | Dương Quang Tùng']

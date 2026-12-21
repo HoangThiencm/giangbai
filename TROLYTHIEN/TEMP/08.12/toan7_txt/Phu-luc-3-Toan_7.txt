@@ -1,0 +1,152 @@
+=== TABLE 1 (1 rows) ===
+R0: TRƯỜNG THCS TRẦN PHÚ / TỔ TOÁN – TIN | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập - Tự do - Hạnh phúc
+=== END TABLE ===
+KẾ HOẠCH GIÁO DỤC CỦA GIÁO VIÊN (PHỤ LỤC III)
+MÔN HỌC/HOẠT ĐỘNG GIÁO DỤC MÔN: TOÁN - KHỐI 7
+NĂM HỌC: 2026-2027
+Căn cứ Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018 về ban hành chương trình giáo dục phổ thông;
+Căn cứ công văn 5512/BGDĐT-GDTrH ngày 18/12/2020 về việc xây dựng và tổ chức thực hiện kế hoạch giáo dục của nhà trường;
+Căn cứ công văn 5555/BGDĐT-GDPT ngày 8 tháng 8 năm 2026 về việc hướng dẫn tổ chức và hoạt động của cơ sở giáo dục mầm non, phổ thông công lập sau sắp xếp;
+Căn cứ Quyết định số 2322/QĐ-UBND ngày 19/8/2026 của ủy ban nhân dân Thành phố Đồng Nai về ban hành kế hoạch thời gian năm học 2026-2027 đối với giáo dục mầm non, giáo dục phổ thông và giáo dục thường xuyên trên địa bàn Thành phố Đồng Nai.
+Căn cứ công văn số 4200/SGDĐT-GDPT&GDTX ngày 22/8/2026 của Sở Giáo dục và Đào tạo (GD&ĐT) về hướng dẫn thực hiện nhiệm vụ giáo dục trung học cơ sở năm học 2026-2027.
+Căn cứ vào chỉ đạo của nhà trường về công tác chuyên môn năm học 2026-2027.
+Theo sự thống nhất của giáo viên trong nhóm bộ môn, xây dựng kế hoạch giáo dục môn Toán lớp 7, năm học 2026-2027 như sau:
+=== TABLE 2 (16 rows) ===
+R0: Học Kì I / 18 (tuần) x 4 (tiết/tuần) = 72 (tiết) | < | Số tiết
+R1: 1. Số và Đại số / (24 tiết) | Chương I. Số hữu tỉ / Chương II. Số thực | 24
+R2: 2. Một số yếu tố thống kê và xác suất (12 tiết) | Chương V. Thu thập và phân loại dữ liệu | 9
+R3: 2. Một số yếu tố thống kê và xác suất (12 tiết) | Hoạt động thực hành và trải nghiệm | 3
+R4: 3. Ôn tập, kiểm tra đánh giá giữa HKI và cuối HKI (Số Và Đại số, Thống kê và xác suất) | < | 5
+R5: 4. Hình học và đo lường / (27 tiết) | Chương III. Góc với đường thẳng song song / Chương IV. Tam giác bằng nhau | 25
+R6: 4. Hình học và đo lường / (27 tiết) | Hoạt động thực hành và trải nghiệm | 2
+R7: 5. Ôn tập, kiểm tra đánh giá giữa HKI và cuối HKI (Hình học) | < | 4
+R8: Học Kì II / 17 (tuần) x 4 (tiết/tuần) = 68 (tiết) | < | Số tiết
+R9: 1. Số và Đại số / (27 tiết) | Chương VI. Tỉ lệ thức và đại lượng tỉ lệ / Chương VII. Biểu thức đại số và đa thức một biến | 27
+R10: 2. Một số yếu tố thống kê và xác suất (9 tiết) | Chương VIII. Làm quen với biến cố và xác suất biến cố | 6
+R11: 2. Một số yếu tố thống kê và xác suất (9 tiết) | Hoạt động thực hành và trải nghiệm | 3
+R12: 3. Ôn Tập, Kiểm Tra Đánh Giá Giữa HKII và cuối HKII (Số Và Đại số, Thống kê và xác suất) | < | 4
+R13: 3. Hình học và đo lường / (24 tiết) | Chương IX. Quan hệ giữa các yếu tố trong một tam giác / Chương X. Một số hình khối trong thực tiễn | 22
+R14: 3. Hình học và đo lường / (24 tiết) | Hoạt động thực hành và trải nghiệm | 2
+R15: 5. Ôn tập, kiểm tra đánh giá giữa HKII và cuối HKII (Hình học) | < | 4
+=== END TABLE ===
+I. Phân phối chương trình
+=== TABLE 3 (82 rows) ===
+R0: Bài học | Số tiết | Tiết CT | Tuần | Thiết bị dạy học (*) | Địa điểm dạy học (**) | Ghi chú
+R1: SỐ VÀ ĐẠI SỐ 7 | < | < | < | < | < | <
+R2: CHƯƠNG I. SỐ HỮU TỈ | < | < | < | < | < | <
+R3: Bài 1: Tập hợp Q các số hữu tỉ | 2 | 1, 2 | 1 | Ti vi, thước | Lớp học | 
+R4: Bài 2: Cộng, trừ, nhân, chia số hữu tỉ | 2 | 3, 4 | 2 | Ti vi, thước | Lớp học | 
+R5: Luyện tập chung | 2 | 5, 6 | 3 | Ti vi, thước | Lớp học | 
+R6: Bài 3: Lũy thừa với số mũ tự nhiên của một số hữu tỉ | 3 | 7, 8, 9 | 4, 5 | Ti vi, thước | Lớp học | 
+R7: Bài 4: Thứ tự thực hiện các phép tính. Quy tắc chuyển vế | 2 | 10, 11 | 5, 6 | Ti vi, thước | Lớp học | 
+R8: Luyện tập chung | 2 | 12, 13 | 6, 7 | Ti vi, thước | Lớp học | 
+R9: Bài tập cuối chương I | 1 | 14 | 7 | Ti vi, thước | Lớp học | 
+R10: CHƯƠNG II. SỐ THỰC | < | < | < | < | < | <
+R11: Bài 5: Làm quen với số thập phân vô hạn tuần hoàn. | 2 | 15, 16 | 8 | Ti vi, thước | Lớp học | 
+R12: Bài 6: Số vô tỉ. Căn bậc hai số học | 2 | 17, 18 | 9 | Ti vi, thước | Lớp học | 
+R13: Ôn tập kiểm tra đánh giá giữa HKI | 1 | 19 | 10 | Ti vi, thước | Lớp học | 
+R14: Kiểm tra đánh giá giữa HKI | 1 | 20 | 10 | Đề thi | Lớp học | 
+R15: Bài 7: Tập hợp các số thực | 3 | 21, 22, 23 | 11 | Ti vi, thước | Lớp học | 
+R16: Luyện tập chung | 2 | 24, 25 | 11, 12 | Ti vi, thước | Lớp học | 
+R17: Bài tập cuối chương II | 1 | 26 | 12 | Ti vi, thước | Lớp học | 
+R18: CHƯƠNG V. THU THẬP VÀ PHÂN LOẠI DỮ LIỆU | < | < | < | < | < | <
+R19: Bài 17: Thu thập và phân loại dữ liệu. | 2 | 27, 28 | 12, 13 | Ti vi, thước | Lớp học | - Năng lực số: 1.2.TC1a : Đánh giá độ tin cậy, tính chính xác và tính hợp lý của dữ liệu số thu thập được phục vụ bài Thu thập và phân loại dữ liệu. / - Năng lực AI: 7.D1.1 : Nêu ví dụ về việc dùng AI hỗ trợ phân loại rác tái chế trong cộng đồng để minh họa ứng dụng phân loại dữ liệu (Áp dụng: tiết 1, 2).
+R20: Bài 18: Biểu đồ hình quạt tròn | 2 | 29, 30 | 13 | Ti vi, thước | Lớp học | - Năng lực số: 1.1.TC1a : Khai thác học liệu số và video mô phỏng để tìm hiểu cách đọc biểu đồ hình quạt tròn. / - Năng lực AI: 7.B3.1 : Thể hiện thái độ trách nhiệm khi sử dụng AI gợi ý cấu trúc biểu đồ và cam kết khai báo trung thực (Áp dụng: tiết 1).
+R21: Bài 19: Biểu đồ đoạn thẳng | 3 | 31, 32, 33 | 14 | Ti vi, thước | Lớp học | - Năng lực số: 3.1.TC1a : Sử dụng công cụ số để hệ thống hóa và trình bày kết quả phân tích xu hướng dữ liệu bài Biểu đồ đoạn thẳng. / - Năng lực AI: 7.D1.1 : Đối chiếu xu hướng dữ liệu do AI dự báo với dữ liệu thực tế trong SGK để kiểm chứng tính chính xác (Áp dụng: tiết 1).
+R22: Luyện tập chung | 1 | 34 | 15 | Ti vi, thước | Lớp học | 
+R23: Bài tập cuối chương V | 1 | 35 | 15 | Ti vi, thước | Lớp học | 
+R24: Ôn tập kiểm tra đánh giá cuối HKI | 2 | 36, 37 | 16 | Ti vi, thước | Lớp học | 
+R25: Kiểm tra đánh giá cuối HKI | 1 | 38 | 17 | Đề thi | Lớp học | 
+R26: Hoạt động thực hành và trải nghiệm.Dân số và cơ cấu dân số Việt Nam | 3 | 39, 40, 41 | 17, 18 | Ti vi, thước | Lớp học | - Năng lực số: 2.2.TC1a : Chia sẻ thông tin và nội dung về dữ liệu dân số thông qua công nghệ số. / - Năng lực AI: 7.C5.1 : Mô tả các bước AI thu thập và gán nhãn dữ liệu dân số qua ví dụ cụ thể để hiểu quy trình huấn luyện máy (Áp dụng: tiết 1, 2, 3).
+R27: HỌC KÌ II | < | < | < | < | < | <
+R28: CHƯƠNG VI. TỈ LỆ THỨC VÀ ĐẠI LƯỢNG TỈ LỆ | < | < | < | < | < | <
+R29: Bài 20: Tỉ lệ thức | 2 | 42, 43 | 19 | Ti vi, thước | Lớp học | - Năng lực số: / + 5.3.TC1a : Sử dụng máy tính cầm tay để thực hành tính toán và kiểm tra kết quả so sánh trong bài Tỉ lệ thức. / + 5.1.TC1a : Nhận biết và xử lý các sự cố kỹ thuật hoặc thông báo lỗi tính toán trên máy tính cầm tay (như lỗi cú pháp Syntax ERROR, lỗi phép chia cho 0 Math ERROR, sử dụng phím S<=>D chuyển đổi số) trong bài Tỉ lệ thức.
+R30: Bài 21: Tính chất dãy tỉ số bằng nhau | 1 | 44 | 20 | Ti vi, thước | Lớp học | 
+R31: Luyện tập chung | 2 | 45, 46 | 20, 21 | Ti vi, thước | Lớp học | 
+R32: Bài 22: Đại lượng tỉ lệ thuận. | 2 | 47, 48 | 21, 22 | Ti vi, thước | Lớp học | - Năng lực số: / + 1.2.TC1a : Đánh giá tính hợp lý của dữ liệu thực tế về quãng đường và thời gian trong bài Đại lượng tỉ lệ thuận. / + 3.1.TC1a : Sử dụng công cụ số để ghi chép, hệ thống hóa và trình bày kết quả học tập Đại lượng tỉ lệ thuận.
+R33: Bài 23: Đại lượng tỉ lệ nghịch | 2 | 49, 50 | 22, 23 | Ti vi, thước | Lớp học | - Năng lực số: / + 3.1.TC1a : Sử dụng công cụ số để lập bảng so sánh và trình bày kết quả học tập bài Đại lượng tỉ lệ nghịch. / + 5.3.TC1a : Sử dụng phần mềm học tập và công cụ số tương tác để thực hành nội dung Đại lượng tỉ lệ nghịch.
+R34: Luyện tập chung | 2 | 51, 52 | 23, 24 | Ti vi, thước | Lớp học | 
+R35: Bài tập cuối chương VI | 1 | 53 | 24 | Ti vi, thước | Lớp học | 
+R36: CHƯƠNG VII. BIỂU THỨC ĐẠI SỐ VÀ ĐA THỨC MỘT BIẾN | < | < | < | < | < | <
+R37: Bài 24: Biểu thức đại số | 1 | 54 | 25 | Ti vi, thước | Lớp học | - Năng lực số: 5.3.TC1a : Sử dụng phần mềm học tập tương tác để thực hành tính giá trị biểu thức đại số.
+R38: Bài 25: Đa thức một biến | 1 | 55 | 25 | Ti vi, thước | Lớp học | 
+R39: Ôn tập kiểm tra đánh giá giữa HKII | 1 | 56 | 26 | Ti vi, thước | Lớp học | 
+R40: Kiểm tra đánh giá giữa HKII | 1 | 57 | 26 | Đề thi | Lớp học | 
+R41: Bài 25: Đa thức một biến (Tiếp) | 2 | 58, 59 | 27 | Ti vi, thước | Lớp học | - Năng lực số: / + 5.3.TC1a : Sử dụng phần mềm học tập để thực hành sắp xếp đa thức và tìm nghiệm của đa thức một biến. / + 5.1.TC1a : Sử dụng bản đồ số, tư liệu số hoặc phần mềm sơ đồ tư duy (Canva/Mindmap) để khai thác tư liệu, hệ thống hóa kiến thức và trình bày sản phẩm trong bài Đa thức một biến; học sinh đối chiếu với SGK và hoàn thành sản phẩm học tập.
+R42: Bài 26: Phép cộng và phép trừ đa thức một biến | 2 | 60, 61 | 27, 28 | Ti vi, thước | Lớp học | - Năng lực số: / + 5.1.TC1a : Nhận biết và xử lý lỗi cú pháp trên máy tính cầm tay khi thực hiện cộng trừ đa thức một biến. / + 5.3.TC1a : Sử dụng phần mềm học tập và công cụ số tương tác để thực hành nội dung Đa thức một biến.
+R43: Luyện tập chung | 2 | 62, 63 | 28 | Ti vi, thước | Lớp học | 
+R44: Bài 27: Phép nhân đa thức một biến | 2 | 64, 65 | 29 | Ti vi, thước | Lớp học | - Năng lực số: / + 5.2.TC1a : Sử dụng công cụ số phù hợp để thực hành và kiểm tra kết quả phép nhân đa thức một biến. / + 5.3.TC1a : Sử dụng phần mềm học tập và công cụ số tương tác để thực hành nội dung Đa thức một biến.
+R45: Bài 28: Phép chia đa thức một biến | 3 | 66, 67, 68 | 29, 30 | Ti vi, thước | Lớp học | - Năng lực số: / + 5.3.TC1a : Sử dụng phần mềm học tập để mô phỏng thuật toán chia đa thức cho đa thức một biến. / + 5.1.TC1a : Sử dụng bản đồ số, tư liệu số hoặc phần mềm sơ đồ tư duy (Canva/Mindmap) để khai thác tư liệu, hệ thống hóa kiến thức và trình bày sản phẩm trong bài Phép chia đa thức một biến; học sinh đối chiếu với SGK và hoàn thành sản phẩm học tập.
+R46: Luyện tập chung | 1 | 69 | 30 | Ti vi, thước | Lớp học | 
+R47: Bài tập cuối chương VII | 1 | 70 | 31 | Ti vi, thước | Lớp học | 
+R48: MỘT SỐ YẾU TỐ THỐNG KÊ VÀ XÁC SUẤT | < | < | < | < | < | <
+R49: CHƯƠNG VIII. LÀM QUEN VỚI BIẾN CỐ VÀ XÁC SUẤT BIẾN CỐ | < | < | < | < | < | <
+R50: Bài 29: Làm quen với biến cố. | 2 | 71, 72 | 31 | Ti vi, thước | Lớp học | 
+R51: Bài 30: Làm quen với xác suất của biến cố | 2 | 73, 74 | 32 | Ti vi, thước | Lớp học | - Năng lực AI: 7.B3.1 : Sử dụng trợ lý AI gợi ý cách tính xác suất và cam kết khai báo trung thực khi dùng AI trong sản phẩm học tập (Áp dụng: tiết 1, 2).
+R52: Luyện tập chung | 1 | 75 | 32 | Ti vi, thước | Lớp học | 
+R53: Bài tập cuối chương VIII | 1 | 76 | 33 | Ti vi, thước | Lớp học | 
+R54: Ôn tập kiểm tra đánh giá cuối HKII | 1 | 77 | 33 | Ti vi, thước | Lớp học | 
+R55: Kiểm tra đánh giá cuối HKII | 1 | 78 | 34 | Đề thi | Lớp học | 
+R56: Hoạt động thực hành và trải nghiệm.Đại lượng tỉ lệ thuận trong cuộc sốngVòng quay may mắn | 3 | 79, 80, 81 | 34, 35 | Ti vi, thước | Lớp học | - Năng lực AI: 7.D1.1 : Sử dụng AI để mô phỏng vòng quay may mắn và đối chiếu kết quả thực nghiệm với lý thuyết xác suất (Áp dụng: tiết 1).
+R57: HÌNH HỌC VÀ ĐO LƯỜNG | < | < | < | < | < | <
+R58: HÌNH HỌC PHẲNG | < | < | < | < | < | <
+R59: CHƯƠNG III. GÓC VỚI ĐƯỜNG THẲNG SONG SONG | < | < | < | < | < | <
+R60: Bài 8: Góc ở vị trí đặc biệt. Tia phân giác của một góc. | 2 | 1, 2 | 1 | Ti vi, thước | Lớp học | 
+R61: Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết | 2 | 3, 4 | 2 | Ti vi, thước | Lớp học | 
+R62: Luyện tập chung | 2 | 5, 6 | 3 | Ti vi, thước | Lớp học | 
+R63: Bài 10: Tiên đề Euclid. Tính chất của hai đường thẳng song song | 2 | 7, 8 | 4 | Ti vi, thước | Lớp học | 
+R64: Bài 11: Định lí và chứng minh định lí | 1 | 9 | 5 | Ti vi, thước | Lớp học | 
+R65: Luyện tập chung | 1 | 10 | 5 | Ti vi, thước | Lớp học | 
+R66: Bài tập cuối chương III | 1 | 11 | 6 | Ti vi, thước | Lớp học | 
+R67: CHƯƠNG IV. TAM GIÁC BẰNG NHAU | < | < | < | < | < | <
+R68: Bài 12: Tổng các góc trong một tam giác | 1 | 12 | 6 | Ti vi, thước | Lớp học | 
+R69: Bài 13: Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác. | 2 | 13, 14 | 7 | Ti vi, thước | Lớp học | 
+R70: Luyện tập chung | 1 | 15 | 8 | Ti vi, thước | Lớp học | 
+R71: Bài 14: Trường hợp bằng nhau thứ hai và thứ ba của tam giác. | 2 | 16, / 17 | 8 / 9 | Ti vi, thước | Lớp học | 
+R72: Luyện tập chung | 1 | 18 | 9 | Ti vi, thước | Lớp học | 
+R73: Ôn tập kiểm tra đánh giá giữa HKI | 1 | 19 | 10 | Ti vi, thước | Lớp học | 
+R74: Kiểm tra đánh giá giữa HKI | 1 | 20 | 10 | Đề thi | Lớp học | 
+R75: Bài 15: Các trường hợp bằng nhau của tam giác vuông | 2 | 21, 22 | 12, 13 | Ti vi, thước | Lớp học | 
+R76: Bài 16: Tam giác cân. Đường trung trực của một đoạn thẳng. | 2 | 23, 24 | 14, 15 | Ti vi, thước | Lớp học | 
+R77: Luyện tập chung | 2 | 25, 26 | 15, 16 | Ti vi, thước | Lớp học | 
+R78: Bài tập cuối chương IV | 1 | 27 | 16 | Ti vi, thước | Lớp học | 
+R79: Ôn tập kiểm tra đánh giá cuối HKI | 1 | 28 | 17 | Ti vi, thước | Lớp học | 
+R80: Kiểm tra đánh giá cuối HKI | 1 | 29 | 17 | Đề thi | Lớp học | 
+R81: Hoạt động thực hành và trải nghiệm.Vẽ hình đơn giản với phần mềm GeoGebra | 2 | 30, 31 | 18 | Ti vi, thước | Lớp học | - Năng lực số: 3.1.TC1a : Sử dụng phần mềm GeoGebra để vẽ hình chính xác và sơ đồ hóa các tính chất hình học. / - Năng lực AI: 7.B3.1 : Thể hiện thái độ trách nhiệm và cam kết khai báo trung thực khi sử dụng AI hỗ trợ định hướng vẽ hình (Áp dụng: tiết 1, 2).
+=== END TABLE ===
+=== TABLE 4 (24 rows) ===
+R0: HỌC KÌ II | < | < | < | < | < | <
+R1: HÌNH HỌC PHẲNG | < | < | < | < | < | <
+R2: CHƯƠNG IX. QUAN HỆ GIỮA CÁC YẾU TỐ TRONG MỘT TAM GIÁC | < | < | < | < | < | <
+R3: Bài 31: Quan hệ giữa góc và cạnh đối diện trong một tam giác | 2 | 32, 33 | 19 | Ti vi, thước | Lớp học | 
+R4: Bài 32. Quan hệ giữa đường vuông góc và đường xiên | 1 | 34 | 20 | Ti vi, thước | Lớp học | 
+R5: Bài 33. Quan hệ giữa ba cạnh của một tam giác. | 1 | 35 | 20 | Ti vi, thước | Lớp học | 
+R6: Luyện tập chung | 2 | 36, 37 | 21 | Ti vi, thước | Lớp học | 
+R7: Bài 34. Sự đồng quy của ba đường trung tuyến, ba đường phân giác của tam giác | 2 | 38, 39 | 22 | Ti vi, thước | Lớp học | 
+R8: Bài 35. Sự đồng quy của ba đường trung trực, ba đường cao của tam giác | 2 | 40, 41 | 23 | Ti vi, thước | Lớp học | 
+R9: Luyện tập chung | 2 | 42, 43 | 24 | Ti vi, thước | Lớp học | 
+R10: Bài tập cuối chương IX | 1 | 44 | 25 | Ti vi, thước | Lớp học | 
+R11: HÌNH HỌC TRỰC QUAN | < | < | < | < | < | <
+R12: CHƯƠNG X. MỘT SỐ HÌNH KHỐI TRONG THỰC TIỄN | < | < | < | < | < | <
+R13: Bài 36. Hình hộp chữ nhật và hình lập phương | 1 | 45 | 25 | Ti vi, thước | Lớp học | 
+R14: Ôn tập kiểm tra đánh giá giữa HKII | 1 | 46 | 26 | Ti vi, thước | Lớp học | 
+R15: Kiểm tra đánh giá giữa HKII | 1 | 47 | 26 | Đề thi | Lớp học | 
+R16: Bài 36. Hình hộp chữ nhật và hình lập phương (Tiếp) | 2 | 48, 49 | 27, 28 | Ti vi, thước | Lớp học | 
+R17: Luyện tập | 1 | 50 | 29 | Ti vi, thước | Lớp học | 
+R18: Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác | 3 | 51, 52, 53 | 30, 31, 32 | Ti vi, thước | Lớp học | 
+R19: Luyện tập | 1 | 54 | 33 | Ti vi, thước | Lớp học | 
+R20: Bài tập cuối chương X | 1 | 55 | 33 | Ti vi, thước | Lớp học | 
+R21: Ôn tập kiểm tra đánh giá cuối HKII | 1 | 56 | 34 | Ti vi, thước | Lớp học | 
+R22: Kiểm tra đánh giá cuối HKII | 1 | 57 | 34 | Đề thi | Lớp học | 
+R23: Hoạt động thực hành và trải nghiệm.Hộp quà và chân đế lịch để bàn | 2 | 58, 59 | 35 | Ti vi, thước | Lớp học | 
+=== END TABLE ===
+Ghi chú:
+1. (*) Tùy thuộc vào nội dung bài học mà giáo viên lựa chọn các thiết bị dạy học thích hợp để mang lại hiệu quả tốt nhất.
+2. (**) Địa điểm dạy học tại lớp học, phòng chức năng,...
+3. Kiểm tra thường xuyên thời gian dưới 45 phút (Có thể viết, hoặc vấn đáp, hoặc sản phẩm học tập, hoặc hoạt động trải nghiệm...)
+Xuân Đông, ngày 03 tháng 09 năm 2026
+=== TABLE 5 (3 rows) ===
+R0: TỔ CHUYÊN MÔN |  | GIÁO VIÊN
+R1: Hoàng Tấn Thiên |  | Hoàng Xuân Ánh
+R2:  | BAN GIÁM HIỆU | 
+=== END TABLE ===

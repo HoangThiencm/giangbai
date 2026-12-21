@@ -1,0 +1,55 @@
+Bài 10. Cách cải thiện dữ liệu, nâng cao chất lượng của sản phẩm AI.
+Môn học/HĐGD: Giáo dục Trí tuệ nhân tạo; Lớp: 9
+(Thời gian thực hiện: 1 tiết)
+I. Mục tiêu
+1. Về kiến thức
+Dữ liệu trùng lặp; Dữ liệu bị thiếu; Dữ liệu sai lệch hoặc gán nhãn sai; Biện pháp loại bỏ dữ liệu trùng lặp; Biện pháp xử lý dữ liệu còn thiếu; Biện pháp sửa dữ liệu sai hoặc gán nhãn lại cho đúng.
+2. Về năng lực
+Trình bày được một số cách cải thiện bộ dữ liệu để nâng cao chất lượng của sản phẩm AI (ví dụ: bổ sung dữ liệu còn thiếu, loại bỏ dữ liệu trùng lặp, sửa dữ liệu sai hoặc gán nhãn lại cho đúng).
+3. Về phẩm chất
+Cẩn thận, chính xác: Rèn luyện tính tỉ mỉ, cẩn trọng khi kiểm tra, phát hiện các sai lệch nhỏ hoặc tính bất hợp lý giữa các thuộc tính và nhãn dữ liệu để đảm bảo tính chuẩn xác cho bộ dữ liệu AI.
+II. Thiết bị dạy học và học liệu
+Máy tính, máy chiếu/màn hình tivi.
+Slide trình chiếu bài giảng, bảng trích đoạn dữ liệu thô (mục 2 SGK trang 34).
+Phiếu học tập dành cho các nhóm (nếu cần).
+Sách giáo khoa Giáo dục Trí tuệ nhân tạo 9.
+Vở ghi bài, bút viết.
+III. Tiến trình dạy học
+1. Hoạt động 1: Tìm hiểu các loại lỗi dữ liệu thô và giải pháp cải thiện (12 phút)
+a) Mục tiêu
+Trình bày được các loại lỗi thường gặp trong dữ liệu thô (dữ liệu trùng lặp, dữ liệu bị thiếu, dữ liệu sai lệch hoặc gán nhãn sai).
+Nêu được 3 biện pháp cơ bản để cải thiện bộ dữ liệu thô thành dữ liệu chuẩn.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ (3 phút)- Giáo viên thuyết trình dẫn dắt: “Dữ liệu đầu vào quyết định tính chính xác của mô hình AI (nguyên lý Đầu vào rác thì đầu ra rác - Garbage in, Garbage out). Tuy nhiên, dữ liệu thô thu thập được từ thực tế thường chứa nhiều lỗi.”- Giáo viên giao nhiệm vụ cho học sinh: Đọc thông tin mục 1 SGK trang 33 và thực hiện nhiệm vụ sau:
+Hãy liệt kê 3 loại lỗi phổ biến trong bộ dữ liệu thô và nêu nguyên nhân/tác hại của chúng. Tương ứng với mỗi loại lỗi, hãy nêu biện pháp cải thiện cụ thể để chuyển bộ dữ liệu thô thành “dữ liệu chuẩn”.
+Bước 2: Học sinh thực hiện nhiệm vụ (3 phút)- Học sinh làm việc cá nhân, đọc SGK trang 33 và ghi câu trả lời tóm tắt vào vở.- Giáo viên quan sát, hỗ trợ các học sinh gặp khó khăn trong việc phân biệt giữa lỗi dữ liệu bị thiếu và lỗi gán nhãn sai.
+Bước 3: Báo cáo kết quả và thảo luận (4 phút)- Giáo viên gọi 2 học sinh trình bày kết quả trả lời.- Sau khi học sinh nêu xong các khái niệm, giáo viên đặt câu hỏi phát triển tư duy:- Câu hỏi thảo luận: “Nếu một bộ dữ liệu chứa quá nhiều bản sao giống nhau (tr trùng lặp) thì mô hình AI sẽ gặp hiện tượng gì? Tại sao khi gặp ô trống (dữ liệu thiếu), việc máy tính tự động gán giá trị 0 lại khiến tính toán bị sai lệch hoàn toàn?”- Học sinh thảo luận nhanh và đưa ra ý kiến giải thích.
+Bước 4: Kết luận, nhận định (2 phút)- Giáo viên phân tích kết quả trả lời của học sinh, chính thức chốt kiến thức:- Dữ liệu trùng lặp: Xoá các bản ghi lặp, chỉ giữ lại một đại diện chuẩn xác (tránh hiện tượng “học lệch” và lãng phí bộ nhớ).- Dữ liệu bị thiếu: Thu thập bổ sung thông tin hoặc xóa bỏ dòng dữ liệu khuyết nếu không thể phục hồi (tránh làm sai lệch phép tính trung bình/thống kê).- Dữ liệu sai/Gán nhãn sai: Kiểm tra tính logic giữa các đặc trưng và nhãn; tiến hành sửa đổi/gán nhãn lại cho đúng bản chất sự vật (vì nhãn là “đáp án mẫu” cho AI học).- Học sinh ghi nhớ và chốt nội dung vào vở.
+2. Hoạt động 2: Phân tích tình huống thực tế và đề xuất phương án cải thiện bộ dữ liệu (13 phút)
+a) Mục tiêu
+Phân tích và đề xuất được phương án xử lý cụ thể cho từng mẫu dữ liệu bị lỗi (trùng lặp, khuyết thiếu, gán nhãn sai) trong bảng dữ liệu thực tế thu hoạch trái cây.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ (3 phút)- Giáo viên trình chiếu bảng dữ liệu trích đoạn 8 mẫu trái cây (trang 34 SGK) của Hợp tác xã đang ứng dụng hệ thống AI phân loại nông sản.- Giáo viên chuyển giao nhiệm vụ cho các nhóm cặp đôi (2 học sinh/nhóm):
+Đọc tình huống mục 2 SGK trang 34, đối chiếu các mẫu dữ liệu từ NS01 đến NS08 trong bảng và trả lời các yêu cầu sau:1. Mẫu nào bị trùng lặp hoàn toàn với mẫu khác? Đề xuất cách xử lý.2. Các mẫu nào đang bị khuyết thiếu dữ liệu? Nguy cơ gì xảy ra nếu giữ nguyên ô trống đưa vào máy tính?3. Phát hiện điểm bất thường ở nhãn phân loại của mẫu NS06 và đề xuất cách sửa lại cho đúng thực tế.
+Bước 2: Học sinh thực hiện nhiệm vụ (4 phút)- Các nhóm thảo luận, so sánh các thuộc tính (Khối lượng, Màu sắc, Đường kính, Nhãn) giữa các mẫu dữ liệu trong bảng.- Giáo viên quan sát, gợi ý cho các nhóm chưa chú ý đến thuộc tính logic của mẫu NS06 (Khối lượng 155g, đường kính 7,4 cm, màu đỏ - không thể là Dưa hấu).
+Bước 3: Báo cáo kết quả và thảo luận (4 phút)- Đại diện 1 nhóm lên bảng trình bày kết quả phân tích cho 8 mẫu. Các nhóm khác nhận xét, bổ sung.- Giáo viên phát triển câu hỏi thảo luận nâng cao dựa trên báo cáo:- Câu hỏi thảo luận: “Dựa vào những đặc điểm thuộc tính nào của mẫu NS06 mà em khẳng định nhãn ‘Dưa hấu’ là sai và phải sửa thành ‘Táo’ chứ không phải là ‘Xoài’?”- Học sinh suy luận: Mẫu NS06 có màu đỏ, đường kính 7.4cm, khối lượng 155g tương đồng với mẫu NS01 và NS04 (đều là Táo), trong khi Xoài có màu vàng, Dưa hấu thường lớn và nặng hơn nhiều.
+Bước 4: Kết luận, nhận định (2 phút)- Giáo viên nhận xét tinh thần làm việc của các nhóm và chốt đáp án chuẩn hóa:- Mẫu trùng lặp: NS04 trùng hoàn toàn với NS01 -> Xử lý: Xóa bỏ mẫu NS04.- Mẫu khuyết thiếu: NS02 (thiếu đường kính), NS07 (thiếu khối lượng) -> Xử lý: Thu thập đo lại để bổ sung, nếu không thể đo lại thì loại bỏ dòng dữ liệu đó.- Mẫu sai nhãn: NS06 (gán nhầm thành Dưa hấu) -> Xử lý: Gán nhãn lại thành “Táo”.- Học sinh ghi lại phương án xử lý chuẩn xác vào vở.
+3. Hoạt động 3: Luyện tập củng cố kiến thức và xử lý tình huống làm sạch dữ liệu (12 phút)
+a) Mục tiêu
+Vận dụng được kiến thức làm sạch dữ liệu để giải quyết bài tập tình huống thực tế (bộ dữ liệu 1 000 bức ảnh của trang trại).
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ (2 phút)- Giáo viên yêu cầu học sinh làm việc cá nhân để hoàn thành phần Bài tập Luyện tập trong SGK trang 35 vào vở.
+Nêu ngắn gọn ba biện pháp cơ bản để cải thiện một bộ dữ liệu thô trước khi đưa vào huấn luyện mô hình AI.
+Tình huống: Một trang trại sử dụng hệ thống AI phân loại trái cây thu thập được 1 000 bức ảnh. Trong đó có 100 bức ảnh bị nhòe, tối đen không nhìn rõ và 50 bức ảnh quả ớt đỏ bị gán nhãn nhầm thành “cà chua chín”. Hãy hướng dẫn trang trại cách làm sạch bộ dữ liệu này.
+Bước 2: Học sinh thực hiện nhiệm vụ (4 phút)- Học sinh làm việc cá nhân, làm bài tập vào vở.- Giáo viên đi quanh lớp quan sát, nhắc nhở học sinh áp dụng đúng các nguyên tắc xử lý đã học (xóa bỏ dữ liệu hỏng không khôi phục được, gán nhãn lại cho dữ liệu bị nhầm).
+Bước 3: Báo cáo kết quả và thảo luận (4 phút)- Giáo viên gọi 2 học sinh trình bày câu trả lời cho Bài 1 và Bài 2.- Giáo viên mở rộng câu hỏi thảo luận:- Câu hỏi thảo luận: “Đối với 100 bức ảnh bị nhòe và tối đen, tại sao chúng ta không nên cố gắng đoán để gán nhãn cho chúng mà lại phải loại bỏ hoàn toàn?”- Học sinh giải thích: Ảnh không rõ nét sẽ làm nhiễu mô hình AI, khiến AI học phải những đặc trưng không chính xác.
+Bước 4: Kết luận, nhận định (2 phút)- Giáo viên đánh giá bài làm của học sinh, chốt đáp án cho Bài 2:- Đối với 100 ảnh nhòe, tối đen (dữ liệu khuyết thiếu/hỏng): Loại bỏ hoàn toàn khỏi tập dữ liệu.- Đối với 50 ảnh ớt đỏ gán nhầm thành cà chua (dữ liệu sai nhãn): Tiến hành đính chính, gán nhãn lại thành “ớt đỏ”.- Đối với 850 ảnh chất lượng còn lại: Kiểm tra xem có ảnh nào bị lặp lại hoàn toàn không để xóa trùng lặp trước khi đưa vào huấn luyện.
+4. Hoạt động 4: Vận dụng kiến thức vào thực tiễn đời sống và các môn học (8 phút)
+a) Mục tiêu
+Vận dụng được các nguyên tắc làm sạch dữ liệu vào việc sắp xếp, quản lý thông tin cá nhân và dữ liệu trong các môn học khác (như Địa lí, Lịch sử, Tin học).
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ (2 phút)- Giáo viên giảng giải mở rộng: “Tư duy làm sạch dữ liệu không chỉ dùng cho AI mà còn rất cần thiết khi các em quản lý dữ liệu cá nhân hay xử lý số liệu trong các môn học khác.”- Giáo viên giao nhiệm vụ mở rộng về nhà:
+Em hãy khảo sát một bộ dữ liệu nhỏ trong thực tế xung quanh em (Ví dụ: Danh bạ điện thoại, bộ sưu tập ảnh trên điện thoại, danh sách thành viên nhóm, hoặc bảng số liệu thống kê trong môn Địa lí/Lịch sử).Hãy chỉ ra ít nhất 1 ví dụ về dữ liệu bị lỗi (trùng lặp, thiếu thông tin hoặc ghi sai) và trình bày cách em sẽ cải thiện bộ dữ liệu đó.
+Bước 2: Học sinh thực hiện nhiệm vụ (2 phút)- Học sinh tiếp nhận nhiệm vụ, suy nghĩ định hướng nhanh một bộ dữ liệu thực tế mà mình đang lưu trữ hoặc xử lý.
+Bước 3: Báo cáo kết quả và thảo luận (2 phút)- Giáo viên gọi 1-2 học sinh chia sẻ nhanh ý tưởng sẽ thực hiện ở nhà.- Ví dụ học sinh đưa ra: Danh bạ điện thoại bị trùng một người lưu 2-3 lần (dữ liệu trùng lặp) -> Xử lý gộp/xóa trùng; Bảng số liệu dân số môn Địa lí bị thiếu năm 2022 (dữ liệu thiếu) -> Tìm kiếm bổ sung.
+Bước 4: Kết luận, nhận định (2 phút)- Giáo viên tổng kết toàn bộ bài học: Đảm bảo chất lượng dữ liệu là bước quan trọng hàng đầu trong khoa học dữ liệu và phát triển hệ thống AI.- Dặn dò học sinh hoàn thành bài tập vận dụng vào vở và chuẩn bị bài mới cho tiết học tiếp theo.

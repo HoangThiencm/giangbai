@@ -97,6 +97,7 @@ const docx = loadDocx();
 const { Document, Packer, Paragraph, TextRun, ImageRun, AlignmentType, Header, Footer, Table, TableRow, TableCell, WidthType, BorderStyle, TableLayoutType, VerticalAlign, PageNumber } = docx;
 
 function resolveKhbdSubjectLine(lessonInfo = {}) {
+  if (lessonInfo.subjectLine) return String(lessonInfo.subjectLine).trim();
   const norm = { ...lessonInfo };
   let subject = String(norm.subject || "").trim();
   let grade = String(norm.grade || "").trim();

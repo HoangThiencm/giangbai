@@ -1,0 +1,64 @@
+FILE: TOAN 8/kiemtra_Cuối_HKI_Toan_8_2026_2027 dự phòng.docx
+OMML: 91 | MEDIA: 5 (['image1.png', 'image2.png', 'image3.png', 'image4.png', 'image5.png']) | FLAGS: []
+
+--- TABLE ---
+TRƯỜNG THCS TRẦN PHÚ / ĐỀ DỰ PHÒNG | KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I / Năm học: 2026 – 2027 / Môn: Toán 8 – Thời gian: 90 phút
+--- END TABLE ---
+I. TRẮC NGHIỆM (3,0 điểm) Hãy chọn đáp án đúng nhất
+Câu 1. Giá trị của đa thức [A=2x^2y-xy^2] tại [x=2; y=-1] là:
+A. [-10]. [    ]      B. 6. [    ]             C. [10]. [    ]                D. [-6].
+Câu 2. Trong các biểu thức đại số sau, biểu thức nào không phải là đơn thức?
+A. [-4xy^2]. [    ] B. [5x-2y]. [    ]  C. [-7]. [    ]                D. [y^3].
+Câu 3. Đơn thức nào sau đây đồng dạng với đơn thức [4x^3y^2]?
+A. [4x^2y^3]. [    ]  B. [-2x^3y^2z]. [    ]C. [5x^3y]. [    ]             D. [-(1)/(2)x^3y^2].
+Câu 4. Đẳng thức nào trong các đẳng thức sau là hằng đẳng thức bình phương của một tổng?
+A. [(A-B)^2=A^2-2AB+B^2]. [    ]     B. [(A+B)^2=A^2+2AB+B^2].
+C. [A^2-B^2=(A-B)(A+B)]. [     ]  D. [(A+B)^3=A^3+3A^2B+3AB^2+B^3].
+Câu 5. Đa thức [x^4-3x^2y+6xy-y^3+2] có bao nhiêu hạng tử?
+A. [2]. [    ]          B. [3]. [    ]               C. [4]. [    ]                    D. [5].
+Câu 6. Cho các hình vẽ:
+Đoạn thẳng [EF] là đường trung bình của tam giác [MNP] trong hình vẽ nào?
+A. Hình 1. [    ] B. Hình 2. [    ]     C. Hình 3. [    ]             D. Hình 4.
+--- TABLE ---
+Câu 7. Cho hình vẽ bên, biết [MN∥BC]. Tỉ số [(AM)/(MB)] bằng: / A. [(AN)/(AC)]. [  ]            B. [(NC)/(AN)]. [  ]            C. [(AN)/(NC)]. [  ]            D. [(MB)/(AB)]. | 
+--- END TABLE ---
+Câu 8. Trong các khẳng định sau, khẳng định nào là sai?
+A. Hình thoi có bốn cạnh bằng nhau.
+B. Hình thoi có hai đường chéo vuông góc với nhau.
+C. Hình thoi có hai đường chéo cắt nhau tại trung điểm mỗi đường.
+D. Hình thoi có hai đường chéo bằng nhau.
+Câu 9. Hình chữ nhật cần thêm yếu tố nào để trở thành hình vuông?
+A. Hai đường chéo bằng nhau. [    ] B. Hai đường chéo vuông góc với nhau.
+C. Các cạnh đối bằng nhau. [     ]  D. Bốn góc vuông.
+Câu 10. Trong các dãy dữ liệu sau đây, dữ liệu nào là số liệu liên tục?
+A. Chiều cao (tính bằng cm) của các học sinh lớp 8B.
+B. Tên các câu lạc bộ ngoại khóa của trường THCS.
+C. Tên các môn thể thao được học sinh lớp 8B yêu thích.
+D. Số học sinh đạt danh hiệu Học sinh Giỏi của mỗi lớp khối 8.
+Câu 11. Trong các trường hợp sau, trường hợp nào là thu thập dữ liệu gián tiếp?
+A. Phỏng vấn trực tiếp các bạn học sinh về thời gian tự học ở nhà.
+B. Phát phiếu khảo sát ý kiến phụ huynh về chất lượng bữa ăn bán trú.
+C. Tra cứu số liệu dân số các tỉnh Việt Nam trên trang web của Tổng cục Thống kê.
+D. Cân trực tiếp khối lượng của các quả cam trong một sọt hàng.
+Câu 12. Với câu hỏi “Mỗi ngày bạn ngủ bao nhiêu giờ?”, Minh tiến hành hỏi và ghi kết quả của 4 bạn cùng lớp như sau: [7; 8; 7,5; 30]. Giá trị không hợp lí là:
+A. [7]. [    ]            B. [8]. [    ]               C. [7,5]. [    ]                         D. [30].
+II. TỰ LUẬN (7,0 điểm)
+Bài 1 (2,25 điểm).
+a. Hãy điền vào chỗ trống để có hằng đẳng thức đúng: [A^2+2AB+B^2=…]
+b. Trong các biểu thức sau: [5xy^2;  3x^2y-4;  -7x^3;  (5x)/(y)], biểu thức nào là đơn thức?
+c. Thực hiện phép tính nhân: [2x^2y⋅(4xy-5y^2)]
+d. Rút gọn biểu thức: [B=(x-3)^2+x(1-x)]
+Bài 2 (1,25 điểm). Phân tích các đa thức sau thành nhân tử:
+a. [x^2-5x] [          ] b. [x^2-y^2+4x-4y]
+--- TABLE ---
+Bài 3 (1,0 điểm). Biểu đồ hình quạt tròn ở bên phải mô tả tỉ lệ phần trăm diện tích rừng theo các loại rừng ở một tỉnh. / a. Loại rừng nào chiếm tỉ lệ lớn nhất trong tổng diện tích rừng của tỉnh đó? / b. Tính diện tích rừng phòng hộ của tỉnh đó, biết rằng tổng diện tích rừng của tỉnh là [120 000 ha]. | 
+--- END TABLE ---
+Bài 4 (2,0 điểm).
+4.1. Tính độ dài [x] trong hình sau:
+4.2. Cho tam giác nhọn [DEF] có [DI] là đường trung tuyến. Gọi [K] là trung điểm của [DE], trên tia đối của tia [KI] lấy điểm [H] sao cho [KH=KI].
+[ ] a. Chứng minh [DIEH] là hình bình hành.
+[ ] b. Tứ giác [DHIF] là hình gì? Vì sao?
+--- TABLE ---
+Bài 5. (0,5 điểm). Một sân chơi hình tam giác [ABC] có cạnh [AB=12 m], cạnh [AC=18 m] và cạnh [BC=25 m]. Ở ba góc sân [A,B,C] người ta đặt lần lượt các cột đèn số 1, số 2 và số 3. Để chiếu sáng thêm khu vực cạnh [BC], ban quản lý kéo một đường dây thẳng từ [A] theo tia phân giác của góc [acc(^,BAC)], cắt cạnh [BC] tại [D] để dựng cột đèn số 4 (như hình bên). Hỏi cột đèn số 4 cách cột đèn số 3 bao nhiêu mét? | 
+--- END TABLE ---
+…………………………………………….HẾT…………………………………………….

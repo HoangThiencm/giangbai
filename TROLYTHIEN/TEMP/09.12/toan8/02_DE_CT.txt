@@ -1,0 +1,70 @@
+=== kiemtra_Cuối_HKI_Toan_8_2026_2027 chính thức.docx | oMath=0, OLE=29, Img=37, paras=58, tables=5 ===
+P0: I. TRẮC NGHIỆM (3,0 điểm) Hãy chọn đáp án đúng nhất
+P1: Câu 1. Giá trị của đa thức  tại  là
+P2: A. .		B. .		     C. .			 D. .
+P3: Câu 2. Trong các biểu thức đại số sau, biểu thức nào không phải là đơn thức?
+P4: A. .		B. . 		     C. 0.		            D..
+P5: Câu 3. Đơn thức nào sau đây đồng dạng với đơn thức ?
+P6: A. .		          B. .		     C. .	 	            D. .
+P7: Câu 4. Đẳng thức nào trong các đẳng thức sau là hằng đẳng thức hiệu của hai bình phương?
+P8: A. .			B. .
+P9: C. .		D..
+P10: Câu 5. Đa thức  có bao nhiêu hạng tử?
+P11: A. 1.	B. 4.	C. 3.	D. 2.
+P12: Câu 6. Cho các hình vẽ:
+P13: Đoạn thẳng MN là đường trung bình của tam giác ABC trong hình vẽ nào?
+P14: A. Hình 1.   		B. Hình 2.    			C. Hình 3.  			D. Hình 4.
+P15: Câu 8. Trong các khẳng định sau, khẳng định nào là sai? [UNDERLINED: ['sai']]
+P16: A. Hình chữ nhật có hai đường chéo bằng nhau.
+P17: B. Hình chữ nhật có 4 góc vuông.
+P18: C. Hình chữ nhật có hai đường chéo cắt nhau tại trung điểm mỗi đường.
+P19: D. Hình chữ nhật có hai cạnh kề bằng nhau.
+P20: Câu 9. Hình thoi cần thêm yếu tố nào để trở thành hình vuông?
+P21: A. Hai đường chéo vuông góc.	        B. Hai đường chéo bằng nhau.
+P22: C. Các góc đối bằng nhau.	                                           D. Hai cạnh kề bằng nhau.
+P23: Câu 10. Trong các dãy dữ liệu sau đây, dữ liệu nào là số liệu liên tục?
+P24: A. Số học sinh của mỗi lớp khối 8.
+P25: B. Tên các bạn tổ 1 của lớp 8A.
+P26: C. Tên các món ăn sáng yêu thích của các công nhân trong một phân xưởng.
+P27: D. Nhiệt độ trung bình (độ C) của các ngày trong năm.
+P28: Câu 11. Trong các trường hợp sau, trường hợp nào là thu thập dữ liệu gián tiếp?
+P29: A. Tìm hiểu trên mạng Internet về số ca mắc bệnh COVID-19 ở Việt Nam.
+P30: B. Lập phiếu hỏi về các món ăn mà các bạn học sinh trong lớp yêu thích.
+P31: C. Phỏng vấn các bạn học sinh về tình hình bạo lực học đường.
+P32: D. Làm thí nghiệm để xác định tính chất hóa học của oxygen.
+P33: Câu 12. Với câu hỏi “Bạn cao bao nhiêu centimet?”. Nga tiến hành hỏi và ghi kết quả của 4 bạn cùng lớp như sau: 152 ; 161 ; 168 ; 400. Giá trị không hợp lí là:
+P34: A. 152.			B. 168.	       		C. 400.			D. 161.
+P35: II. TỰ LUẬN (7,0 điểm)
+P36: Bài 1 (2,25điểm).
+P37: a. Hãy điền vào chỗ trống để có hằng đẳng thức đúng: A2 – 2AB + B2 = …
+P38: b. Trong các biểu thức sau:  biểu thức nào là đơn thức?
+P39: c. Thực hiện phép tính nhân: 3xy.(2x2 – 3y)
+P40: d. Rút gọn biểu thức:
+P41: Bài 2 (1,25điểm). Phân tích các đa thức sau thành nhân tử:
+P42: a.                                        b.
+P43: Bài 3 (1 điểm). Biểu đồ hình quạt tròn ở bên dưới biểu diễn lượng phát thải khí nhà kính trong ba lĩnh vực: Nông nghiệp, Năng lượng, Chất thải vào năm 2020 của Việt Nam (tính theo tỉ số phần trăm).
+P44: a. Lĩnh vực nào chiếm tỉ lệ lớn nhất trong việc tạo ra khí thải nhà kính ở Việt Nam vào năm 2020?
+P45: b. Tính lượng khí thải nhà kính được tạo ra ở lĩnh vực nông nghiệp của Việt Nam vào năm 2020. Biết rằng tổng lượng phát thải khí nhà kính trong ba lĩnh vực trên của Việt Nam vào năm 2020 là 466 triệu tấn khí cacbonic tương đương.
+P46: ( Nguồn: https://www.jica.go.jp/project/vietnamese /vietnam/036/activities)
+P49: Bài 4 (2,0 điểm).
+P50: 4.1. Tính độ dài x trong hình sau.
+P54: 4.2. Cho tam giác nhọn ABC có AM là đường trung tuyến. Gọi D là trung điểm của AC, trên tia đối của tia DM lấy điểm E sao cho DE = DM.
+P55: a. Chứng minh AMCE là hình bình hành.
+P56: b. Gọi I là trung điểm của AM. Chứng minh ba điểm B, I, E thẳng hàng.
+P57: ...........................................................HẾT...........................................................
+
+--- TABLE 0 (1x2) ---
+  R0: ['TRƯỜNG THCS TRẦN PHÚ | ĐỀ CHÍNH THỨC', 'KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I | Năm học: 2026 – 2027 | Môn: Toán 8 – Thời gian: 90 phút']
+
+--- TABLE 1 (2x4) ---
+  R0: ['', '', '', '']
+  R1: ['Hình 1', 'Hình 2', 'Hình 3', 'Hình 4']
+
+--- TABLE 2 (1x2) ---
+  R0: ['Câu 7. Cho hình vẽ bên, biết . Tỉ số  bằng | A.  .\tB. .               C. .\t\tD. .', '']
+
+--- TABLE 3 (1x1) ---
+  R0: ['']
+
+--- TABLE 4 (1x2) ---
+  R0: ['Bài 5. (0,5 điểm).  Vườn cây nhà Lan có dạng tam giác ABC. Dọc theo cạnh AB là hàng ổi dài 15 m, dọc theo cạnh AC là hàng táo dài 20 m, còn dọc theo cạnh BC là hàng bưởi dài 28 m. Ở ba góc vườn A, B, C đã có các vòi tưới số 1, số 2 và số 3. Để tưới thêm cho hàng bưởi, bố Lan dẫn một đường ống thẳng từ A theo tia phân giác của góc BAC. Đường ống gặp cạnh BC tại D, nơi bố Lan lắp vòi tưới số 4. Hỏi vòi tưới số 4 cách vòi tưới số 3 bao nhiêu mét?', '']

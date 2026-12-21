@@ -1,0 +1,79 @@
+=== DE TIN 9- HKI - 2026-2027 (HOA NHAP).docx | oMath=0, OLE=0, Img=0, paras=68, tables=4 ===
+P1: ĐỀ BÀI. [UNDERLINED: ['ĐỀ BÀI.']]
+P2: PHẦN TRẮC NGHIỆM (7.0 điểm)
+P3: Câu 1: Phát biểu nào sau đây sai?
+P4: A. Máy tính được ứng dụng trong nhiều lĩnh vực của khoa học kĩ thuật và đời sống.
+P5: B. Nhiều dữ liệu hiện có trên Internet là miễn phí.
+P6: C. Công nghệ thông tin có tác động tiêu cực đến con người và xã hội nhiều hơn so với tác động tích cực.
+P7: D. Cần sử dụng công nghệ thông tin đúng cách để tránh những tác động tiêu cực đến cuộc sống.
+P8: Câu 2: Công nghệ thông tin có tác động tiêu cực như thế nào đến sức khoẻ thể chất của con người?
+P9: A. Khiến con người trở nên thụ động.                   B. Gây giảm thị lực.
+P10: C. Giảm tương tác giữa người với người.              D. Thông tin giả tràn lan.
+P11: Câu 3: Tệp bảng tính có phần mở rộng là gì?
+P12: A. .docx.              B. .pptx.                  C. .xml.                   D. xlsx.
+P13: Câu 4: Thiết bị nào dưới đây KHÔNG gắn bộ xử lí thông tin?
+P14: A. Cửa đóng, mở tự động ở sân bay và ở một số siêu thị, cửa hàng;
+B. Hệ thống báo cháy;
+C. Máy giặt thông minh;
+D. Đồng hồ lên dây cót tự động
+P15: Câu 5: Máy tính không có khả năng nào sau đây?
+P16: A. Kết nối toàn cầu với tốc độ cao. 	C. Cảm thụ văn học.
+P17: B. Lưu trữ dữ liệu với dung lượng lớn. 	D. Tính toán nhanh.
+P18: Câu 6: Công nghệ thông tin tác động tiêu cực đến môi trường như thế nào?
+P19: A. Tạo ra thông tin sai lệch và tin tức giả mạo.                     C. Tăng nguy cơ thất nghiệp.
+P20: B. Rác thải từ những sản phẩm công nghệ lỗi thời.               D. Bạo lực mạng.
+P21: Câu 7: Em có thể tạo bài trình chiếu để trình bày thông tin bằng phần mềm nào?
+P22: A. Microsoft Word.                             B. Microsoft Outlook.
+P23: C. Microsoft PowerPoint.                    D. Microsoft OneNote.
+P24: Câu 8: Phương án nào sau đây là ứng dụng hỗ trợ và phổ biến tệ nạn trên mạng?
+P25: A. Internet Banking. 	              C. Học online.
+P26: B. Mua sắm trực tuyến. 	              D. Tổ chức đánh bạc trực tuyến
+P27: Câu 9: Tính chính xác của thông tin thể hiện điều gì?
+P28: A. Thể hiện thông tin đã bị lỗi thời chưa.
+P29: B. Thể hiện tính phù hợp của thông tin với vấn đề hay câu hỏi được đặt ra.
+P30: C. Thể hiện sự bao quát, cho em có cái nhìn tổng thể về vấn đề được đặt ra.
+P31: D. Thể hiện tính đúng đắn của thông tin.
+P32: Câu 10: Phát biểu nào sau đây sai?
+P33: A. Thông tin là cơ sở để ra quyết định.
+P34: B. Chất lượng thông tin trên Internet thể hiện ở số lượng người đọc.
+P35: C. Không phải thông tin nào trên Internet cũng hữu ích đối với việc giải quyết vấn đề.
+P36: D. Nếu thông tin không liên quan tới vấn đề được đặt ra thì em sẽ không sử dụng được và thông tin trở nên vô ích.
+P37: Câu 11: Khi em thấy một quảng cáo trên YouTube, em sẽ ứng xử như thế nào?
+P38: A. Chia sẻ thông tin với người thân, bạn bè vì YouTube là một trang web nổi tiếng.
+P39: B. Báo cáo quảng cáo với YouTube vì nội dung không phù hợp với video.
+P40: C. Tìm hiểu, đánh giá chất lượng thông tin nếu có hứng thú với sản phẩm trong quảng cáo.
+P41: D. Sử dụng sản phẩm vì quảng cáo trên YouTube rất đáng tin cậy.
+P42: Câu 12: Chất lượng thông tin được đánh giá thông qua mấy tiêu chí?
+P43: A. 1.                	C. 3.                    B. 2. 	             D. 4.
+P44: Câu 13: Công nghệ kĩ thuật số có tác động tiêu cực đến quyền riêng tư như thế nào?
+P45: A. Gây mất ngủ.                                                   B. Ít giao tiếp.
+P46: C. Có thể làm lộ thông tin cá nhân.                      D. Gây nghiện Internet.
+P47: Câu 14: Việc lộ thông tin cá nhân trên Internet dẫn đến hậu quả gì?
+P48: A. Giảm kết nối, tương tác trực tiếp giữa người với người.
+P49: B. Tài khoản bị mạo danh.
+P50: C. Thay đổi thói quen sinh hoạt.
+P51: D. Hình thành thói quen thích được chú ý.
+P53: PHẦN TỰ LUẬN: (3,0 điểm)
+P54: Câu 15: (2 điểm). Em hãy nêu công thức chung của Hàm Countif
+P56: HƯỚNG DẪN CHẤM
+P58: I. PHẦN TRẮC NGHIỆM: (7,0 điểm)  Mỗi câu trả lời đúng được 0,5 điểm.
+P61: II. PHẦN TỰ LUẬN (3,0 điểm)
+P62: Câu 15 Hàm Countif đếm số ô tính trong vùng dữ liệu (Range) thỏa mãn điều kiện (Criteria).
+P63: Công thức: = Countif(Range,criteria)
+P64: Range: Phạm vi chứa các ô tính cần kiểm tra để đếm
+P65: Criteria: điều kiện kiểm tra các ô tính trong phạm vi range
+
+--- TABLE 0 (2x2) ---
+  R0: ['Trường THCS  Trần Phú | Họ và tên: …………………… | Lớp: 9/…', 'ĐỀ THI LÝ THUYẾT HỌC KỲ I | Năm học: 2026 - 2027 | Môn: Tin học 9 | Thời gian: 45 phút']
+  R1: ['', '']
+
+--- TABLE 1 (2x2) ---
+  R0: ['ĐIỂM', 'Chữ ký Giám khảo']
+  R1: ['', '']
+
+--- TABLE 2 (2x15) ---
+  R0: ['Câu', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+  R1: ['Đáp án', 'C', 'B', 'D', 'D', 'C', 'B', 'C', 'D', 'D', 'B', 'C', 'D', 'C', 'B']
+
+--- TABLE 3 (1x3) ---
+  R0: ['BGH Duyệt', 'Tổ chuyên môn |  |  |  |  |  | Hoàng Tấn Thiên', 'Giáo viên ra đề  |  |  |  |  |  |  | Dương Quang Tùng']

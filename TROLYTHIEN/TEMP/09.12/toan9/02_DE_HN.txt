@@ -1,0 +1,71 @@
+=== Đề hoà nhập Toán 9.docx | oMath=70, OLE=0, Img=2, paras=26, tables=10 ===
+P0: I. PHẦN TRẮC NGHIỆM (3,0 điểm)
+P1: Em hãy khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất trong mỗi câu sau:
+P2: Câu 1. Nghiệm của phương trình  là
+P3: Câu 2. Phương trình nào sau đây là phương trình bậc nhất hai ẩn?
+P4: Câu 3. Nếu  thì khẳng định nào sau đây là đúng?
+P5: Câu 4. Căn bậc hai số học của  là
+P6: Câu 5. Cho tam giác  vuông tại  có độ dài các cạnh như hình vẽ. Giá trị của  bằng
+P8: Câu 6. Hai đường tròn  và  có . Vị trí tương đối của hai đường tròn đó là
+P9: II. PHẦN TỰ LUẬN (7,0 điểm)
+P10: Bài 1. (2,5 điểm)
+P11: a) Giải phương trình: ;              b) Giải hệ phương trình: .
+P12: Bài 2. (2,0 điểm) Tính giá trị các biểu thức sau:
+P13: a) ;
+P14: b) .
+P15: Bài 3. (2,5 điểm) Cho tam giác  vuông tại  có  và  (như hình vẽ).
+P17: a) Tính độ dài cạnh huyền .
+P18: b) Tính tỉ số lượng giác  và .
+P19: ————— HẾT —————
+P20: (Học sinh không được sử dụng tài liệu; giám thị không giải thích gì thêm)
+P21: HƯỚNG DẪN CHẤM VÀ THANG ĐIỂM CHI TIẾT
+ĐỀ DÀNH CHO HỌC SINH HÒA NHẬP – MÔN TOÁN LỚP 9 – HỌC KÌ I (2026 – 2027)
+P22: I. PHẦN TRẮC NGHIỆM (3,0 điểm — Mỗi câu trả lời đúng được 0,50 điểm)
+P23: II. PHẦN TỰ LUẬN (7,0 điểm)
+P24: Lưu ý chung: Học sinh giải theo cách khác nhưng lập luận chặt chẽ, kết quả chính xác vẫn cho điểm tối đa tương ứng từng phần. Bài hình học không vẽ hình hoặc vẽ hình sai cơ bản không chấm điểm.
+
+--- TABLE 0 (1x2) ---
+  R0: ['UBND XÃ XUÂN ĐÔNG\nTRƯỜNG THCS TRẦN PHÚ\nĐỀ DÀNH CHO HS HÒA NHẬP', 'KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I\nNăm học: 2026 – 2027\nMôn: Toán – Lớp 9\nThời gian làm bài: 90 phút (không kể thời gian giao đề)']
+
+--- TABLE 1 (2x2) ---
+  R0: ['A.  hoặc .', 'B.  hoặc .']
+  R1: ['C.  hoặc .', 'D.  hoặc .']
+
+--- TABLE 2 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 3 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 4 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 5 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 6 (2x2) ---
+  R0: ['A. Tiếp xúc ngoài.', 'B. Tiếp xúc trong.']
+  R1: ['C. Cắt nhau.', 'D. Ở ngoài nhau.']
+
+--- TABLE 7 (2x7) ---
+  R0: ['Câu', '1', '2', '3', '4', '5', '6']
+  R1: ['Đáp án', 'A', 'B', 'C', 'D', 'B', 'A']
+
+--- TABLE 8 (14x3) ---
+  R0: ['Bài / Ý', 'Nội dung đáp án chi tiết', 'Điểm']
+  R1: ['Bài 1a\n(1,0 đ)', 'hoặc', '0,50']
+  R2: ['Bài 1a\n(1,0 đ)', 'Suy ra  hoặc . Vậy phương trình có hai nghiệm  và .', '0,50']
+  R3: ['Bài 1b\n(1,5 đ)', 'Cộng từng vế hai phương trình: .', '0,75']
+  R4: ['Bài 1b\n(1,5 đ)', 'Thay  vào . Vậy hệ có nghiệm .', '0,75']
+  R5: ['Bài 2a\n(1,0 đ)', '', '0,50']
+  R6: ['Bài 2a\n(1,0 đ)', '', '0,50']
+  R7: ['Bài 2b\n(1,0 đ)', '', '0,50']
+  R8: ['Bài 2b\n(1,0 đ)', '', '0,50']
+  R9: ['Bài 3a\n(1,5 đ)', 'Áp dụng định lí Pythagore cho  vuông tại : | .', '0,75']
+  R10: ['Bài 3a\n(1,5 đ)', 'Suy ra .', '0,75']
+  R11: ['Bài 3b\n(1,0 đ)', '(hoặc ).', '0,5']
+  R12: ['Bài 3b\n(1,0 đ)', '(hoặc ).', '0,5']
+  R13: ['TỔNG ĐIỂM PHẦN TỰ LUẬN (Toàn bài: 10,0 điểm)', 'TỔNG ĐIỂM PHẦN TỰ LUẬN (Toàn bài: 10,0 điểm)', '7,0 đ']
+
+--- TABLE 9 (1x3) ---
+  R0: ['DUYỆT CỦA BGH', 'DUYỆT CỦA TỔ TRƯỞNG CHUYÊN MÔN\n\n\n\nHoàng Tấn Thiên', 'GIÁO VIÊN RA ĐỀ | Trần Sáng']

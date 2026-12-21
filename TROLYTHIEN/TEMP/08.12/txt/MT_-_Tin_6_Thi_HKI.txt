@@ -1,0 +1,31 @@
+MA TRẬN ĐỀ THI HKI – TIN HỌC 6 - NĂM HỌC 2026-2027
+=== TABLE 1 (14 rows) ===
+R0: TT | Nội dung kiến thức | Đơn vị kiến thức | Mức độ nhận thức | < | < | < | < | < | < | < | Tổng | < | < | < | % Tổng điểm | <
+R1: TT | Nội dung kiến thức | Đơn vị kiến thức | Nhận biết | < | Thông hiểu | < | Vận dụng | < | Vận dụng cao | < | Số CH | < | Thời gian (phút) |  | <
+R2: TT | Nội dung kiến thức | Đơn vị kiến thức | Số CH | Thời gian (Phút) | Số CH | Thời gian (Phút) | Số CH | Thời gian (Phút) | Số CH | Thời gian (Phút) | TN | TL |  |  | <
+R3: 1 | Chủ đề A: Máy tính và cộng đồng | Thông tin và dữ liệu | 1 TN | 1 | 1TN | 1 |  |  |  |  | 2TN |  | 2 | 22.5 % | <
+R4: 1 | Chủ đề A: Máy tính và cộng đồng | Xử lí thông tin | 2TN | 2 | 1TNĐS | 2 |  |  |  |  | 3TN |  | 4 | 22.5 % | <
+R5: 1 | Chủ đề A: Máy tính và cộng đồng | Thông tin trong máy tính | 1TN | 1 | 1TNĐS | 2 |  |  |  |  | 2TN |  | 3 | 22.5 % | <
+R6: 2 | Chủ đề B: Mạng máy tính và Internet | Mạng máy tính | 1TN | 1 | 1TN | 1 | 2TN | 2 |  |  | 4TN |  | 4 | 22.5 % | <
+R7: 2 | Chủ đề B: Mạng máy tính và Internet | Internet | 1TN | 1 | 1TNĐS | 2 | 2TN | 2 |  |  | 4TN |  | 5 | 22.5 % | <
+R8: 3 | Chủ đề C: Tổ chức lưu trữ , tìm kiếm và trao đổi thông tin | Mạng thông tin toàn cầu | 2TN | 2 |  |  | 1TN | 1 |  |  | 3TN |  | 3 | 55 % | <
+R9: 3 | Chủ đề C: Tổ chức lưu trữ , tìm kiếm và trao đổi thông tin | Tìm kiếm thông tin trên internet | 2TN | 2 | 1TNĐS | 2 | 1TN / 1TL | 1 / 7 |  |  | 4TN | 1TL | 12 | 55 % | <
+R10: 3 | Chủ đề C: Tổ chức lưu trữ , tìm kiếm và trao đổi thông tin | Thư điện tử | 2TN | 2 |  |  |  |  | 1TL | 10 | 2TN | 1TL | 12 | 55 % | <
+R11: Tổng | < | < | 12 | 12 | 6 | 10 | 6 | 13 | 1 | 10 | 24 | 2 | 45 | 10 | <
+R12: Tỉ lệ (%) | < | < | 40 | < | 30 | < | 20 | < | 10 | < | 70 | 30 | 100 | 100% | <
+R13: Tỉ lệ chung (%) | < | < | 70 | < | < | < | 30 | < | < | < |  |  | 100 | 100% | <
+=== END TABLE ===
+BẢNG ĐẶC TẢ:
+=== TABLE 2 (11 rows) ===
+R0: TT | Nội dung kiến thức | Đơn vị kiến thức | Mức độ đánh giá | < | < | Số câu hỏi theo mức độ nhận thức | < | < | < | <
+R1: TT | Nội dung kiến thức | Đơn vị kiến thức | Mức độ đánh giá | < | < | Nhận biết | Thông hiểu | Vận dụng | < | Vận dụng cao
+R2: 1 | Chủ đề A: Máy tính và cộng đồng | Thông tin và dữ liệu | Nhận biết được thông tin. / Thông hiểu Nêu được ví dụ minh hoạ tầm quan trọng của thông tin. | < | < | 1TN | 1TN |  | < | 
+R3: 1 | Chủ đề A: Máy tính và cộng đồng | Xử lí thông tin | Thông hiểu / Nêu được ví dụ minh hoạ cụ thể cho thu thập, lưu trữ, xử lí và truyền thông tin. | < | < | 2TN | 1TNĐS |  | < | 
+R4: 1 | Chủ đề A: Máy tính và cộng đồng | Thông tin trong máy tính | Nhận biết / Biết được tên và độ lớn  của các đơn vị cơ bản đo dung lượng thông tin: Byte, KB, MB, GB, quy đổi được một cách gần đúng giữa các đơn vị đo lường này. / Vận dụng / Xác định được khả năng lưu trữ của các thiết bị nhớ thông dụng như đĩa quang, đĩa từ, đĩa cứng, USB, CD, thẻ nhớ,… / Vận dụng cao / Biết cách mã hóa 1 số hệ 10 về dãy số nhị phân | < | < | 1TN | 1TNĐS |  | < | 
+R5: 2 | Chủ đề B: Mạng máy tính và Internet | Mạng máy tính | Hiểu lợi ích của mạng máy tính. | < | < | 1TN | 1TN | 2TN | < | 
+R6: 2 | Chủ đề B: Mạng máy tính và Internet | Internet | Nhận biết / - Biết Internet là gì. / - Biết được một số lợi ích chính của Internet. / Thông hiểu / Hiểu  được những lợi ích của Internet. | < | < | 1TN | 1TNĐS | 2TN | < | 
+R7: 3 | Chủ đề C: Tổ chức lưu trữ , tìm kiếm và trao đổi thông tin | Mạng thông tin toàn cầu | Nhận biết / Trình bày được sơ lược về các khái niệm WWW, website, địa chỉ của website, trình duyệt. / Thông hiểu / Phân biệt được giữa trang web và siêu văn bản. | < | < | 2TN |  | 1TN | < | 
+R8: 3 | Chủ đề C: Tổ chức lưu trữ , tìm kiếm và trao đổi thông tin | Tìm kiếm thông tin trên internet | Nhận biết / Công dụng của máy tìm kiếm, từ khóa. / Thông hiểu / Xác định được từ khoá ứng với một mục đích tìm kiếm cho trước. | < | < | 2TN | 1TNĐS | 1TN / 1TL | < | 
+R9: 3 | Chủ đề C: Tổ chức lưu trữ , tìm kiếm và trao đổi thông tin | Thư điện tử | Nhận biết / Biết thư điện tử là gì? Biết ưu điểm và nhược điểm của dịch vụ thư điện tử so với các phương thức liên lạc khác. / Biết tài khoản thư điện tử, hộp thư điện tử, thành phần địa chỉ của thư điện tử. / Thông hiểu / Nêu được những ưu, nhược điểm cơ bản của dịch vụ thư điện tử so với các phương thức liên lạc khác. / Xác định được địa chỉ thư điện tử. | < | < | 2TN |  | 1TL | < | 
+R10: Tổ chuyên môn / Hoàng Tấn Thiên | Giáo viên bộ môn / Dương Quang Tùng | < | < | <
+=== END TABLE ===

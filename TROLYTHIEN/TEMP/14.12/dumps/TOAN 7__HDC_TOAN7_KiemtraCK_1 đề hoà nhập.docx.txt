@@ -1,0 +1,27 @@
+FILE: TOAN 7/HDC_TOAN7_KiemtraCK_1 đề hoà nhập.docx
+OMML: 0 | MEDIA: 6 (['image1.wmf', 'image2.wmf', 'image3.wmf', 'image4.wmf', 'image5.wmf', 'image6.wmf']) | FLAGS: ['WMF/EMF=6']
+
+--- TABLE ---
+TRƯỜNG THCS TRẦN PHÚ | KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I / NĂM HỌC 2026 – 2027 / HƯỚNG DẪN CHẤM TOÁN 7 / ĐỀ HS HOÀ NHẬP
+--- END TABLE ---
+I. TRẮC NGHIỆM. 6,0 điểm)
+Mỗi phương án chọn đúng đạt 0,5 điểm. ( Tổng 6,0 đ).
+--- TABLE ---
+Câu | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+Đáp án | A | B | A | D | C | B | B | D | A | B | B | C
+--- END TABLE ---
+II. TỰ LUẬN (4,0 điểm)
+--- TABLE ---
+Bài | Lời giải | Điểm
+1 / 1,0đ |  | 0,5đ / 0,25đ + 0,25đ
+3 / 1,5đ | a.  Dãy số liệu là: Số bạn nữ tự đánh giá nấu ăn: 1; 7; 4; 3 | 0,5đ
+ | b. Dữ liệu trên không đại diện cho khả năng tự nấu ăn của các bạn học sinh lớp 7A được. / Vì các dữ liệu trên chỉ được thu thập từ việc khảo sát các bạn nữ, thiếu dữ liệu của các bạn nam. | 0,5đ / 0,5đ
+4 / 1,5đ | a. Điền vào dấu chấm là: bằng nhau | 0,5đ
+ | b. Vì  và  là hai góc kề bù nên ta có: / Suy ra: / Hay: | 0,5đ / 0,5đ
+--- END TABLE ---
+Lưu ý: Học sinh nào có cách giải khác đúng vẫn cho điểm tối đa.
+--- TABLE ---
+Tổ chuyên môn |  | Giáo viên ra đề
+Hoàng Tấn Thiên |  | Lê Thị Bình             Hoàng Xuân Ánh
+ | BAN GIÁM HIỆU | 
+--- END TABLE ---

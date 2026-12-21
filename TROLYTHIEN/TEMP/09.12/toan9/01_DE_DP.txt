@@ -1,0 +1,108 @@
+=== Đề dự phòng Toán 9.docx | oMath=189, OLE=0, Img=3, paras=28, tables=17 ===
+P0: I. PHẦN TRẮC NGHIỆM (3,0 điểm) — Khoanh tròn chữ cái trước câu trả lời đúng nhất:
+P1: Câu 1. Nghiệm của phương trình tích  là
+P2: Câu 2. Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?
+P3: Câu 3. Cặp số  là nghiệm của hệ phương trình nào sau đây?
+P4: Câu 4. Cho hai số thực . Khẳng định nào sau đây là đúng?
+P5: Câu 5. Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?
+P6: Câu 6. Căn bậc hai số học của  là
+P7: Câu 7. Điều kiện xác định của căn thức  là
+P8: Câu 8. Giá trị của biểu thức  là
+P9: Câu 10. Giá trị của biểu thức  là
+P10: Câu 11. Số trục đối xứng của một đường tròn là
+P11: Câu 12. Cho hai đường tròn  và  có . Vị trí tương đối của hai đường tròn đó là
+P12: II. PHẦN TỰ LUẬN (7,0 điểm)
+P13: Bài 1. (1,5 điểm) Giải các phương trình, hệ phương trình và bất phương trình sau:
+P14: Bài 2. (1,5 điểm)
+P15: a) Tính giá trị của biểu thức: .
+P16: b) Rút gọn biểu thức:  với  và .
+P17: c) Tìm tất cả các giá trị nguyên của  để biểu thức  nhận giá trị nguyên.
+P18: Bài 3. (1,0 điểm) Trong hội chợ sách gây quỹ khuyến học, lớp 9B bán hai loại sách là sách tham khảo và truyện tranh. Tổng số sách cả hai loại lớp đã bán là  quyển, thu được tổng cộng  đồng. Biết giá bán mỗi quyển sách tham khảo là  đồng và mỗi quyển truyện tranh là  đồng. Tính số quyển sách tham khảo và số quyển truyện tranh lớp 9B đã bán.
+P20: ————— HẾT —————
+P21: (Học sinh không được sử dụng tài liệu; giám thị không giải thích gì thêm)
+P23: HƯỚNG DẪN CHẤM VÀ THANG ĐIỂM CHI TIẾT
+ĐỀ DỰ PHÒNG – MÔN TOÁN LỚP 9 – HỌC KÌ I (2026 – 2027)
+P24: I. PHẦN TRẮC NGHIỆM (3,0 điểm — Mỗi câu trả lời đúng được 0,25 điểm)
+P25: II. PHẦN TỰ LUẬN (7,0 điểm)
+P26: Lưu ý chung: Học sinh giải theo cách khác nhưng lập luận chặt chẽ, kết quả chính xác vẫn cho điểm tối đa tương ứng từng phần. Bài hình học không vẽ hình hoặc vẽ hình sai cơ bản không chấm điểm.
+
+--- TABLE 0 (1x2) ---
+  R0: ['UBND XÃ XUÂN ĐÔNG\nTRƯỜNG THCS TRẦN PHÚ\nĐỀ DỰ PHÒNG', 'KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I | NĂM HỌC 2026 – 2027\nMôn: Toán – Lớp 9 | Thời gian: 90 phút (không kể thời gian giao đề)']
+
+--- TABLE 1 (1x4) ---
+  R0: ['A.  hoặc .', 'B.  hoặc .', 'C.  hoặc .', 'D.  hoặc .']
+
+--- TABLE 2 (1x4) ---
+  R0: ['A.', 'B.', 'C.', 'D.']
+
+--- TABLE 3 (1x4) ---
+  R0: ['A.', 'B.', 'C.', 'D.']
+
+--- TABLE 4 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 5 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 6 (1x4) ---
+  R0: ['A. .', 'B. .', 'C.  và .', 'D. .']
+
+--- TABLE 7 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 8 (2x5) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+  R1: ['Câu 9. Cho tam giác  vuông tại  có độ dài các cạnh như hình vẽ bên. Giá trị của  bằng', 'Câu 9. Cho tam giác  vuông tại  có độ dài các cạnh như hình vẽ bên. Giá trị của  bằng', 'Câu 9. Cho tam giác  vuông tại  có độ dài các cạnh như hình vẽ bên. Giá trị của  bằng', '', '']
+
+--- TABLE 9 (1x4) ---
+  R0: ['A. .', 'B. .', 'C. .', 'D. .']
+
+--- TABLE 10 (1x4) ---
+  R0: ['A. .', 'B. Vô số.', 'C. .', 'D. .']
+
+--- TABLE 11 (1x4) ---
+  R0: ['A. Tiếp xúc ngoài.', 'B. Cắt nhau.', 'C. Tiếp xúc trong.', 'D. Đựng nhau.']
+
+--- TABLE 12 (1x3) ---
+  R0: ['a) ;', 'b) ;', 'c) .']
+
+--- TABLE 13 (2x2) ---
+  R0: ['Bài 4. (2,0 điểm) Cho đường tròn , dây . Kẻ  tại . Tia  cắt tiếp tuyến tại  của đường tròn  ở điểm  (hình vẽ). | a) Chứng minh  là trung điểm của  và tính độ dài đoạn thẳng . | b) Chứng minh  là tiếp tuyến của đường tròn  và bốn điểm  cùng thuộc một đường tròn. | c) Tính độ dài các đoạn thẳng ,  và diện tích tứ giác .', '']
+  R1: ['Bài 5. (1,0 điểm) Một chiếc thang dài  dựa vào một bức tường thẳng đứng tạo với mặt đất nằm ngang góc  (đầu thang tại , chân thang tại , chân tường tại , hình vẽ). | a) Tính khoảng cách  và chiều cao  (làm tròn đến chữ số thập phân thứ hai). | b) Để đảm bảo an toàn, cần dịch chân thang  ra xa tường thêm bao nhiêu mét để thang tạo với mặt đất góc  (làm tròn đến chữ số thập phân thứ hai)? Ngoài ra, bóng đèn gắn tại  chiếu xuống mặt đất vùng sáng hình quạt tròn tâm , bán kính  và góc ở tâm . Tính diện tích vùng sáng đó (lấy , làm tròn đến chữ số thập phân thứ hai).', '']
+
+--- TABLE 14 (2x13) ---
+  R0: ['Câu', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+  R1: ['Đáp án', 'D', 'A', 'C', 'B', 'C', 'A', 'D', 'B', 'A', 'D', 'B', 'C']
+
+--- TABLE 15 (28x3) ---
+  R0: ['Bài / Ý', 'Nội dung đáp án chi tiết', 'Điểm']
+  R1: ['Bài 1a\n(0,5 đ)', 'hoặc', '0,25']
+  R2: ['Bài 1a\n(0,5 đ)', 'Giải được  hoặc . Vậy phương trình có hai nghiệm  và .', '0,25']
+  R3: ['Bài 1b\n(0,5 đ)', 'Cộng từng vế hai phương trình: .', '0,25']
+  R4: ['Bài 1b\n(0,5 đ)', 'Thay  vào . Vậy hệ có nghiệm duy nhất .', '0,25']
+  R5: ['Bài 1c\n(0,5 đ)', '', '0,25']
+  R6: ['Bài 1c\n(0,5 đ)', '. Vậy nghiệm của bất phương trình là .', '0,25']
+  R7: ['Bài 2a\n(0,5 đ)', '', '0,25']
+  R8: ['Bài 2a\n(0,5 đ)', '', '0,25']
+  R9: ['Bài 2b\n(0,5 đ)', 'Với :', '0,25']
+  R10: ['Bài 2b\n(0,5 đ)', '', '0,25']
+  R11: ['Bài 2c\n(0,5 đ)', 'Với : để  thì  là ước dương lớn hơn  của .', '0,25']
+  R12: ['Bài 2c\n(0,5 đ)', 'Suy ra . Đối chiếu ĐKXĐ () được .', '0,25']
+  R13: ['Bài 3\n(1,0 đ)', 'Gọi số quyển sách tham khảo và truyện tranh đã bán lần lượt là  (quyển; ). | Ta có hệ phương trình:', '0,75']
+  R14: ['Bài 3\n(1,0 đ)', 'Giải hệ thu được ,  (thỏa mãn). Vậy lớp bán được  quyển sách tham khảo và  quyển truyện tranh.', '0,25']
+  R15: ['Bài 4a\n(0,5 đ)', 'Xét  cân tại  () có đường cao  nên  đồng thời là đường trung tuyến  là trung điểm .', '0,25']
+  R16: ['Bài 4a\n(0,5 đ)', 'Áp dụng định lí Pythagore trong  vuông tại : .', '0,25']
+  R17: ['Bài 4b\n(1,0 đ)', 'Vì  là đường trung trực của  và  nên  và .', '0,25']
+  R18: ['Bài 4b\n(1,0 đ)', 'Xét  và : , ,  chung  (c.g.c).', '0,25']
+  R19: ['Bài 4b\n(1,0 đ)', 'Suy ra  tại , nên  là tiếp tuyến của .', '0,25']
+  R20: ['Bài 4b\n(1,0 đ)', 'Vì  nên  cùng thuộc đường tròn đường kính  cùng thuộc đường tròn đường kính .', '0,25']
+  R21: ['Bài 4c\n(0,5 đ)', 'Trong  vuông tại : , . | Trong  vuông tại : ; .', '0,25']
+  R22: ['Bài 4c\n(0,5 đ)', 'Diện tích tứ giác : .', '0,25']
+  R23: ['Bài 5a\n(0,5 đ)', 'Xét  vuông tại : .', '0,25']
+  R24: ['Bài 5a\n(0,5 đ)', '.', '0,25']
+  R25: ['Bài 5b\n(0,5 đ)', 'Khi thang tạo với mặt đất góc , khoảng cách mới từ chân thang đến tường: . | Cần dịch chân thang ra xa thêm: .', '0,25']
+  R26: ['Bài 5b\n(0,5 đ)', 'Diện tích vùng sáng hình quạt tròn: .', '0,25']
+  R27: ['TỔNG ĐIỂM PHẦN TỰ LUẬN (Toàn bài: 10,0 điểm)', 'TỔNG ĐIỂM PHẦN TỰ LUẬN (Toàn bài: 10,0 điểm)', '7,0 đ']
+
+--- TABLE 16 (1x3) ---
+  R0: ['DUYỆT CỦA BGH', 'DUYỆT CỦA TỔ TRƯỞNG CHUYÊN MÔN\n\n\n\nHoàng Tấn Thiên', 'GIÁO VIÊN RA ĐỀ | Trần Sáng']

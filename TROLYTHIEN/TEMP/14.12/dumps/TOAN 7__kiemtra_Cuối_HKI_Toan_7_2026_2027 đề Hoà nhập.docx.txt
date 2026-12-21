@@ -1,0 +1,59 @@
+FILE: TOAN 7/kiemtra_Cuối_HKI_Toan_7_2026_2027 đề Hoà nhập.docx
+OMML: 0 | MEDIA: 25 (['image1.wmf', 'image2.wmf', 'image3.wmf', 'image4.wmf', 'image5.wmf', 'image6.wmf', 'image7.wmf', 'image8.wmf']) | FLAGS: ['WMF/EMF=22']
+
+--- TABLE ---
+TRƯỜNG THCS TRẦN PHÚ / ĐỀ HS HÒA NHẬP | KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I / Năm học: 2026 – 2027 / Môn: Toán 7 – Thời gian: 90 phút
+--- END TABLE ---
+I. TRẮC NGHIỆM (6,0 điểm)
+Chọn chữ cái đứng trước câu trả lời đúng trong các câu sau rồi ghi vào giấy làm bài.
+Câu 1: Trong các số sau số nào không là số hữu tỉ?
+A..B. .C. 12,5.D. -1.
+Câu 2: Số đối của số -6,5 là
+A. - 6,5.B. 6,5.C..           D..
+Câu 3: Căn bậc hai số học của 9 là
+A. 3.B. -3.C. 81.D. -81.
+Câu 4: Trong các số sau, số nào là số thập phân hữu hạn?
+A..B. 0,(01).C. 16,2325…D. 4,5.
+Câu 5: Tập hợp các số thực được kí hiệu là
+B. .C.D. .
+Câu 6: Khẳng định nào sau đây là sai?
+A.  B. .           C. D.
+Câu 7: Quan sát hình vẽ sau. Góc O1 và góc O2 là hai góc
+A. kề nhau.           B. đối đỉnh.          C. kề bù.  D. So le trong.
+Câu 8: Cho điểm A nằm ngoài đường thẳng d. Có bao nhiêu đường thẳng đi qua điểm A và song song với đường thẳng d?
+A. vô số.  B. 3.C. 2.D. 1.
+Câu 9: Cho hai tam giác và  có AB = MN, AC = MP, BC = NP.
+Nhận xét nào sau đây đúng?
+A. B. .     C.. D..
+Câu 10: Đường thẳng d là đường trung trực của đoạn thẳng AB khi
+A. đường thẳng d cắt đoạn thẳng AB.
+B. đường thẳng d vuông góc với AB tại trung điểm của đoạn thẳng AB.
+C. đường thẳng d vuông góc với đoạn thẳng AB.
+D. đường thẳng d đi qua trung điểm của đoạn thẳng AB.
+Câu 11: Bảng số liệu sau cho biết tỉ lệ các loại sách ở một thư viện trường học. Hỏi loại sách nào có nhiều nhất trong thư viện?
+--- TABLE ---
+Loại sách | Sách giáo khoa | Sách tham khảo | Sách khác | Sách truyện
+Tỉ lệ | 40% | 25% | 15% | 20%
+--- END TABLE ---
+A. Sách tham khảo.B. Sách giáo khoa.C. Sách truyện.        D. Sách khác.
+Câu 12. Biểu đồ sau thể hiện loại kem bán được trong một ngày của một cửa hàng.
+Hãy cho biết, tỉ lệ kem ốc quế bán được trong một ngày chiếm tỉ lệ bao nhiêu?
+A. 11%.B. 50%.C. 25% .D. 8%.
+II. TỰ LUẬN (4,0 điểm)
+Bài 1. (1,0 điểm) Thực hiện phép tính:
+…………………………………………………………………………………………………
+…………………………………………………………………………………………………
+…………………………………………………………………………………………………Bài 3. (1,5 điểm) Kết quả tìm hiểu về khả năng tự nấu ăn của các bạn lớp 7A được cho bởi bảng sau:
+--- TABLE ---
+Khả năng tự nấu ăn | Không đạt | Đạt | Khá | Tốt
+Số bạn nữ tự đánh giá | 1 | 7 | 4 | 3
+--- END TABLE ---
+a. Trong hai dãy dữ liệu trên, dãy nào là dãy số liệu?
+…………………………………………………………………………………………………
+b. Dữ liệu trên có đại diện cho khả năng tự nấu ăn của các bạn lớp 7A được không? Tại sao?
+………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………Bài 4. (1,5 điểm)
+a. Điền vào chỗ (...) để hoàn thành định lí sau: “Hai góc đối đỉnh thì.....................................”
+--- TABLE ---
+b. Cho hình vẽ, biết . Khi đó, số đo của  là bao nhiêu? Vì sao? / ………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………… | 
+--- END TABLE ---
+............................... Hết ..............................

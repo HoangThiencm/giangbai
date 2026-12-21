@@ -1,0 +1,74 @@
+P01 [jc=center shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'28'} col={'FF0000'} b={'B'} math=0]: BÀI: RÚT GỌN BIỂU THỨC CÓ CHỨA CĂN THỨC
+P02 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 1. Đưa thừa số ra ngoài dấu căn với biểu thức không âm
+P03 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=2]: Phương pháp giải. Tách biểu thức dưới căn thành tích có thừa số là bình phương. Dùng  khi .
+P04 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Chỉ đưa ra ngoài căn những thừa số đã biết không âm. Không cộng các biểu thức khác căn.
+TBL01 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P05 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 2. Đưa thừa số ra ngoài dấu căn có giá trị tuyệt đối
+P06 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=1]: Phương pháp giải. Dùng , sau đó xét dấu nếu có điều kiện của biến.
+P07 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=3]: Lưu ý. Không thay  bằng  khi chưa biết . Bình phương một số âm phải đặt số âm trong ngoặc.
+TBL02 [rows=3 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P08 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 3. Đưa thừa số vào trong dấu căn
+P09 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=5]: Phương pháp giải. Với : nếu , ; nếu , .
+P10 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Khi hệ số âm, dấu trừ vẫn ở ngoài căn.
+TBL03 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P11 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 4. So sánh và sắp xếp các căn thức
+P12 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Đưa hệ số dương vào căn rồi so sánh các biểu thức dưới căn; hoặc bình phương hai số không âm để so sán
+P13 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Với hai số âm, số có giá trị tuyệt đối lớn hơn lại nhỏ hơn.
+TBL04 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P14 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 5. Khử mẫu của biểu thức lấy căn
+P15 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=2]: Phương pháp giải. Với , dùng , rồi đưa thừa số ra ngoài căn nếu có thể.
+P16 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Khử mẫu bên trong dấu căn khác với trục căn ở mẫu của một phân thức. Nêu điều kiện của biến trước khi biến đổi.
+TBL05 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P17 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 6. Trục căn thức ở mẫu là một đơn thức chứa căn
+P18 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Rút gọn căn ở mẫu nếu cần; nhân cả tử và mẫu với một căn thức thích hợp để mẫu không còn chứa căn.
+P19 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Chỉ khử các nhân tử chung. Nếu tử là một tổng, phải nhân tất cả các số hạng của tử.
+TBL06 [rows=2 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P20 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 7. Trục căn thức ở mẫu bằng biểu thức liên hợp
+P21 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=1]: Phương pháp giải. Nhân cả tử và mẫu với biểu thức liên hợp, dùng  rồi rút gọn.
+P22 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Liên hợp chỉ đổi dấu giữa hai số hạng. Có thể đưa thừa số ra ngoài căn trước khi chọn liên hợp.
+TBL07 [rows=2 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P23 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 8. Trục căn thức ở mẫu có chứa biến
+P24 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Với điều kiện đã cho, chọn căn thức hoặc liên hợp để nhân cả tử và mẫu; phân tích tử thành nhân tử để 
+P25 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Giữ nguyên điều kiện ban đầu. Nếu liên hợp có thể bằng 0, phải xét riêng trường hợp đó hoặc phân tích nhân tử trự
+TBL08 [rows=2 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P26 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 9. Thực hiện phép tính với các căn thức đồng dạng
+P27 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Đưa thừa số ra ngoài căn, khử mẫu trong căn nếu có, rồi cộng trừ các hệ số của căn thức đồng dạng.
+P28 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=1]: Lưu ý. Không có quy tắc . Chỉ gộp các căn có cùng biểu thức dưới căn.
+TBL09 [rows=5 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P29 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 10. Thực hiện phép nhân, chia và dùng hằng đẳng thức
+P30 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Thực hiện phép nhân chia theo đúng thứ tự; khai triển hoặc phân tích theo hằng đẳng thức rồi thu gọn.
+P31 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Tính từng bước và kiểm tra hệ số. Bình phương một tổng phải có số hạng gấp đôi tích.
+TBL10 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P32 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 11. Rút gọn căn của bình phương và xét dấu
+P33 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=2]: Phương pháp giải. Nhận diện . So sánh các số trong  để bỏ giá trị tuyệt đối rồi thu gọn.
+P34 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Căn bậc hai số học luôn không âm. Không bỏ dấu giá trị tuyệt đối khi chưa xét dấu.
+TBL11 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P35 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 12. Rút gọn phân thức chứa biến bằng phân tích nhân tử
+P36 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=2]: Phương pháp giải. Tìm điều kiện xác định. Đặt , , để nhận ra nhân tử chung và các hằng đẳng thức; phân tích tử, mẫu rồi 
+P37 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=1]: Lưu ý. Dùng  và hằng đẳng thức tổng, hiệu hai lập phương. Không khử từng số hạng của một tổng. Giữ các giá trị bị loại t
+TBL12 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P38 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 13. Rút gọn tổng và hiệu các phân thức chứa biến
+P39 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Tìm điều kiện xác định; phân tích mẫu thành nhân tử hoặc dùng liên hợp để tìm mẫu chung. Quy đồng, thu
+P40 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=2]: Lưu ý. Dấu trừ trước phân thức tác động lên toàn bộ tử số. Với mẫu , có thể đổi thành  trước khi quy đồng.
+TBL13 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P41 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 14. Rút gọn tích và thương các phân thức chứa biến
+P42 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Tìm điều kiện xác định, kể cả điều kiện phân thức chia khác 0. Đổi phép chia thành phép nhân với nghịc
+P43 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Phải thu gọn tổng trong ngoặc trước khi khử nhân tử với thừa số bên ngoài. Với phép chia, cần kiểm tra cả tử và m
+TBL14 [rows=4 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P44 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 15. Rút gọn biểu thức chứa biến và các yêu cầu vận dụng
+P45 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Xác định điều kiện; phân tích nhân tử, trục căn hoặc quy đồng để rút gọn biểu thức. Dùng kết quả rút g
+P46 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=3]: Lưu ý. Giá trị thay vào và nghiệm tìm được phải thỏa mãn điều kiện ban đầu. Nếu đặt  thì cần  và cuối cùng đổi về .
+TBL15 [rows=5 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P47 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 16. Rút gọn căn thức lồng nhau
+P48 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=1]: Phương pháp giải. Nhận diện ; đưa căn về giá trị tuyệt đối rồi xét dấu.
+P49 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Phải kiểm tra cả mẫu dưới căn và dấu của biểu thức sau khi khai căn.
+TBL16 [rows=3 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P50 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 17. Tính giá trị biểu thức tại một giá trị chứa căn
+P51 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Rút gọn giá trị được cho bằng liên hợp; tìm quan hệ đơn giản của biến rồi thay vào biểu thức.
+P52 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=0]: Lưu ý. Không thay số thập phân gần đúng vào giữa quá trình tính nếu đề yêu cầu giá trị chính xác.
+TBL17 [rows=2 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P53 [jc= shd=009DB8 bdr=False pb=False sp={'before': '160'} f=set() sz={'24'} col={'FFFFFF'} b={'B'} math=0]: Dạng 18. Vận dụng công thức có sẵn
+P54 [jc= shd=EAF7F6 bdr=False pb=False sp={} f=set() sz=set() col={'00878A'} b={'B'} math=0]: Phương pháp giải. Xác định điều kiện để căn và mẫu có nghĩa; thực hiện trục căn và thay số theo yêu cầu.
+P55 [jc= shd=FFF2F7 bdr=False pb=False sp={} f=set() sz=set() col={'DF007A'} b={'B'} math=1]: Lưu ý. Xem đây là bài vận dụng công thức được cung cấp; không cần kiến thức vật lí ngoài đề. Với công thức này, lấy .
+TBL18 [rows=2 cols=2 grid=['5103', '5103'] bdr=(top=single/A7BBC6,left=single/A7BBC6,bottom=single/A7BBC6,right=single/A7BBC6,insideH=single/A7BBC6,insideV=single/A7BBC6)] R0=['(008E95: BÀI TẬP TẠI LỚP)', '(E50083: BÀI TẬP TƯƠNG TỰ)']
+P56 [jc= shd= bdr=False pb=False sp={} f=set() sz=set() col=set() b=set() math=0]: 

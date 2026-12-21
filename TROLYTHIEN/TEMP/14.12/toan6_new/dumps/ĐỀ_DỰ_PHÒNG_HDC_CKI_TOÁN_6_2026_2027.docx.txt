@@ -1,0 +1,120 @@
+FILE: ĐỀ_DỰ_PHÒNG_HDC_CKI_TOÁN_6_2026_2027.docx | OMML=125 | IMG=4 | FLAGS=[]
+
+--- TABLE ---
+UBND XÃ XUÂN ĐÔNGTRƯỜNG THCS TRẦN PHÚĐỀ DỰ PHÒNG | KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ INăm học: 2026 – 2027Môn: Toán – Lớp 6Thời gian làm bài: 90 phút (không kể thời gian giao đề)
+--- END TABLE ---
+I. PHẦN TRẮC NGHIỆM (3,0 điểm)
+Em hãy khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất trong mỗi câu sau:
+Câu 1. Cho tập hợp [K={4;7;10;13;16}]. Khẳng định nào sau đây là đúng?
+--- TABLE ---
+A. [12∈K]. | B. [7∉K]. | C. [10∈K]. | D. [16∉K].
+--- END TABLE ---
+Câu 2. Tập hợp các ước nguyên của 23 là
+--- TABLE ---
+A. {-23; -1; 1; 23}. | B. {-1; -23}. | C. {1; 23}. | D. {0; 23; 46; ...}.
+--- END TABLE ---
+Câu 3. Trong các số sau, số chia hết cho cả [2] và [5] là
+--- TABLE ---
+A. [235]. | B. [412]. | C. [804]. | D. [670].
+--- END TABLE ---
+Câu 4. Số đối của [34] là
+--- TABLE ---
+A. [43]. | B. [-34]. | C. [34]. | D. [-43].
+--- END TABLE ---
+Câu 5. Số liền sau của số nguyên [-19] là
+--- TABLE ---
+A. [-20]. | B. [-18]. | C. [18]. | D. [20].
+--- END TABLE ---
+Câu 6. Kết quả sắp xếp các số nguyên [-8;3;0;-14] theo thứ tự giảm dần là
+--- TABLE ---
+A. [-14;-8;0;3]. | B. [-8;-14;0;3].
+C. [3;0;-14;-8]. | D. [3;0;-8;-14].
+--- END TABLE ---
+Câu 7. Quan sát bốn hình vẽ sau, hình không có tâm đối xứng là
+--- TABLE ---
+A. H1. | B. H2. | C. H3. | D. H4.
+--- END TABLE ---
+Câu 8. Trong các hình vẽ dưới đây, hình có dạng tam giác đều là
+--- TABLE ---
+A. Hình 4. | B. Hình 2. | C. Hình 3. | D. Hình 1.
+--- END TABLE ---
+Câu 9. Trong các chữ cái in hoa sau (viết theo nét chuẩn đối xứng), chữ cái có trục đối xứng là
+--- TABLE ---
+A. Chữ H. | B. Chữ N. | C. Chữ S. | D. Chữ Z.
+--- END TABLE ---
+Câu 10. Phân tích số [140] ra thừa số nguyên tố ta được kết quả là
+--- TABLE ---
+A. [2·5·14]. | B. [2^2·5·7]. | C. [2^3·5·7]. | D. [4·5·7].
+--- END TABLE ---
+Câu 11. Một tấm bảng hình bình hành có độ dài một cạnh là [15 cm] và chiều cao tương ứng với cạnh đó là [8 cm]. Diện tích tấm bảng đó là
+--- TABLE ---
+A. [46 cm^2]. | B. [60 cm^2]. | C. [120 cm]. | D. [120 cm^2].
+--- END TABLE ---
+Câu 12. Một tàu ngầm đang ở độ sâu [-30 m] (so với mực nước biển). Sau đó tàu lặn thêm xuống [15 m] nữa. Khi đó tàu ngầm đang ở độ cao bao nhiêu so với mực nước biển?
+--- TABLE ---
+A. [-15 m]. | B. [15 m]. | C. [-45 m]. | D. [45 m].
+--- END TABLE ---
+II. PHẦN TỰ LUẬN (7,0 điểm)
+Bài 1. (1,5 điểm)
+a) Viết tập hợp [M={x∈N^*∣x<7}] bằng cách liệt kê các phần tử.
+b) Sắp xếp các số nguyên sau theo thứ tự giảm dần: [-34;15;0;-9;21;-62].
+c) Tìm số đối của các số nguyên sau: [-49] và [73].
+Bài 2. (2,0 điểm)
+a) Tính hợp lí: [(-64)·28-64·72+400].
+b) Thực hiện phép tính: [3^6:3^4+2^4·[38-(9-3)^2]-2027^0].
+c) Quan sát bốn hình vẽ sau, hãy cho biết hình nào có trục đối xứng, hình nào có tâm đối xứng?
+d) Viết tập hợp [P] gồm các số nguyên [x] thỏa mãn [-3≤x<3] bằng cách liệt kê các phần tử, rồi tính tổng tất cả các phần tử của tập hợp [P].
+Bài 3. (1,0 điểm) Chi đội lớp 6A chuẩn bị [84] quyển vở, [60] cây bút bi và [36] chiếc thước kẻ để chia đều thành các phần quà tặng học sinh có hoàn cảnh khó khăn sao cho số vở, bút bi và thước kẻ ở mỗi phần quà là như nhau. Hỏi có thể chia được nhiều nhất bao nhiêu phần quà? Khi đó mỗi phần quà có bao nhiêu quyển vở, cây bút bi và chiếc thước kẻ?
+Bài 4. (1,5 điểm) Một khu vườn hình thang cân [ABCD] có đáy nhỏ [AB=12 m], đáy lớn [CD=24 m], chiều cao [AH=8 m] và hai cạnh bên [AD=BC=10 m] (như hình vẽ). Bên trong khu vườn, người ta đào một ao cá hình vuông [EFGK] có cạnh [5 m], phần đất còn lại dùng để trồng rau.
+a) Tính chu vi và diện tích khu vườn hình thang cân [ABCD].
+b) Tính diện tích ao cá hình vuông [EFGK] và diện tích phần đất trồng rau.
+c) Người ta làm hàng rào bao quanh khu vườn với chi phí [150 000] đồng/[m] và chi phí mua giống rau là [20 000] đồng/[m^2]. Tính tổng số tiền cần chi trả.
+Bài 5. (1,0 điểm) Tại một xưởng thủ công mĩ nghệ, quy định tính tiền công cho người thợ như sau: mỗi sản phẩm đạt chuẩn được tính [+25 000] đồng, mỗi sản phẩm bị lỗi bị trừ [-15 000] đồng.
+a) Tuần qua cô Hoa làm được [40] sản phẩm đạt chuẩn và [4] sản phẩm bị lỗi. Tính số tiền công tuần qua cô Hoa nhận được.
+b) Trong cả tháng, anh Nam làm tổng cộng [120] sản phẩm và thực lĩnh [2 400 000] đồng tiền công. Hỏi anh Nam đã làm được bao nhiêu sản phẩm đạt chuẩn và bao nhiêu sản phẩm bị lỗi?
+————— HẾT —————
+(Học sinh không được sử dụng tài liệu; giám thị không giải thích gì thêm)
+--- TABLE ---
+UBND XÃ XUÂN ĐÔNG / TRƯỜNG THCS TRẦN PHÚ / ĐỀ DỰ PHÒNG | ĐỀ KIỂM TRA ĐÁNH GIÁ CUỐI HKI / Năm học: 2026 – 2027 / HƯỚNG DẪN CHẤM TOÁN 6
+--- END TABLE ---
+I. PHẦN TRẮC NGHIỆM (3,0 điểm — Mỗi câu trả lời đúng được 0,25 điểm)
+--- TABLE ---
+Câu | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+Đáp án | C | A | D | B | B | D | C | A | A | B | D | C
+--- END TABLE ---
+II. PHẦN TỰ LUẬN (7,0 điểm)
+--- TABLE ---
+Bài / Ý | Nội dung đáp án chi tiết | Điểm
+Bài 1a(0,5 đ) | [M={1;2;3;4;5;6}] | 0,50
+Bài 1b(0,5 đ) | Sắp xếp theo thứ tự giảm dần: [21;15;0;-9;-34;-62]. | 0,50
+Bài 1c(0,5 đ) | Số đối của [-49] là [49]. | 0,25
+ | Số đối của [73] là [-73]. | 0,25
+Bài 2a(0,5 đ) | [(-64)·28-64·72+400=(-64)·28+(-64)·72+400=(-64)·(28+72)+400] | 0,25
+ | [=(-64)·100+400=-6400+400=-6000] | 0,25
+Bài 2b(0,5 đ) | [3^6:3^4+2^4·[38-(9-3)^2]-2027^0=3^2+16·[38-6^2]-1] | 0,25
+ | [=9+16·[38-36]-1=9+16·2-1=9+32-1=40] | 0,25
+Bài 2c(0,5 đ) | Các hình có trục đối xứng là: Hình 1, Hình 2, Hình 3. / Các hình có tâm đối xứng là: Hình 2, Hình 3, Hình 4. | 0,5
+ | Chỉ tìm đúng 3- 4 hình trong đáp án đúng được 0,25 điểm | 
+Bài 2d(0,5 đ) | [P={-3;-2;-1;0;1;2}] | 0,25
+ | Tổng các phần tử của [P]: [(-3)+(-2)+(-1)+0+1+2=(-3)+[(-2)+2]+[(-1)+1]+0=-3]. | 0,25
+Bài 3(1,0 đ) | Gọi số phần quà nhiều nhất có thể chia được là [x] ([x∈N^*]). / Theo đề bài: [84⋮x], [60⋮x], [36⋮x] và [x] lớn nhất nên [x=ƯCLN(84,60,36)]. | 0,25
+ | Ta có: [84=2^2·3·7]; [60=2^2·3·5]; [36=2^2·3^2] / Suy ra [x=ƯCLN(84,60,36)=2^2·3=12]. / Vậy có thể chia được nhiều nhất [12] phần quà. / .(HS tìm trực tiếp [x=ƯCLN(84,60,36)=2^2·3=12] vẫn ghi điểm tối đa) | 0,5
+ | Khi đó mỗi phần quà có: / [84:12=7] (quyển vở); [60:12=5] (cây bút bi); [36:12=3] (chiếc thước kẻ). | 0,25
+ |  | 
+Bài 4a(0,5 đ) | Chu vi khu vườn hình thang cân [ABCD] là: [12+24+10+10=56 (m)]. | 0,25
+ | Diện tích khu vườn hình thang cân [ABCD] là: [((12+24)·8)/(2)=144 (m^2)]. | 0,25
+Bài 4b(0,5 đ) | Diện tích ao cá hình vuông [EFGK] là: [5^2=25 (m^2)]. | 0,25
+ | Diện tích phần đất trồng rau là: [144-25=119 (m^2)]. | 0,25
+Bài 4c(0,5 đ) | Chi phí làm hàng rào là: [56·150 000=8 400 000] (đồng). / Chi phí mua giống rau là: [119·20 000=2 380 000] (đồng). | 0,25
+ | Tổng số tiền cần chi trả là: [8 400 000+2 380 000=10 780 000] (đồng). | 0,25
+Bài 5a(0,25đ) | Số tiền công tuần qua cô Hoa nhận được là: / [40·25 000+4·(-15 000)=1 000 000-60 000=940 000] (đồng). | 0,25
+Bài 5b(0,75đ) | Giả sử cả [120] sản phẩm của anh Nam đều đạt chuẩn thì tiền công là: [120·25 000=3 000 000] (đồng). / Số tiền công thực lĩnh ít hơn giả sử là: [3 000 000-2 400 000=600 000] (đồng). | 0,25
+ | Mỗi lần thay [1] sản phẩm đạt chuẩn bằng [1] sản phẩm bị lỗi, tiền công bị giảm đi: / [25 000-(-15 000)=40 000] (đồng). | 0,25
+ | Số sản phẩm bị lỗi là: [600 000:40 000=15] (sản phẩm). / Số sản phẩm đạt chuẩn là: [120-15=105] (sản phẩm). / Vậy anh Nam làm được [105] sản phẩm đạt chuẩn và [15] sản phẩm bị lỗi. | 0,25
+TỔNG ĐIỂM PHẦN TỰ LUẬN | 7,0 đ
+--- END TABLE ---
+Lưu ý chung: Học sinh trình bày theo cách khác nhưng lập luận chặt chẽ, kết quả chính xác vẫn cho điểm tối đa tương ứng từng phần.
+--- TABLE ---
+DUYỆT CỦA TỔ TRƯỞNG |  | GIÁO VIÊN
+Hoàng Tấn Thiên | DUYỆT CỦA BGH | Nguyễn Thị Thảo
+--- END TABLE ---

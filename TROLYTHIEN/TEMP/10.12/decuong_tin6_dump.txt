@@ -1,0 +1,193 @@
+=== PARAGRAPHS ===
+P000: ĐỀ CƯƠNG TIN 6 HKI NĂM HỌC 2026-2027
+P001: PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.
+P002: Câu 1: Khi Minh nhìn thấy đèn giao thông chuyển sang màu xanh và các xe ở chiều đèn đỏ đã dừng lại, những gì Minh "thấy" đó được gọi là gì?
+A. Thông tin
+P003: B. Dữ liệu  [U:B; U:.]
+P004: C. Kết quả xử lý
+P005: D. Hiểu biết
+P006: Câu 2 Tờ báo bạn đang đọc được xem là gì trong mối quan hệ với thông tin và dữ liệu?
+A. Thông tin, vì chứa tin tức và nội dung.
+P007: B. Dữ liệu, vì chỉ là ký tự và hình ảnh.
+P008: C. Vật mang tin, chứa dữ liệu để tạo thông tin khi đọc.  [U:C; U:.]
+P009: D. Tri thức, vì cung cấp kiến thức cho người đọc.
+P010: Câu 3 Hoạt động ghi nhớ hoặc ghi chép thông tin ra giấy thuộc bước nào của quá trình xử lí thông tin?
+A. Thu nhận thông tin.
+P011: B. Lưu trữ thông tin.  [U:B; U:.]
+P012: C.  Xử lí thông tin.
+P013: D. Truyền thông tin.
+P014: Câu 4 Giác quan nào sau đây giúp con người thu nhận thông tin về màu sắc và ánh sáng?
+P015: A. Tai.
+P016: B. Mắt.  [U:B; U:.]
+P017: C. Mũi.
+P018: D. Lưỡi.
+P019: Câu 5 Dãy các kí hiệu 0 và 1 dùng để biểu diễn một số được gọi là gì?
+P020: A. Dãy số.
+P021: B. Dãy kí tự.
+P022: C. Dãy bit.  [U:C; U:.]
+P023: D. Dãy mã.
+P024: Câu 6 Một mạng máy tính thường gồm những thành phần chủ yếu nào?
+A. Chỉ có máy tính và dây cáp.
+P025: B. Thiết bị đầu cuối, thiết bị kết nối và phần mềm mạng.  [U:B; U:.]
+P026: C. Chỉ có phần mềm và người dùng.
+P027: D. Chỉ có Internet.
+P028: Câu 7 Hình ảnh dưới minh họa điều gì về mạng máy tính?
+P029: A. Mạng máy tính chỉ dành cho hai người sử dụng.
+P030: B. Mạng máy tính cho phép người dùng trao đổi dữ liệu.  [U:B; U:.]
+P031: C. Mạng máy tính chỉ có thể kết nối qua đám mây.
+P032: D. Mạng máy tính chỉ dùng để chơi game.
+P033: Câu 8 Một văn phòng nhỏ có 3 máy tính và 1 máy in. Để tất cả các máy tính đều có thể in tài liệu trên máy in đó mà không cần di chuyển máy in, giải pháp nào sau đây là phù hợp nhất?
+P034: A. Mua thêm 3 máy in cho mỗi máy tính.
+P035: B. Kết nối 3 máy tính và máy in thành một mạng máy tính.  [U:B; U:.]
+P036: C. Sao chép tài liệu vào USB rồi cắm vào máy tính có máy in.
+P037: D. Gửi tài liệu qua email cho người dùng máy tính có máy in.
+P038: Câu 9 Một người dùng thường xuyên di chuyển giữa các phòng trong nhà và muốn duy trì kết nối Internet liên tục trên máy tính xách tay của mình. Loại kết nối nào sẽ đáp ứng tốt nhất nhu cầu này?
+P039: A. Kết nối có dây Ethernet.
+P040: B. Kết nối không dây Wi-Fi.  [U:B; U:.]
+P041: C. Kết nối qua cổng USB.
+P042: D. Kết nối bằng cáp đồng trục truyền thống
+P043: Câu 10 Đặc điểm nào sau đây cho thấy Internet không thuộc sở hữu của bất kỳ tổ chức hay cá nhân nào?
+P044: A. Tính toàn cầu.
+P045: B. Tính tương tác.
+P046: C. Tính không chủ sở hữu.  [U:C; U:.]
+P047: D. Tính đa dạng.
+P048: Câu 11 Một công ty muốn quảng bá sản phẩm mới đến hàng triệu khách hàng trên toàn thế giới. Đặc điểm nào của Internet giúp thực hiện điều này?
+P049: A. Tính lưu trữ.
+P050: B. Tính ẩn danh.
+P051: C. Tính toàn cầu.  [U:C; U:.]
+P052: D. Tính cập nhật.
+P053: Câu 12 Một người cao tuổi muốn học cách dùng điện thoại thông minh bằng cách tìm các video hướng dẫn trên Internet. Họ có thể tận dụng lợi ích nào của Internet để làm điều này?
+A. Lợi ích cung cấp tiện ích đời sống.
+P054: B. Lợi ích tìm kiếm và khai thác nguồn tài liệu phong phú.  [U:B; U:.]
+P055: C. Lợi ích trao đổi thông tin nhanh chóng, hiệu quả.
+P056: D. Lợi ích giải trí và thư giãn trực tuyến.
+P057: Câu 13 Khi di chuyển con trỏ chuột vào một siêu liên kết, biểu tượng con trỏ chuột thường chuyển thành hình gì?
+P058: A. Hình đồng hồ cát
+P059: B. Hình mũi tên
+P060: C. Hình tam giác ngược
+P061: D. Hình bàn tay  [U:D; U:.]
+P062: Câu 14 Đâu là một ví dụ về trình duyệt web phổ biến?
+P063: A. Microsoft Word
+P064: B. Google Chrome  [U:B; U:.]
+P065: C. Youtube Music
+P066: D. Windows 11
+P067: Câu 15 Bạn đang xem một trang web và thấy một từ hoặc cụm từ được gạch chân và có màu khác. Khi di chuyển chuột vào đó, con trỏ biến thành hình bàn tay. Bạn có thể làm gì với yếu tố này?
+P068: A. Kéo thả để di chuyển nó.
+P069: B. Nháy chuột để chuyển đến một trang hoặc nội dung liên quan khác.  [U:B; U:.]
+P070: C. Sao chép văn bản đó.
+P071: D. Xóa yếu tố đó khỏi trang.
+P072: Câu 16 Trong ngữ cảnh tìm kiếm thông tin trên Internet, "từ khoá" là gì?
+P073: A. Một địa chỉ website cụ thể.
+P074: B. Một từ hoặc cụm từ liên quan đến nội dung cần tìm.  [U:B; U:.]
+P075: C. Một phần mềm hỗ trợ tìm kiếm.
+P076: D. Một tên người dùng để đăng nhập.
+P077: Câu 17 Mục đích của việc đặt từ khoá trong dấu ngoặc kép (" ") khi tìm kiếm là gì?
+A. Để tăng số lượng kết quả tìm kiếm.
+P078: B. Để thu hẹp phạm vi tìm kiếm và nhận kết quả chính xác hơn.  [U:B; U:.]
+P079: C. Để tìm kiếm các từ đồng nghĩa.
+P080: D. Để bỏ qua một số từ trong cụm từ khoá.
+P081: Câu 18 Mỗi địa chỉ thư điện tử có đặc điểm gì trên toàn cầu?
+P082: A. Có thể trùng lặp với nhiều người khác.
+P083: B. Là duy nhất trên toàn cầu.  [U:B; U:.]
+P084: C. Chỉ duy nhất trong cùng một quốc gia.
+P085: D. Có thể thay đổi hàng ngày.
+P086: Câu 19 Bạn đã tìm thấy một hình ảnh minh họa rất phù hợp cho bài tập của mình trên Internet. Để lưu hình ảnh đó về máy tính, bạn sẽ làm gì sau khi nháy chuột phải vào hình ảnh?
+P088: A. Chọn "Sao chép hình ảnh".
+P089: B. Chọn "Mở hình ảnh trong thẻ mới".
+P090: C. Chọn "Lưu hình ảnh thành...".  [U:C; U:.]
+P091: D. Chọn "Kiểm tra".
+P092: Câu 20 Trong địa chỉ thư điện tử, phần "tên đăng nhập" do ai quy định?
+P093: A. Do nhà cung cấp dịch vụ quy định.
+P094: B. Do người sử dụng tự chọn khi đăng kí.  [U:B; U:.]
+P095: C. Do hệ thống tự động tạo ra.
+P096: D. Do cơ quan quản lí mạng quy định.
+P097: Câu 21. Phát biểu nào sau đây không phải là đặc điểm của internet?
+P098: A. Phạm vi hoạt động trên toàn cầu
+P099: B. Có nhiều dịch vụ đa dạng và phong phú
+P100: C. Không thuộc quyền sở hữu của ai
+P101: D. Thông tin chính xác tuyệt đối  [U:D]
+P102: Câu 22. Đâu không phải là thiết bị kết nối:
+P103: A. Đường truyền dữ liệu
+P104: B. Bộ chia
+P105: C. Bộ chuyển mạch
+P106: D. Máy tính  [U:D]
+P107: Câu 23. Mạng máy tính gồm các thành phần
+P108: A. Máy tính và thiết bị kết nối
+P109: B. Thiết bị đầu cuối và thiết bị kết nối
+P110: C. Thiết bị đầu cuối, thiết bị kết nối và phần mềm mạng  [U:C]
+P111: D. Máy tính và phần mềm mạng
+P112: Câu 24. Thiết bị nào sau đây không phải thiết bị đầu cuối ?
+P113: A. Máy tính
+P114: B. Máy in
+P115: C. Bộ định tuyến  [U:C]
+P116: D. Máy quét
+P117: Câu 25. Một máy tính bảng đang được kết nối với mạng không dây. Máy tính bảng là thành phần nào trong mạng máy tính.
+P118: A. Thiết bị đầu cuối  [U:A]
+P119: B. Thiết bị kết nối
+P120: C. Phần mềm mạng
+P121: D. Thiết bị vào
+P122: Câu 26: Để kết nối với Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi
+P123: A. Người quản trị mạng máy tính.
+P124: B. Người quản trị mạng xã hội.
+P125: C. Nhà cung cấp dịch vụ Internet.  [U:C]
+P126: D. Một máy tính khác.
+P128: PHẦN II. Câu trắc nghiệm đúng sai.
+P129: Câu 1 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+P130: Đọc đoạn thông tin sau:
+Máy tính ngày nay đã trở thành một công cụ không thể thiếu trong nhiều lĩnh vực của đời sống. Nó có khả năng thực hiện các hoạt động xử lí thông tin một cách hiệu quả, từ việc tiếp nhận dữ liệu từ người dùng cho đến việc hiển thị kết quả. Để làm được điều đó, máy tính được cấu tạo từ nhiều thành phần khác nhau, mỗi thành phần đảm nhiệm một vai trò riêng biệt trong quá trình xử lí thông tin.
+P131: a) Máy tính có khả năng thu nhận thông tin thông qua các thiết bị vào như bàn phím, chuột.  [U:a)]
+P132: b) Bộ xử lí (CPU) của máy tính chịu trách nhiệm chính trong việc lưu trữ thông tin.
+P133: c) Màn hình và máy in là các thiết bị ra, có chức năng truyền thông tin đến người dùng.  [U:c)]
+P134: d) Máy tính thực hiện quá trình xử lí thông tin thông qua sự phối hợp của bốn thành phần chính.  [U:d)]
+P135: Câu 2 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+P136: Đọc đoạn thông tin sau:
+Trong hệ thống máy tính, việc biểu diễn các con số là một trong những ứng dụng cơ bản của hệ nhị phân. Để máy tính có thể "hiểu" và thao tác với các giá trị số, mỗi con số sẽ được chuyển đổi thành một dãy các kí hiệu 0 và 1. Độ dài của dãy kí hiệu này phụ thuộc vào phạm vi của các số cần biểu diễn. Ví dụ, để biểu diễn các số từ 0 đến 7, chúng ta chỉ cần một dãy gồm ba kí hiệu nhị phân. Quá trình chuyển đổi này giúp máy tính xử lí dữ liệu số một cách hiệu quả.
+P137: a) Để biểu diễn số 7 trong máy tính, cần ít nhất 3 kí hiệu 0 và 1.  [U:a)]
+P138: b) Số 0 trong hệ nhị phân được biểu diễn bằng dãy 000 khi sử dụng 3 kí hiệu.  [U:b)]
+P139: c) Việc biểu diễn các số trong máy tính luôn yêu cầu độ dài dãy kí hiệu nhị phân cố định, không phụ thuộc vào phạm vi số.
+P140: d) Các số từ 0 đến 7 có thể được biểu diễn bằng cách sử dụng phương pháp chia dãy số thành hai nửa (trái, phải) và ghi lại vị trí.  [U:d)]
+P141: Câu 3 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+P142: Một đặc điểm quan trọng khác của Internet là tính không chủ sở hữu. Internet là một mạng máy tính công cộng toàn cầu, không thuộc sở hữu hay do bất kì một tổ chức hoặc cá nhân nào điều hành. Điều này có nghĩa là không có một thực thể duy nhất nào kiểm soát toàn bộ Internet, mà nó được vận hành bởi sự hợp tác của hàng triệu mạng lưới và máy chủ trên khắp thế giới.
+P144: a) Internet không thuộc sở hữu của một cá nhân hay tổ chức nào duy nhất.  [U:a)]
+P145: b) Tính không chủ sở hữu có nghĩa là không có một thực thể nào kiểm soát toàn bộ Internet.  [U:b)]
+P146: c) Chính phủ của các quốc gia là những người duy nhất điều hành và quản lý Internet.
+P147: d) Internet là một mạng máy tính riêng tư, chỉ dành cho một số người được cấp phép.
+P148: Câu 4 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+P149: Đọc đoạn thông tin sau:
+Khi truy cập Internet, đặc biệt là đối với trẻ em và thanh thiếu niên, việc tìm kiếm và tiếp cận thông tin cần có sự giám sát. Trên mạng có cả những thông tin bổ ích, lành mạnh nhưng cũng tồn tại những nội dung độc hại, không phù hợp. Vì vậy, trước khi khám phá các trang web mới hoặc những chủ đề nhạy cảm, việc hỏi ý kiến người lớn hoặc bố mẹ là một hành động cần thiết để được hướng dẫn và bảo vệ.
+P151: a) Tất cả thông tin trên Internet đều an toàn và phù hợp với mọi lứa tuổi.
+P152: b) Trẻ em và thanh thiếu niên nên hỏi ý kiến bố mẹ trước khi truy cập các trang web lạ.  [U:b]
+P153: c) Internet chỉ chứa thông tin bổ ích và không có nội dung độc hại.
+P154: d) Can thiệp quá mức của bố mẹ vào việc sử dụng Internet làm con cái mất quyền tự do.
+P156: PHẦN III. Câu hỏi tự luận.
+P157: Câu 1 Máy tìm kiếm là gì?
+P158: Giải thích:
+P159: Máy tìm kiếm là một Website đặc biệt, giúp người sử dụng tìm kiếm thông tin trên internet một cách nhanh chóng, hiệu quả thông qua các từ khóa.
+P160: Câu 2. Nêu ưu điểm, nhược điểm thư điện tử?
+P161: Giải thích:
+P162: Ưu điểm:
+P163: Thời gian gửi và nhận nhanh
+P164: Có thể gửi 1 lúc cho nhiều người
+P165: Có thể gửi kèm tệp
+P166: Lưu trữ và tìm kiếm thư dễ dàng
+P167: Chi phí thấp.
+P168: Nhược điểm:
+P169: Phải kết nối được mạng mới sử dụng được
+P170: Có thể kèm theo vi-rút máy tính
+P171: Có thể bị làm phiền bởi thư rác
+P172: Có thể bị lừa đảo bởi các thư giả mạo
+P173: Câu 3. Một thẻ nhớ 2 GB chứa được khoảng bao nhiêu bản nhạc? Biết rằng mỗi bản nhạc có dung lượng khoảng 4 MB.
+P174: Giải thích:
+P175: Đổi 2GB = 2048 MB
+P176: Số bản nhạc có thể lưu trữ trong thẻ nhớ là:
+P177: 2048 :4 =512 (bản nhạc)
+P178: Đáp số: 512 bản nhạc
+P179: Câu 4. Theo em trong 2 loại đường truyền có dây và không dây thì loại nào có ưu điểm hơn ? Lấy ví dụ minh họa
+P180: Giải thích:
+P181: Đường truyền không dây có nhiều ưu điểm hơn. Các thiết bị trong mạng có thể linh hoạt thay đổi vị trí mà vẫn duy trì kết nối mạng
+P182: VD : Trên xe khách, hành khách có thể sử dụng điện thoại di động để truy cập Internet mà không cần dây nối.
+
+=== TABLES ===
+--- Table 0 (2x2) ---
+  R0: Giáo viên ra đề cương /  /  /  /  / Dương Quang Tùng | Tổ chuyên môn /  /  /  /  /  / Hoàng Tấn Thiên
+  R1:  | 

@@ -1,0 +1,191 @@
+ĐỀ CƯƠNG TIN 6 HKI NĂM HỌC 2026-2027
+PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.
+Câu 1 : Khi Minh nhìn thấy đèn giao thông chuyển sang màu xanh và các xe ở chiều đèn đỏ đã dừng lại, những gì Minh "thấy" đó được gọi là gì?
+A. Thông tin
+B. Dữ liệu
+C. Kết quả xử lý
+D. Hiểu biết
+Câu 2 Tờ báo bạn đang đọc được xem là gì trong mối quan hệ với thông tin và dữ liệu?
+A. Thông tin, vì chứa tin tức và nội dung.
+B. Dữ liệu, vì chỉ là ký tự và hình ảnh.
+C. Vật mang tin, chứa dữ liệu để tạo thông tin khi đọc.
+D. Tri thức, vì cung cấp kiến thức cho người đọc.
+Câu 3 Hoạt động ghi nhớ hoặc ghi chép thông tin ra giấy thuộc bước nào của quá trình xử lí thông tin?
+A. Thu nhận thông tin.
+B. Lưu trữ thông tin.
+C.  Xử lí thông tin.
+D. Truyền thông tin.
+Câu 4 Giác quan nào sau đây giúp con người thu nhận thông tin về màu sắc và ánh sáng?
+A. Tai.
+B. Mắt.
+C. Mũi.
+D. Lưỡi.
+Câu 5 Dãy các kí hiệu 0 và 1 dùng để biểu diễn một số được gọi là gì?
+A. Dãy số.
+B. Dãy kí tự.
+C. Dãy bit.
+D. Dãy mã.
+Câu 6 Một mạng máy tính thường gồm những thành phần chủ yếu nào?
+A. Chỉ có máy tính và dây cáp.
+B. Thiết bị đầu cuối, thiết bị kết nối và phần mềm mạng.
+C. Chỉ có phần mềm và người dùng.
+D. Chỉ có Internet.
+Câu 7 Hình ảnh dưới minh họa điều gì về mạng máy tính?
+A. Mạng máy tính chỉ dành cho hai người sử dụng.
+B. Mạng máy tính cho phép người dùng trao đổi dữ liệu.
+C. Mạng máy tính chỉ có thể kết nối qua đám mây.
+D. Mạng máy tính chỉ dùng để chơi game.
+Câu 8 Một văn phòng nhỏ có 3 máy tính và 1 máy in. Để tất cả các máy tính đều có thể in tài liệu trên máy in đó mà không cần di chuyển máy in, giải pháp nào sau đây là phù hợp nhất?
+A. Mua thêm 3 máy in cho mỗi máy tính.
+B. Kết nối 3 máy tính và máy in thành một mạng máy tính.
+C. Sao chép tài liệu vào USB rồi cắm vào máy tính có máy in.
+D. Gửi tài liệu qua email cho người dùng máy tính có máy in.
+Câu 9 Một người dùng thường xuyên di chuyển giữa các phòng trong nhà và muốn duy trì kết nối Internet liên tục trên máy tính xách tay của mình. Loại kết nối nào sẽ đáp ứng tốt nhất nhu cầu này?
+A. Kết nối có dây Ethernet.
+B. Kết nối không dây Wi-Fi.
+C. Kết nối qua cổng USB.
+D. Kết nối bằng cáp đồng trục truyền thống
+Câu 10 Đặc điểm nào sau đây cho thấy Internet không thuộc sở hữu của bất kỳ tổ chức hay cá nhân nào?
+A. Tính toàn cầu.
+B. Tính tương tác.
+C. Tính không chủ sở hữu.
+D. Tính đa dạng.
+Câu 11 Một công ty muốn quảng bá sản phẩm mới đến hàng triệu khách hàng trên toàn thế giới. Đặc điểm nào của Internet giúp thực hiện điều này?
+A. Tính lưu trữ.
+B. Tính ẩn danh.
+C. Tính toàn cầu.
+D. Tính cập nhật.
+Câu 12 Một người cao tuổi muốn học cách dùng điện thoại thông minh bằng cách tìm các video hướng dẫn trên Internet. Họ có thể tận dụng lợi ích nào của Internet để làm điều này?
+A. Lợi ích cung cấp tiện ích đời sống.
+B. Lợi ích tìm kiếm và khai thác nguồn tài liệu phong phú.
+C. Lợi ích trao đổi thông tin nhanh chóng, hiệu quả.
+D. Lợi ích giải trí và thư giãn trực tuyến.
+Câu 13 Khi di chuyển con trỏ chuột vào một siêu liên kết, biểu tượng con trỏ chuột thường chuyển thành hình gì?
+A. Hình đồng hồ cát
+B. Hình mũi tên
+C. Hình tam giác ngược
+D. Hình bàn tay
+Câu 14 Đâu là một ví dụ về trình duyệt web phổ biến?
+A. Microsoft Word
+B. Google Chrome
+C. Youtube Music
+D. Windows 11
+Câu 15 Bạn đang xem một trang web và thấy một từ hoặc cụm từ được gạch chân và có màu khác. Khi di chuyển chuột vào đó, con trỏ biến thành hình bàn tay. Bạn có thể làm gì với yếu tố này?
+A. Kéo thả để di chuyển nó.
+B. Nháy chuột để chuyển đến một trang hoặc nội dung liên quan khác.
+C. Sao chép văn bản đó.
+D. Xóa yếu tố đó khỏi trang.
+Câu 16 Trong ngữ cảnh tìm kiếm thông tin trên Internet, "từ khoá" là gì?
+A. Một địa chỉ website cụ thể.
+B. Một từ hoặc cụm từ liên quan đến nội dung cần tìm.
+C. Một phần mềm hỗ trợ tìm kiếm.
+D. Một tên người dùng để đăng nhập.
+Câu 17 Mục đích của việc đặt từ khoá trong dấu ngoặc kép (" ") khi tìm kiếm là gì?
+A. Để tăng số lượng kết quả tìm kiếm.
+B. Để thu hẹp phạm vi tìm kiếm và nhận kết quả chính xác hơn.
+C. Để tìm kiếm các từ đồng nghĩa.
+D. Để bỏ qua một số từ trong cụm từ khoá.
+Câu 18 Mỗi địa chỉ thư điện tử có đặc điểm gì trên toàn cầu?
+A. Có thể trùng lặp với nhiều người khác.
+B. Là duy nhất trên toàn cầu.
+C. Chỉ duy nhất trong cùng một quốc gia.
+D. Có thể thay đổi hàng ngày.
+Câu 19 Bạn đã tìm thấy một hình ảnh minh họa rất phù hợp cho bài tập của mình trên Internet. Để lưu hình ảnh đó về máy tính, bạn sẽ làm gì sau khi nháy chuột phải vào hình ảnh?
+A. Chọn "Sao chép hình ảnh".
+B. Chọn "Mở hình ảnh trong thẻ mới".
+C. Chọn "Lưu hình ảnh thành...".
+D. Chọn "Kiểm tra".
+Câu 20 Trong địa chỉ thư điện tử, phần "tên đăng nhập" do ai quy định?
+A. Do nhà cung cấp dịch vụ quy định.
+B. Do người sử dụng tự chọn khi đăng kí.
+C. Do hệ thống tự động tạo ra.
+D. Do cơ quan quản lí mạng quy định.
+Câu 21. Phát biểu nào sau đây không phải là đặc điểm của internet?
+A. Phạm vi hoạt động trên toàn cầu
+B. Có nhiều dịch vụ đa dạng và phong phú
+C. Không thuộc quyền sở hữu của ai
+D. Thông tin chính xác tuyệt đối
+Câu 22. Đâu không phải là thiết bị kết nối:
+A. Đường truyền dữ liệu
+B. Bộ chia
+C. Bộ chuyển mạch
+D. Máy tính
+Câu 23. Mạng máy tính gồm các thành phần
+A. Máy tính và thiết bị kết nối
+B. Thiết bị đầu cuối và thiết bị kết nối
+C. Thiết bị đầu cuối, thiết bị kết nối và phần mềm mạng
+D. Máy tính và phần mềm mạng
+Câu 24. Thiết bị nào sau đây không phải thiết bị đầu cuối ?
+A. Máy tính
+B. Máy in
+C. Bộ định tuyến
+D. Máy quét
+Câu 25. Một máy tính bảng đang được kết nối với mạng không dây. Máy tính bảng là thành phần nào trong mạng máy tính.
+A. Thiết bị đầu cuối
+B. Thiết bị kết nối
+C. Phần mềm mạng
+D. Thiết bị vào
+Câu 26. : Để kết nối với Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi
+A. Người quản trị mạng máy tính.
+B. Người quản trị mạng xã hội.
+C. Nhà cung cấp dịch vụ Internet.
+D. Một máy tính khác.
+PHẦN II. Câu trắc nghiệm đúng sai.
+Câu 1 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Đọc đoạn thông tin sau:
+Máy tính ngày nay đã trở thành một công cụ không thể thiếu trong nhiều lĩnh vực của đời sống. Nó có khả năng thực hiện các hoạt động xử lí thông tin một cách hiệu quả, từ việc tiếp nhận dữ liệu từ người dùng cho đến việc hiển thị kết quả. Để làm được điều đó, máy tính được cấu tạo từ nhiều thành phần khác nhau, mỗi thành phần đảm nhiệm một vai trò riêng biệt trong quá trình xử lí thông tin.
+a) Máy tính có khả năng thu nhận thông tin thông qua các thiết bị vào như bàn phím, chuột.
+b) Bộ xử lí (CPU) của máy tính chịu trách nhiệm chính trong việc lưu trữ thông tin.
+c) Màn hình và máy in là các thiết bị ra, có chức năng truyền thông tin đến người dùng.
+d) Máy tính thực hiện quá trình xử lí thông tin thông qua sự phối hợp của bốn thành phần chính.
+Câu 2 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Đọc đoạn thông tin sau:
+Trong hệ thống máy tính, việc biểu diễn các con số là một trong những ứng dụng cơ bản của hệ nhị phân. Để máy tính có thể "hiểu" và thao tác với các giá trị số, mỗi con số sẽ được chuyển đổi thành một dãy các kí hiệu 0 và 1. Độ dài của dãy kí hiệu này phụ thuộc vào phạm vi của các số cần biểu diễn. Ví dụ, để biểu diễn các số từ 0 đến 7, chúng ta chỉ cần một dãy gồm ba kí hiệu nhị phân. Quá trình chuyển đổi này giúp máy tính xử lí dữ liệu số một cách hiệu quả.
+a) Để biểu diễn số 7 trong máy tính, cần ít nhất 3 kí hiệu 0 và 1.
+b) Số 0 trong hệ nhị phân được biểu diễn bằng dãy 000 khi sử dụng 3 kí hiệu.
+c) Việc biểu diễn các số trong máy tính luôn yêu cầu độ dài dãy kí hiệu nhị phân cố định, không phụ thuộc vào phạm vi số.
+d) Các số từ 0 đến 7 có thể được biểu diễn bằng cách sử dụng phương pháp chia dãy số thành hai nửa (trái, phải) và ghi lại vị trí.
+Câu 3 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Một đặc điểm quan trọng khác của Internet là tính không chủ sở hữu. Internet là một mạng máy tính công cộng toàn cầu, không thuộc sở hữu hay do bất kì một tổ chức hoặc cá nhân nào điều hành. Điều này có nghĩa là không có một thực thể duy nhất nào kiểm soát toàn bộ Internet, mà nó được vận hành bởi sự hợp tác của hàng triệu mạng lưới và máy chủ trên khắp thế giới.
+a) Internet không thuộc sở hữu của một cá nhân hay tổ chức nào duy nhất.
+b) Tính không chủ sở hữu có nghĩa là không có một thực thể nào kiểm soát toàn bộ Internet.
+c) Chính phủ của các quốc gia là những người duy nhất điều hành và quản lý
+d) Internet là một mạng máy tính riêng tư, chỉ dành cho một số người được cấp phép.
+Câu 4 Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.
+Đọc đoạn thông tin sau:
+Khi truy cập Internet, đặc biệt là đối với trẻ em và thanh thiếu niên, việc tìm kiếm và tiếp cận thông tin cần có sự giám sát. Trên mạng có cả những thông tin bổ ích, lành mạnh nhưng cũng tồn tại những nội dung độc hại, không phù hợp. Vì vậy, trước khi khám phá các trang web mới hoặc những chủ đề nhạy cảm, việc hỏi ý kiến người lớn hoặc bố mẹ là một hành động cần thiết để được hướng dẫn và bảo vệ.
+a) Tất cả thông tin trên Internet đều an toàn và phù hợp với mọi lứa tuổi.
+b) Trẻ em và thanh thiếu niên nên hỏi ý kiến bố mẹ trước khi truy cập các trang web lạ.
+c) Internet chỉ chứa thông tin bổ ích và không có nội dung độc hại.
+d) Can thiệp quá mức của bố mẹ vào việc sử dụng Internet làm con cái mất quyền tự do.
+PHẦN III. Câu hỏi tự luận.
+Câu 1 Máy tìm kiếm là gì?
+Giải thích:
+Máy tìm kiếm là một Website đặc biệt, giúp người sử dụng tìm kiếm thông tin trên internet một cách nhanh chóng, hiệu quả thông qua các từ khóa.
+Câu 2. Nêu ưu điểm, nhược điểm thư điện tử?
+Giải thích:
+Ưu điểm:
+Thời gian gửi và nhận nhanh
+Có thể gửi 1 lúc cho nhiều người
+Có thể gửi kèm tệp
+Lưu trữ và tìm kiếm thư dễ dàng
+Chi phí thấp.
+Nhược điểm:
+Phải kết nối được mạng mới sử dụng được
+Có thể kèm theo virut máy tính
+Có thể bị làm phiền bởi thư rác
+Có thể bị lừa đảo bởi các thư giả mạo
+Câu 3. Một thẻ nhớ 2 GB chứa được khoảng bao nhiêu bản nhạc? Biết rằng mỗi bản nhạc có dung lượng khoảng 4 MB.
+Giải thích:
+Đổi 2GB = 2048 MB
+Số bản nhạc có thể lưu trữ trong thẻ nhớ là:
+2048 :4 =512 (bản nhạc)
+Đáp số: 512 bản nhạc
+Câu 4. Theo em trong 2 loại đường truyền có dây và không dây thì loại nào có ưu điểm hơn ? Lấy ví dụ minh họa
+Giải thích:
+Đường truyền không dây có nhiều ưu điểm hơn, Các thiết bị trong mạng có thế linh hoạt thay đổi vị trí mà vẫn duy trì kết nối mạng
+VD : Trên xe khách, hành khách có thể sử dụng điện thoại di động để truy cập Internet mà không cần dây nối.
+=== TABLE 1 (2 rows) ===
+R0: Giáo viên ra đề cương / Dương Quang Tùng | Tổ chuyên môn / Hoàng Tấn Thiên
+R1:  | <
+=== END TABLE ===

@@ -1,0 +1,110 @@
+Bài 2. AI tác động đến xã hội
+Môn học/HĐGD: Giáo dục Trí tuệ nhân tạo; Lớp: 9
+(Thời gian thực hiện: 1 tiết)
+I. Mục tiêu
+1. Về kiến thức
+Tác động của AI đến đời sống và sản xuất; Ứng dụng AI trong các lĩnh vực y tế, nông nghiệp, giao thông đô thị; Sự chuyển dịch thị trường lao động; Bài toán toàn cầu do AI hỗ trợ giải quyết.
+2. Về năng lực
+Nêu được dẫn chứng để giải thích vì sao AI có tác động lớn đến xã hội.
+Nêu được dẫn chứng cụ thể về ứng dụng của AI trong các lĩnh vực y tế, nông nghiệp, giao thông đô thị.
+Phân tích được sự thay đổi phương thức lao động, sản xuất và sự chuyển dịch thị trường lao động do tác động của AI.
+Đề xuất được các năng lực đặc thù của con người cần rèn luyện để thích ứng với thị trường lao động thời đại AI.
+3. Về phẩm chất
+Chăm chỉ và có trách nhiệm: Tự giác học tập, rèn luyện tư duy số và ý thức bảo vệ môi trường thông qua việc tìm hiểu các ứng dụng thực tế của AI.
+II. Thiết bị dạy học và học liệu
+Bài giảng trình chiếu (Slide), máy chiếu/màn hình, SGK Giáo dục Trí tuệ nhân tạo 9, các video/hình ảnh minh họa ứng dụng AI trong Y tế, Nông nghiệp, Giao thông.
+Vở ghi chép, bút highlight.
+III. Tiến trình dạy học
+1. Hoạt động 1: Khám phá ứng dụng của AI trong đời sống (Y tế, Nông nghiệp, Giao thông đô thị)
+(Thời lượng: 12 phút)
+a) Mục tiêu
+Nêu được các dẫn chứng cụ thể về lợi ích và ứng dụng của AI trong y tế, nông nghiệp và giao thông đô thị.
+Nhận biết được khả năng tự động hóa và tối ưu hóa công việc của AI trong các ngành nghề thực tế.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV thuyết trình ngắn (2 phút): “Trí tuệ nhân tạo (AI) không còn là lý thuyết mà đã đi sâu vào mọi lĩnh vực của đời sống. Hôm nay chúng ta sẽ cùng tìm hiểu xem AI đang làm thay đổi Y tế, Nông nghiệp và Giao thông như thế nào.”
+GV giao nhiệm vụ cho học sinh:
+Học sinh đọc nội dung phần “Khám phá” (Trang 9 SGK) kết hợp quan sát các hình ảnh minh họa, thảo luận theo cặp đôi trong 3 phút và hoàn thành các yêu cầu sau vào vở:1. Chỉ ra ít nhất 01 ứng dụng cụ thể của AI trong mỗi lĩnh vực: Y tế, Nông nghiệp, Giao thông đô thị.2. Việc ứng dụng AI mang lại lợi ích gì nổi bật cho con người trong từng lĩnh vực đó?
+Bước 2: Thực hiện nhiệm vụ
+Học sinh làm việc theo cặp đôi, quan sát hình ảnh và đọc kênh chữ trong SGK trang 9 để trả lời câu hỏi.
+GV quan sát, nhắc nhở các nhóm chú ý vào các cụm từ khóa (quét phim X-quang, thiết bị bay không người lái, camera AI phân tích giao thông) và gợi ý đối với các học sinh gặp khó khăn.
+Bước 3: Báo cáo, thảo luận
+GV gọi 2-3 cặp học sinh đại diện trình bày câu trả lời. Các nhóm khác lắng nghe, nhận xét và bổ sung.
+GV phát triển câu hỏi thảo luận mở rộng: “Điểm chung trong cách thức làm việc của AI ở cả 3 lĩnh vực trên là gì khiến công việc đạt hiệu quả cao hơn con người?”
+Học sinh suy nghĩ, trả lời: AI có khả năng xử lý lượng dữ liệu lớn rất nhanh, hoạt động liên tục và độ chính xác cao.
+Bước 4: Kết luận, nhận định
+GV phân tích kết quả trả lời của các nhóm, đánh giá mức độ tiếp thu bài của học sinh.
+GV chốt kiến thức:
+Y tế: Quét phim X-quang, phát hiện nốt mở ung thư nhanh, độ chính xác cao, hỗ trợ bác sĩ chẩn đoán.
+Nông nghiệp: Drone camera AI phát hiện sâu bệnh, phun thuốc đúng vị trí, giảm lượng thuốc bảo vệ thực vật.
+Giao thông đô thị: Camera AI điều khiển đèn giao thông theo thời gian thực, hỗ trợ phanh khẩn cấp, lái xe an toàn.
+Yêu cầu học sinh ghi tóm tắt các ý chính vào vở.
+2. Hoạt động 2: Khám phá sự chuyển dịch thị trường lao động do AI
+(Thời lượng: 13 phút)
+a) Mục tiêu
+Phân tích được sự thay đổi phương thức lao động, sản xuất do AI mang lại.
+Phân biệt được các công việc lặp lại bị thay thế và các ngành nghề kỹ năng số mới được tạo ra trong thị trường lao động.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV giảng giải mở đầu (3 phút): “Sự phát triển của AI đang làm thay đổi cấu trúc lực lượng lao động. Nhiều công việc truyền thống đang dần mất đi, nhưng đồng thời nhiều ngành nghề hoàn toàn mới cũng xuất hiện.”
+GV giao nhiệm vụ cho học sinh:
+Học sinh đọc cá nhân phần “Thị trường lao động” (Trang 10 SGK) trong 3 phút và hoàn thành bảng so sánh sau:- Nhóm 1 (Công việc bị suy giảm/thay thế): Nêu các công việc lặp lại, thủ công mà AI đang đảm nhiệm thay con người.- Nhóm 2 (Ngành nghề mới phát triển): Liệt kê các ngành nghề kỹ năng số mới xuất hiện đòi hỏi tư duy sáng tạo và công nghệ.
+Bước 2: Thực hiện nhiệm vụ
+Học sinh đọc SGK và thực hiện phân loại vào bảng cá nhân trong 3 phút.
+GV quan sát lớp, dự kiến học sinh có thể nhầm lẫn giữa công việc “lập trình AI” và “quản trị hệ thống”, GV lưu ý học sinh chú ý đến sơ đồ các ngành nghề kỹ năng số trên hình minh họa trang 10.
+Bước 3: Báo cáo, thảo luận
+GV gọi 2 học sinh lên bảng điền kết quả vào bảng tổng hợp.
+GV đặt câu hỏi thảo luận nâng cao: “Tại sao AI lại dễ dàng thay thế các công việc như dịch thuật thô, nhập liệu, bán hàng đơn giản nhưng lại khó thay thế công việc quản trị hệ thống hay thiết kế nội dung số?”
+HS thảo luận và đưa ra câu trả lời: Do các công việc bị thay thế mang tính quy chuẩn, lặp đi lặp lại; còn công việc mới đòi hỏi tư duy logic cao, sự sáng tạo và khả năng ra quyết định linh hoạt.
+Bước 4: Kết luận, nhận định
+GV đánh giá kết quả học tập của học sinh, nhận xét khả năng phân tích và tổng hợp thông tin.
+GV chốt lại nội dung:
+AI thay thế/giảm thiểu: Các công việc thủ công, lặp lại, xử lý giấy tờ, dịch thuật thô, bán hàng đơn giản.
+AI mở ra ngành nghề mới: Huấn luyện dữ liệu AI, Lập trình AI, Phân tích dữ liệu, Thiết kế nội dung số, Quản trị/Vận hành hệ thống thông minh.
+Yêu cầu học sinh ghi chép kết luận vào vở.
+3. Hoạt động 3: Luyện tập - Giải thích tác động lớn của AI đến xã hội
+(Thời lượng: 10 phút)
+a) Mục tiêu
+Giải thích được lý do AI có tác động lớn đến toàn xã hội thông qua 2 trụ cột chính: Thay đổi phương thức lao động/sản xuất và Giải quyết các bài toán toàn cầu.
+Nêu được dẫn chứng cụ thể chứng minh AI hỗ trợ bảo vệ môi trường và tài nguyên thiên nhiên.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV hệ thống hóa kiến thức tổng quát thông qua mục “AI Ghi nhớ” (Trang 10 SGK).
+GV giao nhiệm vụ cho học sinh làm việc cá nhân:
+Trả lời câu hỏi Luyện tập 1 trong SGK trang 10:“Hãy nêu hai dẫn chứng cụ thể chứng minh rằng việc ứng dụng AI giúp con người bảo vệ tài nguyên thiên nhiên và môi trường sống.”Hãy kết hợp thông tin đã học ở Hoạt động 1 và hiểu biết thực tế của em để đưa ra câu trả lời thuyết phục.
+Bước 2: Thực hiện nhiệm vụ
+Học sinh làm việc cá nhân trong 3 phút, suy nghĩ và viết câu trả lời ra vở.
+GV đi quanh lớp quan sát, hỗ trợ các học sinh còn lúng túng trong việc trích xuất dẫn chứng.
+Bước 3: Báo cáo, thảo luận
+GV gọi 3 học sinh nêu các dẫn chứng khác nhau.
+Các dẫn chứng dự kiến:
+Phun thuốc trừ sâu chính xác nhờ camera AI trên drone -> giảm lượng hóa chất ngấm vào đất và nguồn nước.
+Camera AI điều phối giao thông thông minh -> giảm ùn tắc -> giảm khí thải gây ô nhiễm môi trường từ các phương tiện giao thông.
+AI quản lý năng lượng thông minh trong các đô thị xanh -> tiết kiệm điện, nước.
+GV đặt câu hỏi thảo luận: “Dựa vào các dẫn chứng trên, hãy tóm tắt ngắn gọn 2 lý do cốt lõi giải thích vì sao AI có tác động lớn đến xã hội?”
+Học sinh trả lời: (1) Thay đổi phương thức lao động, sản xuất; (2) Giải quyết các bài toán toàn cầu (môi trường, y tế, đô thị).
+Bước 4: Kết luận, nhận định
+GV tổng kết, đánh giá mức độ hoàn thành bài tập của học sinh.
+Chốt đáp án chuẩn cho phần Ghi nhớ và Luyện tập 1. Học sinh hoàn thiện đáp án vào vở.
+4. Hoạt động 4: Vận dụng - Đề xuất hướng rèn luyện năng lực bản thân trong kỉ nguyên AI
+(Thời lượng: 10 phút)
+a) Mục tiêu
+Đề xuất được các năng lực đặc thù của con người mà AI không thể thay thế hoàn toàn để tự rèn luyện bản thân.
+Vận dụng kiến thức bài học vào thực tiễn định hướng nghề nghiệp và học tập cá nhân.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụ
+GV đặt vấn đề mở đầu (2 phút): “Trước sự phát triển vượt bậc của AI, học sinh chúng ta cần chuẩn bị những hành trang gì để không bị tụt hậu và thay thế trong tương lai?”
+GV giao nhiệm vụ vận dụng:
+Học sinh suy nghĩ cá nhân để thực hiện bài tập Vận dụng (Luyện tập 2 - SGK trang 10):Từ bài học về sự chuyển dịch nghề nghiệp trong thời đại Cách mạng công nghiệp 4.0, em nhận thấy bản thân cần rèn luyện những năng lực đặc thù nào của con người mà AI không thể thay thế hoàn toàn?Nêu ít nhất 3 năng lực và hành động cụ thể em sẽ làm ngay từ bây giờ để rèn luyện năng lực đó.
+Bước 2: Thực hiện nhiệm vụ
+Học sinh độc lập suy nghĩ và viết ý kiến cá nhân ra giấy nháp/vở trong 3 phút.
+GV quan sát và gợi ý các hướng năng lực: Tư duy phản biện, Sáng tạo nghệ thuật/ý tưởng, Cảm xúc xã hội/Thấu cảm, Kỹ năng giao tiếp và Đạo đức.
+Bước 3: Báo cáo, thảo luận
+GV mời 3-4 học sinh chia sẻ quan điểm cá nhân trước lớp.
+Các học sinh khác lắng nghe, tranh luận hoặc bổ sung góc nhìn khác.
+Thảo luận lớp: “AI có thể sáng tạo ra tranh vẽ hay bài hát không? Sự khác biệt giữa sản phẩm do AI tạo ra và sản phẩm do con người tạo ra là gì?” -> Giúp học sinh nhận ra giá trị của cảm xúc và chiều sâu tư duy của con người.
+Bước 4: Kết luận, nhận định
+GV tổng kết và đưa ra lời khuyên cho học sinh:
+Các năng lực đặc thù con người cần rèn luyện: Tư duy sáng tạo, Tư duy phản biện, Khả năng thấu cảm/kết nối cảm xúc, Kỹ năng giải quyết vấn đề phức tạp, và Ý thức đạo đức.
+Hành động: Tích cực học tập kỹ năng số, chủ động tư duy độc lập, không phụ thuộc hoàn toàn vào các công cụ AI.
+Dặn dò về nhà: Tìm hiểu thêm 1 ví dụ thực tế về ứng dụng AI ở địa phương em hoặc Việt Nam đang áp dụng và ghi vào vở bài tập.

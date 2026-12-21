@@ -1,0 +1,72 @@
+FILE: TOAN 9/Đề hoà nhập Toán 9_T.Thiên.docx
+OMML: 66 | MEDIA: 3 (['', 'image1.png', 'image2.png']) | FLAGS: []
+
+--- TABLE ---
+UBND XÃ XUÂN ĐÔNGTRƯỜNG THCS TRẦN PHÚĐỀ DÀNH CHO HS HÒA NHẬP | KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ INăm học: 2026 – 2027Môn: Toán – Lớp 9Thời gian làm bài: 90 phút (không kể thời gian giao đề)
+--- END TABLE ---
+I. PHẦN TRẮC NGHIỆM (3,0 điểm)
+Em hãy khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất trong mỗi câu sau:
+Câu 1. Nghiệm của phương trình [(x−2)(x+3)=0] là
+--- TABLE ---
+A. [x=2] hoặc [x=−3]. | B. [x=−2] hoặc [x=3].
+C. [x=2] hoặc [x=3]. | D. [x=−2] hoặc [x=−3].
+--- END TABLE ---
+Câu 2. Phương trình nào sau đây là phương trình bậc nhất hai ẩn?
+--- TABLE ---
+A. [x^2+y=3]. | B. [x+2y=5]. | C. [xy=6]. | D. [0x+0y=2].
+--- END TABLE ---
+Câu 3. Nếu [a<b] thì khẳng định nào sau đây là đúng?
+--- TABLE ---
+A. [a+3>b+3]. | B. [a−2>b−2]. | C. [a+3<b+3]. | D. [2a>2b].
+--- END TABLE ---
+Câu 4. Căn bậc hai số học của [25] là
+--- TABLE ---
+A. [−5]. | B. [25]. | C. [10]. | D. [5].
+--- END TABLE ---
+Câu 5. Cho tam giác [ABC] vuông tại [A] có độ dài các cạnh như hình vẽ. Giá trị của [sinB] bằng
+--- TABLE ---
+A. [(3)/(5)]. | B. [(4)/(5)]. | C. [(3)/(4)]. | D. [(4)/(3)].
+--- END TABLE ---
+Câu 6. Hai đường tròn [(O;5 cm)] và [(O^';3 cm)] có [OO^'=8 cm]. Vị trí tương đối của hai đường tròn đó là
+--- TABLE ---
+A. Tiếp xúc ngoài. | B. Tiếp xúc trong.
+C. Cắt nhau. | D. Ở ngoài nhau.
+--- END TABLE ---
+II. PHẦN TỰ LUẬN (7,0 điểm)
+Bài 1. (2,5 điểm)
+a) Giải phương trình: [(x−4)(x+1)=0];              b) Giải hệ phương trình: [{x+y=7x−y=3].
+Bài 2. (2,0 điểm) Tính giá trị các biểu thức sau:
+a) [sqrt(36)+sqrt(16)−sqrt(9)];
+b) [root[3](8)+sqrt(49)].
+Bài 3. (2,5 điểm) Cho tam giác [ABC] vuông tại [A] có [AB=6 cm] và [AC=8 cm] (như hình vẽ).
+a) Tính độ dài cạnh huyền [BC].
+b) Tính tỉ số lượng giác [sinB] và [cosB].
+————— HẾT —————
+(Học sinh không được sử dụng tài liệu; giám thị không giải thích gì thêm)
+HƯỚNG DẪN CHẤM VÀ THANG ĐIỂM CHI TIẾTĐỀ DÀNH CHO HỌC SINH HÒA NHẬP – MÔN TOÁN LỚP 9 – HỌC KÌ I (2026 – 2027)
+I. PHẦN TRẮC NGHIỆM (3,0 điểm — Mỗi câu trả lời đúng được 0,50 điểm)
+--- TABLE ---
+Câu | 1 | 2 | 3 | 4 | 5 | 6
+Đáp án | A | B | C | D | B | A
+--- END TABLE ---
+II. PHẦN TỰ LUẬN (7,0 điểm)
+--- TABLE ---
+Bài / Ý | Nội dung đáp án chi tiết | Điểm
+Bài 1a(1,0 đ) | [(x−4)(x+1)=0⇒x−4=0] hoặc [x+1=0] | 0,50
+ | Suy ra [x=4] hoặc [x=−1]. Vậy phương trình có hai nghiệm [x=4] và [x=−1]. | 0,50
+Bài 1b(1,5 đ) | Cộng từng vế hai phương trình: [2x=10⇒x=5]. | 0,75
+ | Thay [x=5] vào [x+y=7⇒y=7−5=2]. Vậy hệ có nghiệm [(x;y)=(5;2)]. | 0,75
+Bài 2a(1,0 đ) | [sqrt(36)+sqrt(16)−sqrt(9)=6+4−3] | 0,50
+ | [=7] | 0,50
+Bài 2b(1,0 đ) | [root[3](8)+sqrt(49)=2+7] | 0,50
+ | [=9] | 0,50
+Bài 3a(1,5 đ) | Áp dụng định lí Pythagore cho [△ABC] vuông tại [A]: / [BC^2=AB^2+AC^2=6^2+8^2=36+64=100]. | 0,75
+ | Suy ra [BC=sqrt(100)=10 (cm)]. | 0,75
+Bài 3b(1,0 đ) | [sinB=(AC)/(BC)=(8)/(10)=(4)/(5)] (hoặc [0,8]). | 0,5
+ | [cosB=(AB)/(BC)=(6)/(10)=(3)/(5)] (hoặc [0,6]). | 0,5
+TỔNG ĐIỂM PHẦN TỰ LUẬN (Toàn bài: 10,0 điểm) | 7,0 đ
+--- END TABLE ---
+Lưu ý chung: Học sinh giải theo cách khác nhưng lập luận chặt chẽ, kết quả chính xác vẫn cho điểm tối đa tương ứng từng phần. Bài hình học không vẽ hình hoặc vẽ hình sai cơ bản không chấm điểm.
+--- TABLE ---
+DUYỆT CỦA BGH | DUYỆT CỦA TỔ TRƯỞNG CHUYÊN MÔNHoàng Tấn Thiên | GIÁO VIÊN RA ĐỀ / Trần Sáng
+--- END TABLE ---

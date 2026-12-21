@@ -1,0 +1,33 @@
+=== HDC_TOAN8_KiemtraCK_1 đề chính thức.docx | oMath=68, OLE=0, Img=1, paras=9, tables=4 ===
+P0: I. TRẮC NGHIỆM (3,0 điểm) (Mỗi câu trả lời đúng được 0,25 điểm)
+P1: II. TỰ LUẬN (7,0 điểm)
+P2: -------------------------------------------HẾT--------------------------------------------
+P4: Chú thích: Trên đây là hướng dẫn chấm chung. Học sinh làm cách khác mà đúng thì vẫn đạt điểm tương ứng của hướng dẫn này. [UNDERLINED: ['Chú thích']]
+
+--- TABLE 0 (1x2) ---
+  R0: ['TRƯỜNG THCS TRẦN PHÚ', 'KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ I | NĂM HỌC 2026 – 2027 | HƯỚNG DẪN CHẤM TOÁN 8 | ĐỀ CHÍNH THỨC']
+
+--- TABLE 1 (2x13) ---
+  R0: ['Câu', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+  R1: ['Đáp án', 'B', 'A', 'D', 'D', 'B', 'C', 'C', 'D', 'B', 'D', 'A', 'C']
+
+--- TABLE 2 (14x3) ---
+  R0: ['Bài', 'Đáp án', 'Điểm']
+  R1: ['1 | (2,25đ)', '', '0,5đ']
+  R2: ['1 | (2,25đ)', 'b. Các biểu thức là đơn thức:  và | (Viết đúng 1 đơn thức được 0,25đ )', '0,5đ']
+  R3: ['1 | (2,25đ)', 'c. | (đúng mỗi hạng tử được 0,25đ)', '0,5đ']
+  R4: ['1 | (2,25đ)', 'd.', '0,5đ | 0,25đ']
+  R5: ['2 | (1,25đ)', 'a.', '0,5đ']
+  R6: ['2 | (1,25đ)', 'b.  \n=  \n=  \n=', '0,25đ | 0,25đ | 0,25đ']
+  R7: ['3 | (1,0đ)', 'a. Lĩnh vực chiếm tỉ lệ lớn nhất trong việc tạo ra khí thải nhà kính ở Việt Nam vào năm 2020 là: Năng lượng (với ).', '0,5đ']
+  R8: ['3 | (1,0đ)', 'b. Lượng khí thải nhà kính được tạo ra ở lĩnh vực nông nghiệp của Việt Nam vào năm 2020 là:\n  (triệu tấn khí cacbonic tương đương).', '0,5đ']
+  R9: ['4 | (2,0đ)', '4.1. Xét  có:  là trung điểm của  (gt),  là trung điểm của  (gt)\n  là đường trung bình của .\nDo đó: . Vậy .', '0,25đ | 0,25đ']
+  R10: ['4 | (2,0đ)', 'Vẽ hình đúng, chính xác đến câu a', '0,25đ']
+  R11: ['4 | (2,0đ)', 'a. Xét tứ giác  có:\n là trung điểm của  (gt)\n là trung điểm của  (vì  nằm trên tia đối của tia  và )\nMà  và  là hai đường chéo cắt nhau tại .\nDo đó: tứ giác  là hình bình hành.', '0,25đ | 0,25đ | 0,25đ']
+  R12: ['4 | (2,0đ)', 'b. Vì  là hình bình hành (chứng minh trên) nên  và | Mà  là trung điểm của  (do  là đường trung tuyến của ) nên  (2) | Từ (1) và (2) suy ra  .\nXét tứ giác  có | (vì | (chứng minh trên) | Do đó tứ giác  là hình bình hành. | Suy ra: hai đường chéo  và  cắt nhau tại trung điểm của mỗi đường. | Mà  là trung điểm của  nên  là trung điểm của | Vậy ba điểm  thẳng hàng.', '0,25đ | 0,25đ']
+  R13: ['5 | (0,5đ)', 'Xét  có  là đường phân giác của  ().\nÁp dụng tính chất đường phân giác trong tam giác, ta có: | Áp dụng tính chất dãy tỉ số bằng nhau:  \n . Vậy vòi tưới số 4 cách vòi tưới số 3 là .', '0,25đ | 0,25đ']
+
+--- TABLE 3 (3x3) ---
+  R0: ['Tổ chuyên môn', '', 'Giáo viên ra đề']
+  R1: ['Hoàng Tấn Thiên', '', 'Lê Thị Bình                Trần Long Hải']
+  R2: ['', 'BAN GIÁM HIỆU', '']

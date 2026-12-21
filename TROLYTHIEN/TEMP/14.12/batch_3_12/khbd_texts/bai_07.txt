@@ -1,0 +1,62 @@
+Bài 7. Trách nhiệm khi sử dụng AI
+Môn học/HĐGD: Giáo dục Trí tuệ nhân tạo; Lớp: 9
+(Thời gian thực hiện: 1 tiết)
+I. Mục tiêu
+1. Về kiến thức
+Trách nhiệm kiểm soát và chịu trách nhiệm cuối cùng của người dùng đối với sản phẩm do AI tạo ra; Sự minh bạch và việc khai báo sử dụng AI trong sản phẩm học tập; Vai trò giám sát, phản hồi và đề xuất giải pháp của cá nhân và cộng đồng đối với ứng dụng AI; Dấu hiệu nhận biết nội dung giả mạo do AI tạo ra (hình ảnh, video, văn bản); Phương pháp kiểm chứng thông tin từ nguồn uy tín và công cụ tìm kiếm ngược; Cách thức ứng phó và báo cáo khi phát hiện nội dung lừa đảo/giả mạo do AI.
+2. Về năng lực
+Trình bày được vai trò của người dùng trong việc kiểm soát và chịu trách nhiệm đối với kết quả cuối cùng do AI tạo ra. Khai báo được việc sử dụng AI trong sản phẩm học tập của bản thân.
+Nêu được vai trò của cá nhân và cộng đồng trong việc giám sát, phản hồi và đề xuất giải pháp để sử dụng AI một cách an toàn, công bằng, hợp lí.
+Phân tích được một số dấu hiệu của nội dung giả mạo do AI tạo ra; kiểm chứng được thông tin bằng các nguồn phù hợp và đề xuất được cách ứng phó khi phát hiện nội dung có dấu hiệu giả mạo hoặc lừa đảo.
+3. Về phẩm chất
+Trung thực và Trách nhiệm: Khai báo minh bạch, không gian lận khi dùng AI làm bài tập; chủ động kiểm chứng thông tin và có trách nhiệm bảo vệ bản thân, cộng đồng trước các rủi ro công nghệ.
+II. Thiết bị dạy học và học liệu
+Máy tính, máy chiếu/màn hình tương tác.
+Slide bài giảng tích hợp các hình ảnh/video giả mạo do AI tạo ra (có chi tiết méo tay, ánh sáng bất thường, khẩu hình sai…).
+Phiếu học tập số 1 và số 2.
+Sách giáo khoa Giáo dục Trí tuệ nhân tạo 9.
+Vở ghi chép, bút viết.
+III. Tiến trình dạy học
+1. Hoạt động 1: Tìm hiểu trách nhiệm của người dùng và vai trò của cá nhân, cộng đồng khi sử dụng AI (15 phút)
+a) Mục tiêu
+Trình bày được vai trò của người dùng trong việc kiểm soát và chịu trách nhiệm đối với kết quả cuối cùng do AI tạo ra.
+Khai báo được việc sử dụng AI trong sản phẩm học tập của bản thân.
+Nêu được vai trò của cá nhân và cộng đồng trong việc giám sát, phản hồi và đề xuất giải pháp để sử dụng AI một cách an toàn, công bằng, hợp lý.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụGiáo viên giảng ngắn gọn (3 phút) về sự phát triển mạnh mẽ của AI mang lại nhiều tiện ích nhưng cũng đặt ra các thách thức đạo đức và trách nhiệm lớn đối với người sử dụng. Giáo viên yêu cầu học sinh nghiên cứu Mục 1 và Mục 2 trong SGK (trang 24) để thực hiện nhiệm vụ sau:
+Nhiệm vụ 1: Học sinh làm việc cá nhân, đọc SGK trang 24 và trả lời các câu hỏi sau vào vở:1. Khi sử dụng AI hỗ trợ học tập, người dùng phải tuân thủ hai nguyên tắc nào? Giải thích ngắn gọn ý nghĩa của từng nguyên tắc.2. Tại sao việc cá nhân chủ động phản hồi cho nhà phát triển khi thấy AI đưa thông tin sai lệch lại quan trọng? Cộng đồng có vai trò gì trong việc tạo ra môi trường sử dụng AI an toàn?
+Bước 2: Thực hiện nhiệm vụ- Học sinh làm việc cá nhân (4 phút), đọc thông tin SGK và ghi câu trả lời.- Giáo viên quan sát, nhắc nhở học sinh chú ý đến hai khái niệm “chịu trách nhiệm cuối cùng” và “khai báo minh bạch”.
+Bước 3: Báo cáo, thảo luận- Giáo viên gọi 2 học sinh trình bày câu trả lời (5 phút).- Thảo luận mở rộng: Giáo viên đặt câu hỏi đào sâu:- “Nếu em dùng AI viết một đoạn văn trong bài làm môn Ngữ văn và AI cung cấp sai dữ liệu lịch sử, khi giáo viên chấm bài phát hiện lỗi sai thì trách nhiệm thuộc về AI hay thuộc về em? Tại sao việc ghi chú nguồn sử dụng AI lại thể hiện sự trung thực chứ không phải là gian lận?”- Học sinh suy nghĩ, phát biểu ý kiến, phản biện lẫn nhau.
+Bước 4: Kết luận, nhận định- Giáo viên phân tích kết quả trả lời câu hỏi và phần thảo luận của học sinh.- Chốt kiến thức:- Kiểm soát và chịu trách nhiệm cuối cùng: Người dùng phải kiểm tra, đối chiếu thông tin từ AI với SGK và nguồn chính thống. Mọi sai sót trong sản phẩm do người dùng chịu trách nhiệm.- Khai báo minh bạch: Phải ghi chú rõ công cụ AI đã dùng hỗ trợ thực hiện sản phẩm học tập.- Cá nhân và Cộng đồng: Cá nhân là “người giám sát kỹ thuật số”, chủ động phản hồi lỗi; cộng đồng chung tay xây dựng quy tắc ứng xử chuẩn mực và bảo vệ người dễ bị tổn thương.- Học sinh ghi chép nội dung chính vào vở.
+2. Hoạt động 2: Nhận diện, kiểm chứng và ứng phó với nội dung giả mạo do AI (15 phút)
+a) Mục tiêu
+Phân tích được một số dấu hiệu của nội dung giả mạo do AI tạo ra (hình ảnh, video, văn bản).
+Kiểm chứng được thông tin bằng các nguồn phù hợp và công cụ hỗ trợ.
+Đề xuất được cách ứng phó khi phát hiện nội dung có dấu hiệu giả mạo hoặc lừa đảo.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụGiáo viên trình chiếu một hình ảnh/video giả mạo do AI tạo ra (có hình ảnh bàn tay 6 ngón hoặc ánh sáng bất thường) và một đoạn văn bản do AI viết có tính lặp ý (3 phút). Sau đó giao nhiệm vụ nhóm:
+Nhiệm vụ 2: Học sinh thảo luận theo nhóm (4 học sinh/nhóm) trong 4 phút, nghiên cứu Mục 3 SGK trang 24 - 25 và hoàn thành Phiếu học tập số 1:
+PHIẾU HỌC TẬP SỐ 11. Chỉ ra các dấu hiệu bất thường để nhận biết:- Hình ảnh/Video do AI tạo ra: …………………………………………….- Văn bản do AI viết: …………………………………………………………….2. Khi gặp thông tin gây sốc hoặc có dấu hiệu giả mạo trên mạng, em cần thực hiện các bước kiểm chứng nào?3. Nếu phát hiện một nội dung có dấu hiệu lừa đảo liên quan đến bạn bè/người thân, em sẽ ứng phó như thế nào?
+Bước 2: Thực hiện nhiệm vụ- Các nhóm thảo luận, ghi kết quả vào Phiếu học tập số 1.- Giáo viên quan sát các nhóm làm việc, hướng dẫn các nhóm chưa rõ cách tìm dấu hiệu bất thường trên hình ảnh mẫu.
+Bước 3: Báo cáo, thảo luận- Giáo viên đại diện 1 nhóm trình bày kết quả, các nhóm khác bổ sung (5 phút).- Thảo luận mở rộng: Giáo viên đặt tình huống: “Tại sao khi thấy một tin tức ‘nóng’ hoặc một video cảnh báo nguy hiểm trên mạng xã hội, hành động chia sẻ ngay lập tức lại vô cùng nguy hiểm? Em hiểu thế nào là ‘tìm kiếm hình ảnh ngược’?”- Học sinh đại diện các nhóm trả lời, chia sẻ trải nghiệm thực tế từng gặp các nội dung tin giả/lừa đảo.
+Bước 4: Kết luận, nhận định- Giáo viên nhận xét tinh thần thảo luận và đánh giá câu trả lời của các nhóm.- Chốt kiến thức chuẩn:- Dấu hiệu giả mạo: Ảnh/video có ánh sáng thiếu tự nhiên, bàn tay méo mó, khẩu hình không khớp; văn bản lặp ý, thiếu cảm xúc, thiếu logic.- Kiểm chứng: Tuyệt đối không chia sẻ ngay; đối chiếu nguồn uy tín (báo chí chính thống, trang web cơ quan chức năng); dùng công cụ tìm kiếm hình ảnh ngược.- Ứng phó: Không làm theo yêu cầu, không ấn vào link lạ, không cung cấp thông tin cá nhân; sử dụng tính năng “Báo cáo” (Report); báo ngay cho thầy cô, bố mẹ.- Học sinh ghi lại các từ khóa quan trọng vào vở.
+3. Hoạt động 3: Luyện tập (10 phút)
+a) Mục tiêu
+Vận dụng kiến thức đã học để giải quyết các tình huống cụ thể về khai báo sử dụng AI và kiểm chứng nội dung giả mạo.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụGiáo viên hướng dẫn học sinh đọc 2 bài tập trong phần LUYỆN TẬP (SGK trang 25) và giao nhiệm vụ (2 phút):
+Nhiệm vụ 3: Học sinh suy nghĩ cá nhân và ghi câu trả lời ngắn cho 2 bài tập SGK trang 25:
+Bài 1: Bạn Lan chủ động sử dụng AI để lên ý tưởng và tìm kiếm tài liệu cho bài thuyết trình môn Lịch sử. Hãy giúp Lan cách khai báo việc sử dụng AI một cách minh bạch để thể hiện sự trung thực và trách nhiệm với sản phẩm học tập của mình.
+Bài 2: Giả sử, khi tìm kiếm tư liệu học tập trên mạng, em thấy một bức ảnh rất sinh động nhưng ánh sáng và bóng đổ có phần thiếu tự nhiên. Em sẽ làm thế nào để kiểm chứng xem bức ảnh này có phải do AI tạo ra hay không?
+Bước 2: Thực hiện nhiệm vụ- Học sinh làm việc cá nhân vào vở (3 phút).- Giáo viên đi một vòng quanh lớp hỗ trợ học sinh gặp khó khăn trong việc trình bày lời khai báo của bạn Lan.
+Bước 3: Báo cáo, thảo luận- Giáo viên gọi 2 học sinh đứng tại chỗ lần lượt trình bày lời giải cho Bài 1 và Bài 2 (3 phút).- Học sinh khác nhận xét, bổ sung cách ghi chú khai báo sao cho đúng quy cách và các kênh kiểm chứng ảnh.
+Bước 4: Kết luận, nhận định- Giáo viên chính xác hóa đáp án:- Bài 1: Lan có thể thêm một dòng ghi chú ở cuối slide/cuối bài thuyết trình hoặc trang bìa tài liệu với nội dung rõ ràng. Ví dụ: “Hình ảnh và ý tưởng dàn ý bài thuyết trình được tham khảo và hỗ trợ tạo bởi công cụ AI (ChatGPT/Canva AI), nội dung kiến thức đã được kiểm chứng qua SGK Lịch sử 9”.- Bài 2: Quy trình kiểm chứng bức ảnh:1. Quan sát kỹ các chi tiết nhỏ (nét đổ bóng, hình dạng ngón tay, các chi tiết ở hậu cảnh);2. Sử dụng công cụ tìm kiếm hình ảnh ngược (như Google Images/Lens) để tìm bức ảnh gốc hoặc bài viết liên quan;3. Tra cứu trên các trang báo chính thống xem có tin tức xác thực về hình ảnh đó hay không.- Giáo viên tuyên dương các học sinh có câu trả lời chính xác, mạch lạc.
+4. Hoạt động 4: Vận dụng thực tiễn và giao nhiệm vụ về nhà (5 phút)
+a) Mục tiêu
+Đề xuất được cách ứng phó và tuyên truyền cho người thân, bạn bè khi phát hiện các rủi ro, thông tin giả mạo do AI tạo ra trong cuộc sống hằng ngày.
+b) Tổ chức thực hiện
+Bước 1: Chuyển giao nhiệm vụGiáo viên giảng nhanh (1 phút) về tầm quan trọng của việc đưa kiến thức vào thực tế cuộc sống, giúp bảo vệ gia đình trước các hình thức lừa đảo tinh vi bằng công nghệ AI hiện nay (như giả giọng nói, giả khuôn mặt qua video call). Sau đó giao nhiệm vụ về nhà:
+Nhiệm vụ 4 (Về nhà): Em hãy thực hiện nhiệm vụ sau và hoàn thành vào vở/bản thu hoạch để nộp vào tiết học sau:1. Quan sát trên mạng xã hội hoặc các nhóm tin nhắn của gia đình/bạn bè, tìm 1 ví dụ về thông tin (văn bản, hình ảnh hoặc video) mà em nghi ngờ là do AI tạo ra để lừa đảo hoặc đưa tin sai sự thật.2. Đề xuất bản “Quy tắc 3 Không” cho bản thân và người thân trong gia đình khi nhận được các cuộc gọi hoặc tin nhắn nghi ngờ sử dụng AI giả mạo (Ví dụ: Không tin ngay, Không chuyển tiền, Không bấm vào link lạ…).
+Bước 2: Thực hiện nhiệm vụ- Học sinh tiếp nhận nhiệm vụ, ghi chép nội dung yêu cầu về nhà vào vở (1 phút).
+Bước 3: Báo cáo, thảo luận- Giáo viên hướng dẫn học sinh cách thức trình bày bản “Quy tắc 3 Không” trên một trang giấy A4 hoặc trang vở (1 phút). Học sinh sẽ chia sẻ kết quả vào 5 phút đầu tiết học tiếp theo.
+Bước 4: Kết luận, nhận định- Giáo viên chốt lại thông điệp toàn bài học (2 phút): Công nghệ AI là công cụ hỗ trợ đắc lực nhưng con người mới là trung tâm kiểm soát. Hãy là một người sử dụng AI thông thái, có trách nhiệm và luôn trung thực trong học tập cũng như trong cuộc sống.

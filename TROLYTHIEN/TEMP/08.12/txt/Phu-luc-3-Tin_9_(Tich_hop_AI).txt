@@ -1,0 +1,64 @@
+=== TABLE 1 (1 rows) ===
+R0: TRƯỜNG THCS TRẦN PHÚ / TỔ TOÁN – TIN | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập - Tự do - Hạnh phúc
+=== END TABLE ===
+KẾ HOẠCH GIÁO DỤC CỦA GIÁO VIÊN (PHỤ LỤC III)
+MÔN HỌC/HOẠT ĐỘNG GIÁO DỤC MÔN: TIN HỌC - KHỐI 9
+NĂM HỌC: 2026-2027
+Căn cứ Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018 về ban hành chương trình giáo dục phổ thông;
+Căn cứ công văn 5512/BGDĐT-GDTrH ngày 18/12/2020 về việc xây dựng và tổ chức thực hiện kế hoạch giáo dục của nhà trường;
+Căn cứ công văn 5555/BGDĐT-GDPT ngày 8 tháng 8 năm 2026 về việc hướng dẫn tổ chức và hoạt động của cơ sở giáo dục mầm non, phổ thông công lập sau sắp xếp;
+Căn cứ Quyết định số 2322/QĐ-UBND ngày 19/8/2026 của ủy ban nhân dân Thành phố Đồng Nai về ban hành kế hoạch thời gian năm học 2026-2027 đối với giáo dục mầm non, giáo dục phổ thông và giáo dục thường xuyên trên địa bàn Thành phố Đồng Nai.
+Căn cứ công văn số 4200/SGDĐT-GDPT&GDTX ngày 22/8/2026 của Sở Giáo dục và Đào tạo (GD&ĐT) về hướng dẫn thực hiện nhiệm vụ giáo dục trung học cơ sở năm học 2026-2027.
+Căn cứ vào chỉ đạo của nhà trường về công tác chuyên môn năm học 2026-2027.
+Theo sự thống nhất của giáo viên trong nhóm bộ môn, xây dựng kế hoạch giáo dục môn Tin lớp 9, năm học 2026-2027 như sau:
+Cả năm: 35 tuần (35 tiết)
+Học kỳ I: 18 tuần (18 tiết)
+Học kỳ II: 17 tuần (17tiết)
+=== TABLE 2 (36 rows) ===
+R0: Bài học | Số tiết | Tiết CT | Tuần | Thiết bị dạy học (*) | Địa điểm dạy học (**) | Ghi chú
+R1: HỌC KỲ 1 | < | < | < | < | < | <
+R2: CĐ 1. Máy tính và cộng đồng | < | < | < | < | < | <
+R3: Bài 1. Thế giới kĩ thuật sốTích hợp Năng lực AI | 1 | 1 | 1 | Máy tính GV, tivi | Lớp học | - Năng lực số: 3.1.TC2a : Sử dụng công cụ số để ghi chép, hệ thống hóa và trình bày kết quả học tập Thế giới kĩ thuật số.
+R4: CĐ 2. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin | < | < | < | < | < | <
+R5: Bài 2. Thông tin trong giải quyết vấn đề | 2 | 2 | 2 | Máy tính GV, tivi | Lớp học | - Năng lực AI: 9.B2.1 : Ứng dụng công cụ AI hỗ trợ gợi ý các bước giải bài Thông tin trong giải quyết vấn đề, học sinh đối chiếu kết quả với SGK để kiểm chứng tính chính xác và chịu trách nhiệm về sản phẩm học tập. (Áp dụng: tiết 1, 2).
+R6: Bài 3. Thực hành: Đánh giá chất lượng thông tin | 1 | 3 | 3 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R7: CĐ 3. Đạo đức, pháp luật và văn hoá trong môi trường số | < | < | < | < | < | <
+R8: Bài 4. Một số vấn đề pháp lí về sử dụng dịch vụ InternetTích hợp Năng lực AI | 2 | 4, 5 | 4, 5 | Máy tính, mạng internet | Lớp học/ Phòng máy | - Năng lực số: 1.2.TC2a : Đánh giá độ tin cậy, tính chính xác và tính hợp lý của dữ liệu, thông tin số thu thập được phục vụ bài Một số vấn đề pháp lí về sử dụng dịch vụ internet. / - Năng lực AI: 9.D1.1 : Trình bày được vai trò của con người là người dẫn dắt trong việc thiết kế và vận hành hệ thống AI, đảm bảo đạo đức và pháp lý. (Áp dụng: tiết 1, 2).
+R9: CĐ 4. Ứng dụng tin học | < | < | < | < | < | <
+R10: Bài 5. Tìm hiểu phần mềm mô phỏng | 1 | 6 | 6 | Máy tính, mạng internet | Phòng máy | -
+R11: Bài 6. Thực hành: Khai thác phần mềm mô phỏng | 1 | 7, 8 | 7, 8 | Máy tính GV, tivi | Phòng máy | -
+R12: Ôn tập giữa kì I | 1 | 9 | 9 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | -
+R13: Kiểm tra giữa học kì I | 1 | 10 | 10 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R14: CĐ 4. Ứng dụng tin học | < | < | < | < | < | <
+R15: Bài 7. Trình bày thông tin trong trao đổi và hợp tác | 1 | 11 | 11 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | -
+R16: Bài 8. Thực hành: Sử dụng công cụ trực quan trình bày thông tin trong trao đổi và hợp tácTích hợp Năng lực AI | 2 | 12, 13 | 12, 13 | Máy tính GV, máy tính HS, tivi | Phòng máy | - Năng lực số: 3.1.TC2a : Sử dụng phần mềm trình chiếu để hệ thống hóa và trình bày kết quả học tập bài Trình bày thông tin trong trao đổi và hợp tác. / - Năng lực AI: 9.B2.1 : Ứng dụng trợ lý AI gợi ý cấu trúc bài thuyết trình trực quan, học sinh tự kiểm chứng nội dung theo SGK. (Áp dụng: tiết 1, 2).
+R17: CĐ 4a. Chủ đề lựa chọn 1 | < | < | < | < | < | <
+R18: Bài 9a. Sử dụng công cụ xác thực dữ liệuTích hợp Năng lực AI | 2 | 14, 15 | 14, 15 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | - Năng lực AI: 9.B2.1 : Ứng dụng công cụ AI gợi ý phân loại nhóm dữ liệu và cấu trúc bảng tần số cho bài Sử dụng công cụ xác thực dữ liệu; học sinh tự thực hiện trên bảng tính. (Áp dụng: tiết 1, 2).
+R19: Bài 10a. Sử dụng hàm COUNTIF | 1 | 16 | 16 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R20: Ôn tập cuối kỳ 1 | 1 | 17 | 17 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R21: Kiểm tra cuối kỳ 1 | 1 | 18 | 18 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R22: HỌC KỲ 1I | < | < | < | < | < | <
+R23: Bài 11a. Sử dụng hàm SUMIF | 2 | 19, 20 | 19, 20 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R24: Bài 12a. Sử dụng hàm IF | 2 | 21, 22 | 22, 21 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | -
+R25: Bài 13a. Hoàn thiện bảng tính quản lí tài chính gia đình | 2 | 23, 24 | 23, 24 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | -
+R26: Ôn tập giữa kỳ II | 1 | 25 | 25 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | -
+R27: Kiểm tra giữa học kỳ II | 1 | 26 | 26 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R28: CĐ 5. Giải quyết vấn đề với sự trợ giúp của máy tính | < | < | < | < | < | <
+R29: Bài 14. Giải quyết vấn đề | 2 | 27, 28 | 27, 28 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | -
+R30: Bài 15. Bài toán Tin họcTích hợp Năng lực AI | 2 | 29, 30 | 29, 30 | Máy tính GV, máy tính HS, tivi | Lớp học/ Phòng máy | - Năng lực số: 5.3.TC2a : Sử dụng phần mềm sơ đồ tư duy để mô tả thuật toán và máy tính cầm tay để kiểm tra các bước tính toán của bài Bài toán tin học. / - Năng lực AI: 9.B2.1 : Ứng dụng trợ lý AI gợi ý các bước giải thuật toán, học sinh đối chiếu kết quả với SGK để kiểm chứng. (Áp dụng: tiết 1, 2).
+R31: Bài 16. Lập chương trình máy tínhTích hợp Năng lực AI | 2 | 31, 32 | 31, 32 | Máy tính GV, máy tính HS, tivi | Phòng máy | - Năng lực AI: 9.D2.1 : Sử dụng trợ lý AI để hỗ trợ tìm lỗi cú pháp trong chương trình, học sinh tự giải thích và sửa lỗi theo hướng dẫn của SGK. (Áp dụng: tiết 1, 2).
+R32: Ôn tập cuối kì II | 1 | 33 | 33 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R33: Kiểm tra cuối học kì II | 1 | 34 | 34 | Máy tính GV, máy tính HS, tivi | Phòng máy | -
+R34: CĐ 6. Hướng nghiệp với tin học | < | < | < | < | < | <
+R35: Bài 17. Tin học và thế giới nghề nghiệp | 1 | 35 | 35 | GV: máy tínhHS: máy tính, điện thoại | Lớp học/ Phòng máy | -
+=== END TABLE ===
+Ghi chú
+1. (*) Tùy thuộc vào nội dung bài học mà giáo viên lựa chọn các thiết bị dạy học thích hợp để mang lại hiệu quả tốt nhất.
+2. (**) Địa điểm dạy học tại lớp học, phòng tin học,...
+3. Kiểm tra thường xuyên thời gian dưới 45 phút (Có thể viết, hoặc vấn đáp, hoặc sản phẩm học tập, hoặc hoạt động trải nghiệm...)
+Xuân Đông, ngày 03 tháng 09 năm 2026
+=== TABLE 3 (3 rows) ===
+R0: TỔ CHUYÊN MÔN |  | GIÁO VIÊN
+R1: Hoàng Tấn Thiên |  | Dương Quang Tùng
+R2:  | BAN GIÁM HIỆU | 
+=== END TABLE ===

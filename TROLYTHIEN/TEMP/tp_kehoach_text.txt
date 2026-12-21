@@ -1,0 +1,80 @@
+KẾ HOẠCH
+Tổ chức bồi dưỡng thường xuyên cho cán bộ quản lý, giáo viên và báo cáo kết quả bồi dưỡng thường xuyên trên hệ thống TEMIS năm học 2026-2027 của Trường THCS Trần Phú
+Căn cứ Nghị định số 142/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ quy định về phân định thẩm quyền của chính quyền địa phương hai cấp trong lĩnh vực quản lý nhà nước của Bộ Giáo dục và Đào tạo;
+Căn cứ Thông tư số 17/2019/TT-BGDĐT ngày 01 tháng 11 năm 2019 của Bộ trưởng Bộ Giáo dục và Đào tạo về việc ban hành Chương trình bồi dưỡng thường xuyên giáo viên cơ sở giáo dục phổ thông;
+Căn cứ Thông tư số 18/2019/TT-BGDĐT ngày 01 tháng 11 năm 2019 của Bộ trưởng Bộ Giáo dục và Đào tạo về việc ban hành Chương trình bồi dưỡng thường xuyên cán bộ quản lý cơ sở giáo dục phổ thông;
+Căn cứ Thông tư số 19/2019/TT-BGDĐT ngày 12 tháng 11 năm 2019 của Bộ trưởng Bộ Giáo dục và Đào tạo về ban hành Quy chế bồi dưỡng thường xuyên cán bộ quản lý, giáo viên cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông và giáo viên trung tâm giáo dục thường xuyên; Thông tư số 17/2022/TT-BGDĐT ngày 05 tháng 12 năm 2022 của Bộ trưởng Bộ Giáo dục và Đào tạo về sửa đổi, bổ sung một số điều của Quy chế bồi dưỡng thường xuyên cán bộ quản lý, giáo viên cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông và giáo viên trung tâm giáo dục thường xuyên ban hành kèm theo Thông tư số 19/2019/TT-BGDĐT;
+Căn cứ Thông tư số 21/2017/TT-BGDĐT ngày 06 tháng 9 năm 2017 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định ứng dụng công nghệ thông tin trong hoạt động bồi dưỡng, tập huấn qua mạng Internet cho giáo viên, nhân viên và cán bộ quản lý giáo dục;
+Căn cứ Thông tư số 15/2025/TT-BGDĐT ngày 24 tháng 7 năm 2025 của Bộ trưởng Bộ Giáo dục và Đào tạo hướng dẫn chức năng, nhiệm vụ, quyền hạn của Sở Giáo dục và Đào tạo thuộc Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương và Phòng Văn hóa - Xã hội thuộc Ủy ban nhân dân xã, phường, đặc khu thuộc tỉnh, thành phố trực thuộc Trung ương trong lĩnh vực giáo dục và đào tạo; Thông tư số 45/2026/TT-BGDĐT ngày 10 tháng 6 năm 2026 của Bộ trưởng Bộ Giáo dục và Đào tạo sửa đổi, bổ sung một số điều của Thông tư số 15/2025/TT-BGDĐT;
+Căn cứ Thông tư số 100/2025/TT-BTC ngày 28 tháng 10 năm 2025 của Bộ Tài chính hướng dẫn việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí dành cho công tác đào tạo, bồi dưỡng công chức, viên chức;
+Căn cứ Công văn số 2104/BGDĐT-NGCBQLGD ngày 12 tháng 5 năm 2023 của Bộ Giáo dục và Đào tạo về việc bồi dưỡng thường xuyên cán bộ quản lý, giáo viên cơ sở giáo dục mầm non, phổ thông, trung tâm giáo dục thường xuyên và xây dựng Báo cáo TEMIS năm 2023 và các năm tiếp theo;
+Căn cứ Công văn số 1365/NGCBQLGD-PTNGCB ngày 08 tháng 10 năm 2024 của Cục Nhà giáo và Cán bộ quản lý giáo dục - Bộ Giáo dục và Đào tạo về việc báo cáo kết quả bồi dưỡng thường xuyên cán bộ quản lý, giáo viên cơ sở giáo dục mầm non, phổ thông, trung tâm giáo dục thường xuyên và sử dụng kho học liệu trên hệ thống TEMIS;
+Căn cứ Công văn số 1411/NGCBQLGD-PTNGCB ngày 17 tháng 9 năm 2025 của Cục Nhà giáo và Cán bộ quản lý giáo dục - Bộ Giáo dục và Đào tạo về việc bồi dưỡng thường xuyên cán bộ quản lý, giáo viên cơ sở giáo dục mầm non, phổ thông, giáo dục thường xuyên và báo cáo kết quả bồi dưỡng thường xuyên trên TEMIS năm học 2025-2026 và các năm tiếp theo;
+Căn cứ Công văn số 35/NGCBQLGD-PTNGCB ngày 09 tháng 01 năm 2026 của Cục Nhà giáo và Cán bộ quản lý giáo dục - Bộ Giáo dục và Đào tạo về báo cáo kết quả bồi dưỡng thường xuyên giáo viên, cán bộ quản lý cơ sở giáo dục mầm non, phổ thông, trung tâm giáo dục thường xuyên và sử dụng kho học liệu trên hệ thống TEMIS;
+Căn cứ Kế hoạch số 6931/KH-SGDĐT ngày 31 tháng 10 năm 2026 của Sở Giáo dục và Đào tạo thành phố Đồng Nai về việc Tổ chức bồi dưỡng thường xuyên cho cán bộ quản lý, giáo viên các cơ sở giáo dục mầm non, phổ thông, giáo dục nghề nghiệp - giáo dục thường xuyên và báo cáo kết quả bồi dưỡng thường xuyên trên hệ thống TEMIS năm học 2026-2027.
+Trường THCS Trần Phú xây dựng Kế hoạch tổ chức bồi dưỡng thường xuyên (BDTX) cho cán bộ quản lý (CBQL), giáo viên và báo cáo kết quả BDTX trên hệ thống TEMIS năm học 2026-2027 cụ thể như sau:
+I. MỤC ĐÍCH, YÊU CẦU
+1. Mục đích
+a) Bồi dưỡng kiến thức, kỹ năng theo yêu cầu của vị trí việc làm đối với cán bộ quản lý, giáo viên; là căn cứ để quản lý, chỉ đạo, tổ chức bồi dưỡng, tự bồi dưỡng nhằm nâng cao phẩm chất, năng lực chuyên môn, nghiệp vụ của cán bộ quản lý, giáo viên;
+b) Nâng cao mức độ đáp ứng của cán bộ quản lý, giáo viên theo yêu cầu vị trí việc làm; đáp ứng yêu cầu phát triển giáo dục phổ thông và đáp ứng yêu cầu của chuẩn nghề nghiệp;
+c) Phát triển năng lực tự học, tự bồi dưỡng, tự đánh giá công tác BDTX của cán bộ quản lý, giáo viên; năng lực tổ chức, quản lý hoạt động BDTX cán bộ quản lý, giáo viên của nhà trường.
+2. Yêu cầu
+a) Đảm bảo thực hiện tốt các yêu cầu về nội dung bồi dưỡng, điều kiện tổ chức thực hiện bồi dưỡng, hình thức bồi dưỡng phù hợp với điều kiện thực tế địa phương, đơn vị và nhiệm vụ năm học. Xây dựng kế hoạch tổ chức BDTX năm học 2026-2027 cụ thể, xuất phát từ nhu cầu bồi dưỡng của cán bộ quản lý, giáo viên và yêu cầu thực tiễn của giáo dục địa phương theo nhiệm vụ năm học 2026-2027; tạo mọi điều kiện thuận lợi và huy động toàn bộ cán bộ quản lý, giáo viên tham gia học tập các chương trình, loại hình bồi dưỡng theo kế hoạch của Sở Giáo dục và Đào tạo;
+b) Tăng cường ứng dụng công nghệ thông tin, công nghệ số trong công tác tổ chức BDTX. Phát huy vai trò của đội ngũ cốt cán trong việc hỗ trợ, hướng dẫn và bồi dưỡng giáo viên thường xuyên, liên tục, tại chỗ;
+c) Cán bộ quản lý, giáo viên tham gia đầy đủ các đợt bồi dưỡng, hoàn thành bài thu hoạch theo quy định sau khi kết thúc đợt bồi dưỡng. Bảo đảm thiết thực, chất lượng, công khai, minh bạch, hiệu quả.
+II. ĐỐI TƯỢNG BỒI DƯỠNG
+- Tất cả cán bộ quản lý, giáo viên hiện đang công tác tại Trường THCS Trần Phú: 03 CBQL và 48 giáo viên.
+- Đối tượng được miễn, giảm thực hiện kế hoạch BDTX:
++ Trường hợp được miễn: Cán bộ quản lý, giáo viên sẽ nghỉ hưu trong năm học 2026-2027: Không có 
++ Trường hợp được giảm: Cán bộ quản lý, giáo viên bệnh không đi lại được, nghỉ thai sản trong năm học 2026-2027. Đối với các trường hợp này, giáo viên tham dự được nội dung bồi dưỡng nào thì tính phần đó để xếp loại kết quả BDTX của năm học: Không có 
+III. NỘI DUNG, THỜI LƯỢNG BỒI DƯỠNG
+1. Chương trình bồi dưỡng cập nhật kiến thức, kỹ năng chuyên ngành đáp ứng yêu cầu thực hiện nhiệm vụ năm học đối với giáo dục phổ thông (gọi là Chương trình bồi dưỡng 01, thời lượng 40 tiết)
+- Nội dung theo hướng dẫn của Bộ Giáo dục và Đào tạo (40 tiết/năm học): bồi dưỡng cập nhật kiến thức, kỹ năng chuyên ngành đáp ứng yêu cầu thực hiện nhiệm vụ năm học đối với cấp học phổ thông. Nội dung bồi dưỡng 01 được Bộ Giáo dục và Đào tạo cung cấp trên hệ thống quản lý học tập trực tuyến https://temis.csdl.edu.vn theo hướng dẫn tại Công văn số 35/NGCBQLGD-PTNGCB ngày 09/01/2026.
+- Nhà trường sẽ triển khai cụ thể nội dung bồi dưỡng đến cán bộ quản lý, giáo viên ngay sau khi có văn bản thông tin, hướng dẫn của Sở Giáo dục và Đào tạo và Bộ Giáo dục và Đào tạo về việc cập nhật các học liệu trong năm học 2026-2027.
+- Đối với các cán bộ quản lý, giáo viên đã tham gia các nội dung bồi dưỡng, tập huấn do Bộ Giáo dục và Đào tạo tổ chức và đã được cấp chứng chỉ có ghi số tiết BDTX thì căn cứ vào số tiết đó để tính vào số tiết của Chương trình bồi dưỡng 01 (kèm minh chứng có liên quan).
+2. Chương trình bồi dưỡng cập nhật kiến thức, kỹ năng chuyên ngành thực hiện nhiệm vụ phát triển giáo dục phổ thông theo từng thời kỳ của địa phương (gọi là Chương trình bồi dưỡng 02, thời lượng 40 tiết)
+- Thực hiện theo quy định cụ thể của Sở Giáo dục và Đào tạo tại Kế hoạch số 6931/KH-SGDĐT ngày 31/10/2026, trong năm học 2026-2027, cán bộ quản lý và giáo viên cấp trung học cơ sở tham gia bồi dưỡng các nội dung sau để đảm bảo đủ 40 tiết:
+a) Nội dung bồi dưỡng cho cán bộ quản lý:
+b) Nội dung bồi dưỡng cho giáo viên:
+3. Chương trình bồi dưỡng phát triển năng lực nghề nghiệp theo yêu cầu vị trí việc làm (gọi là Chương trình bồi dưỡng 03, thời lượng 40 tiết)
+Cán bộ quản lý, giáo viên tự chọn các mô đun bồi dưỡng trên hệ thống TEMIS để đăng ký tham gia bồi dưỡng nhằm phát triển phẩm chất, năng lực nghề nghiệp đáp ứng yêu cầu vị trí việc làm và đảm bảo đủ 40 tiết.
+IV. PHƯƠNG PHÁP VÀ HÌNH THỨC
+1. Phương pháp bồi dưỡng thường xuyên
+Thực hiện bồi dưỡng bằng phương pháp tích cực, tăng cường tự học, phát huy tính tích cực, chủ động và tư duy sáng tạo của cán bộ quản lý, giáo viên; tăng cường thực hành tại nhà trường; thảo luận, trao đổi, chia sẻ thông tin, kiến thức và kinh nghiệm giữa báo cáo viên với giáo viên và cán bộ quản lý, giữa giáo viên với giáo viên và giữa cán bộ quản lý với nhau.
+2. Hình thức tổ chức bồi dưỡng thường xuyên
+- Bồi dưỡng từ xa: Thực hiện bồi dưỡng từ xa, tăng cường ứng dụng công nghệ thông tin trong hoạt động bồi dưỡng, tập huấn qua mạng Internet cho cán bộ quản lý, giáo viên bảo đảm các yêu cầu về mục đích, yêu cầu cần đạt, nội dung, phương pháp, thời lượng bồi dưỡng được quy định trong Chương trình BDTX.
+- Bồi dưỡng tập trung: Thực hiện bồi dưỡng tập trung; hướng dẫn cán bộ quản lý, giáo viên tự học, thực hành, hệ thống hóa kiến thức, giải đáp thắc mắc, hướng dẫn những nội dung BDTX đáp ứng nhu cầu của cán bộ quản lý, giáo viên trong học tập BDTX; tạo điều kiện cho cán bộ quản lý, giáo viên có cơ hội được trao đổi, chia sẻ, thảo luận về chuyên môn, nghiệp vụ và rèn luyện kỹ năng thực hành.
+- Bán tập trung: Kết hợp loại hình tổ chức bồi dưỡng tập trung và từ xa, đảm bảo hiệu quả và yêu cầu BDTX cán bộ quản lý, giáo viên.
+- Hình thức tổ chức BDTX do nhà trường chủ động xây dựng và phối hợp triển khai đảm bảo phù hợp với điều kiện thực tế và các quy định hiện hành.
+V. ĐÁNH GIÁ VÀ XẾP LOẠI KẾT QUẢ BỒI DƯỠNG THƯỜNG XUYÊN
+1. Đánh giá bồi dưỡng thường xuyên
+a) Đánh giá việc vận dụng kiến thức BDTX vào thực tiễn dạy học, giáo dục học sinh; thực tiễn quản lý cơ sở giáo dục phổ thông. Đánh giá cần kết hợp giữa đánh giá thường xuyên với đánh giá định kỳ bằng nhiều phương pháp, hình thức phù hợp thông qua bài kiểm tra, bài tập nghiên cứu, bài thu hoạch bảo đảm về mục tiêu, yêu cầu cần đạt, nội dung Chương trình BDTX, phù hợp với thực tiễn và các quy định tại Quy chế BDTX theo Thông tư số 19/2019/TT-BGDĐT, được sửa đổi, bổ sung tại Thông tư số 17/2022/TT-BGDĐT.
+b) Các bài kiểm tra, bài tập nghiên cứu, bài thu hoạch được chấm theo thang điểm 10 (mười) và được xếp loại đạt yêu cầu nếu đạt từ 5 (năm) điểm trở lên.
+2. Xếp loại kết quả bồi dưỡng thường xuyên
+a) Hoàn thành kế hoạch BDTX: Cán bộ quản lý, giáo viên được xếp loại hoàn thành kế hoạch BDTX khi thực hiện đầy đủ quy định của các khóa bồi dưỡng trong năm học; hoàn thành đầy đủ các bài kiểm tra, bài tập nghiên cứu, bài thu hoạch với kết quả đạt yêu cầu theo quy định tại khoản 2 Điều 11 Thông tư số 19/2019/TT-BGDĐT, được sửa đổi, bổ sung tại Thông tư số 17/2022/TT-BGDĐT.
+b) Không hoàn thành kế hoạch BDTX: Cán bộ quản lý, giáo viên không đáp ứng được các yêu cầu theo quy định tại điểm a khoản 3 Điều 11 Thông tư số 19/2019/TT-BGDĐT, được sửa đổi, bổ sung tại Thông tư số 17/2022/TT-BGDĐT.
+3. Sử dụng kết quả bồi dưỡng thường xuyên
+Kết quả đánh giá, xếp loại BDTX được lưu vào hồ sơ và là căn cứ thực hiện chế độ, chính sách bồi dưỡng phát triển nghề nghiệp và sử dụng cán bộ quản lý, giáo viên.
+4. Công nhận hoàn thành kế hoạch bồi dưỡng thường xuyên
+Việc công nhận hoàn thành kế hoạch BDTX thực hiện theo quy định tại Điều 12 Thông tư số 19/2019/TT-BGDĐT, được sửa đổi, bổ sung tại Thông tư số 17/2022/TT-BGDĐT.
+VI. KINH PHÍ BỒI DƯỠNG THƯỜNG XUYÊN
+Kinh phí BDTX được dự toán trong kinh phí chi thường xuyên hằng năm của nhà trường, từ kinh phí hỗ trợ của các chương trình, dự án hoặc từ các nguồn hợp pháp khác theo quy định của pháp luật (nếu có) theo quy định tại Thông tư số 19/2019/TT-BGDĐT và Thông tư số 100/2025/TT-BTC.
+VII. TỔ CHỨC THỰC HIỆN
+1. Lãnh đạo nhà trường
+a) Công tác bồi dưỡng thường xuyên
+- Hướng dẫn cán bộ quản lý, giáo viên xây dựng kế hoạch BDTX của cá nhân.
+- Hướng dẫn cán bộ quản lý, giáo viên sử dụng tài khoản cá nhân trên Hệ thống TEMIS của Bộ Giáo dục và Đào tạo để đăng ký nhu cầu bồi dưỡng, tự học các khóa bồi dưỡng công khai trên kho học liệu số. Đảm bảo 100% cán bộ quản lý, giáo viên thuộc đối tượng bồi dưỡng phải đăng ký nhu cầu bồi dưỡng trên hệ thống TEMIS; đây là cơ sở để báo cáo, đánh giá kết quả BDTX trên TEMIS.
+- Xây dựng kế hoạch BDTX cán bộ quản lý, giáo viên và tổ chức triển khai kế hoạch BDTX của đơn vị.
+- Cử đúng thành phần, đủ số lượng học viên tham gia các lớp bồi dưỡng theo quy định; chủ động sắp xếp kế hoạch hoạt động của nhà trường phù hợp để tạo điều kiện cho cán bộ quản lý, giáo viên của đơn vị tham gia bồi dưỡng.
+- Tổng hợp và báo cáo công tác thực hiện kế hoạch BDTX của cán bộ quản lý, giáo viên tại trường trên hệ thống TEMIS thay thế cho báo cáo giấy.
+- Sử dụng tài khoản quản trị (admin) của đơn vị trên hệ thống TEMIS để chủ động tạo tài khoản cho cán bộ quản lý, giáo viên mới hoặc chưa có tài khoản; trường hợp cần hỗ trợ kỹ thuật liên hệ tổng đài 1800.8000 (nhánh 2, miễn phí cuộc gọi).
+- Thực hiện đầy đủ chế độ, chính sách đối với cán bộ quản lý, giáo viên tham gia BDTX theo quy định.
+b) Xây dựng báo cáo TEMIS
+- Ban Giám hiệu chỉ đạo giáo viên và cán bộ quản lý trong toàn trường thực hiện nhập kết quả đánh giá theo chuẩn nghề nghiệp của từng giáo viên và cán bộ quản lý đã được đánh giá của năm học 2025-2026 và tải minh chứng lên hệ thống TEMIS theo chu kỳ đánh giá chuẩn nghề nghiệp (chọn năm học 2025-2026 trên hệ thống TEMIS). Hoàn thành trước ngày 15/12/2026.
+- Hướng dẫn sử dụng TEMIS tại đường link: https://temis.csdl.edu.vn/guide.
+2. Cán bộ quản lý và giáo viên nhà trường
+- Sử dụng tài khoản cá nhân trên Hệ thống TEMIS của Bộ Giáo dục và Đào tạo (https://temis.csdl.edu.vn) để đăng ký nhu cầu bồi dưỡng (Chương trình bồi dưỡng 03 đảm bảo đủ 40 tiết theo quy định), hoàn thành trước ngày 01/12/2026; sau thời gian trên, cán bộ quản lý, giáo viên không đăng ký xem như không có nhu cầu BDTX năm học 2026-2027.
+- Tự học các khóa bồi dưỡng công khai hiện có trên kho học liệu số trên hệ thống TEMIS.
+- Xây dựng và hoàn thành kế hoạch BDTX của cá nhân; nghiêm túc thực hiện các quy định về BDTX theo Quy chế BDTX cán bộ quản lý, giáo viên cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông và giáo viên trung tâm giáo dục thường xuyên.
+- Cán bộ quản lý và giáo viên được hưởng nguyên lương, các khoản phụ cấp, trợ cấp (nếu có) và các chế độ, chính sách khác theo quy định trong thời gian thực hiện kế hoạch BDTX.
+Trên đây là Kế hoạch tổ chức bồi dưỡng thường xuyên cho cán bộ quản lý, giáo viên và báo cáo kết quả bồi dưỡng thường xuyên trên hệ thống TEMIS năm học 2026-2027 của Trường THCS Trần Phú. Đề nghị các tổ chuyên môn, cán bộ quản lý và giáo viên nghiêm túc tổ chức thực hiện./.
