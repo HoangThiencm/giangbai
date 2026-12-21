@@ -81,6 +81,8 @@ function ng_sanitize_member(array $member): array
         'phone' => mb_substr(trim((string)($member['phone'] ?? '')), 0, 40),
         'department' => mb_substr(trim((string)($member['department'] ?? '')), 0, 120),
         'joinedAt' => mb_substr(trim((string)($member['joinedAt'] ?? '')), 0, 20),
+        'endDate' => mb_substr(trim((string)($member['endDate'] ?? '')), 0, 20),
+        'durationLabel' => mb_substr(trim((string)($member['durationLabel'] ?? '')), 0, 40),
         'status' => in_array(($member['status'] ?? 'active'), ['active', 'invited', 'pending', 'left'], true)
             ? $member['status']
             : 'active',

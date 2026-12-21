@@ -341,10 +341,37 @@
                             class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
                     </div>
                     <div>
-                        <label class="mb-1 block text-xs font-semibold text-slate-700">Ngày tham gia</label>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Ngày tham gia (bắt đầu)</label>
                         <input id="memJoinedAt" type="date" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
                     </div>
                     <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Thời hạn cá nhân</label>
+                        <select id="memDurationLabel" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                            <option value="Theo hạn nhóm">Theo hạn nhóm</option>
+                            <option value="1 tháng">1 tháng</option>
+                            <option value="3 tháng">3 tháng</option>
+                            <option value="6 tháng">6 tháng</option>
+                            <option value="12 tháng">12 tháng (1 năm)</option>
+                            <option value="18 tháng">18 tháng</option>
+                            <option value="24 tháng">24 tháng (2 năm)</option>
+                            <option value="Tùy chỉnh">Tùy chỉnh ngày kết thúc</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700">
+                            <span>Ngày kết thúc cá nhân</span>
+                            <span class="flex gap-1">
+                                <button type="button" onclick="quickSetMemberEndDate(1)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+1T</button>
+                                <button type="button" onclick="quickSetMemberEndDate(3)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+3T</button>
+                                <button type="button" onclick="quickSetMemberEndDate(6)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+6T</button>
+                                <button type="button" onclick="quickSetMemberEndDate(12)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+12T</button>
+                                <button type="button" onclick="quickSetMemberEndDate(18)" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 hover:bg-indigo-100 hover:text-indigo-700">+18T</button>
+                            </span>
+                        </label>
+                        <input id="memEndDate" type="date" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                        <p class="mt-1 text-[11px] text-slate-500">Để trống hoặc chọn "Theo hạn nhóm" nếu thành viên dùng chung ngày kết thúc với nhóm.</p>
+                    </div>
+                    <div class="sm:col-span-2">
                         <label class="mb-1 block text-xs font-semibold text-slate-700">Trạng thái</label>
                         <select id="memStatus" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
                             <option value="active">Đang sử dụng</option>
@@ -783,41 +810,97 @@
             return { totalDays, usedDays, pct };
         }
 
+        function computeMemberLifecycle(member, group) {
+            if (member.status === 'left') {
+                return { code: 'left', label: 'Đã rời nhóm', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200', daysLeft: null, effectiveEnd: member.endDate || '', isCustom: !!member.endDate };
+            }
+            const effectiveEnd = member.endDate || group?.endDate || '';
+            const isCustom = !!member.endDate;
+            const daysLeft = getDaysRemaining(effectiveEnd);
+            const warnDays = getWarnDays();
+            if (daysLeft !== null && daysLeft < 0) {
+                return { code: 'expired', label: `Hết hạn ${Math.abs(daysLeft)} ngày`, badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', daysLeft, effectiveEnd, isCustom };
+            }
+            if (daysLeft !== null && daysLeft <= warnDays) {
+                return { code: 'expiring', label: daysLeft === 0 ? 'Hết hạn hôm nay!' : `Còn ${daysLeft} ngày`, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', daysLeft, effectiveEnd, isCustom };
+            }
+            return {
+                code: 'active',
+                label: daysLeft !== null ? `Còn ${daysLeft} ngày` : 'Không giới hạn',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                daysLeft,
+                effectiveEnd,
+                isCustom
+            };
+        }
+
         function renderExpiryBanner() {
             const banner = document.getElementById('expiryAlertBanner');
             if (!banner) return;
-            const expired = [];
-            const expiring = [];
+            const expiredGroups = [];
+            const expiringGroups = [];
+            const expiredMembers = [];
+            const expiringMembers = [];
+
             STATE.groups.forEach(g => {
                 const life = computeGroupLifecycle(g);
-                if (life.code === 'expired') expired.push({ g, life });
-                else if (life.code === 'expiring') expiring.push({ g, life });
+                if (life.code === 'expired') expiredGroups.push({ g, life });
+                else if (life.code === 'expiring') expiringGroups.push({ g, life });
+
+                (g.members || []).forEach(m => {
+                    if (m.status === 'left') return;
+                    const mLife = computeMemberLifecycle(m, g);
+                    if (mLife.code === 'expired') expiredMembers.push({ g, m, mLife });
+                    else if (mLife.code === 'expiring') expiringMembers.push({ g, m, mLife });
+                });
             });
 
-            if (expired.length === 0 && expiring.length === 0) {
+            if (expiredGroups.length === 0 && expiringGroups.length === 0 && expiredMembers.length === 0 && expiringMembers.length === 0) {
                 banner.classList.add('hidden');
                 banner.innerHTML = '';
                 return;
             }
 
-            const isCritical = expired.length > 0;
+            const isCritical = expiredGroups.length > 0 || expiredMembers.length > 0;
             banner.className = isCritical
                 ? 'rounded-2xl border border-rose-200 bg-rose-50/90 p-4 shadow-sm'
                 : 'rounded-2xl border border-amber-200 bg-amber-50/90 p-4 shadow-sm';
 
-            const items = [...expired, ...expiring].map(({ g, life }) => `
+            const groupItems = [...expiredGroups, ...expiringGroups].map(({ g, life }) => `
                 <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/90 px-3.5 py-2 border ${life.code === 'expired' ? 'border-rose-200' : 'border-amber-200'}">
                     <div class="text-xs sm:text-sm">
+                        <span class="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 mr-1.5">NHÓM</span>
                         <span class="font-bold text-slate-900">${escapeHtml(g.name)}</span>
                         <span class="mx-1.5 text-slate-300">•</span>
                         <span class="text-slate-600">Kết thúc: <strong>${formatDateVi(g.endDate)}</strong></span>
                         <span class="ml-2 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold ${life.badgeClass}">${escapeHtml(life.label)}</span>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="quickRenewGroup('${escapeHtml(g.id)}', 12)" class="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700">
-                            <i class="fas fa-rotate mr-1"></i>Gia hạn +1 năm
+                        <button type="button" onclick="quickRenewGroup('${escapeHtml(g.id)}', 18)" class="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700">
+                            <i class="fas fa-rotate mr-1"></i>Gia hạn +18T
                         </button>
                         <button type="button" onclick="openGroupModal('${escapeHtml(g.id)}')" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                            Sửa hạn
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const memberItems = [...expiredMembers, ...expiringMembers].map(({ g, m, mLife }) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/90 px-3.5 py-2 border ${mLife.code === 'expired' ? 'border-rose-200' : 'border-amber-200'}">
+                    <div class="text-xs sm:text-sm">
+                        <span class="rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 mr-1.5">CÁ NHÂN</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(m.name)}</span>
+                        <span class="text-slate-500 text-xs">(${escapeHtml(g.name)})</span>
+                        <span class="mx-1.5 text-slate-300">•</span>
+                        <span class="text-slate-600">Hết hạn: <strong>${formatDateVi(mLife.effectiveEnd)}</strong></span>
+                        <span class="ml-2 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold ${mLife.badgeClass}">${escapeHtml(mLife.label)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="quickRenewMember('${escapeHtml(g.id)}', '${escapeHtml(m.id)}', 6)" class="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700">
+                            +6 tháng
+                        </button>
+                        <button type="button" onclick="openMemberModal('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                             Sửa hạn
                         </button>
                     </div>
@@ -832,10 +915,10 @@
                     <div class="flex-1 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm font-extrabold ${isCritical ? 'text-rose-900' : 'text-amber-900'}">
-                                Cảnh báo thời hạn kết thúc (${expired.length} đã hết hạn, ${expiring.length} sắp hết hạn trong ${getWarnDays()} ngày tới)
+                                Cảnh báo thời hạn (Nhóm: ${expiredGroups.length} hết hạn, ${expiringGroups.length} sắp hết · Thành viên: ${expiredMembers.length} hết hạn, ${expiringMembers.length} sắp hết trong ${getWarnDays()} ngày)
                             </h3>
                         </div>
-                        <div class="space-y-1.5">${items}</div>
+                        <div class="space-y-1.5">${groupItems}${memberItems}</div>
                     </div>
                 </div>
             `;
@@ -1018,8 +1101,16 @@
             STATE.groups.forEach(g => {
                 const life = computeGroupLifecycle(g);
                 if (life.code === 'active' || life.code === 'expiring') activeGroups++;
-                if (life.code === 'expiring') expiringSoon++;
-                if (life.code === 'expired') expiredCount++;
+                let hasExpiringMember = false;
+                let hasExpiredMember = false;
+                (g.members || []).forEach(m => {
+                    if (m.status === 'left') return;
+                    const mLife = computeMemberLifecycle(m, g);
+                    if (mLife.code === 'expiring') hasExpiringMember = true;
+                    if (mLife.code === 'expired') hasExpiredMember = true;
+                });
+                if (life.code === 'expiring' || hasExpiringMember) expiringSoon++;
+                if (life.code === 'expired' || hasExpiredMember) expiredCount++;
                 const maxSlots = Number(g.maxSlots) || 6;
                 totalSlots += maxSlots;
                 usedSlots += countOccupiedSlots(g);
@@ -1114,8 +1205,10 @@
                 }).join('');
 
                 const membersRows = members.length === 0
-                    ? `<tr><td colspan="7" class="px-4 py-6 text-center text-sm text-slate-400">Chưa có thành viên nào. Bấm <strong>+ Thêm thành viên</strong> để thêm thầy/cô vào nhóm.</td></tr>`
-                    : members.map((m, idx) => `
+                    ? `<tr><td colspan="8" class="px-4 py-6 text-center text-sm text-slate-400">Chưa có thành viên nào. Bấm <strong>+ Thêm thành viên</strong> để thêm thầy/cô vào nhóm.</td></tr>`
+                    : members.map((m, idx) => {
+                        const mLife = computeMemberLifecycle(m, g);
+                        return `
                         <tr class="border-t border-slate-100 hover:bg-slate-50/80 transition ${m.status === 'left' ? 'opacity-60' : ''}">
                             <td class="px-3 py-3 text-xs font-semibold text-slate-400">${idx + 1}</td>
                             <td class="px-3 py-3">
@@ -1132,7 +1225,15 @@
                                 ${m.phone ? `<div class="text-xs text-slate-500"><i class="fas fa-phone text-[10px] mr-1"></i>${escapeHtml(m.phone)}</div>` : ''}
                             </td>
                             <td class="px-3 py-3 text-xs text-slate-600">${escapeHtml(m.department || '—')}</td>
-                            <td class="px-3 py-3 text-xs text-slate-600 whitespace-nowrap">${formatDateVi(m.joinedAt)}</td>
+                            <td class="px-3 py-3 text-xs whitespace-nowrap">
+                                <div class="text-slate-700 font-medium">${formatDateVi(m.joinedAt)} → <strong class="${mLife.code === 'expired' ? 'text-rose-600' : (mLife.code === 'expiring' ? 'text-amber-700' : 'text-slate-900')}">${formatDateVi(mLife.effectiveEnd)}</strong></div>
+                                <div class="mt-1 flex items-center gap-1.5">
+                                    <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${mLife.badgeClass}">${escapeHtml(mLife.label)}</span>
+                                    ${m.durationLabel && m.durationLabel !== 'Theo hạn nhóm'
+                                        ? `<span class="text-[10px] font-semibold text-indigo-600">${escapeHtml(m.durationLabel)}</span>`
+                                        : `<span class="text-[10px] text-slate-400">${mLife.isCustom ? 'Hạn riêng' : 'Theo nhóm'}</span>`}
+                                </div>
+                            </td>
                             <td class="px-3 py-3">${memberStatusBadge(m.status)}</td>
                             <td class="px-3 py-3">
                                 <button type="button" onclick="toggleMemberFee('${escapeHtml(g.id)}','${escapeHtml(m.id)}')" title="Bấm để đổi trạng thái đóng phí"
@@ -1142,7 +1243,7 @@
                                 </button>
                             </td>
                             <td class="px-3 py-3 text-right whitespace-nowrap">
-                                <button type="button" onclick="openMemberModal('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')" title="Sửa thành viên" class="rounded-lg p-1.5 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600">
+                                <button type="button" onclick="openMemberModal('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')" title="Sửa thành viên & hạn cá nhân" class="rounded-lg p-1.5 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600">
                                     <i class="fas fa-pen"></i>
                                 </button>
                                 <button type="button" onclick="deleteMember('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')" title="Xóa thành viên" class="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600">
@@ -1150,7 +1251,7 @@
                                 </button>
                             </td>
                         </tr>
-                    `).join('');
+                    `; }).join('');
 
                 return `
                 <article class="glass-card overflow-hidden rounded-2xl border border-slate-200 shadow-sm transition hover:shadow-md">
@@ -1264,7 +1365,7 @@
                                     <th class="px-3 py-2.5">Họ tên thầy / cô</th>
                                     <th class="px-3 py-2.5">Email Google / SĐT</th>
                                     <th class="px-3 py-2.5">Tổ / Đơn vị</th>
-                                    <th class="px-3 py-2.5">Ngày vào</th>
+                                    <th class="px-3 py-2.5">Thời hạn cá nhân</th>
                                     <th class="px-3 py-2.5">Trạng thái</th>
                                     <th class="px-3 py-2.5">Chi phí</th>
                                     <th class="px-3 py-2.5 text-right">Thao tác</th>
@@ -1499,6 +1600,42 @@
 
         document.getElementById('memEmail')?.addEventListener('input', checkDuplicateMemberEmail);
 
+        function quickSetMemberEndDate(months) {
+            const start = document.getElementById('memJoinedAt').value || todayIso();
+            document.getElementById('memJoinedAt').value = start;
+            document.getElementById('memEndDate').value = addMonthsIso(start, months);
+            const durSelect = document.getElementById('memDurationLabel');
+            const labelMap = { 1: '1 tháng', 3: '3 tháng', 6: '6 tháng', 12: '12 tháng', 18: '18 tháng', 24: '24 tháng' };
+            if (durSelect) durSelect.value = labelMap[months] || 'Tùy chỉnh';
+        }
+
+        function syncMemberEndDateFromDuration() {
+            const dur = document.getElementById('memDurationLabel')?.value;
+            const groupId = document.getElementById('memGroupId')?.value;
+            const group = STATE.groups.find(g => g.id === groupId);
+            const start = document.getElementById('memJoinedAt')?.value || todayIso();
+            const map = { '1 tháng': 1, '3 tháng': 3, '6 tháng': 6, '12 tháng': 12, '18 tháng': 18, '24 tháng': 24 };
+            if (dur === 'Theo hạn nhóm') {
+                document.getElementById('memEndDate').value = group?.endDate || '';
+            } else if (map[dur]) {
+                document.getElementById('memEndDate').value = addMonthsIso(start, map[dur]);
+            }
+        }
+
+        document.getElementById('memDurationLabel')?.addEventListener('change', syncMemberEndDateFromDuration);
+        document.getElementById('memJoinedAt')?.addEventListener('change', () => {
+            const dur = document.getElementById('memDurationLabel')?.value;
+            if (dur && dur !== 'Tùy chỉnh' && dur !== 'Theo hạn nhóm') {
+                syncMemberEndDateFromDuration();
+            }
+        });
+        document.getElementById('memEndDate')?.addEventListener('input', () => {
+            const durSelect = document.getElementById('memDurationLabel');
+            if (durSelect && durSelect.value === 'Theo hạn nhóm') {
+                durSelect.value = 'Tùy chỉnh';
+            }
+        });
+
         function openMemberModal(groupId, memberId = null) {
             const modal = document.getElementById('memberModal');
             const title = document.getElementById('memberModalTitle');
@@ -1523,6 +1660,8 @@
                 document.getElementById('memDepartment').value = m.department || '';
                 document.getElementById('memPhone').value = m.phone || '';
                 document.getElementById('memJoinedAt').value = m.joinedAt || '';
+                document.getElementById('memDurationLabel').value = m.durationLabel || (m.endDate ? 'Tùy chỉnh' : 'Theo hạn nhóm');
+                document.getElementById('memEndDate').value = m.endDate || (g?.endDate || '');
                 document.getElementById('memStatus').value = m.status || 'active';
                 document.getElementById('memFeePaid').checked = !!m.feePaid;
                 document.getElementById('memNote').value = m.note || '';
@@ -1536,6 +1675,8 @@
                 title.textContent = 'Thêm thành viên vào nhóm';
                 document.getElementById('memId').value = '';
                 document.getElementById('memJoinedAt').value = todayIso();
+                document.getElementById('memDurationLabel').value = 'Theo hạn nhóm';
+                document.getElementById('memEndDate').value = g?.endDate || '';
                 document.getElementById('memStatus').value = 'active';
             }
 
@@ -1556,6 +1697,8 @@
             const origGroupId = document.getElementById('memOriginalGroupId').value;
             const targetGroupId = document.getElementById('memGroupId').value;
 
+            const durationLabel = document.getElementById('memDurationLabel').value;
+            const rawEndDate = document.getElementById('memEndDate').value;
             const memberPayload = {
                 id: memId || ('mem_' + Date.now().toString(36)),
                 name: document.getElementById('memName').value.trim(),
@@ -1563,6 +1706,8 @@
                 department: document.getElementById('memDepartment').value.trim(),
                 phone: document.getElementById('memPhone').value.trim(),
                 joinedAt: document.getElementById('memJoinedAt').value,
+                durationLabel,
+                endDate: durationLabel === 'Theo hạn nhóm' ? '' : rawEndDate,
                 status: document.getElementById('memStatus').value,
                 feePaid: document.getElementById('memFeePaid').checked,
                 note: document.getElementById('memNote').value.trim(),
@@ -1592,6 +1737,22 @@
             renderAll();
             await persistData();
         });
+
+        async function quickRenewMember(groupId, memberId, months) {
+            const g = STATE.groups.find(item => item.id === groupId);
+            const m = (g?.members || []).find(item => item.id === memberId);
+            if (!m) return;
+            const currentEnd = m.endDate || g.endDate || '';
+            const base = (currentEnd && getDaysRemaining(currentEnd) >= 0) ? currentEnd : todayIso();
+            const nextEnd = addMonthsIso(base, months);
+            if (!confirm(`Gia hạn cho "${m.name}" thêm ${months} tháng (hạn mới: ${formatDateVi(nextEnd)})?`)) return;
+            m.endDate = nextEnd;
+            m.durationLabel = 'Tùy chỉnh';
+            m.status = 'active';
+            g.updatedAt = new Date().toISOString();
+            renderAll();
+            await persistData();
+        }
 
         async function deleteMember(groupId, memberId) {
             const g = STATE.groups.find(item => item.id === groupId);

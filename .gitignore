@@ -27,6 +27,12 @@ TROLYTHIEN/**/Dau_vao/**/**/*.PDF
 # Tệp khóa tạm Microsoft Office
 ~$*
 
+# Thư mục tạm Trợ lý Thiên & Python cache (tránh nặng GitHub Desktop)
+TROLYTHIEN/TEMP/*
+!TROLYTHIEN/TEMP/.gitkeep
+TROLYTHIEN/**/__pycache__/
+*.pyc
+
 TROLYTHIEN/**/Ket_qua/*
 TROLYTHIEN/**/Ket_qua/**/*
 !TROLYTHIEN/**/Ket_qua/.gitkeep
