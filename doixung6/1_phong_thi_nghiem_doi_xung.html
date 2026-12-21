@@ -283,6 +283,85 @@ function drawSegmentAB(c) {
   c.restore();
 }
 
+function drawCircleSGK(c) {
+  // Hình tròn / Đường tròn (Bài 21 SGK KNTT: có vô số trục đối xứng là mọi đường thẳng đi qua tâm O)
+  c.save();
+  c.beginPath(); c.arc(0, 0, 122, 0, Math.PI * 2);
+  c.fillStyle = 'rgba(132, 204, 22, 0.55)'; c.fill();
+  c.strokeStyle = '#4d7c0f'; c.lineWidth = 4; c.stroke();
+  c.beginPath(); c.arc(0, 0, 5, 0, Math.PI * 2);
+  c.fillStyle = '#365314'; c.fill();
+  c.fillStyle = '#365314'; c.font = 'bold 15px Segoe UI';
+  c.fillText('O', 9, -8);
+  c.restore();
+}
+
+function drawAxisLetter(ch) {
+  // Vẽ 6 chữ cái chuẩn SGK Bài 21 (A, B, G, H, E, F) dạng vector đối xứng toán học 100%
+  return function(c) {
+    c.save();
+    c.fillStyle = '#0ea5e9';
+    c.strokeStyle = '#0369a1';
+    c.lineWidth = 3;
+    c.lineJoin = 'round';
+    if (ch === 'A') {
+      // Đối xứng trục dọc x -> -x tuyệt đối
+      c.beginPath();
+      c.moveTo(0, -100); c.lineTo(82, 100); c.lineTo(48, 100); c.lineTo(31, 52);
+      c.lineTo(-31, 52); c.lineTo(-48, 100); c.lineTo(-82, 100); c.closePath();
+      c.moveTo(0, -48); c.lineTo(-20, 22); c.lineTo(20, 22); c.closePath();
+      c.fill('evenodd'); c.stroke();
+    } else if (ch === 'B') {
+      // Đối xứng trục ngang y -> -y tuyệt đối (hai bụng trên/dưới bằng nhau 100%)
+      c.beginPath();
+      c.moveTo(-66, -100); c.lineTo(14, -100);
+      c.bezierCurveTo(78, -100, 78, 0, 14, 0);
+      c.bezierCurveTo(78, 0, 78, 100, 14, 100);
+      c.lineTo(-66, 100); c.closePath();
+      // 2 lỗ trong đối xứng ngang tuyệt đối
+      c.moveTo(-34, -72); c.lineTo(8, -72);
+      c.bezierCurveTo(40, -72, 40, -14, 8, -14);
+      c.lineTo(-34, -14); c.closePath();
+      c.moveTo(-34, 14); c.lineTo(8, 14);
+      c.bezierCurveTo(40, 14, 40, 72, 8, 72);
+      c.lineTo(-34, 72); c.closePath();
+      c.fill('evenodd'); c.stroke();
+    } else if (ch === 'H') {
+      // Đối xứng cả trục dọc lẫn trục ngang tuyệt đối
+      const pts = [
+        [-68,-100],[-34,-100],[-34,-17],[34,-17],[34,-100],[68,-100],
+        [68,100],[34,100],[34,17],[-34,17],[-34,100],[-68,100]
+      ];
+      c.beginPath();
+      pts.forEach(([x, y], i) => i === 0 ? c.moveTo(x, y) : c.lineTo(x, y));
+      c.closePath(); c.fill(); c.stroke();
+    } else if (ch === 'E') {
+      // Đối xứng trục ngang y -> -y tuyệt đối
+      const pts = [
+        [-64,-100],[64,-100],[64,-68],[-30,-68],[-30,-16],[50,-16],
+        [50,16],[-30,16],[-30,68],[64,68],[64,100],[-64,100]
+      ];
+      c.beginPath();
+      pts.forEach(([x, y], i) => i === 0 ? c.moveTo(x, y) : c.lineTo(x, y));
+      c.closePath(); c.fill(); c.stroke();
+    } else if (ch === 'F') {
+      // Không có trục đối xứng (Bẫy)
+      const pts = [
+        [-62,-100],[64,-100],[64,-68],[-28,-68],[-28,-16],[48,-16],
+        [48,16],[-28,16],[-28,100],[-62,100]
+      ];
+      c.beginPath();
+      pts.forEach(([x, y], i) => i === 0 ? c.moveTo(x, y) : c.lineTo(x, y));
+      c.closePath(); c.fill(); c.stroke();
+    } else if (ch === 'G') {
+      // Không có trục đối xứng (Bẫy)
+      c.font = '900 228px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('G', 0, 12); c.strokeText('G', 0, 12);
+    }
+    c.restore();
+  };
+}
+
 // ============== 2 BỘ HÌNH CHUYÊN BIỆT CHUẨN SGK TOÁN 6 KNTT ==============
 const FOLD_SHAPES = [
   { id: 'rect', group: 'geo', name: 'Hình chữ nhật', kind: 'poly', totalAxes: 2, poly: [[-150,-90],[150,-90],[150,90],[-150,90]] },
@@ -290,7 +369,14 @@ const FOLD_SHAPES = [
   { id: 'trap', group: 'geo', name: 'Hình thang cân', kind: 'poly', totalAxes: 1, poly: [[-75,-85],[75,-85],[145,85],[-145,85]] },
   { id: 'eqtri', group: 'geo', name: 'Tam giác đều', kind: 'poly', totalAxes: 3, poly: [[0,-130],[112,65],[-112,65]] },
   { id: 'rhom', group: 'geo', name: 'Hình thoi', kind: 'poly', totalAxes: 2, poly: [[0,-120],[150,0],[0,120],[-150,0]] },
+  { id: 'circle', group: 'geo', name: '🟢 Đường tròn (Vô số)', kind: 'art', totalAxes: Infinity, anyAxisThroughCenter: true, drawFn: drawCircleSGK, symAxes: [] },
   { id: 'para', group: 'geo', name: 'Hình bình hành (Bẫy)', kind: 'poly', totalAxes: 0, poly: [[-100,-80],[160,-80],[100,80],[-160,80]] },
+  { id: 'letA', group: 'real', name: '🔤 Chữ A (1 trục)', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('A'), symAxes: [Math.PI/2] },
+  { id: 'letB', group: 'real', name: '🔤 Chữ B (1 trục)', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('B'), symAxes: [0] },
+  { id: 'letG', group: 'real', name: '🔤 Chữ G (Bẫy)', kind: 'art', totalAxes: 0, drawFn: drawAxisLetter('G'), symAxes: [] },
+  { id: 'letH', group: 'real', name: '🔤 Chữ H (2 trục)', kind: 'art', totalAxes: 2, drawFn: drawAxisLetter('H'), symAxes: [0, Math.PI/2] },
+  { id: 'letE', group: 'real', name: '🔤 Chữ E (1 trục)', kind: 'art', totalAxes: 1, drawFn: drawAxisLetter('E'), symAxes: [0] },
+  { id: 'letF', group: 'real', name: '🔤 Chữ F (Bẫy)', kind: 'art', totalAxes: 0, drawFn: drawAxisLetter('F'), symAxes: [] },
   { id: 'butterfly', group: 'real', name: '🦋 Con bướm (Ảnh thật)', kind: 'art', totalAxes: 1, drawFn: makePhotoDrawer('real_butterfly.png', 295), symAxes: [Math.PI/2] },
   { id: 'leaf', group: 'real', name: '🍁 Lá phong (Ảnh thật)', kind: 'art', totalAxes: 1, drawFn: makePhotoDrawer('real_leaf.png', 285), symAxes: [Math.PI/2] },
   { id: 'snow', group: 'real', name: '❄️ Bông tuyết (Ảnh thật)', kind: 'art', totalAxes: 6, drawFn: makePhotoDrawer('real_snowflake.png', 280), symAxes: [0, Math.PI/6, Math.PI/3, Math.PI/2, 2*Math.PI/3, 5*Math.PI/6] },
@@ -366,7 +452,7 @@ function setMode(m) {
   document.getElementById('tabFold').classList.toggle('active', m === 'fold');
   document.getElementById('tabRot').classList.toggle('active', m === 'rotate');
   document.getElementById('lblGeo').textContent = m === 'fold' ? 'Hình học phẳng (Bài 21)' : 'Hình học phẳng (Bài 22)';
-  document.getElementById('lblReal').textContent = m === 'fold' ? 'Hình thực tế SGK (Bài 21)' : 'Hình thực tế SGK (Bài 22)';
+  document.getElementById('lblReal').textContent = m === 'fold' ? 'Chữ cái & Thực tế SGK (Bài 21)' : 'Hình thực tế SGK (Bài 22)';
   document.getElementById('sliderLabel').textContent = m === 'fold' ? 'Góc gấp 3D:' : 'Quay nửa vòng 180°:';
   document.getElementById('btnAuto').textContent = m === 'fold' ? '▶ Gấp tự động 180°' : '▶ Quay nửa vòng 180°';
   document.getElementById('tipBox').innerHTML = m === 'fold'
@@ -419,6 +505,7 @@ function isCurrentFoldSym() {
   }
   const distToOrigin = Math.abs(foldCenter.x * (-Math.sin(foldTheta)) + foldCenter.y * Math.cos(foldTheta));
   if (distToOrigin > 10) return false;
+  if (sh.anyAxisThroughCenter) return true;
   return sh.symAxes.some(ax => Math.abs(Math.sin(foldTheta - ax)) < 0.06);
 }
 function isCurrentRotSym() {
@@ -600,11 +687,17 @@ function updateResult() {
     const ok = isCurrentFoldSym();
     if (ok && !foundAxes.some(ax => Math.abs(Math.sin(foldTheta - ax)) < 0.08)) foundAxes.push(foldTheta);
     const tot = sh.totalAxes || 0;
-    const progress = tot > 0 ? ` — <b>Đã phát hiện: ${foundAxes.length} / ${tot} trục đối xứng</b>` : '';
     box.className = 'result ' + (ok ? 'ok' : 'fail');
-    box.innerHTML = ok
-      ? `<b>✅ TRÙNG KHÍT 100%!</b> Đường thẳng <b>d</b> là trục đối xứng của ${sh.name}${progress}.${foundAxes.length < tot ? ' Kéo nút cam sang hướng khác để tìm thêm trục!' : ' 🎉 Đã tìm đủ tất cả các trục!'}`
-      : `<b>❌ BỊ LỆCH!</b> Hai nửa không chồng khít → Đường thẳng <b>d</b> KHÔNG phải trục đối xứng${progress}.`;
+    if (tot === Infinity) {
+      box.innerHTML = ok
+        ? `<b>✅ TRÙNG KHÍT 100%!</b> Đường thẳng <b>d</b> đi qua tâm O là trục đối xứng của Đường tròn — <b>Đường tròn có VÔ SỐ trục đối xứng</b> (mọi đường thẳng đi qua tâm O đều là trục đối xứng!). Thử xoay nút cam sang bất kỳ góc nào khác để kiểm chứng!`
+        : `<b>❌ BỊ LỆCH!</b> Đường thẳng <b>d</b> chưa đi qua tâm O nên không phải trục đối xứng của Đường tròn. Hãy kéo đường <b>d</b> về đi qua tâm O!`;
+    } else {
+      const progress = tot > 0 ? ` — <b>Đã phát hiện: ${foundAxes.length} / ${tot} trục đối xứng</b>` : '';
+      box.innerHTML = ok
+        ? `<b>✅ TRÙNG KHÍT 100%!</b> Đường thẳng <b>d</b> là trục đối xứng của ${sh.name}${progress}.${foundAxes.length < tot ? ' Kéo nút cam sang hướng khác để tìm thêm trục!' : ' 🎉 Đã tìm đủ tất cả các trục!'}`
+        : `<b>❌ BỊ LỆCH!</b> Hai nửa không chồng khít → Đường thẳng <b>d</b> KHÔNG phải trục đối xứng${progress}.`;
+    }
   } else {
     const ok = isCurrentRotSym();
     if (angle < 180) {
