@@ -3698,6 +3698,14 @@
                         </div>
                         <button type="button" id="desktopLicenseRefresh" class="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">Tải lại</button>
                     </div>
+                    <div id="desktopOfflineKeySetup" class="hidden mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4">
+                        <div class="font-bold text-amber-900 text-sm mb-1"><i class="fas fa-wrench mr-1.5"></i>Cấu hình khóa Offline (chỉ cần dán 1 lần duy nhất — không cần vào hosting)</div>
+                        <p class="text-xs text-amber-800 mb-2">Dán chuỗi khóa bí mật Ed25519 (128 ký tự hex) vào ô bên dưới rồi bấm Lưu. Khóa được lưu bảo mật trong <code>api/storage/</code>.</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="desktopOfflineSecretInput" type="password" placeholder="Dán chuỗi khóa Ed25519 (128 ký tự hex)..." class="flex-1 rounded border border-amber-300 bg-white px-3 py-2 text-xs font-mono">
+                            <button type="button" id="desktopOfflineSecretSave" class="rounded bg-amber-600 hover:bg-amber-700 px-4 py-2 text-xs font-bold text-white whitespace-nowrap">Lưu khóa 1 lần</button>
+                        </div>
+                    </div>
                     <div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-4">
                         <div class="font-bold text-emerald-900 text-sm mb-2"><i class="fas fa-shield-alt mr-1.5"></i>Tạo Mã kích hoạt Offline (cho máy lỗi kết nối web)</div>
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
@@ -3731,6 +3739,7 @@
                 `;
                 node.querySelector('#desktopLicenseRefresh').addEventListener('click', () => loadDesktopLicenses());
                 node.querySelector('#desktopLicenseSearch').addEventListener('input', () => renderDesktopLicenses(window._desktopLicenses || []));
+                node.querySelector('#desktopOfflineSecretSave').addEventListener('click', () => saveDesktopOfflineSecret());
                 node.querySelector('#desktopOfflineGenerate').addEventListener('click', () => {
                     const em = ($('desktopOfflineEmail')?.value || '').trim();
                     const dev = ($('desktopOfflineDevice')?.value || '').trim().toUpperCase();
@@ -3837,6 +3846,33 @@
                 }
             }
 
+            async function saveDesktopOfflineSecret() {
+                const key = desktopAdminKey();
+                if (!key) return alert('Cần Admin Key.');
+                const secretHex = ($('desktopOfflineSecretInput')?.value || '').trim();
+                if (!secretHex) return alert('Vui lòng dán chuỗi khóa bí mật Ed25519 (128 ký tự hex).');
+                const status = $('desktopLicenseStatus');
+                if (status) status.textContent = 'Đang lưu khóa Offline lên máy chủ…';
+                try {
+                    const res = await fetch('api/license.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key },
+                        body: JSON.stringify({ action: 'save_offline_key', secret_hex: secretHex })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) {
+                        alert(data.error || 'Không lưu được khóa Offline.');
+                        if (status) status.textContent = data.error || 'Lỗi lưu khóa.';
+                        return;
+                    }
+                    if ($('desktopOfflineSecretInput')) $('desktopOfflineSecretInput').value = '';
+                    $('desktopOfflineKeySetup')?.classList.add('hidden');
+                    if (status) status.textContent = 'Đã lưu khóa Offline thành công! Từ giờ thầy có thể tạo mã Offline ngay trên web.';
+                } catch (err) {
+                    alert(err.message || 'Lỗi kết nối khi lưu khóa Offline.');
+                }
+            }
+
             async function loadDesktopLicenses() {
                 const status = $('desktopLicenseStatus');
                 const key = desktopAdminKey();
@@ -3849,6 +3885,10 @@
                     const res = await fetch('api/license.php?action=list', { headers: { 'X-Admin-Key': key } });
                     const data = await res.json();
                     if (!res.ok || !data.ok) throw new Error(data.error || 'Không tải được danh sách.');
+                    const setupBox = $('desktopOfflineKeySetup');
+                    if (setupBox) {
+                        setupBox.classList.toggle('hidden', Boolean(data.offline_key_configured));
+                    }
                     window._desktopLicenses = data.licenses || [];
                     renderDesktopLicenses(window._desktopLicenses);
                     if (status) status.textContent = `Có ${window._desktopLicenses.length} máy.`;

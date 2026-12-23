@@ -69,3 +69,9 @@ dich_truyen/**/temp_audio/*
 !dich_truyen/**/temp_audio/.gitkeep
 *.mp3
 
+# App cá nhân PySide6 + ACLI (không đẩy lên Git)
+app_canhan/
+TaoBaiGiangBangAI_Source/
+admin_offline_keygen/
+
+

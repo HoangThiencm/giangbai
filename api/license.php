@@ -2,7 +2,7 @@
 /**
  * Bản quyền App Desktop Trợ lý sư phạm.
  * verify: máy giáo viên gửi Email + Mã máy.
- * list, approve, revoke, delete, offline_code: trang admin, cần Admin Key.
+ * list, approve, revoke, delete, offline_code, save_offline_key: trang admin, cần Admin Key.
  */
 header('Content-Type: application/json; charset=utf-8');
 
@@ -39,6 +39,25 @@ function license_admin_key(): string
     return defined('ADMIN_KEY') ? (string) ADMIN_KEY : '';
 }
 
+function license_offline_key_file(): string
+{
+    return dirname(license_store_path()) . '/.offline_key';
+}
+
+function license_ensure_storage_protected(string $dir): void
+{
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    $htaccess = rtrim($dir, '/\\') . '/.htaccess';
+    if (!is_file($htaccess)) {
+        @file_put_contents(
+            $htaccess,
+            "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n"
+        );
+    }
+}
+
 function license_offline_secret_hex(): string
 {
     $env = getenv('TLHT_OFFLINE_SECRET_KEY_HEX');
@@ -49,7 +68,42 @@ function license_offline_secret_hex(): string
     if (is_file($config)) {
         require_once $config;
     }
-    return defined('TLHT_OFFLINE_SECRET_KEY_HEX') ? trim((string) TLHT_OFFLINE_SECRET_KEY_HEX) : '';
+    if (defined('TLHT_OFFLINE_SECRET_KEY_HEX') && trim((string) TLHT_OFFLINE_SECRET_KEY_HEX) !== '') {
+        return trim((string) TLHT_OFFLINE_SECRET_KEY_HEX);
+    }
+    $keyFile = license_offline_key_file();
+    if (is_file($keyFile)) {
+        $saved = @file_get_contents($keyFile);
+        if (is_string($saved) && trim($saved) !== '') {
+            return trim($saved);
+        }
+    }
+    return '';
+}
+
+function license_save_offline_secret_hex(string $secretHex): array
+{
+    $clean = strtolower(preg_replace('/\s+/', '', $secretHex) ?? '');
+    $bin = @hex2bin($clean);
+    if ($bin === false || strlen($bin) !== 64) {
+        return [
+            'ok' => false,
+            'error' => 'Khóa bí mật Ed25519 không hợp lệ (cần đúng 128 ký tự hex).',
+            'status' => 422,
+        ];
+    }
+    $keyFile = license_offline_key_file();
+    $dir = dirname($keyFile);
+    license_ensure_storage_protected($dir);
+    if (@file_put_contents($keyFile, $clean, LOCK_EX) === false) {
+        return [
+            'ok' => false,
+            'error' => 'Không ghi được tệp khóa vào api/storage/.',
+            'status' => 500,
+        ];
+    }
+    @chmod($keyFile, 0600);
+    return ['ok' => true, 'offline_key_configured' => true];
 }
 
 function license_base62_encode(string $binary, int $minLen = 86): string
@@ -88,8 +142,8 @@ function license_generate_offline_code(string $email, string $device): array
     if ($secretHex === '') {
         return [
             'ok' => false,
-            'error' => 'Chưa cấu hình TLHT_OFFLINE_SECRET_KEY_HEX trong api/config.php trên hosting.',
-            'status' => 500,
+            'error' => 'Chưa lưu khóa Offline trên máy chủ. Hãy dán khóa vào ô "Cấu hình khóa Offline (1 lần)" ngay phía trên.',
+            'status' => 400,
         ];
     }
     $secretKey = @hex2bin($secretHex);
@@ -155,6 +209,7 @@ function license_with_store(callable $change): void
 {
     $path = license_store_path();
     $dir = dirname($path);
+    license_ensure_storage_protected($dir);
     if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
         license_respond(['ok' => false, 'error' => 'Không tạo được thư mục lưu bản quyền.'], 500);
     }
@@ -208,6 +263,11 @@ if ($action !== 'verify') {
     license_require_admin();
 }
 
+if ($action === 'save_offline_key') {
+    $res = license_save_offline_secret_hex((string) ($body['secret_hex'] ?? ''));
+    license_respond($res, (int) ($res['status'] ?? 200));
+}
+
 if (in_array($action, ['verify', 'approve', 'revoke', 'delete', 'offline_code'], true)) {
     if (!license_valid_email($email) || !license_valid_device($device)) {
         license_respond(['ok' => false, 'error' => 'Thiếu Email hoặc Mã máy hợp lệ.'], 422);
@@ -233,7 +293,13 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
             }
             $items[] = $row;
         }
-        return ['payload' => ['ok' => true, 'licenses' => $items]];
+        return [
+            'payload' => [
+                'ok' => true,
+                'licenses' => $items,
+                'offline_key_configured' => license_offline_secret_hex() !== '',
+            ],
+        ];
     }
 
     $index = license_find_index($rows, $email, $device);

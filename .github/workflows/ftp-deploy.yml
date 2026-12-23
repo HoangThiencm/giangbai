@@ -63,6 +63,11 @@ jobs:
             KHBD/**
             TROLYTHIEN/**
             **/TROLYTHIEN/**
+            TaoBaiGiangBangAI_Source/**
+            app_ppt_trolythien/**
+            admin_offline_keygen/**
+            app_canhan/**
+            app_duyetkhbd/**
             taovideo/assets/vtts/models/**
             **/*.pdf
             **/*.onnx
