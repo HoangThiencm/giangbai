@@ -14,7 +14,13 @@ Cấm đưa báo cáo dài ra chat.
 # VERIFY
 
 ## Kết luận
-PASS hoặc FAIL
+PASS hoặc FAIL (ghi rõ vòng thứ mấy, tối đa 2 vòng trước khi dừng báo User)
+
+## Bàn giao nhanh (4 ý)
+- Đã kiểm tra gì:
+- File đã đối chiếu:
+- Còn gì chưa xong:
+- Bước tiếp theo cần kiểm tra gì trước:
 
 ## Đối chiếu scope
 ## Test đã chạy

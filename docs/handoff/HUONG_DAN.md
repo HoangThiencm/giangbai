@@ -10,5 +10,6 @@
 4. Mở `docs/handoff/IMPLEMENT.md` kiểm tra
 5. Antigravity, chat mới: `/verify`
 6. Mở `docs/handoff/VERIFY.md`
-7. FAIL → Coder: `Sửa đúng bug trong docs/handoff/VERIFY.md` rồi `/verify` lại
+7. FAIL → Coder: `Sửa đúng bug trong docs/handoff/VERIFY.md` rồi `/verify` lại (tối đa **2 vòng**; quá 2 vòng vẫn FAIL thì dừng báo User)
 8. PASS + muốn lên git → Coder: `Commit, push, xóa docs/handoff/.lock`
+9. Nếu có bài học/lỗi đáng nhớ → ghi gọn 1–2 dòng vào `docs/handoff/LESSONS.md`
