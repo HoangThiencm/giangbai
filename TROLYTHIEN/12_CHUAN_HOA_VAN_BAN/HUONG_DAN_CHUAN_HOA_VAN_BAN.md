@@ -36,9 +36,9 @@ Ví dụ `Ke_hoach_nam_hoc.docx` cho ra `Ke_hoach_nam_hoc_Chuan_Hoa.docx`.
 
 Kỹ thuật in của tệp kết quả:
 
-- Phông Times New Roman, nội dung 13pt.
-- Thụt đầu dòng 1,27 cm.
+- Phông Times New Roman, **đồng nhất 13pt toàn văn bản (kể cả trong bảng biểu)**.
+- Thụt đầu dòng 1,27 cm (trong bảng biểu `first_line_indent = 0`).
 - Khổ A4, lề trên 20 mm, dưới 20 mm, trái 30 mm, phải 15 mm.
-- Bảng đóng khung 4 cạnh. Hàng không bị xé trang (`cantSplit`). Dòng tiêu đề lặp khi sang trang (`tblHeader`). Chữ trong bảng lộ trình 11,5pt.
-- Header: cột trái 65 mm, cột phải 100 mm, lề ô bằng 0. Quốc hiệu và tên cơ quan cấp trên mỗi dòng một dòng.
-- Đường kẻ dưới tiêu ngữ, tên đơn vị và trích yếu là `v:line` dày 0.75pt. Không dùng chuỗi `────` hay gạch chân.
+- Bảng đóng khung 4 cạnh. Hàng không bị xé trang (`cantSplit`). Dòng tiêu đề lặp khi sang trang (`tblHeader`).
+- Header: cột trái 70 mm, cột phải 95 mm. Quốc hiệu và tên cơ quan cấp trên mỗi dòng một dòng (ví dụ `UBND XÃ XUÂN ĐÔNG` / **TRƯỜNG THCS TRẦN PHÚ**).
+- Đường kẻ dưới tên đơn vị, tiêu ngữ và trích yếu dùng nét liền `w:pBdr` (`0.75pt`, `sz="6"`, **cấm** dùng chuỗi `────` hay gạch chân Underline): bên đơn vị dài **1/3 dòng chữ** (~18 mm, `left=right=26 mm`), bên Tiêu ngữ **vừa khít hết dòng `Độc lập - Tự do - Hạnh phúc`** (~49 mm, `left=right=22.8 mm`), dưới trích yếu dài **1/3 vùng in** (~55 mm).

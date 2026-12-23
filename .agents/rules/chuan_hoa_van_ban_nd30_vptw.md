@@ -16,15 +16,16 @@ Quy tắc này có hiệu lực bắt buộc áp dụng khi người dùng yêu 
   + Lề trái (Left): **30 – 35 mm** (chuẩn: `30 mm` / `1.18 inch`).
   + Lề phải (Right): **15 – 20 mm** (chuẩn: `15 mm` / `0.59 inch`).
 
-### 2. Tiêu ngữ và Quốc hiệu (Góc trên bên phải)
-- Dòng 1: `CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM` (chữ in hoa, cỡ **12 – 13pt**, kiểu chữ đứng, đậm, căn giữa).
-- Dòng 2: `Độc lập - Tự do - Hạnh phúc` (chữ in thường, cỡ **13 – 14pt**, kiểu chữ đứng, đậm, căn giữa).
-- Phía dưới tiêu ngữ có đường kẻ ngang, nét liền, có độ dài bằng độ dài của dòng chữ.
+### 2. Tiêu ngữ và Quốc hiệu (Góc trên bên phải — ô rộng 95 mm)
+- Dòng 1: `CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM` (chữ in hoa, cỡ **13pt**, kiểu chữ đứng, **đậm**, căn giữa, nằm trọn 1 dòng).
+- Dòng 2: `Độc lập - Tự do - Hạnh phúc` (chữ in thường, cỡ **13pt**, kiểu chữ đứng, **đậm**, căn giữa).
+- Đường kẻ ngang dưới tiêu ngữ: dùng **đường kẻ nét liền `w:pBdr`** (`single`, `sz="6"`, dày `0.75pt`, màu `#000000`, đặt trên đoạn rỗng `line_spacing = 3pt`, **TUYỆT ĐỐI CẤM** dùng underline hay ký tự gạch `────`, `____`), có độ dài **vừa khít đúng bằng độ dài dòng chữ `Độc lập - Tự do - Hạnh phúc`** (`~49 mm`: với ô rộng `95 mm` đặt `left_indent = 22.8 mm`, `right_indent = 22.8 mm`).
 
-### 3. Tên cơ quan, tổ chức ban hành (Góc trên bên trái)
-- Dòng trên (Cơ quan chủ quản cấp trên nếu có): chữ in hoa, cỡ **12 – 13pt**, kiểu chữ đứng.
-- Dòng dưới (Cơ quan ban hành): chữ in hoa, cỡ **12 – 13pt**, kiểu chữ đứng, **đậm**, căn giữa.
-- Phía dưới có đường kẻ ngang, nét liền, có độ dài từ 1/3 đến 1/2 độ dài của dòng chữ.
+### 3. Tên cơ quan, tổ chức ban hành (Góc trên bên trái — ô rộng 70 mm)
+- Dòng trên (Cơ quan chủ quản cấp trên nếu có, ví dụ `UBND XÃ XUÂN ĐÔNG`): chữ in hoa, cỡ **13pt**, kiểu chữ đứng, không đậm, căn giữa, nằm trọn 1 dòng.
+- Dòng dưới (Cơ quan ban hành, ví dụ `TRƯỜNG THCS TRẦN PHÚ` hoặc `TỔ TOÁN – TIN HỌC`): chữ in hoa, cỡ **13pt**, kiểu chữ đứng, **đậm**, căn giữa.
+- Đường kẻ ngang dưới tên cơ quan ban hành: dùng **đường kẻ nét liền `w:pBdr`** (`single`, `sz="6"`, dày `0.75pt`, **TUYỆT ĐỐI CẤM** dùng underline hay ký tự gạch), có độ dài bằng **1/3 độ dài dòng chữ** (`~18 mm`: với ô rộng `70 mm` đặt `left_indent = 26 mm`, `right_indent = 26 mm`), đặt cân đối ở giữa.
+- Dưới trích yếu văn bản có tên loại (`KẾ HOẠCH`, `BÁO CÁO`, `QUYẾT ĐỊNH`, `TỜ TRÌNH`...): kẻ đường `w:pBdr` dài **1/3 chiều ngang vùng in** (`55 mm / 165 mm`, `left_indent = 55 mm`, `right_indent = 55 mm`).
 
 ### 4. Số, ký hiệu và Địa danh, ngày tháng
 - **Số, ký hiệu văn bản:** Chữ in thường, cỡ **13pt**, kiểu chữ đứng. Đặt dưới tên cơ quan ban hành (Ví dụ: `Số: 01/TTr-THCSTP`, `Số: 12/QĐ-THCSTP`).
@@ -49,18 +50,18 @@ Quy tắc này có hiệu lực bắt buộc áp dụng khi người dùng yêu 
 
 ### 8. Bảng biểu trong văn bản
 - **Đóng khung bảng:** Phải có **đầy đủ 4 cạnh viền ngoài và các đường kẻ bên trong** (`top`, `bottom`, `left`, `right`, `insideH`, `insideV` đều là đường đơn `single`, màu đen `#000000`, độ dày `0.5pt`). Bỏ hoàn toàn kiểu bảng hở viền hai bên.
-- **Cỡ chữ trong ô bảng:** Từ **10 – 11.5pt** (để vừa vặn độ rộng các cột, tránh tràn dòng).
+- **Cỡ chữ trong ô bảng:** **Đồng nhất 13pt** theo toàn bộ văn bản (không tự ý hạ xuống 10–11.5pt trừ khi người dùng yêu cầu riêng do bảng quá nhiều cột). Toàn bộ đoạn văn trong ô bảng bắt buộc `first_line_indent = 0`.
 - **Kỹ thuật Word:** Bắt buộc bật tính năng lặp lại dòng tiêu đề khi bảng sang trang (`tblHeader`) và chống xé dòng giữa 2 trang (`cantSplit`).
 
 ### 9. Chức vụ, Họ tên và Chữ ký
-- **Quyền hạn, chức vụ người ký:** Chữ in hoa, cỡ **13 – 14pt**, kiểu chữ đứng, **đậm**, căn giữa.
-- **Dòng ghi chú ký tên:** `(Ký, đóng dấu và ghi rõ họ tên)`: Chữ in thường, cỡ **11pt**, kiểu chữ nghiêng, căn giữa.
+- **Quyền hạn, chức vụ người ký:** Chữ in hoa, cỡ **13pt**, kiểu chữ đứng, **đậm**, căn giữa.
+- **Dòng ghi chú ký tên:** `(Ký tên, đóng dấu)`: Chữ in thường, cỡ **13pt**, kiểu chữ nghiêng, căn giữa.
 - **Khoảng trống ký tên / đóng dấu:** Cách từ **35 – 45pt** (khoảng 3 – 4 dòng trống).
-- **Họ và tên người ký:** Chữ in thường (hoặc in hoa), cỡ **13 – 14pt**, kiểu chữ đứng, **đậm**, căn giữa.
+- **Họ và tên người ký:** Chữ in thường (hoặc in hoa), cỡ **13pt**, kiểu chữ đứng, **đậm**, căn giữa.
 
 ### 10. Nơi nhận
-- Dòng `Nơi nhận:`: Chữ in thường, cỡ **12pt**, kiểu chữ **nghiêng, đậm**.
-- Danh sách nơi nhận: Chữ in thường, cỡ **11pt**, kiểu chữ đứng, gạch đầu dòng, lùi đầu dòng.
+- Dòng `Nơi nhận:`: Chữ in thường, cỡ **13pt**, kiểu chữ **nghiêng, đậm**.
+- Danh sách nơi nhận: Chữ in thường, cỡ **13pt**, kiểu chữ đứng, gạch đầu dòng.
 
 ---
 

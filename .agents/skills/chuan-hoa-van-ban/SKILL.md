@@ -18,8 +18,12 @@ Sử dụng kỹ năng này khi người dùng yêu cầu:
 ## 1. NGUYÊN TẮC CỐT LÕI CỦA NGHỊ ĐỊNH SỐ 30/2020/NĐ-CP (HÀNH CHÍNH NHÀ NƯỚC)
 
 1. **Phông chữ:** `Times New Roman`, bảng mã Unicode chuẩn TCVN 6909:2001.
-2. **Cỡ chữ nội dung:** **ĐỒNG NHẤT 13pt** (Không để lẫn lộn các đoạn 11.5pt, 12pt, 12.5pt và 13pt làm mất cân đối).
-3. **Thụt đầu dòng đoạn văn:** **BẮT BUỘC 1,27 cm (0.5 inch)** (`first_line_indent = Inches(0.5)`) cho tất cả các đoạn văn, điều, khoản, điểm và từng dòng Căn cứ ban hành.
+2. **Cỡ chữ toàn văn bản:** **ĐỒNG NHẤT 13pt** (bao gồm Quốc hiệu, Tiêu ngữ, nội dung, **tất cả các bảng biểu**, Nơi nhận và Chữ ký — không để lẫn lộn các đoạn 11pt, 12pt và 13pt).
+3. **Đường kẻ ngang Quốc hiệu – Tiêu ngữ & Cơ quan ban hành (TUYỆT ĐỐI CẤM underline hoặc ký tự `────`, `____`):** Dùng đường kẻ nét liền `w:pBdr` (`single`, `sz="6"`, `0.75pt`, đặt trên đoạn rỗng `line_spacing = 3pt`, căn giữa):
+   - Bên đơn vị ban hành (ô trái `70 mm`, ví dụ `UBND XÃ XUÂN ĐÔNG` / **TRƯỜNG THCS TRẦN PHÚ**, `Số: .../KH-THCS.TP`): kẻ dài bằng **1/3 dòng chữ** (`~18 mm`, `left_indent = 26 mm`, `right_indent = 26 mm`).
+   - Bên Quốc hiệu – Tiêu ngữ (ô phải `95 mm`, **CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM** / **Độc lập - Tự do - Hạnh phúc**): kẻ **vừa khít đúng bằng độ dài dòng `Độc lập - Tự do - Hạnh phúc`** (`~49 mm`, `left_indent = 22.8 mm`, `right_indent = 22.8 mm`).
+   - Dưới trích yếu văn bản: kẻ dài bằng **1/3 chiều ngang vùng in** (`55 mm / 165 mm`, `left_indent = 55 mm`, `right_indent = 55 mm`).
+4. **Thụt đầu dòng đoạn văn:** **BẮT BUỘC 1,27 cm (0.5 inch)** (`first_line_indent = Inches(0.5)`) cho tất cả các đoạn văn, điều, khoản, điểm và từng dòng Căn cứ ban hành. (Trong bảng biểu bắt buộc `first_line_indent = 0`).
 4. **Căn lề & Dãn dòng:**
    - Căn đều hai bên (`JUSTIFY`).
    - Dãn dòng cố định **1.2 dòng** (`line_spacing = 1.2`).
@@ -32,7 +36,7 @@ Sử dụng kỹ năng này khi người dùng yêu cầu:
 6. **Đóng khung bảng biểu:**
    - Đóng khung kín 4 cạnh viền ngoài và các đường chia ô bên trong (`top`, `bottom`, `left`, `right`, `insideH`, `insideV` đều là đường đơn `single`, màu đen, độ dày 0.5pt).
    - Thiết lập `cantSplit` chống xé dòng giữa 2 trang và `tblHeader` lặp lại dòng tiêu đề khi sang trang.
-   - Cỡ chữ trong ô bảng: 10 – 11.5pt để không bị tràn dòng.
+   - Cỡ chữ trong ô bảng: **13pt đồng nhất** (bắt buộc `first_line_indent = 0` cho mọi ô bảng).
 7. **Căn cứ ban hành:**
    - Chữ in thường, kiểu chữ **nghiêng**, cỡ chữ **13pt**, thụt đầu dòng **1,27 cm**.
    - Dòng căn cứ cuối cùng kết thúc bằng dấu phẩy (,), các dòng trước kết thúc bằng dấu chấm phẩy (;).
@@ -74,8 +78,8 @@ Ban hành ngày 27/5/2026 theo **Quy định số 399-QĐ/TW** ngày 09/01/2026 
 ---
 
 ## 3. CHECKLIST KIỂM TRA NHANH TRƯỚC KHI XUẤT BẢN WORD
-- [ ] Phông chữ 100% `Times New Roman`.
-- [ ] Không có đoạn văn nào bị lệch cỡ chữ (toàn bộ nội dung là 13pt).
+- [ ] Phông chữ 100% `Times New Roman`, cỡ chữ **100% đồng nhất 13pt** (kể cả trong bảng biểu).
+- [ ] Đường kẻ tiêu ngữ dùng `w:pBdr` chuẩn NĐ 30 (không underline, không ký tự `─`/`_`): bên đơn vị dài **1/3 dòng chữ** (~18 mm), bên Tiêu ngữ **vừa khít hết dòng `Độc lập - Tự do - Hạnh phúc`** (~49 mm).
 - [ ] Tất cả các đoạn văn, điều, khoản và dòng Căn cứ đều có `first_line_indent = Inches(0.5)`.
 - [ ] Dãn dòng 1.2, căn đều hai bên (`JUSTIFY`).
 - [ ] Bảng biểu dữ liệu có đủ 4 viền ngoài và các đường trong (`set_table_borders`).

@@ -290,66 +290,113 @@ def add_paragraph_styled(doc, text, bold_prefix="", indent=True, align=WD_ALIGN_
     return p
 
 
-def add_header_thcs_tran_phu(doc, so_hieu="01/BC - TCM", ngay_thang_str="Xuân Đông, ngày 28 tháng 9 năm 2026"):
-    """Thêm Header chuẩn trường THCS Trần Phú (Đã bỏ cấp Phòng GD&ĐT)."""
+def add_hr_border_nd30(container, left_mm, right_mm, sz="6", space_before=0, space_after=4):
+    """Đường kẻ ngang nét liền chuẩn NĐ 30 bằng w:pBdr (không dùng underline hay ký tự ────)."""
+    from docx.shared import Mm
+    from docx.enum.text import WD_LINE_SPACING
+    p = container.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.first_line_indent = Inches(0)
+    p.paragraph_format.left_indent = Mm(left_mm)
+    p.paragraph_format.right_indent = Mm(right_mm)
+    p.paragraph_format.space_before = Pt(space_before)
+    p.paragraph_format.space_after = Pt(space_after)
+    p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+    p.paragraph_format.line_spacing = Pt(3)
+    pPr = p._p.get_or_add_pPr()
+    pBdr = parse_xml(
+        f'<w:pBdr {nsdecls("w")}>'
+        f'  <w:bottom w:val="single" w:sz="{sz}" w:space="1" w:color="000000"/>'
+        f'</w:pBdr>'
+    )
+    pPr.append(pBdr)
+    return p
+
+
+def add_header_thcs_tran_phu(doc, so_hieu="01/BC-TCM", ngay_thang_str="Xuân Đông, ngày 28 tháng 9 năm 2026", don_vi_cap_tren="TRƯỜNG THCS TRẦN PHÚ", don_vi_ban_hanh="TỔ TOÁN – TIN HỌC"):
+    """Thêm Header chuẩn NĐ 30/2020/NĐ-CP: 13pt đồng nhất, đường kẻ w:pBdr chuẩn (trái 1/3 dòng, phải vừa khít Độc lập - Tự do - Hạnh phúc)."""
+    from docx.shared import Mm
     table = doc.add_table(rows=1, cols=2)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
     set_table_no_borders(table)
-    
+
     cell_l, cell_r = table.rows[0].cells
-    cell_l.width = Inches(2.9)
-    cell_r.width = Inches(3.9)
-    
-    # Cột trái
-    p_l = cell_l.paragraphs[0]
-    p_l.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_l.paragraph_format.line_spacing = 1.15
-    p_l.paragraph_format.space_before = Pt(0)
-    p_l.paragraph_format.space_after = Pt(0)
-    
-    r1 = p_l.add_run("TRƯỜNG THCS TRẦN PHÚ\n")
+    cell_l.width = Mm(70)
+    cell_r.width = Mm(95)
+
+    # Cột trái (70 mm)
+    p_l1 = cell_l.paragraphs[0]
+    p_l1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_l1.paragraph_format.first_line_indent = Inches(0)
+    p_l1.paragraph_format.line_spacing = 1.15
+    p_l1.paragraph_format.space_before = Pt(0)
+    p_l1.paragraph_format.space_after = Pt(1)
+    r1 = p_l1.add_run(don_vi_cap_tren)
     r1.font.name = 'Times New Roman'
-    r1.font.size = Pt(12)
-    r1.bold = True
-    
-    r2 = p_l.add_run("TỔ TOÁN - TIN HỌC\n")
+    r1.font.size = Pt(13)
+    r1.bold = False
+
+    p_l2 = cell_l.add_paragraph()
+    p_l2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_l2.paragraph_format.first_line_indent = Inches(0)
+    p_l2.paragraph_format.line_spacing = 1.15
+    p_l2.paragraph_format.space_before = Pt(0)
+    p_l2.paragraph_format.space_after = Pt(0)
+    r2 = p_l2.add_run(don_vi_ban_hanh)
     r2.font.name = 'Times New Roman'
-    r2.font.size = Pt(12)
+    r2.font.size = Pt(13)
     r2.bold = True
-    
-    r_so = p_l.add_run(f"Số: {so_hieu}\n")
+
+    # Đường kẻ ngang dài 1/3 dòng chữ (~18 mm trên ô 70 mm)
+    add_hr_border_nd30(cell_l, left_mm=26, right_mm=26, sz="6", space_before=0, space_after=4)
+
+    p_l3 = cell_l.add_paragraph()
+    p_l3.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_l3.paragraph_format.first_line_indent = Inches(0)
+    p_l3.paragraph_format.space_before = Pt(2)
+    p_l3.paragraph_format.space_after = Pt(0)
+    r_so = p_l3.add_run(f"Số: {so_hieu}")
     r_so.font.name = 'Times New Roman'
-    r_so.font.size = Pt(11)
-    r_so.italic = True
-    
-    # Cột phải
-    p_r = cell_r.paragraphs[0]
-    p_r.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_r.paragraph_format.line_spacing = 1.15
-    p_r.paragraph_format.space_before = Pt(0)
-    p_r.paragraph_format.space_after = Pt(0)
-    
-    r3 = p_r.add_run("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n")
+    r_so.font.size = Pt(13)
+    r_so.italic = False
+
+    # Cột phải (95 mm)
+    p_r1 = cell_r.paragraphs[0]
+    p_r1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_r1.paragraph_format.first_line_indent = Inches(0)
+    p_r1.paragraph_format.line_spacing = 1.15
+    p_r1.paragraph_format.space_before = Pt(0)
+    p_r1.paragraph_format.space_after = Pt(1)
+    r3 = p_r1.add_run("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM")
     r3.font.name = 'Times New Roman'
-    r3.font.size = Pt(11.5)
+    r3.font.size = Pt(13)
     r3.bold = True
-    
-    r4 = p_r.add_run("Độc lập – Tự do – Hạnh phúc\n")
+
+    p_r2 = cell_r.add_paragraph()
+    p_r2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_r2.paragraph_format.first_line_indent = Inches(0)
+    p_r2.paragraph_format.line_spacing = 1.15
+    p_r2.paragraph_format.space_before = Pt(0)
+    p_r2.paragraph_format.space_after = Pt(0)
+    r4 = p_r2.add_run("Độc lập - Tự do - Hạnh phúc")
     r4.font.name = 'Times New Roman'
-    r4.font.size = Pt(12)
+    r4.font.size = Pt(13)
     r4.bold = True
-    
-    r5 = p_r.add_run("──────────────────\n")
-    r5.font.name = 'Times New Roman'
-    r5.font.size = Pt(9)
-    r5.bold = True
-    
-    r6 = p_r.add_run(f"{ngay_thang_str}")
+
+    # Đường kẻ ngang vừa khít hết dòng "Độc lập - Tự do - Hạnh phúc" (~49 mm trên ô 95 mm)
+    add_hr_border_nd30(cell_r, left_mm=22.8, right_mm=22.8, sz="6", space_before=0, space_after=4)
+
+    p_r3 = cell_r.add_paragraph()
+    p_r3.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_r3.paragraph_format.first_line_indent = Inches(0)
+    p_r3.paragraph_format.space_before = Pt(2)
+    p_r3.paragraph_format.space_after = Pt(0)
+    r6 = p_r3.add_run(f"{ngay_thang_str}")
     r6.font.name = 'Times New Roman'
-    r6.font.size = Pt(12)
+    r6.font.size = Pt(13)
     r6.italic = True
-    
+
     # Dãn cách sau header
     p_sp = doc.add_paragraph()
     p_sp.paragraph_format.space_before = Pt(6)
@@ -5483,6 +5530,822 @@ Thầy Tổ trưởng Hoàng Tấn Thiên phổ biến, quán triệt các văn 
         f.write(md_content)
 
 
+def tao_bien_ban_xet_thi_dua_hki_2026(out_docx_path, out_md_path=None):
+    """
+    Soạn thảo Biên bản họp xét đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027
+    của Tổ Toán – Tin học Trường THCS Trần Phú (16h45 - 18h00 ngày 10/12/2026).
+    Chuẩn Nghị định 30/2020/NĐ-CP:
+    - Times New Roman 13pt đồng nhất, thụt đầu dòng 1.27cm, dãn dòng 1.2, JUSTIFY, lề A4 chuẩn.
+    - CHỈ IN ĐẬM ĐỀ MỤC, tuyệt đối không in đậm tùy tiện trong thân câu.
+    - Bảng biểu đóng khung kín 4 cạnh, nền tiêu đề #F2F2F2, first_line_indent = 0, cantSplit, tblHeader.
+    """
+    doc = create_nd30_document()
+
+    normal_style = doc.styles['Normal']
+    normal_style.font.name = 'Times New Roman'
+    normal_style.font.size = Pt(13)
+    normal_style.font.color.rgb = COLOR_BLACK
+    normal_style.paragraph_format.line_spacing = 1.2
+    normal_style.paragraph_format.space_before = Pt(2)
+    normal_style.paragraph_format.space_after = Pt(2)
+    normal_style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    normal_style.paragraph_format.first_line_indent = Inches(0.5)
+
+    # 1. Header chuẩn THCS Trần Phú
+    add_header_thcs_tran_phu(
+        doc,
+        so_hieu="[CHỮ ĐỎ: .../BB-TCM]",
+        ngay_thang_str="Xuân Đông, ngày 10 tháng 12 năm 2026"
+    )
+
+    # 2. Tiêu đề Biên bản
+    add_doc_title(
+        doc,
+        "BIÊN BẢN",
+        "HỌP XÉT ĐÁNH GIÁ, XẾP LOẠI THI ĐUA HỌC KỲ I\nNăm học: 2026 - 2027"
+    )
+
+    # 3. Thời gian, địa điểm, thành phần
+    add_paragraph_styled(
+        doc,
+        "Vào lúc 16 giờ 45 phút, ngày 10 tháng 12 năm 2026, tại Trường THCS Trần Phú, Tổ chuyên môn Toán – Tin học tiến hành tổ chức cuộc họp xét đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027 cho toàn thể thành viên trong tổ.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "Thầy Hoàng Tấn Thiên – Tổ trưởng Tổ Toán – Tin.",
+        bold_prefix="- Chủ trì cuộc họp:", indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "Cô Lê Thị Bình – Giáo viên môn Toán.",
+        bold_prefix="- Thư ký ghi biên bản:", indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "10/10 thành viên (Có mặt: 10/10; Vắng: 0).",
+        bold_prefix="- Thành viên tham dự:", indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "Thầy Đinh Văn Đông, Thầy Hoàng Tấn Thiên, Thầy Trần Sáng, Thầy Hồ Đăng Danh, Thầy Hoàng Xuân Ánh, Cô Lê Thị Bình, Thầy Trần Long Hải, Thầy Dương Quang Tùng, Thầy Nguyễn Văn Tính, Cô Nguyễn Thị Thảo.",
+        bold_prefix="  + Danh sách thành viên:", indent=True, size=13
+    )
+
+    add_doc_title(doc, "NỘI DUNG CUỘC HỌP", "")
+
+    # ==================== PHẦN I ====================
+    add_section_h1(doc, "I. QUÁN TRIỆT MỤC ĐÍCH, YÊU CẦU VÀ TIÊU CHÍ ĐÁNH GIÁ, XẾP LOẠI", size=13)
+    add_paragraph_styled(
+        doc,
+        "- Thầy Hoàng Tấn Thiên – Tổ trưởng chuyên môn chủ trì cuộc họp thông qua mục đích, yêu cầu, nguyên tắc và các tiêu chí đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027 đối với cán bộ quản lý, giáo viên theo quy định hiện hành và hướng dẫn của Trường THCS Trần Phú.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Yêu cầu việc đánh giá, xếp loại phải bảo đảm nguyên tắc dân chủ, công khai, công bằng, khách quan, trung thực và phản ánh đúng thực chất kết quả thực hiện nhiệm vụ chính trị, chuyên môn, ngày giờ công, đạo đức nhà giáo và chất lượng giảng dạy của từng thành viên trong Học kỳ I.",
+        indent=True, size=13
+    )
+
+    # ==================== PHẦN II ====================
+    add_section_h1(doc, "II. TỰ ĐÁNH GIÁ CỦA TỪNG THÀNH VIÊN VÀ NHẬN XÉT, XẾP LOẠI CỦA TỔ", size=13)
+    add_paragraph_styled(
+        doc,
+        "Từng thành viên trong tổ lần lượt trình bày bản tự đánh giá ưu điểm, hạn chế trong Học kỳ I và tự đề xuất mức xếp loại. Các thành viên trong tổ đã thảo luận, đóng góp ý kiến thẳng thắn, mang tính xây dựng và thống nhất đánh giá, xếp loại từng cá nhân theo bảng chi tiết sau:",
+        indent=True, size=13
+    )
+
+    dg_headers = ["STT", "HỌ VÀ TÊN", "CHỨC VỤ", "ƯU ĐIỂM", "HẠN CHẾ", "TỰ NHẬN XÉT", "TỔ XẾP LOẠI"]
+    dg_widths = [Inches(0.38), Inches(1.02), Inches(0.68), Inches(2.12), Inches(1.55), Inches(0.65), Inches(0.65)]
+    dg_data = [
+        (
+            "1", "Đinh Văn Đông", "Phó Hiệu trưởng",
+            "- Bản lĩnh chính trị vững vàng, phẩm chất đạo đức nhà giáo chuẩn mực, tinh thần trách nhiệm cao; tiên phong, chủ động trong giai đoạn chuyển tiếp sáp nhập trường từ ngày 20/8/2026, góp phần ổn định nhanh tổ chức bộ máy, tư tưởng và giữ vững khối đoàn kết thống nhất trong Chi bộ và Hội đồng Sư phạm.\n- Điều hành hiệu quả hoạt động tại Cơ sở 2 và các mảng công tác chuyên môn, công tác Đảng được phân công; ứng dụng tốt CNTT, chuyển đổi số, Sổ tay đảng viên điện tử vào quản lý; hoàn thành 100% nhiệm vụ thường xuyên và đột xuất bảo đảm chất lượng, đúng tiến độ (Kết quả theo dõi, đánh giá viên chức đạt 91,25/100 điểm).",
+            "- Trong thời gian đầu sau sáp nhập trường (từ 20/8/2026), quy mô đội ngũ lớn và hoạt động phân tán tại 02 cơ sở nên việc kết nối, kiểm tra, đôn đốc một số đầu việc chi tiết và cập nhật dữ liệu trên Sổ tay đảng viên điện tử đôi lúc chưa thật sự quyết liệt, tiến độ vài nội dung còn chậm so với yêu cầu.\n- Công tác tạo nguồn, bồi dưỡng phát triển đảng viên mới trong đội ngũ quần chúng còn gặp khó khăn do hạn chế về nguồn đủ tiêu chuẩn theo quy định.",
+            "HTXSNV", "HTXSNV"
+        ),
+        (
+            "2", "Hoàng Tấn Thiên", "TTCM",
+            "- Đảm bảo 100% ngày, giờ công; chấp hành nghiêm kỷ luật lao động, đạo đức nhà giáo và nội quy cơ quan.\n- Giảng dạy có tỉ lệ HS đạt trung bình trở lên là 87,07%; hồ sơ chuyên môn đầy đủ, tích cực ứng dụng CNTT và AI trong dạy học.\n- Điều hành tốt Tổ Toán – Tin, giữ vững đoàn kết nội bộ; thực hiện hiệu quả công tác chuyển đổi số và bồi dưỡng học sinh giỏi.",
+            "- Cần tăng cường phụ đạo, kèm cặp sát sao hơn trong Học kỳ II để nâng cao chất lượng giáo dục học sinh.",
+            "HTXSNV", "HTXSNV"
+        ),
+        (
+            "3", "Trần Sáng", "TPCM",
+            "- Đảm bảo 100% ngày, giờ công; chấp hành tốt mọi quy định của cơ quan.\n- Giảng dạy có tỉ lệ HS đạt trung bình trở lên là 92,54%.\n- Kế hoạch bài dạy đầy đủ, tích cực ứng dụng CNTT và AI trong dạy học.\n- Hỗ trợ tổ trưởng hoàn thiện công việc chung của Tổ Toán – Tin, phụ đạo và bồi dưỡng học sinh giỏi theo kế hoạch.\n- Hoàn thiện hồ sơ chủ nhiệm, lên lớp chủ nhiệm thường xuyên.",
+            "- Lớp chủ nhiệm vẫn còn một số em chưa ngoan, chưa chịu khó học bài, làm bài.\n- Lớp chủ nhiệm giảm sĩ số 01 học sinh do bỏ học.\n- Chưa phối hợp tốt với tổ trưởng trong việc quản lý tổ.",
+            "HTTNV", "HTTNV"
+        ),
+        (
+            "4", "Hồ Đăng Danh", "Giáo viên",
+            "- Ngày giờ công đảm bảo, chất lượng giảng dạy đạt 88%, kế hoạch bài dạy đầy đủ, kịp thời, hoàn thành tốt các công tác được giao.\n- Có tinh thần và trách nhiệm cao trong hoạt động dạy học và các phong trào của nhà trường.",
+            "- Cần tích cực hơn trong công tác ứng dụng công nghệ thông tin vào giảng dạy.",
+            "HTTNV", "HTTNV"
+        ),
+        (
+            "5", "Hoàng Xuân Ánh", "Giáo viên",
+            "- Đảm bảo ngày giờ công, tinh thần trách nhiệm cao; thực hiện đầy đủ và đúng hạn các hồ sơ chuyên môn, báo cáo hai chiều và kế hoạch bài dạy có tích hợp Năng lực số, AI.\n- Chất lượng giảng dạy đạt kết quả tích cực (tỉ lệ đạt từ trung bình trở lên ở đợt kiểm tra GKI đạt 88,6%; riêng khối 6 môn HĐTN đạt 100%).\n- Tích cực ứng dụng công nghệ thông tin (OLM, AI), nhiệt tình tham gia các hoạt động tập thể.",
+            "- Trong tháng 10 còn chậm báo cáo về việc phụ cấp học đại học.",
+            "HTTNV", "HTTNV"
+        ),
+        (
+            "6", "Lê Thị Bình", "Giáo viên",
+            "- Đảm bảo 100% ngày, giờ công; chấp hành nghiêm kỷ luật lao động, đạo đức nhà giáo và nội quy cơ quan.\n- Chất lượng giảng dạy có tỉ lệ HS đạt trung bình trở lên là 87,7% (kết quả giữa HKI); soạn giảng đầy đủ, tích cực ứng dụng CNTT và AI trong dạy học.\n- Tích cực tham gia và hoàn thành tốt các cuộc thi do trường, ban ngành phát động.",
+            "- Lớp chủ nhiệm vẫn còn một vài học sinh chưa ngoan, ý thức tự giác học tập và chấp hành nề nếp đôi lúc chưa cao; việc phối hợp giáo dục cá biệt cho nhóm học sinh này cần tiếp tục tăng cường thường xuyên hơn.",
+            "HTXSNV", "HTXSNV"
+        ),
+        (
+            "7", "Trần Long Hải", "Giáo viên",
+            "- Đảm bảo ngày giờ công, thực hiện đầy đủ và đúng hạn hồ sơ chuyên môn, báo cáo hai chiều; nhiệt tình tham gia các hoạt động của nhà trường.",
+            "- Cần nâng cao chất lượng trong dạy học.",
+            "HTTNV", "HTTNV"
+        ),
+        (
+            "8", "Dương Quang Tùng", "Giáo viên",
+            "- Đảm bảo ngày giờ công, hoàn thành tốt mọi công việc được phân công.\n- Chất lượng bộ môn đảm bảo; tham gia đầy đủ các cuộc họp, tập huấn.",
+            "- Còn chưa nhiệt tình với các phong trào của nhà trường.",
+            "HTTNV", "HTTNV"
+        ),
+        (
+            "9", "Nguyễn Văn Tính", "Giáo viên",
+            "- Nhiệt tình trong công tác, thực hiện nghiêm túc ngày, giờ công và chấp hành kỷ luật lao động.\n- Tham gia đầy đủ các phong trào thi đua và hoạt động do nhà trường tổ chức; chất lượng bộ môn đạt theo kế hoạch, cập nhật thông tin, báo cáo kịp thời.",
+            "- Việc tìm hiểu các bài giảng trên mạng còn ít.",
+            "HTTNV", "HTTNV"
+        ),
+        (
+            "10", "Nguyễn Thị Thảo", "Giáo viên",
+            "- Đảm bảo ngày giờ công, tinh thần trách nhiệm cao; thực hiện đầy đủ và đúng hạn các hồ sơ chuyên môn, báo cáo hai chiều và kế hoạch bài dạy có tích hợp năng lực số, AI.",
+            "- Lớp chủ nhiệm vẫn còn một vài học sinh chưa ngoan, ý thức tự giác học tập và chấp hành nề nếp đôi lúc chưa cao; việc phối hợp giáo dục giữa GVCN và PHHS còn chưa triệt để; chất lượng bộ môn khối 7 còn chưa cao, cần tăng cường các biện pháp dạy học phù hợp hơn.",
+            "HTTNV", "HTTNV"
+        )
+    ]
+    _add_styled_table_nd30(
+        doc,
+        dg_headers,
+        dg_data,
+        dg_widths,
+        center_cols=(0, 2, 5, 6),
+        left_cols=(1,)
+    )
+
+    # ==================== PHẦN III ====================
+    add_section_h1(doc, "III. TỔNG HỢP KẾT QUẢ XẾP LOẠI VÀ BIỂU QUYẾT THÔNG QUA", size=13)
+    add_paragraph_styled(
+        doc,
+        "1. Bảng tổng hợp kết quả đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027 của Tổ Toán – Tin học:",
+        indent=True, size=13
+    )
+
+    th_headers = ["XẾP LOẠI", "TỰ NHẬN XÉT (SL)", "TỔ XẾP LOẠI (SL)", "TỶ LỆ TỰ NHẬN XÉT", "TỶ LỆ TỔ XẾP LOẠI"]
+    th_widths = [Inches(2.05), Inches(1.25), Inches(1.25), Inches(1.25), Inches(1.25)]
+    th_data = [
+        ("Hoàn thành xuất sắc nhiệm vụ (HTXSNV)", "3", "3", "30,0%", "30,0%"),
+        ("Hoàn thành tốt nhiệm vụ (HTTNV)", "7", "7", "70,0%", "70,0%"),
+        ("Hoàn thành nhiệm vụ (HTNV)", "0", "0", "0,0%", "0,0%"),
+        ("Không hoàn thành nhiệm vụ (Không HTNV)", "0", "0", "0,0%", "0,0%"),
+        ("Tổng cộng", "10", "10", "100,0%", "100,0%")
+    ]
+    _add_styled_table_nd30(
+        doc,
+        th_headers,
+        th_data,
+        th_widths,
+        center_cols=(1, 2, 3, 4),
+        left_cols=(0,)
+    )
+
+    add_paragraph_styled(
+        doc,
+        "- Danh sách đề nghị xếp loại Hoàn thành xuất sắc nhiệm vụ (03 đồng chí): Đinh Văn Đông, Hoàng Tấn Thiên, Lê Thị Bình.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Danh sách đề nghị xếp loại Hoàn thành tốt nhiệm vụ (07 đồng chí): Trần Sáng, Hồ Đăng Danh, Hoàng Xuân Ánh, Trần Long Hải, Dương Quang Tùng, Nguyễn Văn Tính, Nguyễn Thị Thảo.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "2. Biểu quyết thông qua: 10/10 thành viên tham dự (đạt tỷ lệ 100%) nhất trí hoàn toàn với nội dung nhận xét và kết quả đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027 nêu trên; thống nhất trình Ban Giám hiệu Trường THCS Trần Phú xem xét, quyết định công nhận.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "3. Kết thúc cuộc họp: Biên bản đã được thư ký đọc lại cho toàn thể thành viên trong tổ cùng nghe và nhất trí ký tên xác nhận. Cuộc họp kết thúc vào lúc 18 giờ 00 phút cùng ngày./.",
+        indent=True, size=13
+    )
+
+    # Chữ ký Thư ký & Chủ trì cuộc họp (Tổ trưởng)
+    add_bien_ban_signatures(doc, chu_tri="Hoàng Tấn Thiên", thu_ky="Lê Thị Bình")
+
+    # Danh sách các thành viên khác trong tổ ký tên
+    add_bien_ban_member_signatures(doc)
+
+    saved_docx = save_docx_robust(doc, out_docx_path)
+    if out_md_path:
+        tao_bien_ban_xet_thi_dua_hki_2026_md(out_md_path)
+    return saved_docx
+
+
+def tao_bien_ban_xet_thi_dua_hki_2026_md(out_md_path):
+    """Xuất bản sao lưu Markdown đồng bộ cho Biên bản họp xét đánh giá, xếp loại thi đua Học kỳ I."""
+    md_content = """# TRƯỜNG THCS TRẦN PHÚ
+## TỔ TOÁN – TIN HỌC
+*Số: [CHỮ ĐỎ: .../BB-TCM]*
+
+---
+
+# CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+### Độc lập – Tự do – Hạnh phúc
+*Xuân Đông, ngày 10 tháng 12 năm 2026*
+
+---
+
+# BIÊN BẢN
+### HỌP XÉT ĐÁNH GIÁ, XẾP LOẠI THI ĐUA HỌC KỲ I
+*Năm học: 2026 - 2027*
+
+Vào lúc 16 giờ 45 phút, ngày 10 tháng 12 năm 2026, tại Trường THCS Trần Phú, Tổ chuyên môn Toán – Tin học tiến hành tổ chức cuộc họp xét đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027 cho toàn thể thành viên trong tổ.
+
+- **Chủ trì cuộc họp:** Thầy Hoàng Tấn Thiên – Tổ trưởng Tổ Toán – Tin.
+- **Thư ký ghi biên bản:** Cô Lê Thị Bình – Giáo viên môn Toán.
+- **Thành viên tham dự:** 10/10 thành viên (Có mặt: 10/10; Vắng: 0).
+  + Danh sách thành viên: Thầy Đinh Văn Đông, Thầy Hoàng Tấn Thiên, Thầy Trần Sáng, Thầy Hồ Đăng Danh, Thầy Hoàng Xuân Ánh, Cô Lê Thị Bình, Thầy Trần Long Hải, Thầy Dương Quang Tùng, Thầy Nguyễn Văn Tính, Cô Nguyễn Thị Thảo.
+
+---
+
+## NỘI DUNG CUỘC HỌP
+
+### I. QUÁN TRIỆT MỤC ĐÍCH, YÊU CẦU VÀ TIÊU CHÍ ĐÁNH GIÁ, XẾP LOẠI
+- Thầy Hoàng Tấn Thiên – Tổ trưởng chuyên môn chủ trì cuộc họp thông qua mục đích, yêu cầu, nguyên tắc và các tiêu chí đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027 đối với cán bộ quản lý, giáo viên theo quy định hiện hành và hướng dẫn của Trường THCS Trần Phú.
+- Yêu cầu việc đánh giá, xếp loại phải bảo đảm nguyên tắc dân chủ, công khai, công bằng, khách quan, trung thực và phản ánh đúng thực chất kết quả thực hiện nhiệm vụ chính trị, chuyên môn, ngày giờ công, đạo đức nhà giáo và chất lượng giảng dạy của từng thành viên trong Học kỳ I.
+
+### II. TỰ ĐÁNH GIÁ CỦA TỪNG THÀNH VIÊN VÀ NHẬN XÉT, XẾP LOẠI CỦA TỔ
+Từng thành viên trong tổ lần lượt trình bày bản tự đánh giá ưu điểm, hạn chế trong Học kỳ I và tự đề xuất mức xếp loại. Các thành viên trong tổ đã thảo luận, đóng góp ý kiến thẳng thắn, mang tính xây dựng và thống nhất đánh giá, xếp loại từng cá nhân:
+
+| STT | HỌ VÀ TÊN | CHỨC VỤ | TỰ NHẬN XÉT | TỔ XẾP LOẠI |
+|:---:|:---|:---:|:---:|:---:|
+| 1 | Đinh Văn Đông | Phó Hiệu trưởng | HTXSNV | HTXSNV |
+| 2 | Hoàng Tấn Thiên | TTCM | HTXSNV | HTXSNV |
+| 3 | Trần Sáng | TPCM | HTTNV | HTTNV |
+| 4 | Hồ Đăng Danh | Giáo viên | HTTNV | HTTNV |
+| 5 | Hoàng Xuân Ánh | Giáo viên | HTTNV | HTTNV |
+| 6 | Lê Thị Bình | Giáo viên | HTXSNV | HTXSNV |
+| 7 | Trần Long Hải | Giáo viên | HTTNV | HTTNV |
+| 8 | Dương Quang Tùng | Giáo viên | HTTNV | HTTNV |
+| 9 | Nguyễn Văn Tính | Giáo viên | HTTNV | HTTNV |
+| 10 | Nguyễn Thị Thảo | Giáo viên | HTTNV | HTTNV |
+
+### III. TỔNG HỢP KẾT QUẢ XẾP LOẠI VÀ BIỂU QUYẾT THÔNG QUA
+
+| XẾP LOẠI | TỰ NHẬN XÉT (SL) | TỔ XẾP LOẠI (SL) | TỶ LỆ TỰ NHẬN XÉT | TỶ LỆ TỔ XẾP LOẠI |
+|:---|:---:|:---:|:---:|:---:|
+| Hoàn thành xuất sắc nhiệm vụ (HTXSNV) | 3 | 3 | 30,0% | 30,0% |
+| Hoàn thành tốt nhiệm vụ (HTTNV) | 7 | 7 | 70,0% | 70,0% |
+| Hoàn thành nhiệm vụ (HTNV) | 0 | 0 | 0,0% | 0,0% |
+| Không hoàn thành nhiệm vụ (Không HTNV) | 0 | 0 | 0,0% | 0,0% |
+| Tổng cộng | 10 | 10 | 100,0% | 100,0% |
+
+- Biểu quyết thông qua: 10/10 thành viên tham dự (đạt tỷ lệ 100%) nhất trí hoàn toàn với kết quả đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027.
+- Cuộc họp kết thúc vào lúc 18 giờ 00 phút cùng ngày.
+"""
+    with open(out_md_path, 'w', encoding='utf-8') as f:
+        f.write(md_content)
+
+
+def tao_bien_ban_hop_to_lan_2_thang_12(out_docx_path, out_md_path=None):
+    """
+    Soạn thảo hoàn chỉnh Biên bản họp Tổ chuyên môn Lần 2 Tháng 12/2026 (Số 09/BB-TCM - Lần 9).
+    Tuân thủ 100% Hợp đồng biên bản họp tổ Toán - Tin Trường THCS Trần Phú & Nghị định 30/2020/NĐ-CP:
+    - Times New Roman 13pt đồng nhất, thụt dòng 1.27cm, dãn dòng 1.2, JUSTIFY, lề A4 chuẩn.
+    - CHỈ IN ĐẬM CÁC ĐỀ MỤC, tuyệt đối không in đậm tùy tiện trong thân câu.
+    - Bảng biểu đóng khung kín 4 cạnh, nền tiêu đề #F2F2F2, first_line_indent = 0, cantSplit, tblHeader.
+    - Mỗi văn bản triển khai (Phần I) đủ 02 ý: Nội dung trọng tâm & Phân công thực hiện trong tổ.
+    - Phần IV trao đổi thuần túy chuyên môn Toán chọn lọc 02 khối trọng tâm (Khối 6 & Khối 7) có OMML.
+    - Lần 2 trong tháng có Bảng kế hoạch chuẩn bị tháng 01/2027 (không dùng từ gối đầu) và Bảng xếp loại thi đua tháng 12/2026.
+    """
+    doc = create_nd30_document()
+
+    normal_style = doc.styles['Normal']
+    normal_style.font.name = 'Times New Roman'
+    normal_style.font.size = Pt(13)
+    normal_style.font.color.rgb = COLOR_BLACK
+    normal_style.paragraph_format.line_spacing = 1.2
+    normal_style.paragraph_format.space_before = Pt(2)
+    normal_style.paragraph_format.space_after = Pt(2)
+    normal_style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    normal_style.paragraph_format.first_line_indent = Inches(0.5)
+
+    # 1. Header chuẩn THCS Trần Phú
+    add_header_thcs_tran_phu(
+        doc,
+        so_hieu="09/BB-TCM",
+        ngay_thang_str="Xuân Đông, ngày [CHỮ ĐỎ: 18] tháng 12 năm 2026"
+    )
+
+    # 2. Tiêu đề Biên bản
+    add_doc_title(
+        doc,
+        "BIÊN BẢN",
+        "SINH HOẠT CHUYÊN MÔN TỔ TOÁN – TIN THÁNG 12/2026 (LẦN 2)\nNăm học: 2026 - 2027"
+    )
+
+    # 3. Thời gian, địa điểm, thành phần
+    add_paragraph_styled(
+        doc,
+        "Vào lúc [CHỮ ĐỎ: 17 giờ 00 phút], ngày [CHỮ ĐỎ: 18] tháng 12 năm 2026, tại [CHỮ ĐỎ: Phòng STEM Tổ Toán], Trường THCS Trần Phú, Tổ chuyên môn Toán – Tin học tiến hành tổ chức phiên họp tổ định kỳ lần 2 tháng 12 năm học 2026 - 2027.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "Thầy Hoàng Tấn Thiên – Tổ trưởng chuyên môn.",
+        bold_prefix="- Chủ trì cuộc họp:", indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "Cô Lê Thị Bình – Giáo viên môn Toán.",
+        bold_prefix="- Thư ký ghi biên bản:", indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "10/10 đồng chí (Có mặt: [CHỮ ĐỎ: .../10]; Vắng: [CHỮ ĐỎ: .../10]).",
+        bold_prefix="- Thành viên tham dự:", indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "Thầy Hoàng Tấn Thiên, Thầy Trần Sáng, Thầy Đinh Văn Đông, Thầy Hồ Đăng Danh, Thầy Hoàng Xuân Ánh, Thầy Trần Long Hải, Cô Lê Thị Bình, Cô Nguyễn Thị Thảo, Thầy Nguyễn Văn Tính, Thầy Dương Quang Tùng.",
+        bold_prefix="  + Danh sách thành viên:", indent=True, size=13
+    )
+
+    add_doc_title(doc, "NỘI DUNG CUỘC HỌP", "")
+
+    # ==================== PHẦN I ====================
+    add_section_h1(doc, "I. TRIỂN KHAI VĂN BẢN CHỈ ĐẠO CỦA CẤP TRÊN VÀ NHÀ TRƯỜNG", size=13)
+    add_paragraph_styled(
+        doc,
+        "Thầy Tổ trưởng Hoàng Tấn Thiên phổ biến, quán triệt các văn bản chỉ đạo mới của Bộ GD&ĐT, UBND và Sở GD&ĐT thành phố Đồng Nai, Phòng Văn hóa – Xã hội xã Xuân Đông và Ban Giám hiệu Trường THCS Trần Phú; cụ thể hóa nội dung trọng tâm và phân công thực hiện trong tổ như sau:",
+        indent=True, size=13
+    )
+
+    # 1. KH 163, CV 251, QĐ Đoàn kiểm tra thi HKI & Thông báo PHT
+    add_paragraph_styled(
+        doc,
+        "- Nội dung trọng tâm: Tổ chức kiểm tra, đánh giá cuối học kỳ I năm học 2026 - 2027 nghiêm túc, đúng quy chế ở tất cả các khâu giao nhận, in sao, bảo mật đề, coi thi, chấm tập trung và lưu trữ hồ sơ. Đối với lớp 9 kiểm tra chung đề của Sở GD&ĐT ở 03 môn: Ngữ văn (sáng 29/12, 07h30, 90 phút), Tiếng Anh (chiều 29/12, 14h00, 60 phút) và Toán (sáng 30/12/2026, 07h30, 90 phút); tối đa 24 học sinh/phòng, đánh mã cắt phách và chấm chung ít nhất 05 bài. Các môn không thi tập trung tổ chức trong tuần 16 (từ 21/12 đến 25/12/2026); môn Tin học kiểm tra 45 phút trên máy tính. Đoàn kiểm tra của Sở GD&ĐT tiến hành kiểm tra công tác in sao, coi, chấm bài từ ngày 15/12/2026 đến ngày 09/01/2027 (có thông báo trước hoặc đột xuất). Quán triệt chỉ đạo của Phó Hiệu trưởng phụ trách Chuyên môn về quy trình 06 bước vào điểm (chấm bài – phát bài – thu lại bài – cập nhật phiếu điểm – nhập phần mềm – kiểm tra lại) và hạn nộp, duyệt KHBD 6 tiết AI, KHBD phụ đạo trước ngày 25/12/2026.",
+        bold_prefix="1. Kế hoạch số 163/KH-THCS.TP ngày 08/12/2026 của Trường THCS Trần Phú, Công văn số 251/PVHXH ngày 07/12/2026 của Phòng Văn hóa – Xã hội xã Xuân Đông, Quyết định thành lập Đoàn kiểm tra công tác thi cuối HK I của Sở GD&ĐT và Thông báo chỉ đạo chuyên môn của Phó Hiệu trưởng:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Phân công thực hiện trong tổ: 100% giáo viên chấp hành nghiêm quy chế coi thi, chấm tập trung và thực hiện đủ 06 bước vào điểm nhằm hạn chế tối đa sai sót điểm số; giáo viên bộ môn Toán 9 (Thầy Thiên, Thầy Sáng, Thầy Danh) ra đề kiểm tra riêng cho học sinh khuyết tật hòa nhập; Thầy Dương Quang Tùng tổ chức kiểm tra cuối HK I môn Tin học trên phòng máy trong tuần 16; giáo viên dạy AI và phụ đạo nộp duyệt KHBD trước ngày 25/12/2026.",
+        indent=True, size=13
+    )
+
+    # 2. QĐ 218 Quy chế văn hóa công sở
+    add_paragraph_styled(
+        doc,
+        "- Nội dung trọng tâm: Quy định chuẩn mực về thời gian làm việc, trang phục, bài trí khuôn viên trường học, quản lý sử dụng tài sản công, quy tắc giao tiếp, ứng xử trong hoạt động giáo dục, hội họp, quan hệ xã hội và trên môi trường số tại cả Trường chính (ấp 7) và Phân hiệu (ấp 5), xây dựng môi trường giáo dục “Kỷ cương – Tình thương – Trách nhiệm”.",
+        bold_prefix="2. Quyết định số 218/QĐ-THCS.TP ngày 14/12/2026 của Hiệu trưởng Trường THCS Trần Phú ban hành Quy chế thực hiện văn hóa công sở tại Trường THCS Trần Phú:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Phân công thực hiện trong tổ: 10/10 thành viên Tổ Toán – Tin học nghiên cứu, gương mẫu thực hiện nghiêm quy chế văn hóa công sở trong giảng dạy, sinh hoạt chuyên môn, tiếp phụ huynh và ứng xử chuẩn mực trên không gian mạng.",
+        indent=True, size=13
+    )
+
+    # 3. TT 101, CV 8713 (TT 99-100), CV 8830 (TT 93)
+    add_paragraph_styled(
+        doc,
+        "- Nội dung trọng tâm: Thông tư số 101/2026/TT-BGDĐT (30/11/2026) sửa đổi, bổ sung một số nội dung Chương trình GDPT 2018; Công văn số 8713/BGDĐT-NGCBQLGD (03/12/2026) đôn đốc triển khai Thông tư 99 và Thông tư 100/2026 về chế độ làm việc và định mức người làm việc; Công văn số 8830/BGDĐT-NGCBQLGD (07/12/2026) hướng dẫn rà soát, bổ nhiệm chức danh và xếp lương nhà giáo theo Thông tư 93/2026/TT-BGDĐT hoàn thành trước ngày 31/12/2026.",
+        bold_prefix="3. Thông tư số 101/2026/TT-BGDĐT ngày 30/11/2026, Công văn số 8713/BGDĐT-NGCBQLGD ngày 03/12/2026 và Công văn số 8830/BGDĐT-NGCBQLGD ngày 07/12/2026 của Bộ GD&ĐT:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Phân công thực hiện trong tổ: Toàn thể giáo viên trong tổ chủ động rà soát hồ sơ minh chứng cá nhân phục vụ Hội đồng tư vấn nhà trường xét bổ nhiệm chức danh, xếp lương theo Thông tư 93 trước ngày 31/12/2026; Tổ trưởng Hoàng Tấn Thiên phổ biến kịp thời các điều chỉnh liên quan đến chế độ định mức tiết dạy và chuyên môn.",
+        indent=True, size=13
+    )
+
+    # 4. KH GVCC môn Toán & KH QĐ 1965 Học liệu số quốc gia
+    add_paragraph_styled(
+        doc,
+        "- Nội dung trọng tâm: Kế hoạch hoạt động Tổ Giáo viên cốt cán môn Toán cấp THCS TP Đồng Nai năm học 2026 - 2027 (trọng tâm 04 gói sản phẩm: học liệu hỗ trợ học sinh chưa đạt, bộ công cụ kiểm tra đánh giá, chuyên đề bồi dưỡng HSG và hướng dẫn ứng dụng AI có trách nhiệm, tuyệt đối kiểm chứng độc lập và bảo mật dữ liệu học sinh); Kế hoạch của UBND thành phố triển khai Đề án “Hệ thống học liệu số quốc gia đối với giáo dục phổ thông” (theo QĐ 1965/QĐ-TTg) theo nguyên tắc “06 rõ” và bảo đảm bản quyền, an toàn thông tin.",
+        bold_prefix="4. Kế hoạch hoạt động Tổ Giáo viên cốt cán môn Toán THCS năm học 2026 - 2027 và Kế hoạch của UBND TP Đồng Nai triển khai Đề án “Hệ thống học liệu số quốc gia đối với giáo dục phổ thông”:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Phân công thực hiện trong tổ: Các nhóm Toán và Tin học chủ động xây dựng, chia sẻ học liệu số dùng chung có kiểm soát chất lượng và bản quyền; Thầy Hoàng Tấn Thiên và Thầy Trần Sáng nghiên cứu vận dụng định hướng của Tổ GVCC Toán vào chuyên đề Cụm 8 và công tác phụ đạo, bồi dưỡng HSG của tổ.",
+        indent=True, size=13
+    )
+
+    # 5. KH 398/KH-UBND & CV Sở thực hiện Chỉ thị 14 người khuyết tật
+    add_paragraph_styled(
+        doc,
+        "- Nội dung trọng tâm: Quán triệt tăng cường sự lãnh đạo của Đảng đối với công tác người khuyết tật trong tình hình mới; tạo điều kiện cho học sinh khuyết tật học hòa nhập tiếp cận bình đẳng các hoạt động giáo dục, đánh giá theo nguyên tắc động viên, khuyến khích sự tiến bộ theo Thông tư 22/2021/TT-BGDĐT.",
+        bold_prefix="5. Kế hoạch số 398/KH-UBND ngày 24/11/2026 của UBND TP Đồng Nai và Công văn của Sở GD&ĐT triển khai thực hiện Chỉ thị số 14-CT/TW về công tác người khuyết tật:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Phân công thực hiện trong tổ: Giáo viên bộ môn giảng dạy lớp có học sinh khuyết tật hòa nhập thể hiện rõ nội dung điều chỉnh trong KHBD và biên soạn đề kiểm tra cuối kỳ I phù hợp với kế hoạch giáo dục cá nhân của học sinh; giáo viên chủ nhiệm thường xuyên quan tâm, hỗ trợ học sinh khuyết tật trong lớp.",
+        indent=True, size=13
+    )
+
+    # 6. CV 253 Đề án Tiếng Anh & QĐ 127 Quy chế thi đua khen thưởng
+    add_paragraph_styled(
+        doc,
+        "- Nội dung trọng tâm: Công văn số 253/UBND-VX triển khai Kế hoạch 415/KH-UBND về Đề án “Đưa tiếng Anh thành ngôn ngữ thứ hai trong trường học” giai đoạn 2026 - 2035 (theo Thông tư 94/2026/TT-BGDĐT); Quyết định số 127/2026/QĐ-UBND ngày 23/11/2026 ban hành Quy chế công tác thi đua, khen thưởng trên địa bàn thành phố Đồng Nai.",
+        bold_prefix="6. Công văn số 253/UBND-VX về Đề án “Đưa tiếng Anh thành ngôn ngữ thứ hai trong trường học” và Quyết định số 127/2026/QĐ-UBND ngày 23/11/2026 về Quy chế thi đua, khen thưởng:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Phân công thực hiện trong tổ: Khuyến khích giáo viên Tổ Toán – Tin học từng bước lồng ghép thuật ngữ Toán học, Tin học bằng tiếng Anh vào các trò chơi khởi động, câu lạc bộ và hoạt động ngoại khóa; 100% giáo viên nắm vững tiêu chuẩn thi đua khen thưởng mới để phấn đấu trong năm học.",
+        indent=True, size=13
+    )
+
+    # ==================== PHẦN II ====================
+    add_section_h1(doc, "II. ĐÁNH GIÁ CÔNG TÁC CHUYÊN MÔN GIAI ĐOẠN QUA (THÁNG 12/2026)", size=13)
+    add_paragraph_styled(
+        doc,
+        "Đối chiếu kết quả thực hiện các nhiệm vụ đã triển khai từ phiên họp Lần 1 tháng 12 và kế hoạch tháng 12 của nhà trường, Tổ Toán – Tin học đánh giá các mặt công tác đã hoàn thành như sau:",
+        indent=True, size=13
+    )
+
+    # 1. Tập huấn & Dự chuyên đề Cụm
+    add_paragraph_styled(
+        doc,
+        "- Thầy Hoàng Tấn Thiên đã tham dự đầy đủ lớp tập huấn “Nâng cao năng lực hỗ trợ khởi nghiệp đổi mới sáng tạo cho giáo viên cấp trung học và GDTX năm 2026” do Sở GD&ĐT phối hợp Viện Đổi mới sáng tạo UEH – UII tổ chức ngày 11/12/2026 tại Trường THPT Chu Văn An (phường Biên Hòa, thành phố Đồng Nai) và đã hoàn thành báo cáo triển khai lại cho nhà trường vào ngày 13/12/2026.",
+        bold_prefix="1. Công tác tham dự tập huấn và sinh hoạt chuyên đề cấp Cụm:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Tổ đã cử đại diện tham dự sinh hoạt chuyên đề cấp THCS Cụm 8 tại Trường THCS Ngô Quyền (xã Sông Ray) theo kế hoạch ngày 12/12/2026 (lịch thực tế sáng 16/12/2026) với chủ đề ứng dụng AI và mô hình trực quan trong dạy học Toán, đã tổng hợp báo cáo chi tiết nộp Ban Giám hiệu (Thầy Trần Sáng lập báo cáo, rút ra nhiều bài học kinh nghiệm thực tế về thiết kế mô hình mô phỏng và rà soát độ chính xác dữ liệu toán học trong KHBD).",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Thầy Dương Quang Tùng tham dự Hội nghị tập huấn chuyên đề môn Tin học dành cho giáo viên THCS, THPT năm học 2026 - 2027 vào ngày 17/12/2026 tại Trường TH-THCS-THPT Song ngữ Á Châu (TP Đồng Nai). Tổ đề nghị Thầy Tùng hoàn thiện báo cáo nộp nhà trường và chuẩn bị nội dung triển khai chia sẻ lại trong tổ chuyên môn vào tháng 01/2027.",
+        indent=True, size=13
+    )
+
+    # 2. Phản biện, nộp đề thi cuối HK I
+    add_paragraph_styled(
+        doc,
+        "- Tổ chuyên môn đã hoàn tất công tác rà soát, phản biện chéo đề cương ôn tập, ma trận, bản đặc tả và đề kiểm tra cuối học kỳ I các khối 6, 7, 8, 9 (Toán và Tin học); đã hoàn thành nộp bộ đề kiểm tra về Bộ phận Chuyên môn nhà trường đúng tiến độ (hạn chót ngày 17/12/2026).",
+        bold_prefix="2. Công tác phản biện và nộp đề kiểm tra cuối học kỳ I:\n",
+        indent=True, size=13
+    )
+
+    # 3. KTNB Thầy Hồ Đăng Danh
+    add_paragraph_styled(
+        doc,
+        "- Thực hiện Quyết định số 213/QĐ-THCS.TP ngày 03/12/2026 của Hiệu trưởng, từ ngày 07/12 đến ngày 11/12/2026, Tổ kiểm tra (Thầy Hoàng Tấn Thiên, Thầy Trần Sáng, Cô Nguyễn Thị Thảo; cùng sự chứng kiến của Phó Hiệu trưởng Đinh Văn Đông) đã tiến hành thanh tra, kiểm tra nội bộ chuyên đề Đổi mới phương pháp dạy học đối với Thầy Hồ Đăng Danh (Bài 21: Hình có trục đối xứng – Tiết 4 ngày 11/12/2026 tại lớp 6/3).",
+        bold_prefix="3. Kết quả kiểm tra nội bộ chuyên đề đối với Thầy Hồ Đăng Danh:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Kết quả kiểm tra: Tiết dạy đạt 19,00/20,00 điểm – Xếp loại Giỏi; hồ sơ Kế hoạch bài dạy chuyên đề xếp loại Tốt. Tổ ghi nhận ưu điểm nổi bật về hoạt động trải nghiệm gấp – cắt giấy trực quan, kỹ thuật Khăn trải bàn, Phòng tranh chấm chéo và Tranh biện ngắn khắc phục hiệu quả lỗi sai của học sinh; đã hoàn tất Mẫu 04, Mẫu 05 báo cáo Hiệu trưởng.",
+        indent=True, size=13
+    )
+
+    # 4. Hoàn thiện Chuyên đề Cụm của Tổ Toán
+    add_paragraph_styled(
+        doc,
+        "- Nhóm nòng cốt (Thầy Hoàng Tấn Thiên, Thầy Trần Sáng và Cô Lê Thị Bình) đã hoàn thiện toàn bộ nội dung báo cáo chuyên đề của Tổ Toán để triển khai trong toàn Cụm 8. Tổ đề nghị in 01 bản chính thức trình Ban Giám hiệu duyệt và khẩn trương xây dựng kịch bản tiết dạy minh họa chuẩn bị báo cáo cụm vào tháng 01/2027.",
+        bold_prefix="4. Tiến độ chuẩn bị Chuyên đề Cụm 8 của Tổ Toán:\n",
+        indent=True, size=13
+    )
+
+    # 5. Đánh giá xếp loại thi đua Học kỳ I
+    add_paragraph_styled(
+        doc,
+        "- Tổ đã tổ chức cuộc họp xét đánh giá, xếp loại thi đua Học kỳ I năm học 2026 - 2027 vào ngày 10/12/2026 bảo đảm dân chủ, công khai, minh bạch với 10/10 thành viên nhất trí 100% (03 đồng chí HTXSNV: Đinh Văn Đông, Hoàng Tấn Thiên, Lê Thị Bình; 07 đồng chí HTTNV) và đã nộp hồ sơ về Ban Giám hiệu.",
+        bold_prefix="5. Hoàn thành công tác đánh giá, xếp loại thi đua Học kỳ I:\n",
+        indent=True, size=13
+    )
+
+    # 6. Ngày giờ công, dạy thay & hồ sơ khác
+    add_paragraph_styled(
+        doc,
+        "- 100% giáo viên chấp hành tốt ngày giờ công, hoàn thành đợt duyệt hồ sơ KHBD của BGH (05–08/12), ký duyệt sổ đầu bài tuần 14, tải minh chứng đánh giá Chuẩn nghề nghiệp trên TEMIS trước ngày 10/12 và hoàn thành khóa học Phổ cập kỹ năng số bằng VNeID.",
+        bold_prefix="6. Công tác ngày giờ công, dạy thay và các hoạt động khác:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Công tác dạy thay: Trong giai đoạn giữa tháng 12/2026, tổ đã kịp thời phân công dạy thay 03 lượt (tổng số 09 tiết) khi giáo viên đi tập huấn cấp Sở, đảm bảo không để trống tiết. Chi tiết cụ thể như sau:",
+        indent=True, size=13
+    )
+
+    dt_headers = ["STT", "NGÀY & BUỔI", "CHI TIẾT TIẾT & LỚP", "TỔNG TIẾT", "GV THỰC DẠY", "THAY CHO GV", "LÝ DO"]
+    dt_widths = [Inches(0.45), Inches(1.15), Inches(1.65), Inches(0.65), Inches(1.0), Inches(1.0), Inches(1.15)]
+    dt_data = [
+        ("1", "Thứ Sáu, 11/12/2026\n(Sáng)", "Tiết 1: 61 - Toán\nTiết 2: 61 - Toán", "2", "Nguyễn Thị Thảo", "Hoàng Tấn Thiên", "Đi dự tập huấn Khởi nghiệp đổi mới sáng tạo năm 2026"),
+        ("2", "Thứ Năm, 17/12/2026\n(Sáng)", "Tiết 1: 84 - AI; Tiết 2: 83 - Tin\nTiết 4: 91 - Tin; Tiết 5: 94 - AI", "4", "Lê Thị Bình", "Dương Quang Tùng", "Đi tập huấn chuyên đề môn Tin học tại Biên Hòa"),
+        ("3", "Thứ Năm, 17/12/2026\n(Chiều)", "Tiết 7: 72 - Tin; Tiết 8: 63 - Tin\nTiết 9: 62 - Tin", "3", "Trần Long Hải", "Dương Quang Tùng", "Đi tập huấn chuyên đề môn Tin học tại Biên Hòa")
+    ]
+    _add_styled_table_nd30(
+        doc, dt_headers, dt_data, dt_widths, center_cols=(0, 1, 3), left_cols=(2, 4, 5)
+    )
+    add_paragraph_styled(
+        doc,
+        "- Tổ tuyên dương tinh thần hỗ trợ đồng nghiệp kịp thời, trách nhiệm của Cô Nguyễn Thị Thảo, Cô Lê Thị Bình và Thầy Trần Long Hải.",
+        indent=True, size=13
+    )
+
+    # ==================== PHẦN III ====================
+    add_section_h1(doc, "III. CÔNG TÁC TRỌNG TÂM THỜI GIAN TỚI VÀ KẾ HOẠCH CHUẨN BỊ THÁNG 01/2027", size=13)
+
+    # 1. Thi cuối HK I, coi thi, chấm thi, quy trình vào điểm
+    add_paragraph_styled(
+        doc,
+        "- Thực hiện nghiêm túc Kế hoạch số 163/KH-THCS.TP, Công văn 251/PVHXH và các quyết định sắp ban hành của Ban Giám hiệu về công tác thi cuối học kỳ I:",
+        bold_prefix="1. Công tác kiểm tra cuối học kỳ I, coi thi, chấm thi và vào điểm:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "  + Đối với 03 môn kiểm tra chung đề của Sở GD&ĐT lớp 9: thực hiện đúng form đề đã triển khai (Toán 9 thi sáng ngày 30/12/2026 lúc 07 giờ 30 phút, thời gian làm bài 90 phút); giáo viên bộ môn Toán 9 hoàn thành ra đề kiểm tra riêng cho học sinh khuyết tật hòa nhập.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "  + Ngoài các môn kiểm tra tập trung theo lịch đã công bố, các môn còn lại (trong đó có môn Tin học kiểm tra trên máy tính) tổ chức kiểm tra trong tuần 16 (từ ngày 21/12 đến ngày 25/12/2026).",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "  + Thực hiện nghiêm quy trình 06 bước chấm bài và vào điểm: chấm bài, phát bài, thu lại bài, cập nhật vào phiếu điểm, nhập lên phần mềm và kiểm tra đối chiếu lại; rút kinh nghiệm đợt giữa kỳ I, hạn chế tối đa tình trạng cập nhật sai điểm của học sinh.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "  + Đối với bộ môn đánh giá cuối kỳ có sản phẩm: giáo viên bộ môn tổng hợp và nộp về bộ phận phụ trách theo đúng phân công trong kế hoạch chuyên môn tháng 12.",
+        indent=True, size=13
+    )
+
+    # 2. Dạy AI từ tuần 15, nộp KHBD AI & Phụ đạo trước 25/12, Bồi dưỡng HSG
+    add_paragraph_styled(
+        doc,
+        "- Giảng dạy môn Năng lực số AI: các giáo viên được phân công (Thầy Hoàng Xuân Ánh lớp 7/1, 7/2, 7/3; Thầy Dương Quang Tùng lớp 8/3, 8/4, 9/3, 9/4; Thầy Hoàng Tấn Thiên lớp 9/1, 9/2) thực hiện giảng dạy trong thời khóa biểu chính khóa từ tuần 15 với thời lượng 02 tiết/tuần; hoàn thành nộp và duyệt bộ Kế hoạch bài dạy 06 tiết AI trước ngày 25/12/2026 (Thầy Thiên phụ trách tư vấn khối 8, 9; Thầy Tùng phụ trách tư vấn khối 6, 7).",
+        bold_prefix="2. Triển khai giảng dạy môn Năng lực số AI, công tác phụ đạo và bồi dưỡng HSG:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Công tác phụ đạo học sinh yếu: tiếp tục duy trì phụ đạo nghiêm túc theo lịch (không thu tiền), điểm danh chặt chẽ; 100% giáo viên tham gia dạy phụ đạo hoàn thành nộp và duyệt Kế hoạch bài dạy phụ đạo trước ngày 25/12/2026.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Công tác bồi dưỡng học sinh giỏi: tiếp tục duy trì đúng lịch Kế hoạch 158/KH-THCS.TP theo 03 mảng Toán 9 (Thầy Danh – Hình học, Thầy Thiên – Số học và XSTK, Thầy Sáng – Đại số) và Tin học 9 (Thầy Tùng).",
+        indent=True, size=13
+    )
+
+    # 3. Triển khai lại chuyên đề tập huấn & Hoàn thiện chuyên đề Cụm 8
+    add_paragraph_styled(
+        doc,
+        "- Triển khai chia sẻ lại trong tổ các nội dung cốt lõi của lớp tập huấn Khởi nghiệp đổi mới sáng tạo (Thầy Hoàng Tấn Thiên) và chuyên đề Cụm 8 tại Trường THCS Ngô Quyền (Thầy Trần Sáng); Thầy Dương Quang Tùng hoàn thành báo cáo tập huấn môn Tin học nộp nhà trường và chuẩn bị nội dung triển khai lại cho tổ trong tháng 01/2027.",
+        bold_prefix="3. Triển khai lại các chuyên đề đã tập huấn và hoàn thiện Chuyên đề Cụm 8:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Nhóm chuyên đề Cụm 8 (Thầy Thiên, Thầy Sáng, Cô Bình) in 01 bản báo cáo chuyên đề trình Ban Giám hiệu và khẩn trương hoàn thiện kịch bản, dạy thử nghiệm tiết dạy minh họa chuẩn bị tổ chức Chuyên đề Cụm 8 tại Trường THCS Trần Phú trong tháng 01/2027.",
+        indent=True, size=13
+    )
+
+    # 4. CLB STEM Toán - Tin học trẻ, Báo cáo STEM theo mẫu, VioEdu
+    add_paragraph_styled(
+        doc,
+        "- Báo cáo bài dạy STEM: giáo viên trong tổ có thực hiện tiết dạy tích hợp bài học STEM tổng hợp đầy đủ thông tin, ảnh minh chứng, đường link học liệu vào Bảng tổng hợp báo cáo sản phẩm giáo dục STEM theo đúng mẫu của chuyên môn nhà trường và nộp sản phẩm về phòng trưng bày STEM.",
+        bold_prefix="4. Hoạt động Câu lạc bộ STEM Toán học – Tin học trẻ không chuyên, báo cáo STEM và Đấu trường VioEdu:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Đẩy mạnh hoạt động Câu lạc bộ STEM Toán học và Tin học trẻ không chuyên ([CHỮ ĐỎ: Thầy Dương Quang Tùng và nhóm Toán phối hợp tuyển chọn, hướng dẫn học sinh có năng khiếu lập trình và làm sản phẩm STEM]).",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Đấu trường VioEdu môn Toán: giáo viên phụ trách các khối (Khối 6: Cô Thảo, Khối 7: Thầy Ánh, Khối 8: Cô Bình, Khối 9: Thầy Sáng) tiếp tục đôn đốc học sinh hoàn thành các vòng tự luyện và chuẩn bị điều kiện tổ chức vòng thi cấp trường theo kế hoạch.",
+        indent=True, size=13
+    )
+
+    # 5. Công tác GVCN & Các công tác khác cuối HK I
+    add_paragraph_styled(
+        doc,
+        "- Sổ chủ nhiệm trên phần mềm: lưu ý 04 giáo viên chủ nhiệm trong tổ (Cô Nguyễn Thị Thảo lớp 62, Cô Lê Thị Bình lớp 71, Thầy Trần Long Hải lớp 83, Thầy Trần Sáng lớp 97) khẩn trương rà soát, cập nhật sổ chủ nhiệm điện tử đúng tiến độ quy định.",
+        bold_prefix="5. Công tác Giáo viên chủ nhiệm và các nhiệm vụ cuối Học kỳ I:\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- GVCN quan tâm đôn đốc học sinh tham gia phong trào “Bình dân học vụ số” (chương trình Người hùng DQ tích lũy 08 huy hiệu điện tử trong tháng 12) và thực hiện chu đáo công tác đăng ký sách giáo khoa (SGK) cho năm học 2026 - 2027 theo hướng dẫn của nhà trường.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Hoàn thành hồ sơ rà soát bổ nhiệm chức danh, xếp lương theo Thông tư 93 trước ngày 31/12/2026; hoàn tất kê khai tăng giờ tháng 12 (05 tuần) và Học kỳ I; tiếp tục chuẩn bị hồ sơ đón Đoàn tư vấn chuyên môn Sở GD&ĐT theo Công văn 7952.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Bảng tổng hợp kế hoạch chuẩn bị các hoạt động chuyên môn tháng 01/2027:",
+        indent=True, size=13
+    )
+
+    kh_t1_headers = ["STT", "NHIỆM VỤ CHUẨN BỊ THÁNG 01/2027", "NỘI DUNG CỤ THỂ", "PHẠM VI", "GV PHỤ TRÁCH", "THỜI HẠN", "GHI CHÚ / PHỐI HỢP"]
+    kh_t1_widths = [Inches(0.45), Inches(1.4), Inches(1.55), Inches(0.75), Inches(1.1), Inches(0.85), Inches(0.95)]
+    kh_t1_data = [
+        ("1", "Tổ chức Chuyên đề Cụm 8 tại THCS Trần Phú", "In báo cáo trình BGH, dạy thử nghiệm và tổ chức tiết dạy minh họa cấp Cụm", "Cụm 8", "Thầy Thiên, Thầy Sáng, Cô Bình", "[CHỮ ĐỎ: Tháng 01/2027]", "Toàn tổ hỗ trợ kỹ thuật, học liệu"),
+        ("2", "Triển khai lại tập huấn chuyên đề môn Tin học", "Báo cáo nhà trường và chia sẻ ứng dụng AI ra đề, thi trên máy tính trong tổ", "Toàn tổ", "Thầy Dương Quang Tùng", "[CHỮ ĐỎ: Đầu tháng 01/2027]", "Áp dụng cho HK II"),
+        ("3", "Sơ kết Học kỳ I và triển khai 02 Khung nội dung mới HK II", "Hoàn tất vào điểm 6 bước, sơ kết chất lượng và tích hợp 02 Khung (CV 8022)", "K6, K7, K8, K9", "10/10 thành viên tổ", "[CHỮ ĐỎ: Tuần 18 – Tuần 19]", "Không phát sinh hồ sơ ngoài quy định"),
+        ("4", "Đấu trường VioEdu cấp trường & CLB STEM – Tin học trẻ", "Tổ chức thi VioEdu cấp trường; sinh hoạt CLB STEM Toán và Tin học trẻ", "Toàn trường", "Cô Thảo, Thầy Ánh, Cô Bình, Thầy Sáng, Thầy Tùng", "[CHỮ ĐỎ: Tháng 01/2027]", "Hoàn thiện báo cáo STEM theo mẫu"),
+        ("5", "Bồi dưỡng đội tuyển HSG Toán 9 và Tin 9 giai đoạn nước rút", "Ôn luyện chuyên sâu 03 mảng Toán 9 và thuật toán Tin 9 (đề 150 phút)", "Khối 9", "Thầy Danh, Thầy Thiên, Thầy Sáng, Thầy Tùng", "Tháng 01–02/2027", "Chuẩn bị thi cuối tháng 02/2027"),
+        ("6", "[CHỮ ĐỎ: Dạy tiết Nghiên cứu bài học (NCBH) HK II]", "[CHỮ ĐỎ: Chọn chủ đề NCBH Toán/Tin học kỳ II]", "[CHỮ ĐỎ: Khối 7/9]", "[CHỮ ĐỎ: Phân công nhóm bộ môn]", "[CHỮ ĐỎ: Cuối tháng 01/2027]", "[CHỮ ĐỎ: Xây dựng KHBD đủ 4 bước]")
+    ]
+    _add_styled_table_nd30(
+        doc, kh_t1_headers, kh_t1_data, kh_t1_widths, center_cols=(0, 3, 5), left_cols=(1, 4)
+    )
+
+    # ==================== PHẦN IV ====================
+    add_section_h1(doc, "IV. TRAO ĐỔI, THẢO LUẬN THUẦN TÚY VỀ CHUYÊN MÔN TOÁN – TIN (TRỌNG TÂM KHỐI 6 VÀ KHỐI 7)", size=13)
+    add_paragraph_styled(
+        doc,
+        "Căn cứ tiến độ ôn tập và kiểm tra cuối học kỳ I (Tuần 15 – Tuần 17) trên Phụ lục 3, sau khi đã thống nhất chuyên môn Khối 8 và Khối 9 ở phiên họp Lần 1, tại phiên họp này tổ chọn lọc 02 khối có các vấn đề học thuật và quy ước chấm thi dễ gây tranh luận nhất là Khối 6 và Khối 7 để thảo luận, thống nhất chung toàn tổ:",
+        indent=True, size=13
+    )
+
+    # Khối 6
+    add_paragraph_styled(
+        doc,
+        "- Vấn đề chuyên môn cần bàn luận: Trong phần ôn tập Số nguyên (Chương III Toán 6), khi đề bài yêu cầu “Tính hợp lý (nếu có thể)” đối với các biểu thức như $-25 + 48 - (-25)$ hoặc $12 \\cdot (-5) + 12 \\cdot (-15)$, nếu học sinh không vận dụng tính chất giao hoán, kết hợp hay phân phối mà thực hiện tính trực tiếp từ trái sang phải vẫn ra đúng kết quả thì chấm điểm thế nào. Ngoài ra, ở dạng toán tìm $x$ có dấu ngoặc như $15 - (x + 3) = -4$, học sinh lớp 6 có được phép dùng “quy tắc chuyển vế đổi dấu” hay bắt buộc phải trình bày theo quan hệ số bị trừ – số trừ.",
+        bold_prefix="1. Khối 6 – Quy ước chấm bài tính hợp lý và bài toán tìm số nguyên chưa biết (Chương III):\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Ý kiến trao đổi: Cô Nguyễn Thị Thảo, Thầy Hồ Đăng Danh và Thầy Hoàng Tấn Thiên thảo luận về ranh giới giữa đánh giá kỹ năng tính toán và đánh giá năng lực vận dụng tính chất phép tính theo yêu cầu cần đạt của Chương trình GDPT 2018.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Kết luận thống nhất của tổ: Đối với câu ghi rõ yêu cầu “Tính hợp lý”, nếu học sinh không nhóm hợp lý mà tính thông thường ra đúng đáp số thì chỉ cho tối đa một nửa số điểm của ý đó (để phản ánh đúng mục tiêu đánh giá năng lực tính nhẩm, vận dụng tính chất). Đối với bài tìm $x$, trong giảng dạy lớp 6 ưu tiên rèn trình bày theo quan hệ thành phần phép tính, nhưng khi chấm kiểm tra nếu học sinh vận dụng đúng quy tắc dấu ngoặc hoặc chuyển vế đổi dấu vẫn công nhận đủ điểm; thống nhất không sử dụng dấu tương đương và không kết luận tập nghiệm bằng chữ $S$.",
+        indent=True, size=13
+    )
+
+    # Khối 7
+    add_paragraph_styled(
+        doc,
+        "- Vấn đề chuyên môn cần bàn luận: Ở Chương IV Hình học lớp 7 (Hai tam giác bằng nhau), khi chứng minh hai tam giác bằng nhau theo trường hợp cạnh – góc – cạnh hoặc góc – cạnh – góc, nhiều học sinh liệt kê đủ 03 yếu tố nhưng quên chỉ rõ vị trí góc xen giữa (hoặc hai góc kề cạnh), hoặc phổ biến hơn là viết sai thứ tự đỉnh tương ứng (ví dụ đúng là $\\triangle ABC = \\triangle EDF$ nhưng viết thành $\\triangle ABC = \\triangle DEF$, dẫn tới suy ra sai cặp cạnh hoặc cặp góc tương ứng ở ý sau). Tổ cần thống nhất mức trừ điểm cho lỗi này trong đợt chấm tập trung cuối học kỳ I.",
+        bold_prefix="2. Khối 7 – Quy ước trình bày và chấm điểm chứng minh hai tam giác bằng nhau (Chương IV):\n",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Ý kiến trao đổi: Thầy Hoàng Xuân Ánh, Cô Lê Thị Bình và Cô Nguyễn Thị Thảo phân tích các lỗi sai điển hình của học sinh khối 7 qua bài kiểm tra thường xuyên và đề xuất biểu điểm chi tiết để tránh chấm lệch giữa các lớp.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Kết luận thống nhất của tổ: Trong hướng dẫn chấm cuối học kỳ I Toán 7, yêu cầu học sinh phải viết đúng thứ tự đỉnh tương ứng khi kết luận hai tam giác bằng nhau; trường hợp liệt kê đúng 03 yếu tố nhưng viết sai thứ tự đỉnh thì trừ 0,25 điểm ngay tại dòng kết luận bằng nhau và không tính điểm cho các hệ quả suy ra sai từ thứ tự đỉnh đó. Nếu học sinh chứng minh đúng góc xen giữa trên hình vẽ nhưng không ghi cụm từ “xen giữa” bằng lời thì vẫn chấm đủ điểm nhưng giáo viên ghi nhận xét nhắc nhở khi trả bài.",
+        indent=True, size=13
+    )
+
+    # ==================== PHẦN V ====================
+    add_section_h1(doc, "V. ĐÁNH GIÁ, XẾP LOẠI THI ĐUA TỔ CHUYÊN MÔN THÁNG 12/2026", size=13)
+    add_paragraph_styled(
+        doc,
+        "Căn cứ kết quả thực hiện nhiệm vụ chuyên môn, ngày giờ công, công tác kiểm tra nội bộ, phản biện nộp đề cuối học kỳ I, tập huấn và tinh thần hỗ trợ đồng nghiệp trong tháng 12/2026, Tổ Toán – Tin học thống nhất bảng đánh giá, xếp loại thi đua tháng 12/2026 như sau:",
+        indent=True, size=13
+    )
+
+    td12_headers = ["STT", "HỌ VÀ TÊN", "CHỨC VỤ", "TỰ XẾP LOẠI", "TỰ NHẬN XÉT", "TỔ XẾP LOẠI", "GHI CHÚ"]
+    td12_widths = [Inches(0.45), Inches(1.2), Inches(0.8), Inches(0.75), Inches(2.15), Inches(0.75), Inches(0.95)]
+    td12_data = [
+        ("1", "Hoàng Tấn Thiên", "Tổ trưởng", "[CHỮ ĐỎ: Tốt]", "Điều hành tốt kế hoạch tháng 12; dự tập huấn KNĐMST (11/12) và báo cáo trường; hoàn thiện Chuyên đề Cụm 8; tổ chức KTNB Thầy Danh, đánh giá thi đua HKI và triển khai dạy AI lớp 9/1, 9/2.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt nhiệm vụ."),
+        ("2", "Trần Sáng", "Tổ phó", "[CHỮ ĐỎ: Tốt]", "Hoàn thành đề cương, phản biện đề Toán 9; dự chuyên đề Cụm 8 tại THCS Ngô Quyền và viết báo cáo chi tiết; tham gia KTNB Thầy Danh và hoàn thiện Chuyên đề Cụm 8 của tổ.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt nhiệm vụ."),
+        ("3", "Đinh Văn Đông", "Phó Hiệu trưởng", "[CHỮ ĐỎ: Tốt]", "Chỉ đạo sâu sát công tác chuyên môn, kiểm tra cuối HK I; chứng kiến KTNB Thầy Danh; giảng dạy HĐTN lớp 86 đúng tiến độ, ngày giờ công đảm bảo.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt nhiệm vụ."),
+        ("4", "Hồ Đăng Danh", "Giáo viên", "[CHỮ ĐỎ: Tốt]", "Giảng dạy Toán 6, 9 đúng tiến độ; hoàn thành kiểm tra nội bộ chuyên đề đổi mới PPDH (Bài 21 Toán 6) đạt 19,00/20 điểm (Giỏi), hồ sơ KHBD loại Tốt; bồi dưỡng HSG Hình học 9.", "[CHỮ ĐỎ: Tốt]", "KTNB chuyên đề đạt Giỏi."),
+        ("5", "Hoàng Xuân Ánh", "Giáo viên", "[CHỮ ĐỎ: Tốt]", "Hoàn thành đề cương, ma trận và đề kiểm tra Toán 7 đúng hạn; hỗ trợ dạy thay 02 tiết ngày 04/12; triển khai giảng dạy môn Năng lực số AI các lớp 7/1, 7/2, 7/3 nghiêm túc.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt, nhiệt tình dạy thay."),
+        ("6", "Trần Long Hải", "Giáo viên", "[CHỮ ĐỎ: Tốt]", "Giảng dạy Toán 8 và chủ nhiệm lớp 83 tốt; hoàn thành hồ sơ CSDL ngành, TEMIS đúng hạn; tích cực dạy thay 02 tiết ngày 04/12 và 03 tiết Tin ngày 17/12.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt, tích cực dạy thay."),
+        ("7", "Lê Thị Bình", "Giáo viên (Thư ký)", "[CHỮ ĐỎ: Tốt]", "Hoàn thành đề cương, ma trận và đề Toán 8; chủ nhiệm lớp 71 tốt; ghi biên bản họp tổ, thi đua HKI chu đáo; hoàn thiện Chuyên đề Cụm 8 và dạy thay 04 tiết ngày 17/12.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt, nhiệt tình dạy thay."),
+        ("8", "Nguyễn Thị Thảo", "Giáo viên", "[CHỮ ĐỎ: Tốt]", "Hoàn thành đề cương, ma trận và đề Toán 6; chủ nhiệm lớp 62 tốt; tham gia Tổ kiểm tra nội bộ Thầy Danh và hỗ trợ dạy thay 02 tiết Toán ngày 11/12.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt, nhiệt tình dạy thay."),
+        ("9", "Nguyễn Văn Tính", "Giáo viên", "[CHỮ ĐỎ: Tốt]", "Giảng dạy Toán 65 và HĐTN 65, 66, 75, 76 đúng phân phối chương trình; đảm bảo ngày giờ công, hoàn thành hồ sơ CSDL ngành và TEMIS đúng thời hạn.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt nhiệm vụ."),
+        ("10", "Dương Quang Tùng", "Giáo viên", "[CHỮ ĐỎ: Tốt]", "Hoàn thành đề kiểm tra Tin học 4 khối; tham dự tập huấn chuyên đề môn Tin học (17/12); triển khai dạy AI lớp 8/3, 8/4, 9/3, 9/4 và quản lý phòng máy chu đáo.", "[CHỮ ĐỎ: Tốt]", "Hoàn thành tốt nhiệm vụ.")
+    ]
+    _add_styled_table_nd30(
+        doc, td12_headers, td12_data, td12_widths, center_cols=(0, 2, 3, 5), left_cols=(1, 6)
+    )
+
+    # ==================== PHẦN VI ====================
+    add_section_h1(doc, "VI. KẾT LUẬN VÀ BIỂU QUYẾT", size=13)
+    add_paragraph_styled(
+        doc,
+        "- Biểu quyết thông qua: 10/10 giáo viên tham dự nhất trí 100% với toàn bộ nội dung biên bản cuộc họp, kết luận thống nhất chuyên môn và kết quả xếp loại thi đua tháng 12/2026.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Biên bản đã được thư ký đọc lại cho toàn thể giáo viên cùng nghe và nhất trí ký tên.",
+        indent=True, size=13
+    )
+    add_paragraph_styled(
+        doc,
+        "- Cuộc họp kết thúc vào lúc [CHỮ ĐỎ: 18 giờ 30 phút] cùng ngày./.",
+        indent=True, size=13
+    )
+
+    add_bien_ban_signatures(doc, chu_tri="Hoàng Tấn Thiên", thu_ky="Lê Thị Bình")
+    add_bien_ban_member_signatures(doc)
+
+    saved_docx = save_docx_robust(doc, out_docx_path)
+    if out_md_path:
+        tao_bien_ban_hop_to_lan_2_thang_12_md(out_md_path)
+    return saved_docx
+
+
+def tao_bien_ban_hop_to_lan_2_thang_12_md(out_md_path):
+    """Xuất bản sao lưu Markdown đồng bộ cho Biên bản họp tổ lần 2 tháng 12/2026."""
+    md_content = """# TRƯỜNG THCS TRẦN PHÚ
+## TỔ TOÁN – TIN HỌC
+*Số: 09/BB-TCM*
+
+---
+
+# CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+### Độc lập – Tự do – Hạnh phúc
+*Xuân Đông, ngày [CHỮ ĐỎ: 18] tháng 12 năm 2026*
+
+---
+
+# BIÊN BẢN
+### SINH HOẠT CHUYÊN MÔN TỔ TOÁN – TIN THÁNG 12/2026 (LẦN 2)
+*Năm học: 2026 - 2027*
+
+Vào lúc [CHỮ ĐỎ: 17 giờ 00 phút], ngày [CHỮ ĐỎ: 18] tháng 12 năm 2026, tại [CHỮ ĐỎ: Phòng STEM Tổ Toán], Trường THCS Trần Phú, Tổ chuyên môn Toán – Tin học tiến hành tổ chức phiên họp tổ định kỳ lần 2 tháng 12 năm học 2026 - 2027.
+
+- **Chủ trì cuộc họp:** Thầy Hoàng Tấn Thiên – Tổ trưởng chuyên môn.
+- **Thư ký ghi biên bản:** Cô Lê Thị Bình – Giáo viên môn Toán.
+- **Thành viên tham dự:** 10/10 đồng chí (Có mặt: [CHỮ ĐỎ: .../10]; Vắng: [CHỮ ĐỎ: .../10]).
+
+---
+
+## NỘI DUNG CUỘC HỌP
+
+### I. TRIỂN KHAI VĂN BẢN CHỈ ĐẠO CỦA CẤP TRÊN VÀ NHÀ TRƯỜNG
+1. **Kế hoạch số 163/KH-THCS.TP (08/12/2026), Công văn số 251/PVHXH (07/12/2026), QĐ Đoàn kiểm tra thi cuối HK I của Sở GD&ĐT và Thông báo chuyên môn của Phó Hiệu trưởng:**
+   - Nội dung trọng tâm: Kiểm tra cuối HK I (Toán 9 đề Sở sáng 30/12 lúc 07h30, 90 phút; các môn không thi tập trung tuần 16 từ 21–25/12; Tin học thi trên máy 45 phút); Đoàn kiểm tra Sở kiểm tra 15/12/2026–09/01/2027; quy trình 06 bước chấm – vào điểm; nộp duyệt KHBD 6 tiết AI và KHBD phụ đạo trước 25/12/2026.
+   - Phân công thực hiện trong tổ: 100% GV chấp hành quy chế coi, chấm, vào điểm 06 bước; nhóm Toán 9 ra đề HS hòa nhập; Thầy Tùng tổ chức thi Tin tuần 16; GV dạy AI & phụ đạo nộp duyệt KHBD trước 25/12/2026.
+2. **Quyết định số 218/QĐ-THCS.TP ngày 14/12/2026 ban hành Quy chế thực hiện văn hóa công sở tại Trường THCS Trần Phú:**
+   - Nội dung trọng tâm: Chuẩn mực thời gian, trang phục, ứng xử trong nhà trường và trên môi trường số tại cả 02 cơ sở.
+   - Phân công thực hiện trong tổ: 10/10 thành viên gương mẫu chấp hành nghiêm túc.
+3. **Thông tư 101/2026/TT-BGDĐT (30/11), CV 8713/BGDĐT (03/12 – TT 99, 100) và CV 8830/BGDĐT (07/12 – TT 93 xếp lương trước 31/12/2026):**
+   - Nội dung trọng tâm: Sửa đổi một số nội dung CT GDPT 2018; triển khai TT 99, 100 và hoàn thành bổ nhiệm chức danh, xếp lương theo TT 93 trước 31/12/2026.
+   - Phân công thực hiện trong tổ: Toàn thể GV rà soát hồ sơ minh chứng cá nhân nộp Hội đồng tư vấn trường trước 31/12/2026.
+4. **Kế hoạch hoạt động Tổ GVCC môn Toán THCS và Kế hoạch triển khai Đề án “Hệ thống học liệu số quốc gia” (QĐ 1965/QĐ-TTg):**
+   - Nội dung trọng tâm: 04 gói sản phẩm chuyên môn, sử dụng AI có trách nhiệm và chuẩn hóa học liệu số theo nguyên tắc “06 rõ”.
+   - Phân công thực hiện trong tổ: Các nhóm Toán, Tin xây dựng kho học liệu số có kiểm soát chất lượng, bản quyền.
+5. **Kế hoạch 398/KH-UBND (24/11/2026) và CV Sở GD&ĐT thực hiện Chỉ thị 14-CT/TW về công tác người khuyết tật:**
+   - Nội dung trọng tâm: Đảm bảo quyền học tập hòa nhập, đánh giá theo Thông tư 22.
+   - Phân công thực hiện trong tổ: GVBM điều chỉnh KHBD và ra đề kiểm tra riêng cho HS hòa nhập; GVCN hỗ trợ kịp thời.
+6. **CV 253/UBND-VX (Đề án đưa Tiếng Anh thành ngôn ngữ thứ hai) và QĐ 127/2026/QĐ-UBND (Quy chế thi đua, khen thưởng TP Đồng Nai):**
+   - Nội dung trọng tâm: Lộ trình xây dựng môi trường tiếng Anh học đường (TT 94/2026) và quy chế thi đua khen thưởng mới.
+   - Phân công thực hiện trong tổ: Khuyến khích lồng ghép thuật ngữ Toán – Tin tiếng Anh; 100% GV nắm vững tiêu chuẩn thi đua.
+
+### II. ĐÁNH GIÁ CÔNG TÁC CHUYÊN MÔN GIAI ĐOẠN QUA (THÁNG 12/2026)
+1. **Tập huấn & Dự chuyên đề Cụm:** Thầy Thiên dự tập huấn KNĐMST (11/12 tại THPT Chu Văn An) đã báo cáo trường; dự chuyên đề Cụm 8 tại THCS Ngô Quyền đã báo cáo trường (Thầy Sáng); Thầy Tùng dự tập huấn chuyên đề Tin học (17/12) – đề nghị viết báo cáo trường và triển khai lại trong tổ tháng 01/2027.
+2. **Phản biện & nộp đề cuối HK I:** Hoàn thành phản biện ma trận, đề cương, đề thi và nộp đúng hạn 17/12/2026.
+3. **KTNB Thầy Hồ Đăng Danh (QĐ 213):** Bài 21 Toán 6 lớp 6/3 (11/12/2026) đạt 19,00/20 điểm (Giỏi), hồ sơ KHBD loại Tốt.
+4. **Chuyên đề Cụm 8 Tổ Toán:** Nhóm Thầy Thiên, Thầy Sáng, Cô Bình hoàn thiện nội dung; in 01 bản trình BGH và xây dựng tiết dạy minh họa.
+5. **Đánh giá xếp loại thi đua HK I:** Hoàn thành họp xét 10/12/2026 (03 HTXSNV, 07 HTTNV, nhất trí 100%).
+6. **Ngày giờ công & Dạy thay:** 03 lượt = 09 tiết (11/12: Cô Thảo thay Thầy Thiên 2t; 17/12: Cô Bình 4t & Thầy Hải 3t thay Thầy Tùng).
+
+### III. CÔNG TÁC TRỌNG TÂM THỜI GIAN TỚI VÀ KẾ HOẠCH CHUẨN BỊ THÁNG 01/2027
+- Thi cuối HK I (Toán 9 đề Sở sáng 30/12; các môn khác tuần 16), coi – chấm – vào điểm đúng quy trình 06 bước; nộp sản phẩm bộ môn có sản phẩm.
+- Dạy AI từ tuần 15 (2 tiết/tuần), nộp duyệt KHBD 6 tiết AI & KHBD phụ đạo trước 25/12/2026; duy trì phụ đạo và bồi dưỡng HSG.
+- Triển khai lại chuyên đề đã tập huấn; hoàn thiện tiết dạy minh họa Chuyên đề Cụm 8 (tháng 01/2027).
+- Báo cáo bài dạy STEM theo mẫu nhà trường; sinh hoạt CLB STEM Toán học & Tin học trẻ không chuyên; chuẩn bị VioEdu cấp trường.
+- GVCN cập nhật sổ chủ nhiệm phần mềm đúng tiến độ, đôn đốc Bình dân học vụ số học sinh và đăng ký SGK năm học 2026 - 2027.
+
+### IV. TRAO ĐỔI, THẢO LUẬN THUẦN TÚY VỀ CHUYÊN MÔN TOÁN – TIN (TRỌNG TÂM KHỐI 6 VÀ KHỐI 7)
+1. **Khối 6:** Quy ước chấm câu “Tính hợp lý” (tính thường cho tối đa 1/2 điểm ý đó) và bài tìm $x$ trên tập số nguyên (ưu tiên quan hệ phép tính, chấp nhận chuyển vế đúng; không dùng dấu tương đương và tập nghiệm $S$).
+2. **Khối 7:** Quy ước chấm chứng minh hai tam giác bằng nhau (viết sai thứ tự đỉnh tương ứng trừ 0,25 điểm và không tính điểm hệ quả suy ra sai từ thứ tự đỉnh đó).
+
+### V. ĐÁNH GIÁ, XẾP LOẠI THI ĐUA THÁNG 12/2026 & VI. KẾT LUẬN, BIỂU QUYẾT
+- Thống nhất bảng xếp loại thi đua tháng 12/2026 (10/10 đồng chí [CHỮ ĐỎ: Tốt]).
+- Biểu quyết: 10/10 (100%) nhất trí thông qua. Kết thúc lúc [CHỮ ĐỎ: 18 giờ 30 phút] cùng ngày.
+"""
+    with open(out_md_path, 'w', encoding='utf-8') as f:
+        f.write(md_content)
+
+
 def tao_bao_cao_thang_10(out_docx_path, out_md_path=None):
     """
     Soạn thảo Báo cáo Hoạt động tháng 10/2026 của Tổ Toán - Tin học gửi Ban Giám hiệu nhà trường.
@@ -7056,7 +7919,7 @@ if __name__ == "__main__":
             pass
     import argparse
     parser = argparse.ArgumentParser(description="Hệ thống xuất văn bản Word chuẩn NĐ 30 Tổ Toán - Tin THCS Trần Phú")
-    parser.add_argument("--loai", type=str, default="tat_ca", choices=["bien_ban_1_8", "bien_ban_1_9", "bien_ban_2_9", "bien_ban_1_10", "bien_ban_2_10", "bien_ban_1_11", "bien_ban_2_11", "bien_ban_1_12", "ra_soat_cv7952", "bao_cao_thang_10", "ktnb_bien_ban", "ktnb_bao_cao", "ktnb", "chuan_hoa_28_10", "tat_ca"], help="Loại văn bản cần xuất")
+    parser.add_argument("--loai", type=str, default="tat_ca", choices=["bien_ban_1_8", "bien_ban_1_9", "bien_ban_2_9", "bien_ban_1_10", "bien_ban_2_10", "bien_ban_1_11", "bien_ban_2_11", "bien_ban_1_12", "bien_ban_2_12", "bien_ban_thi_dua_hki", "ra_soat_cv7952", "bao_cao_thang_10", "ktnb_bien_ban", "ktnb_bao_cao", "ktnb", "chuan_hoa_28_10", "tat_ca"], help="Loại văn bản cần xuất")
     parser.add_argument("--out-dir", type=str, default="c:/Users/HoangThien/Documents/GitHub/giangbai/TROLYTHIEN/8_TAO_BAO_CAO/Ket_qua/22.10", help="Thư mục kết quả")
     args = parser.parse_args()
     
@@ -7208,6 +8071,32 @@ if __name__ == "__main__":
             safe_copy2(docx_bb12_1, bb_07_12_dir / "BIÊN BẢN HỌP TỔ TOÁN - TIN LẦN 8.docx")
             safe_copy2(md_bb12_1, bb_07_12_dir / "BIÊN BẢN HỌP TỔ TOÁN - TIN LẦN 8.md")
         print(f"Da xuat va dong bo Bien ban hop to thang 12 lan 1 (Lan 8) vao: {out_07_12}")
+
+    # Chức năng 1J: Biên bản họp xét đánh giá, xếp loại thi đua Học kỳ I (10/12/2026)
+    if args.loai in ("bien_ban_thi_dua_hki", "tat_ca"):
+        out_15_12 = root_ket_qua / "15.12"
+        out_15_12.mkdir(parents=True, exist_ok=True)
+        docx_td = out_15_12 / "Bien_Ban_Hop_Xet_Danh_Gia_Xep_Loai_Thi_Dua_HKI_2026_2027.docx"
+        md_td = out_15_12 / "Bien_Ban_Hop_Xet_Danh_Gia_Xep_Loai_Thi_Dua_HKI_2026_2027.md"
+        tao_bien_ban_xet_thi_dua_hki_2026(str(docx_td), str(md_td))
+        safe_copy2(docx_td, root_ket_qua / "Bien_Ban_Hop_Xet_Danh_Gia_Xep_Loai_Thi_Dua_HKI_2026_2027.docx")
+        safe_copy2(md_td, root_ket_qua / "Bien_Ban_Hop_Xet_Danh_Gia_Xep_Loai_Thi_Dua_HKI_2026_2027.md")
+        print(f"Da xuat Bien ban hop xet danh gia xep loai thi dua HKI vao: {out_15_12}")
+
+    # Chức năng 1K: Biên bản họp tổ lần 2 tháng 12/2026 (Lần 9 - Chuẩn Hợp đồng NĐ 30)
+    if args.loai in ("bien_ban_2_12", "tat_ca"):
+        out_17_12 = root_ket_qua / "17.12"
+        out_17_12.mkdir(parents=True, exist_ok=True)
+        docx_bb12_2 = out_17_12 / "Bien_Ban_Hop_To_Lan_2_Thang_12_2026.docx"
+        md_bb12_2 = out_17_12 / "Bien_Ban_Hop_To_Lan_2_Thang_12_2026.md"
+        tao_bien_ban_hop_to_lan_2_thang_12(str(docx_bb12_2), str(md_bb12_2))
+        safe_copy2(docx_bb12_2, root_ket_qua / "Bien_Ban_Hop_To_Lan_2_Thang_12_2026.docx")
+        safe_copy2(md_bb12_2, root_ket_qua / "Bien_Ban_Hop_To_Lan_2_Thang_12_2026.md")
+        bb_17_12_dir = Path("c:/Users/HoangThien/Documents/GitHub/giangbai/TROLYTHIEN/8_TAO_BAO_CAO/Dau_vao/17.12-HOP TO CHUYEN MON LAN 2/BIEN BAN")
+        if bb_17_12_dir.exists():
+            safe_copy2(docx_bb12_2, bb_17_12_dir / "BIÊN BẢN HỌP TỔ TOÁN - TIN LẦN 9.docx")
+            safe_copy2(md_bb12_2, bb_17_12_dir / "BIÊN BẢN HỌP TỔ TOÁN - TIN LẦN 9.md")
+        print(f"Da xuat va dong bo Bien ban hop to thang 12 lan 2 (Lan 9) vao: {out_17_12}")
 
     # Chức năng 2: Báo cáo hoạt động tháng
     if args.loai in ("bao_cao_thang_10", "tat_ca"):

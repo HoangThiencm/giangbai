@@ -33,13 +33,13 @@ Bước 1, trước khi sửa:
 - Căn đều hai bên. Dãn dòng 1,2. Dãn cách trước 2pt, sau 3pt.
 - Lề A4: trên 20 mm, dưới 20 mm, trái 30 mm, phải 15 mm.
 - Quốc hiệu, Tiêu ngữ, tên cơ quan, số ký hiệu, địa danh và ngày tháng, trích yếu, nội dung, chữ ký, nơi nhận đúng vị trí Nghị định 30/2020/NĐ-CP.
-- Bảng header 2 cột, không viền: cột trái (tên cơ quan) 65 mm, cột phải (Quốc hiệu - Tiêu ngữ) 100 mm. Lề ô bằng 0. Quốc hiệu in hoa đứng đậm 12pt. Tiêu ngữ in thường đứng đậm 13pt. Tên cơ quan cấp trên in hoa đứng 12pt. Tên đơn vị in hoa đứng đậm 12pt.
-- `CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM` và tên cơ quan cấp trên (ví dụ `ỦY BAN NHÂN DÂN XÃ XUÂN ĐÔNG`) nằm trọn trên một dòng. Không bẻ chữ cuối sang dòng thứ hai. Dùng `noWrap` và giãn ký tự khi cột hẹp.
-- Đường kẻ ngang là đối tượng đồ họa `v:line` (vector), nét liền, màu `#000000`, dày 0.75pt, căn giữa. Cấm ký tự `────` và cấm gạch chân Underline.
-- Dưới Tiêu ngữ: đường kẻ dài bằng dòng chữ (~35–40 mm). Dưới tên đơn vị: dài khoảng 1/3 đến 1/2 dòng chữ (~25–30 mm). Dưới trích yếu có tên loại (Kế hoạch, Báo cáo, Quyết định, Tờ trình): đường kẻ ~40–50 mm. Không chèn đoạn trống giữa trích yếu và căn cứ. Dãn trích yếu `space_before = 4pt`, đường kẻ `space_after = 6pt`.
-- Bảng số liệu: chữ 11,5pt. Cột mốc thời gian căn giữa. Cột nội dung căn đều hoặc căn trái.
+- Bảng header 2 cột, không viền: cột trái (tên cơ quan) 70 mm, cột phải (Quốc hiệu - Tiêu ngữ) 95 mm. Toàn bộ chữ đồng nhất **13pt**: Quốc hiệu in hoa đứng đậm 13pt; Tiêu ngữ in thường đứng đậm 13pt; Tên cơ quan cấp trên in hoa đứng 13pt (ví dụ `UBND XÃ XUÂN ĐÔNG`); Tên đơn vị in hoa đứng đậm 13pt (`TRƯỜNG THCS TRẦN PHÚ`).
+- `CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM` và tên cơ quan cấp trên nằm trọn trên một dòng. Không bẻ chữ cuối sang dòng thứ hai.
+- Đường kẻ ngang dùng nét liền `w:pBdr` (`single`, `sz="6"`, dày `0.75pt`, màu `#000000`, đặt trên đoạn rỗng `line_spacing = 3pt`), căn giữa. **Cấm** ký tự `────`, `____` và **cấm** gạch chân Underline.
+- Dưới tên đơn vị (cột trái 70 mm): đường kẻ dài **1/3 độ dài dòng chữ** (~18 mm, `left_indent = 26 mm`, `right_indent = 26 mm`). Dưới Tiêu ngữ (cột phải 95 mm): đường kẻ **vừa khít đúng bằng độ dài dòng `Độc lập - Tự do - Hạnh phúc`** (~49 mm, `left_indent = 22.8 mm`, `right_indent = 22.8 mm`). Dưới trích yếu có tên loại: đường kẻ dài **1/3 vùng in** (~55 mm, `left_indent = 55 mm`, `right_indent = 55 mm`). Không chèn đoạn trống giữa trích yếu và căn cứ.
+- Bảng số liệu và mọi bảng nội dung: **chữ đồng nhất 13pt**, `first_line_indent = 0`. Cột mốc thời gian căn giữa. Cột nội dung căn đều hoặc căn trái.
 - Căn cứ: chữ thường, nghiêng, 13pt, thụt 1,27 cm. Dòng căn cứ trước kết thúc bằng `;`, dòng cuối bằng `,`.
-- Bảng: viền đơn đen 4 cạnh và đường trong. `cantSplit` để không xé một hàng sang hai trang. `tblHeader` để lặp dòng tiêu đề. Cỡ chữ trong ô 10–11,5pt khi 13pt làm tràn ô. Khối Quốc hiệu và khối chữ ký không kẻ viền.
+- Bảng: viền đơn đen 4 cạnh và đường trong. `cantSplit` để không xé một hàng sang hai trang. `tblHeader` để lặp dòng tiêu đề. Khối Quốc hiệu và khối chữ ký không kẻ viền.
 
 ## E. Xử lý văn bản Đảng QĐ 399
 
@@ -76,6 +76,6 @@ Chat chỉ 2–3 dòng:
 ## I. Yêu cầu cuối cùng
 
 - Xuất đúng một tệp `TROLYTHIEN/12_CHUAN_HOA_VAN_BAN/Ket_qua/[Ten_File]_Chuan_Hoa.docx`.
-- Tệp đó dùng Times New Roman 13pt cho lời văn, thụt đầu dòng 1,27 cm, lề A4 như mục D, bảng kín 4 cạnh, có `cantSplit` và `tblHeader`.
-- Header một dòng, đường kẻ `v:line` 0.75pt, có đường kẻ dưới trích yếu, bảng lộ trình 11,5pt.
+- Tệp đó dùng Times New Roman **13pt đồng nhất toàn văn bản (kể cả trong bảng)**, thụt đầu dòng 1,27 cm (trong bảng = 0), lề A4 như mục D, bảng kín 4 cạnh, có `cantSplit` và `tblHeader`.
+- Header một dòng, đường kẻ `w:pBdr` 0.75pt chuẩn NĐ 30 (bên đơn vị 1/3 dòng ~18 mm; bên Tiêu ngữ vừa khít `Độc lập - Tự do - Hạnh phúc` ~49 mm; dưới trích yếu ~55 mm).
 - Chat theo mục H.
