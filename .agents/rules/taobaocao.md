@@ -7,7 +7,7 @@
   + Tệp văn bản căn cứ pháp lý, chỉ đạo cấp trên (PDF, Word, TXT, ảnh).
   + Tệp số liệu thực tế, định hướng công tác tới, hoặc dự thảo nội dung.
   + Tệp hợp đồng biên bản: `TROLYTHIEN/8_TAO_BAO_CAO/Dau_vao/08_bien_ban_hop_to.md`.
-- **Kết quả:** Tự động xuất file Word `.docx` và `.md` lưu vào thư mục theo ngày `TROLYTHIEN/8_TAO_BAO_CAO/Ket_qua/[DD.MM]/` (và đồng bộ ra `Ket_qua/`).
+- **Kết quả:** **CHỈ xuất thuần file Word `.docx`** lưu vào thư mục theo ngày `TROLYTHIEN/8_TAO_BAO_CAO/Ket_qua/[DD.MM]/` (và đồng bộ ra `Ket_qua/`). **KHÔNG xuất kèm file `.md` và KHÔNG xuất file `.tex`** (để gọn gàng, tránh sinh file thừa).
 - **Bảo vệ bản chỉnh tay:** Trước khi ghi đè file Word cũ, luôn kiểm tra timestamp; nếu Thầy đã tự chỉnh sửa trong Word, thực hiện cập nhật chọn lọc trực tiếp trên file để bảo lưu 100% chỉnh sửa của Thầy.
 
 ## 2. Nguyên tắc chu kỳ họp tổ & Đối chiếu liên hoàn

@@ -67,7 +67,7 @@ Gọi tiếp tool `ask_question` với 3 lựa chọn:
 - File kết quả: tự động xuất Word `.docx` (Phụ lục 1, 2, 3 hoặc trọn bộ 3 file) ra `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/[DD.MM]/`.
 
 #### Nhánh 3: Khi chọn "3/ Tạo bài tập"
-Gọi tiếp tool `ask_question` với đúng 13 định dạng chuẩn (file đầu vào tại `TROLYTHIEN/2_TAO_BAI_TAP/Dau_vao/`, kết quả tại `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/`):
+Gọi tiếp tool `ask_question` với đúng 12 định dạng chuẩn (file đầu vào tại `TROLYTHIEN/2_TAO_BAI_TAP/Dau_vao/`, kết quả tại `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/`):
 - Question: "CHỌN ĐỊNH DẠNG TẠO BÀI TẬP: Thầy/Cô muốn tạo bài tập theo hình thức nào?"
 - Options:
   1. "1. ⭐ Dạng Công văn 7991 (17 câu)"
@@ -82,7 +82,6 @@ Gọi tiếp tool `ask_question` với đúng 13 định dạng chuẩn (file đ
   10. "10. ✂️ Tự động cắt PDF SGK thành từng bài học (Chuẩn xác 100% từng bài)"
   11. "11. 📐 Xây dựng mô phỏng hình học tương tác (Mẫu chuẩn MP-04 & Khảo sát SGK)"
   12. "12. 📋 Tạo đề thi từ Ma trận & Bản đặc tả (Tự động đọc .docx trong Dau_vao hoặc thư mục chỉ định)"
-  13. "13. 📄 Chuyển file Word (.docx) sang LaTeX và xuất PDF (Giữ nguyên bố cục gốc)"
 
 *Khi chọn lựa chọn 9:* Tự động kích hoạt quy trình tạo bài dạy HTML phân dạng chuyên biệt cho dạy thêm, dạy kèm, phụ đạo và bồi dưỡng (tuân thủ `.agents/rules/tao-bai-day-html.md`).
 *Khi chọn lựa chọn 10:* Tự động kích hoạt quy trình cắt PDF SGK thành từng bài học chuẩn xác 100% (tuân thủ `.agents/rules/tro-ly-thien.md`).
@@ -94,11 +93,6 @@ Gọi tiếp tool `ask_question` với đúng 13 định dạng chuẩn (file đ
 - Công thức ghi bằng Word Equation (`m:oMath`) qua `latex_to_omml`. Không để trần `$x^2$`. Không dán ảnh công thức.
 - Một file Word gồm 3 phần: (1) đề kiểm tra A4 trường THCS Trần Phú; (2) ma trận đối chiếu và bảng đáp án; (3) hướng dẫn chấm, thang điểm từng bước.
 - Lưu tại `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/De_Kiem_Tra_[Mon]_[Lop]_[KyThi].docx`. Nếu giáo viên chỉ định thư mục kết quả khác, lưu vào thư mục đó.
-*Khi chọn lựa chọn 13:* Tự động kích hoạt quy trình chuyển file Word (`.docx`) sang LaTeX và biên dịch PDF bằng XeLaTeX giữ nguyên bố cục gốc.
-- Tuân thủ Master Prompt `TROLYTHIEN/2_TAO_BAI_TAP/HUONG_DAN_CHUYEN_WORD_SANG_LATEX.md`.
-- Đọc `.docx` từ `TROLYTHIEN/2_TAO_BAI_TAP/Dau_vao/` (hoặc đường dẫn giáo viên chỉ định); nếu có nhiều file và chưa rõ file nào thì hỏi chọn.
-- Không ghi đè file Word gốc; xuất PDF tham chiếu vào `TROLYTHIEN/TEMP/[DD.MM]/` để đối chiếu từng trang với PDF biên dịch từ LaTeX.
-- Bàn giao tại `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/[DD.MM]/[Ten_File]_LaTeX/` gồm `[Ten_File].pdf`, `main.tex`, tệp phụ + `images/`, `[Ten_File]_LaTeX_Source.zip`, và `preview_doi_chieu.html` (sinh bởi `TROLYTHIEN/engine/tao_preview_latex.py` để nhấn Preview xem đối chiếu song song ngay).
 
 
 #### Nhánh 4: Khi chọn "4/ Duyệt Ma trận, Đề cương và Đề thi"

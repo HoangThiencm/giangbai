@@ -14,3 +14,4 @@ File lưu các quyết định quan trọng và bài học rút ra từ thực t
 ## 3. Nhật ký bài học mới
 <!-- Thêm mục mới theo mẫu: - [YYYY-MM-DD] [Phạm vi]: Lỗi gặp phải -> Cách phòng tránh. -->
 - [2026-12-23] [Văn bản NĐ 30 / Trợ lý Thiên]: Đường kẻ tiêu ngữ hay bị dùng ký tự `────`/underline hoặc kẻ dài hơn chữ `Độc lập - Tự do - Hạnh phúc`, và cỡ chữ trong bảng hay hạ xuống 11pt -> Bắt buộc dùng đường kẻ nét liền `w:pBdr` (`0.75pt`, `sz="6"`, đoạn rỗng `3pt`): ô trái 70 mm dùng `left=right=26 mm` (dài 18 mm = 1/3 dòng chữ), ô phải 95 mm dùng `left=right=22.8 mm` (dài 49 mm vừa khít hết dòng `Độc lập - Tự do - Hạnh phúc`); đồng nhất cỡ chữ **13pt** toàn văn bản kể cả trong bảng biểu.
+- [2026-12-23] [Đầu ra Báo cáo / Trợ lý Thiên]: Xuất `.tex` và `.md` song song gây rối và lỗi khi dịch -> Đã bỏ chức năng xuất `.tex` khỏi menu `/thien`; các báo cáo/kế hoạch hành chính **chỉ xuất thuần Word `.docx`**, không tạo kèm `.md` hay `.tex`.
