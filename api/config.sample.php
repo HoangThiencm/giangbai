@@ -10,6 +10,10 @@ define('DB_PASS', 'your_database_password');
 // Admin key used by admin.html. Change this to a long private value.
 define('ADMIN_KEY', 'change-this-admin-key');
 
+// Khóa bí mật Ed25519 (128 ký tự hex) sinh Mã kích hoạt Offline cho App Desktop (api/license.php).
+// CHỈ đặt trong api/config.php trên hosting, tuyệt đối không đẩy khóa thật lên GitHub.
+define('TLHT_OFFLINE_SECRET_KEY_HEX', '');
+
 // Session cookie name for this app.
 define('APP_SESSION_NAME', 'giangbai_session');
 define('APP_TIMEZONE', 'Asia/Ho_Chi_Minh');

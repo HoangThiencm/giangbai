@@ -2,9 +2,12 @@
 /**
  * Bản quyền App Desktop Trợ lý sư phạm.
  * verify: máy giáo viên gửi Email + Mã máy.
- * list, approve, revoke, delete: trang admin, cần Admin Key.
+ * list, approve, revoke, delete, offline_code: trang admin, cần Admin Key.
  */
 header('Content-Type: application/json; charset=utf-8');
+
+const TLHT_OFFLINE_CODE_PREFIX = 'TLHT1';
+const TLHT_BASE62_ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
 function license_respond(array $payload, int $status = 200): void
 {
@@ -34,6 +37,75 @@ function license_admin_key(): string
         require_once $config;
     }
     return defined('ADMIN_KEY') ? (string) ADMIN_KEY : '';
+}
+
+function license_offline_secret_hex(): string
+{
+    $env = getenv('TLHT_OFFLINE_SECRET_KEY_HEX');
+    if (is_string($env) && trim($env) !== '') {
+        return trim($env);
+    }
+    $config = __DIR__ . '/config.php';
+    if (is_file($config)) {
+        require_once $config;
+    }
+    return defined('TLHT_OFFLINE_SECRET_KEY_HEX') ? trim((string) TLHT_OFFLINE_SECRET_KEY_HEX) : '';
+}
+
+function license_base62_encode(string $binary, int $minLen = 86): string
+{
+    $bytes = array_values(unpack('C*', $binary));
+    $digits = [];
+
+    while (!empty($bytes)) {
+        $next = [];
+        $rem = 0;
+        foreach ($bytes as $b) {
+            $acc = ($rem << 8) + $b;
+            $q = intdiv($acc, 62);
+            $rem = $acc % 62;
+            if (!empty($next) || $q > 0) {
+                $next[] = $q;
+            }
+        }
+        $digits[] = TLHT_BASE62_ALPHABET[$rem];
+        $bytes = $next;
+    }
+
+    $encoded = empty($digits) ? '0' : implode('', array_reverse($digits));
+    if (strlen($encoded) < $minLen) {
+        $encoded = str_repeat('0', $minLen - strlen($encoded)) . $encoded;
+    }
+    return $encoded;
+}
+
+function license_generate_offline_code(string $email, string $device): array
+{
+    if (!function_exists('sodium_crypto_sign_detached')) {
+        return ['ok' => false, 'error' => 'Hosting chưa bật PHP extension libsodium (Ed25519).', 'status' => 500];
+    }
+    $secretHex = license_offline_secret_hex();
+    if ($secretHex === '') {
+        return [
+            'ok' => false,
+            'error' => 'Chưa cấu hình TLHT_OFFLINE_SECRET_KEY_HEX trong api/config.php trên hosting.',
+            'status' => 500,
+        ];
+    }
+    $secretKey = @hex2bin($secretHex);
+    if ($secretKey === false || strlen($secretKey) !== 64) {
+        return [
+            'ok' => false,
+            'error' => 'TLHT_OFFLINE_SECRET_KEY_HEX trong api/config.php không đúng định dạng Ed25519 (128 ký tự hex).',
+            'status' => 500,
+        ];
+    }
+    $message = "TLHT-OFFLINE-V1|{$email}|{$device}";
+    $signature = sodium_crypto_sign_detached($message, $secretKey);
+    return [
+        'ok' => true,
+        'offline_code' => TLHT_OFFLINE_CODE_PREFIX . license_base62_encode($signature, 86),
+    ];
 }
 
 function license_require_admin(): void
@@ -136,13 +208,15 @@ if ($action !== 'verify') {
     license_require_admin();
 }
 
-if (in_array($action, ['verify', 'approve', 'revoke', 'delete'], true)) {
+if (in_array($action, ['verify', 'approve', 'revoke', 'delete', 'offline_code'], true)) {
     if (!license_valid_email($email) || !license_valid_device($device)) {
         license_respond(['ok' => false, 'error' => 'Thiếu Email hoặc Mã máy hợp lệ.'], 422);
     }
 }
 
-license_with_store(function (array &$data, bool &$write) use ($action, $email, $device): array {
+$alsoApprove = !isset($body['also_approve']) || (bool) $body['also_approve'];
+
+license_with_store(function (array &$data, bool &$write) use ($action, $email, $device, $alsoApprove): array {
     $rows = $data['licenses'];
     $now = gmdate('c');
 
@@ -230,6 +304,43 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
         $data['licenses'] = $rows;
         $write = true;
         return ['payload' => ['ok' => true, 'license' => $rows[$index]]];
+    }
+
+    if ($action === 'offline_code') {
+        $gen = license_generate_offline_code($email, $device);
+        if (empty($gen['ok'])) {
+            return [
+                'payload' => ['ok' => false, 'error' => $gen['error'] ?? 'Không tạo được mã Offline.'],
+                'status' => (int) ($gen['status'] ?? 500),
+            ];
+        }
+        $record = null;
+        if ($alsoApprove) {
+            $record = [
+                'email' => $email,
+                'device_id' => $device,
+                'status' => 'active',
+                'updated_at' => $now,
+            ];
+            if ($index < 0) {
+                $rows[] = $record;
+            } else {
+                $rows[$index] = $record;
+            }
+            $data['licenses'] = $rows;
+            $write = true;
+        } elseif ($index >= 0) {
+            $record = $rows[$index];
+        }
+        return [
+            'payload' => [
+                'ok' => true,
+                'email' => $email,
+                'device_id' => $device,
+                'offline_code' => $gen['offline_code'],
+                'license' => $record,
+            ],
+        ];
     }
 
     if ($action === 'delete') {

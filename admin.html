@@ -3694,9 +3694,24 @@
                     <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between mb-4">
                         <div>
                             <h3 class="font-bold text-slate-800 text-lg"><i class="fas fa-key text-amber-600 mr-2"></i>Bản Quyền App Desktop</h3>
-                            <p class="text-sm text-slate-500 mt-1">Duyệt, khóa hoặc xóa máy Trợ lý sư phạm. App gửi Email và Mã máy tới api/license.php.</p>
+                            <p class="text-sm text-slate-500 mt-1">Duyệt, khóa, xóa hoặc sinh Mã kích hoạt Offline (Ed25519) cho máy không kết nối được web.</p>
                         </div>
                         <button type="button" id="desktopLicenseRefresh" class="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">Tải lại</button>
+                    </div>
+                    <div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-4">
+                        <div class="font-bold text-emerald-900 text-sm mb-2"><i class="fas fa-shield-alt mr-1.5"></i>Tạo Mã kích hoạt Offline (cho máy lỗi kết nối web)</div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+                            <input id="desktopOfflineEmail" type="email" placeholder="Email đăng ký (vd: giaovien@gmail.com)" class="md:col-span-5 rounded border border-emerald-300 bg-white px-3 py-2 text-sm">
+                            <input id="desktopOfflineDevice" type="text" placeholder="Mã máy (TLHT-XXXX-XXXX-XXXX)" class="md:col-span-4 rounded border border-emerald-300 bg-white px-3 py-2 text-sm font-mono uppercase">
+                            <button type="button" id="desktopOfflineGenerate" class="md:col-span-3 rounded bg-emerald-700 hover:bg-emerald-800 px-3 py-2 text-sm font-bold text-white">Tạo mã Offline &amp; Duyệt</button>
+                        </div>
+                        <div id="desktopOfflineResultBox" class="hidden mt-3 rounded border border-emerald-300 bg-white p-3">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span id="desktopOfflineResultMeta" class="text-xs font-semibold text-emerald-800"></span>
+                                <button type="button" id="desktopOfflineCopy" class="rounded bg-emerald-600 hover:bg-emerald-700 px-3 py-1 text-xs font-bold text-white">Copy mã Offline</button>
+                            </div>
+                            <textarea id="desktopOfflineCodeOut" readonly rows="2" class="w-full rounded border border-slate-200 bg-slate-50 p-2 font-mono text-xs text-slate-800 select-all"></textarea>
+                        </div>
                     </div>
                     <input id="desktopLicenseSearch" type="search" placeholder="Tìm Email, Mã máy hoặc trạng thái" class="mb-4 w-full rounded border border-slate-300 px-3 py-2 text-sm">
                     <div class="overflow-x-auto">
@@ -3716,6 +3731,23 @@
                 `;
                 node.querySelector('#desktopLicenseRefresh').addEventListener('click', () => loadDesktopLicenses());
                 node.querySelector('#desktopLicenseSearch').addEventListener('input', () => renderDesktopLicenses(window._desktopLicenses || []));
+                node.querySelector('#desktopOfflineGenerate').addEventListener('click', () => {
+                    const em = ($('desktopOfflineEmail')?.value || '').trim();
+                    const dev = ($('desktopOfflineDevice')?.value || '').trim().toUpperCase();
+                    requestDesktopOfflineCode(em, dev, true);
+                });
+                node.querySelector('#desktopOfflineCopy').addEventListener('click', async () => {
+                    const code = ($('desktopOfflineCodeOut')?.value || '').trim();
+                    if (!code) return;
+                    try {
+                        await navigator.clipboard.writeText(code);
+                        const st = $('desktopLicenseStatus');
+                        if (st) st.textContent = 'Đã copy Mã kích hoạt Offline vào bộ nhớ tạm.';
+                    } catch (_) {
+                        $('desktopOfflineCodeOut')?.select();
+                        document.execCommand('copy');
+                    }
+                });
                 return node;
             }
 
@@ -3738,16 +3770,71 @@
                         <td class="py-2 pr-3">${row.email || ''}</td>
                         <td class="py-2 pr-3 font-mono">${row.device_id || ''}</td>
                         <td class="py-2 pr-3">${desktopStatusLabel(row.status)}</td>
-                        <td class="py-2 space-x-2">
+                        <td class="py-2 space-x-1 whitespace-nowrap">
                             <button type="button" class="rounded bg-blue-600 px-3 py-1 text-xs font-bold text-white" data-license-action="approve" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Duyệt</button>
+                            <button type="button" class="rounded bg-emerald-700 px-3 py-1 text-xs font-bold text-white" data-license-action="offline_code" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Mã Offline</button>
                             <button type="button" class="rounded bg-amber-600 px-3 py-1 text-xs font-bold text-white" data-license-action="revoke" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Khóa</button>
                             <button type="button" class="rounded bg-rose-700 px-3 py-1 text-xs font-bold text-white" data-license-action="delete" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Xóa</button>
                         </td>
                     </tr>
                 `).join('') || '<tr><td colspan="4" class="py-4 text-slate-500">Chưa có máy nào.</td></tr>';
                 body.querySelectorAll('[data-license-action]').forEach(button => {
-                    button.addEventListener('click', () => changeDesktopLicense(button.dataset.licenseAction, button.dataset.email, button.dataset.device));
+                    button.addEventListener('click', () => {
+                        const act = button.dataset.licenseAction;
+                        if (act === 'offline_code') {
+                            requestDesktopOfflineCode(button.dataset.email, button.dataset.device, true);
+                        } else {
+                            changeDesktopLicense(act, button.dataset.email, button.dataset.device);
+                        }
+                    });
                 });
+            }
+
+            async function requestDesktopOfflineCode(email, deviceId, alsoApprove = true) {
+                const key = desktopAdminKey();
+                if (!key) return alert('Cần Admin Key.');
+                const cleanEmail = (email || '').trim().toLowerCase();
+                const cleanDevice = (deviceId || '').trim().toUpperCase();
+                if (!cleanEmail || !cleanDevice) {
+                    return alert('Vui lòng nhập đầy đủ Email và Mã máy (TLHT-XXXX-XXXX-XXXX).');
+                }
+                const status = $('desktopLicenseStatus');
+                if (status) status.textContent = 'Đang sinh Mã kích hoạt Offline…';
+                try {
+                    const res = await fetch('api/license.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key },
+                        body: JSON.stringify({
+                            action: 'offline_code',
+                            email: cleanEmail,
+                            device_id: cleanDevice,
+                            also_approve: alsoApprove
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok || !data.offline_code) {
+                        alert(data.error || 'Không tạo được Mã kích hoạt Offline.');
+                        if (status) status.textContent = data.error || 'Lỗi tạo mã Offline.';
+                        return;
+                    }
+                    if ($('desktopOfflineEmail')) $('desktopOfflineEmail').value = cleanEmail;
+                    if ($('desktopOfflineDevice')) $('desktopOfflineDevice').value = cleanDevice;
+                    if ($('desktopOfflineResultMeta')) {
+                        $('desktopOfflineResultMeta').textContent = `Mã Offline cho ${cleanEmail} (${cleanDevice}) — ${data.offline_code.length} ký tự:`;
+                    }
+                    if ($('desktopOfflineCodeOut')) $('desktopOfflineCodeOut').value = data.offline_code;
+                    $('desktopOfflineResultBox')?.classList.remove('hidden');
+                    try {
+                        await navigator.clipboard.writeText(data.offline_code);
+                        if (status) status.textContent = `Đã tạo và tự copy Mã Offline cho ${cleanEmail} (${cleanDevice}).`;
+                    } catch (_) {
+                        if (status) status.textContent = `Đã tạo Mã Offline cho ${cleanEmail} (${cleanDevice}). Hãy bấm Copy mã Offline.`;
+                    }
+                    await loadDesktopLicenses();
+                } catch (err) {
+                    alert(err.message || 'Lỗi kết nối khi tạo Mã Offline.');
+                    if (status) status.textContent = err.message || 'Lỗi kết nối.';
+                }
             }
 
             async function loadDesktopLicenses() {
