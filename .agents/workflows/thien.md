@@ -1,11 +1,11 @@
 ---
-description: Trợ lý Sư phạm Hoàng Thiên — Menu tương tác 14 tác vụ chính
+description: Trợ lý Sư phạm Hoàng Thiên — Menu tương tác 15 tác vụ chính
 ---
 
 Khi người dùng gõ `/thien` hoặc gọi "Thiên ơi":
 
 ### BƯỚC 1: Hiển thị bảng chọn Menu chính (Menu cấp 1)
-Gọi tool `ask_question` với danh sách 14 lựa chọn:
+Gọi tool `ask_question` với danh sách 15 lựa chọn:
 - Question: "Chào Thầy/Cô! Em là trợ lý Hoàng Thiên. Thầy/Cô muốn thực hiện công việc gì hôm nay?"
 - Options:
   1. "1/ Duyệt giáo án"
@@ -22,6 +22,7 @@ Gọi tool `ask_question` với danh sách 14 lựa chọn:
   12. "12/ Chuẩn hoá văn bản (Hành chính / Đảng)"
   13. "13/ Chuyển ghi âm thành văn bản (iPhone / MP3)"
   14. "14/ Nhận diện văn bản (OCR Thông minh)"
+  15. "15/ Khai thị KQT"
 
 ---
 
@@ -231,6 +232,13 @@ Chuyển PDF, ảnh scan hoặc chữ viết tay thành Word, không bịa phầ
 - **File kết quả** trong `TROLYTHIEN/14_NHAN_DIEN_VAN_BAN/Ket_qua/`: `[Ten_File].docx` (trang cuối là bảng đối soát) và `[Ten_File].json` (mã, trang, bbox, loại, chữ gốc, đề nghị).
 - **Kết luận:** Đã có quy tắc kiểm soát; hiệu quả cần được xác minh qua bộ mẫu thử nghiệm. Trạng thái mặc định là đã chuyển đổi, còn vị trí cần đối chiếu, chưa phải đã được người dùng xác nhận.
 
+#### Nhánh 15: Khi chọn "15/ Khai thị KQT"
+Soạn các bài khai thị ngắn gọn, sâu sắc, dễ nhớ bám sát cốt tủy **16 điều Thanh Quy Đạo Tràng Kim Quang Thừa** và xuất ảnh thẻ trang nghiêm cho đệ tử, đồ tôn trong dòng truyền thừa. Đọc `TROLYTHIEN/15_KHAI_THI_KQT/PROMPT_KHAI_THI_KQT.md` và `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/THANH_QUY_KIM_QUANG_THUA.md`.
+- **Cấu trúc văn bản (linh hoạt):** Không gò bó 3 câu + 1 kết; có thể viết **2 câu dài vừa + 1 câu kết** hoặc **3 câu ngắn + 1 câu kết** (tổng khoảng 45–80 chữ, câu kết in đậm cụm từ khóa cốt lõi và kết bằng `...`).
+- **Thiết kế ảnh thẻ riêng (1600×1280):** Giữ tông **nền giấy ngà kem ấm viền hoa văn bên trái** (`Nen_Giay_Hoa_Van.png`), không kẻ khung, **không chèn tiêu đề hay dòng chân trang thừa**; lồng khéo tôn ảnh **Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật** (`thai_at`) HOẶC **Sư phụ Hư Không Bảo Hoa Quang Phật** (`hu_khong`) dạng **ẩn mờ mềm mại (~22%)** bên phải từ `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/`; chữ khai thị mực đen chuẩn dấu tiếng Việt đặt thoáng ở giữa.
+- **Engine:** `python -m TROLYTHIEN.engine.khai_thi_kqt_engine --json "<file.json>"` (hoặc CLI đơn lẻ).
+- **File kết quả:** lưu tại `TROLYTHIEN/15_KHAI_THI_KQT/Ket_qua/[DD.MM]/`.
+
 ---
 
 ### BƯỚC 3: KIẾN TRÚC THỰC THI (SINGLE UNIVERSAL ENGINE)
@@ -242,6 +250,7 @@ Mọi tác vụ kỹ thuật nghiệp vụ của Trợ lý Sư phạm Hoàng Thi
 - **Duyệt giáo án (`3_DUYET_GIAO_AN`):** `python -m TROLYTHIEN.engine.duyet_giao_an_engine`
 - **Vẽ hình học (`11_VE_HINH`):** `python -m TROLYTHIEN.engine.ve_hinh_engine`
 - **Nhận diện văn bản (`14_NHAN_DIEN_VAN_BAN`):** `python -m TROLYTHIEN.engine.nhan_dien_engine`
+- **Khai thị KQT (`15_KHAI_THI_KQT`):** `python -m TROLYTHIEN.engine.khai_thi_kqt_engine`
 - **Cắt PDF SGK (`cat_pdf_sgk.py`):** `python -m TROLYTHIEN.engine.cat_pdf_sgk`
 
 Tuyệt đối không viết thêm các file script riêng rẽ theo bài (`build_bai_X.py`, `inspect_GV.py`...). Dữ liệu truyền bằng JSON hoặc tham số CLI.
