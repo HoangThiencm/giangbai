@@ -29,8 +29,9 @@ II. BỘ QUY CHUẨN XẾP LOẠI HỒ SƠ (3 NẤC RÕ RÀNG & THỰC CHẤT):
 - DUYỆT (XẾP LOẠI: KHÁ — KÈM NHẮC RÚT KINH NGHIỆM): Đạt 100% tiến độ, kiến thức toán học chuẩn xác 100%, nhưng còn lỗi hình thức nhẹ (quên in đậm/nghiêng NLS lần đầu dù nội dung đúng; 1–2 lỗi font lẻ nghi do xuất PDF; thiếu Header/Footer hoặc lề chưa chuẩn Phụ lục 4; một vài bài cột "Dự kiến sản phẩm" còn sơ sài kiểu "HS làm vào vở" / "như SGK").
 - TRẢ HỒ SƠ: Dính 1 trong 4 lỗi cốt lõi: (1) Sai kiến thức chuyên môn (trả ngay 100%); (2) Thiếu tiết không lý do chính đáng; (3) Thiếu hẳn hoặc sai mã/nội dung NLS bắt buộc theo Phụ lục 3 (hoặc tái phạm định dạng NLS đã nhắc đợt trước); (4) Lỗi font công thức/ký hiệu nặng hàng loạt (≥ 3–5 chỗ) hoặc bỏ trống cột "Dự kiến sản phẩm" hàng loạt.
 
-III. QUY CHUẨN GỬI HỆ THỐNG TRỰC TUYẾN (vnEdu / SMAS / K12Online):
-- Bắt buộc nhận xét chung toàn thể theo từng tệp hồ sơ nộp, không chia nhỏ lẻ theo từng bài học riêng biệt.
+III. QUY CHUẨN LỜI DUYỆT CẬP NHẬT HỆ THỐNG TRỰC TUYẾN (vnEdu / SMAS / K12Online):
+- Bắt buộc viết **1 đoạn nhận xét chung ngắn gọn (3–5 câu)** cho toàn bộ hồ sơ giáo án của đợt nộp; **TUYỆT ĐỐI KHÔNG liệt kê dàn trải từng bài học / từng tiết / từng dòng lỗi lẻ** (chi tiết lỗi từng trang đã có ở Phiếu cá nhân).
+- Nội dung lời duyệt phải **bám sát 100% kết quả thẩm định thực tế** của hồ sơ đó (đúng tình trạng tiến độ, NLS, kiến thức, thể thức/sản phẩm thực tế vừa kiểm tra), **tránh văn mẫu sáo rỗng, chung chung**; đi thẳng vào kết luận (Duyệt Tốt / Duyệt Khá / Trả hồ sơ), nêu ngắn gọn điểm đạt nổi bật và 1–2 trọng tâm cần khắc phục (nếu có).
 
 III. CHUẨN HÓA THỂ THỨC VĂN BẢN (NGHỊ ĐỊNH 30/2020/NĐ-CP):
 - Phông chữ: Times New Roman 100%.
