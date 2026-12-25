@@ -68,8 +68,8 @@ flowchart TD
    2. Mỗi bài đọc đúng file SGK và thông tin PPCT đã phân tích ở Pha 1.
    3. Soạn đầy đủ bảng 2 cột phân vai GV - HS, căn lề 0pt.
    4. BẮT BUỘC IN ĐẬM, IN NGHIÊNG toàn bộ phần nội dung, mã chỉ báo tích hợp Năng lực số, Năng lực AI trong các hoạt động dạy học.
-   5. Xuất thành phẩm file Word vào Ket_qua/ theo tên: KHBD_[SốTT]_[TênBài].docx thông qua engine export_khbd_engine.js.
-   6. Báo cáo hoàn thành từng bài trước khi tự động làm bài tiếp theo.
+   5. Xuất thành phẩm từng bài vào `Ket_qua/bai_le/` theo tên `KHBD_[SốTT]_[TênBài].docx`, sau đó **BẮT BUỘC nối toàn bộ các bài theo đúng thứ tự PPCT thành 1 tệp Word `.docx` hoàn chỉnh duy nhất** tại `Ket_qua/KHBD_Tong_Hop_Hoan_Chinh.docx` (ngắt trang giữa từng bài, giữ nguyên Header/Footer, số trang liên tục, công thức OMML và hình ảnh nhúng).
+   6. Báo cáo hoàn thành từng bài trước khi tự động làm bài tiếp theo và chốt file tổng hợp hoàn chỉnh cuối cùng.
    ```
 
 3. **Nhận kết quả tại:**
