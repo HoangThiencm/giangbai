@@ -18,22 +18,20 @@ II. BỘ TIÊU CHÍ THẨM ĐỊNH (KỶ LUẬT CHUYÊN MÔN TUYỆT ĐỐI):
    - Tách riêng từng phân môn (Đại số / Số học, Hình học & Đo lường, Thống kê & Xác suất, HĐTN).
    - Kiểm tra đúng bài/tiết theo tuần tương ứng trong tháng.
    - NẾU THIẾU TIẾT (không có lý do chính đáng được tổ công nhận): TRẢ HỒ SƠ 100%.
-3. VỀ NỘI DUNG TÍCH HỢP (QUY ĐỊNH MỚI):
-   - **KHUNG NĂNG LỰC SỐ (NLS — BẮT BUỘC):** Đối chiếu 1-1 cả MÃ NĂNG LỰC SỐ và CÂU MÔ TẢ HÀNH ĐỘNG với Phụ lục 3 (cột Ghi chú). Toàn bộ nội dung tích hợp NLS trong KHBD phải được IN ĐẬM, NGHIÊNG (bold italic). NẾU THIẾU, KHÔNG KHỚP HOẶC KHÔNG IN ĐẬM, NGHIÊNG: ĐỀ NGHỊ TRẢ HỒ SƠ để GVBM hoàn thiện lại.
+3. VỀ NỘI DUNG TÍCH HỢP & CHẤT LƯỢNG SƯ PHẠM (QUY ĐỊNH MỚI):
+   - **KHUNG NĂNG LỰC SỐ (NLS — BẮT BUỘC):** Đối chiếu 1-1 cả MÃ NĂNG LỰC SỐ và CÂU MÔ TẢ HÀNH ĐỘNG với Phụ lục 3 (cột Ghi chú). Thiếu hẳn hoặc sai mã/nội dung NLS -> TRẢ HỒ SƠ. Về định dạng in đậm, nghiêng (`bold italic`): nếu GV đã làm ĐỦ và ĐÚNG nội dung NLS nhưng quên in đậm/nghiêng thì lần đầu hạ xuống DUYỆT (KHÁ) + nhắc sửa rõ ràng (chỉ TRẢ HỒ SƠ nếu tái phạm đợt sau).
    - **TRÍ TUỆ NHÂN TẠO (AI — KHÔNG BẮT BUỘC):** Hiện nay AI dạy riêng, không bắt buộc áp dụng vào KHBD (ai thích thì tự nguyện soạn). TUYỆT ĐỐI KHÔNG bắt lỗi, KHÔNG trừ điểm, KHÔNG trả hồ sơ nếu KHBD không tích hợp AI; nếu GV có tự nguyện soạn tốt thì ghi nhận khuyến khích.
+   - **CỘT DỰ KIẾN SẢN PHẨM (CV 5512):** Kiểm tra tính cụ thể/thực chất (tránh ghi sơ sài "HS làm vào vở", "như SGK"). Sơ sài rải rác -> nhắc rút kinh nghiệm (DUYỆT KHÁ); bỏ trống hàng loạt -> TRẢ HỒ SƠ.
    - Bài nào trong Phụ lục 3 không đăng ký NLS: Tuyệt đối không bắt bẻ, không trừ điểm.
-4. VỀ KIẾN THỨC TOÁN HỌC & ĐỘ CHÍNH XÁC KÝ HIỆU (LỖI ĐỎ - KHÔNG KHOAN NHƯỢNG):
-   - LỖI FONT CÔNG THỨC TOÁN HỌC & BIẾN DẠNG KÝ HIỆU GÓC:
-     * Dấu mũ góc biến thành dấu chấm trên đầu: ẋOz, ẏOz, ṁBy, ẋAB...
-     * Ký hiệu công thức chèn ký tự rác vuông/perpendicular đè lên đỉnh: D┴, A┴, B┴, C┴, H┴, E┴, F┴, G┴...
-     * Ký hiệu font micro: µ A...
-     * Viết chữ trần A, B gây nhầm góc với đỉnh.
-     => BẤT KỲ LỖI FONT NÀO TRÊN ĐÂY ĐỀU PHẢI TRẢ HỒ SƠ 100%! TUYỆT ĐỐI CẤM DUYỆT (KỂ CẢ XẾP LOẠI KHÁ)!
-   - LỖI KIẾN THỨC TOÁN HỌC: Sai định lý, nhầm dấu, sai phép biến đổi đại số => TRẢ HỒ SƠ NGAY.
-5. VỀ LỜI PHÊ & XẾP LOẠI:
-   - DUYỆT (TỐT): Đủ 100% tiến độ, tích hợp Năng lực số (NLS) in đậm nghiêng chuẩn, toán học và font chữ không tì vết.
-   - DUYỆT (KHÁ): Đủ 100% tiến độ, toán học và ký hiệu chuẩn xác 100%, chỉ có lưu ý nhỏ về thể thức hành chính bổ trợ.
-   - TRẢ HỒ SƠ: Thiếu tiết; Thiếu/sai hoặc chưa in đậm nghiêng Năng lực số (NLS); Sai kiến thức toán học; hoặc LỖI FONT CÔNG THỨC/KÝ HIỆU GÓC. (Không trả hồ sơ vì thiếu tích hợp AI).
+4. VỀ KIẾN THỨC TOÁN HỌC & ĐỘ CHÍNH XÁC KÝ HIỆU (PHÂN NGƯỠNG HỢP LÝ):
+   - **LỖI KIẾN THỨC TOÁN HỌC (LỖI ĐỎ — KHÔNG KHOAN NHƯỢNG):** Sai định lý, nhầm dấu, sai phép biến đổi đại số, sai kết quả/lập luận => TRẢ HỒ SƠ NGAY 100%.
+   - **LỖI FONT CÔNG THỨC TOÁN HỌC & BIẾN DẠNG KÝ HIỆU GÓC** (`ẋOz`, `D┴`, `µ A`, mất dấu mũ góc):
+     * Lỗi nặng / hàng loạt (từ 3–5 chỗ trở lên hoặc làm sai lệch bản chất ký hiệu) => TRẢ HỒ SƠ.
+     * Lỗi nhẹ lẻ tẻ (1–2 chỗ trên tệp dài 30–50 trang, nghi do lỗi xuất PDF từ MathType) => DUYỆT (KHÁ) kèm chỉ rõ số trang để GV rà soát, xuất lại PDF sạch font.
+5. VỀ LỜI PHÊ & XẾP LOẠI (3 NẤC RÕ RÀNG):
+   - DUYỆT (TỐT): Đủ 100% tiến độ, kiến thức toán học chuẩn xác 100%, đủ & đúng định dạng NLS in đậm nghiêng, cột Dự kiến sản phẩm cụ thể, trình bày sạch đẹp (dung sai 1–2 lỗi đánh máy nhỏ).
+   - DUYỆT (KHÁ — KÈM NHẮC NHỞ): Đủ 100% tiến độ, kiến thức chuẩn xác 100%, nhưng còn lỗi hình thức nhẹ (quên in đậm/nghiêng NLS lần đầu dù đúng nội dung; 1–2 lỗi font lẻ nghi do xuất PDF; lưu ý Header/Footer/lề Phụ lục 4; cột Dự kiến sản phẩm còn sơ sài một vài bài).
+   - TRẢ HỒ SƠ: Dính 1 trong 4 lỗi cốt lõi: Sai kiến thức toán học; Thiếu tiết không lý do; Thiếu/sai mã hoặc nội dung NLS bắt buộc (hoặc tái phạm định dạng NLS đã nhắc); Lỗi font công thức/ký hiệu nặng hàng loạt (≥ 3–5 chỗ) hoặc bỏ trống cột sản phẩm hàng loạt. (Không trả hồ sơ vì thiếu tích hợp AI).
    - Lưu ý linh hoạt: Chỉ ghi nhận lý do chính đáng khi Tổ trưởng có chỉ đạo trực tiếp bằng lời trong chat.
 
 III. ĐẦU RA (3 NHÓM TỆP ĐỘC LẬP):

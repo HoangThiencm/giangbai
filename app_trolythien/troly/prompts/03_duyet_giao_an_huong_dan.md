@@ -35,19 +35,17 @@ Theo đúng Hướng dẫn thực hiện Phụ lục 4 Kế hoạch bài dạy c
    - Khớp số tiết, tuần dạy học theo Phụ lục 3.
    - **Quy tắc**: Thiếu tiết mà không có lý do chính đáng được tổ chấp thuận $\rightarrow$ **TRẢ HỒ SƠ 100%**.
 
-3. **Quy định về Tích hợp / Lồng ghép (Cập nhật mới)**:
-   - **Khung Năng lực số (NLS — BẮT BUỘC):** Đối chiếu 1-1 cả Mã chỉ báo và Câu mô tả hành động với cột Ghi chú của Phụ lục 3. **BẮT BUỘC**: *"Nội dung tích hợp NLS trong KHBD, GVBM phải **in đậm, nghiêng** (`bold italic`)."* Nếu thiếu, không khớp mô tả với Phụ lục 3 hoặc chưa in đậm nghiêng $\rightarrow$ **TRẢ HỒ SƠ** để giáo viên hoàn thiện lại đúng chuẩn.
+3. **Quy định về Tích hợp / Lồng ghép & Chất lượng cột Sản phẩm (Cập nhật mới)**:
+   - **Khung Năng lực số (NLS — BẮT BUỘC):** Đối chiếu 1-1 cả Mã chỉ báo và Câu mô tả hành động với cột Ghi chú của Phụ lục 3. Thiếu hẳn hoặc sai mã/nội dung NLS $\rightarrow$ **TRẢ HỒ SƠ**. Về định dạng **in đậm, nghiêng** (`bold italic`): nếu GV đã làm đúng nội dung NLS nhưng quên in đậm/nghiêng thì lần đầu hạ xuống **DUYỆT (KHÁ) + nhắc sửa**; chỉ trả hồ sơ nếu tái phạm đợt sau.
    - **Trí tuệ nhân tạo (AI — KHÔNG BẮT BUỘC):** Hiện nay AI dạy riêng, không bắt buộc áp dụng vào KHBD (giáo viên nào thích thì tự nguyện soạn). Tuyệt đối không bắt lỗi, không trừ điểm, không trả hồ sơ nếu KHBD không có tích hợp AI.
+   - **Cột Dự kiến sản phẩm (CV 5512):** Yêu cầu có lời giải/sản phẩm học tập cụ thể (tránh ghi sơ sài *"HS làm vào vở"*, *"Đáp án như SGK"*). Sơ sài rải rác $\rightarrow$ nhắc rút kinh nghiệm (**DUYỆT KHÁ**); bỏ trống hàng loạt $\rightarrow$ **TRẢ HỒ SƠ**.
    - Bài nào trong Phụ lục 3 không đăng ký NLS thì tuyệt đối không bắt bẻ.
 
-4. **Kiến thức & Ký hiệu Toán học (LỖI ĐỎ - KHÔNG KHOAN NHƯỢNG)**:
-   - **LỖI FONT CÔNG THỨC VÀ BIẾN DẠNG KÝ HIỆU GÓC**:
-     * Lỗi dấu góc biến thành dấu chấm trên đầu: $\dot{x}Oz, \dot{y}Oz, \dot{m}By, \dot{x}AB$...
-     * Lỗi font MathType/Equation biến thành ký tự rác vuông/perpendicular đè lên đỉnh: $D^\bot, A^\bot, B^\bot, C^\bot, H^\bot, E^\bot, F^\bot, G^\bot$...
-     * Lỗi font micro: $\mu A$...
-     * Viết chữ trần $A, B$ gây nhầm góc với đỉnh.
-     $\Rightarrow$ **TẤT CẢ CÁC TRƯỜNG HỢP NÀY BẮT BUỘC TRẢ HỒ SƠ 100%! TUYỆT ĐỐI CẤM DUYỆT (KỂ CẢ XẾP LOẠI KHÁ)!**
-   - **Lỗi kiến thức**: Sai định lý, sai phép biến đổi, tính nhẩm sai $\rightarrow$ **TRẢ HỒ SƠ NGAY**.
+4. **Kiến thức & Ký hiệu Toán học (Phân ngưỡng hợp lý)**:
+   - **Lỗi kiến thức (LỖI ĐỎ — KHÔNG KHOAN NHƯỢNG):** Sai định lý, sai phép biến đổi, tính nhẩm sai, sai lập luận $\rightarrow$ **TRẢ HỒ SƠ NGAY 100%**.
+   - **Lỗi font công thức và biến dạng ký hiệu góc** ($\dot{x}Oz, D^\bot, \mu A$, mất dấu mũ góc):
+     * Lỗi nặng hoặc hàng loạt (từ 3–5 chỗ trở lên hoặc làm sai lệch bản chất ký hiệu) $\rightarrow$ **TRẢ HỒ SƠ**.
+     * Lỗi nhẹ lẻ tẻ (1–2 chỗ trên tệp dài 30–50 trang, nghi do xuất PDF từ MathType) $\rightarrow$ **DUYỆT (KHÁ)** kèm chỉ rõ số trang để GV rà soát, xuất lại PDF sạch font.
 
 ---
 

@@ -11,36 +11,28 @@ Tổ trưởng chuyên môn và Trợ lý Sư phạm thống nhất áp dụng *
 ```mermaid
 flowchart TD
     A[HỒ SƠ BÀI DẠY ĐẦU VÀO] --> B{Kiểm tra 3 Tiêu chí Thép}
-    B -->|1. Sai quy chế CM: NLS không in đậm nghiêng, thiếu tiết| R1[TRẢ HỒ SƠ 100%]
-    B -->|2. Sai ký hiệu: Mất mũ góc, lỗi font ký hiệu lạ| R2[TRẢ HỒ SƠ 100%]
-    B -->|3. Sai nội dung: Sai định lý, nhầm dấu, sai toán học| R3[TRẢ HỒ SƠ 100%]
-    B -->|Đạt chuẩn 100% không tì vết| P[PHÊ DUYỆT XẾP LOẠI TỐT]
+    B -->|1. Lỗi cốt lõi: Sai kiến thức / Thiếu tiết / Thiếu NLS / Lỗi font nặng| R1[TRẢ HỒ SƠ]
+    B -->|2. Đúng kiến thức & đủ tiết nhưng lỗi hình thức nhẹ| R2[DUYỆT KHÁ + NHẮC SỬA]
+    B -->|3. Đạt chuẩn 100% & cột Sản phẩm cụ thể| P[PHÊ DUYỆT XẾP LOẠI TỐT]
 ```
 
-### 🔴 TIÊU CHÍ 1: SAI QUY CHẾ CHUYÊN MÔN $\rightarrow$ TRẢ HỒ SƠ 100%
-1. **Hình thức tích hợp Khung Năng lực số (NLS — BẮT BUỘC)**:
-   - Quy định bắt buộc: Toàn bộ câu mô tả chỉ báo hành động **Năng lực số (NLS)** trong Kế hoạch bài dạy (theo Phụ lục 3) phải được **IN ĐẬM, NGHIÊNG** (`bold italic`).
-   - **Xử lý vi phạm**: Nếu giáo viên chỉ bôi màu đỏ, chỉ in hoa, hoặc để chữ thường đứng mà **KHÔNG IN ĐẬM, KHÔNG IN NGHIÊNG** $\rightarrow$ **TRẢ HỒ SƠ NGAY LẬP TỨC! TUYỆT ĐỐI KHÔNG DUYỆT (KỂ CẢ DUYỆT KHÁ)**.
-2. **Nội dung tích hợp Năng lực số (NLS) & Quy định mới về AI**:
-   - **Khung Năng lực số (NLS — BẮT BUỘC):** Mã năng lực số và câu mô tả hành động không khớp 1-1 với Phụ lục 3 đã được BGH phê duyệt $\rightarrow$ **TRẢ HỒ SƠ**.
+### 🔴 TIÊU CHÍ 1: QUY CHẾ CHUYÊN MÔN & CHẤT LƯỢNG SƯ PHẠM
+1. **Khung Năng lực số (NLS — BẮT BUỘC) & Quy định mới về AI**:
+   - **Nội dung NLS (Bắt buộc):** Thiếu hẳn hoặc sai mã năng lực số / sai câu mô tả hành động so với Phụ lục 3 $\rightarrow$ **TRẢ HỒ SƠ**.
+   - **Định dạng NLS (In đậm, nghiêng):** Toàn bộ câu mô tả chỉ báo NLS trong KHBD cần **IN ĐẬM, NGHIÊNG** (`bold italic`). Nếu GV đã làm **đủ và đúng nội dung NLS** nhưng quên in đậm/nghiêng: **lần đầu hạ xuống DUYỆT (KHÁ) + nhắc sửa rõ ràng**; chỉ **TRẢ HỒ SƠ** nếu tái phạm ở tháng sau.
    - **Trí tuệ nhân tạo (AI — KHÔNG BẮT BUỘC):** Hiện nay nội dung AI dạy riêng, **không bắt buộc** tích hợp vào KHBD (giáo viên nào thích thì tự nguyện soạn). **Tuyệt đối không bắt lỗi, không trừ điểm, không trả hồ sơ** khi KHBD không có tích hợp AI.
-3. **Tiến độ thực hiện chương trình**:
-   - Thiếu tiết theo phân phối chương trình của tháng mà không có giải trình chính đáng được Tổ trưởng chấp thuận $\rightarrow$ **TRẢ HỒ SƠ**.
-4. **Header & Footer**:
-   - Thiếu Header trường/GV hoặc Footer phân môn/trang/năm học $\rightarrow$ Yêu cầu đính chính dứt điểm.
+2. **Tiến độ thực hiện chương trình**:
+   - Thiếu tiết theo phân phối chương trình của tháng (sau khi khấu trừ bài nhiều tiết duyệt gối đầu và lịch thi/nghỉ lễ) mà không có giải trình chính đáng $\rightarrow$ **TRẢ HỒ SƠ**.
+3. **Chất lượng cột "Dự kiến sản phẩm" (CV 5512) & Thể thức Phụ lục 4**:
+   - Kiểm tra cột "Dự kiến sản phẩm" có lời giải/sản phẩm học tập cụ thể (tránh ghi sơ sài *"HS làm vào vở"*, *"Đáp án như SGK"*). Sơ sài rải rác hoặc thiếu Header/Footer/lề Phụ lục 4 $\rightarrow$ **DUYỆT (KHÁ) + nhắc rút kinh nghiệm**; bỏ trống hàng loạt $\rightarrow$ **TRẢ HỒ SƠ**.
 
 ---
 
-### 🔴 TIÊU CHÍ 2: SAI CÔNG THỨC VÀ KÝ HIỆU TOÁN HỌC $\rightarrow$ TRẢ HỒ SƠ 100%
-1. **Ký hiệu góc**:
-   - Viết trần chữ cái in hoa ($A, B, C, D, H, E...$) không có dấu mũ góc $\rightarrow$ **TRẢ HỒ SƠ**.
-2. **Lỗi font công thức MathType / Equation**:
-   - Biến dạng thành dấu chấm trên đầu chữ cái: $\dot{x}Oz, \dot{y}Oz, \dot{m}By, \dot{x}AB, \dot{M}NQ...$
-   - Biến dạng đè ký tự rác vuông hoặc dấu perpendicular lên đỉnh: $D^\bot, A^\bot, B^\bot, C^\bot, H^\bot, E^\bot...$
-   - Ký tự font micro: $\mu A...$
-   $\Rightarrow$ **PHÁT HIỆN BẤT KỲ LỖI NÀO LẬP TỨC TRẢ HỒ SƠ 100%**.
-3. **Biến dạng công thức**:
-   - Lỗi font phân số, căn thức, lũy thừa, ký hiệu tập hợp biến dạng rác $\rightarrow$ **TRẢ HỒ SƠ**.
+### 🔴 TIÊU CHÍ 2: CÔNG THỨC VÀ KÝ HIỆU TOÁN HỌC (PHÂN NGƯỠNG HỢP LÝ)
+1. **Lỗi nặng / hàng loạt (từ 3–5 chỗ trở lên hoặc làm sai lệch bản chất ký hiệu):**
+   - Viết trần chữ cái in hoa ($A, B, C...$) gây nhầm góc với đỉnh; lỗi font MathType/Equation biến dạng thành dấu chấm ($\dot{x}Oz, \dot{y}Oz...$), ký tự rác vuông/perpendicular ($D^\bot, A^\bot...$), font micro ($\mu A...$) xảy ra nhiều chỗ $\rightarrow$ **TRẢ HỒ SƠ**.
+2. **Lỗi nhẹ lẻ tẻ (1–2 chỗ trên tệp dài 30–50 trang, nghi do lỗi xuất PDF từ MathType):**
+   - Không làm sai bản chất kiến thức $\rightarrow$ **DUYỆT (KHÁ)** kèm chỉ rõ số trang để giáo viên rà soát, xuất lại PDF sạch font.
 
 ---
 
