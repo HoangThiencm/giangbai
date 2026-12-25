@@ -8,7 +8,7 @@ QUY CHUẨN ÁP DỤNG:
 - Công văn 5512/BGDĐT-GDTrH: 4 hoạt động dạy học chuẩn mực.
 - Nghị định 30/2020/NĐ-CP: Phông Times New Roman 13pt, lề chuẩn A4, đóng khung kín bảng biểu 4 cạnh.
 - Quy chuẩn chuyên môn & Chuyển đổi số (Zero Tolerance):
-  + Tích hợp Năng lực số (NLS) và Trí tuệ nhân tạo (AI) bắt buộc IN ĐẬM VÀ NGHIÊNG.
+  + Tích hợp Khung Năng lực số (NLS) bắt buộc IN ĐẬM VÀ NGHIÊNG (Trí tuệ nhân tạo AI dạy riêng, không bắt buộc tích hợp vào KHBD).
   + Quét triệt để lỗi font công thức toán, đè dấu mũ góc (U+0307, U+22A5, U+0302 trailing...).
   + Xuất 3 sản phẩm nghiệm thu chuẩn mực:
     1. Bien_Ban_Kiem_Tra_Ho_So_To_Toan_Thang_[X].docx & .md

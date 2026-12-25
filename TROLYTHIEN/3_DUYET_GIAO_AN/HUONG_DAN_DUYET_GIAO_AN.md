@@ -11,18 +11,19 @@ Tổ trưởng chuyên môn và Trợ lý Sư phạm thống nhất áp dụng *
 ```mermaid
 flowchart TD
     A[HỒ SƠ BÀI DẠY ĐẦU VÀO] --> B{Kiểm tra 3 Tiêu chí Thép}
-    B -->|1. Sai quy chế CM: NLS/AI không in đậm nghiêng, thiếu tiết| R1[TRẢ HỒ SƠ 100%]
+    B -->|1. Sai quy chế CM: NLS không in đậm nghiêng, thiếu tiết| R1[TRẢ HỒ SƠ 100%]
     B -->|2. Sai ký hiệu: Mất mũ góc, lỗi font ký hiệu lạ| R2[TRẢ HỒ SƠ 100%]
     B -->|3. Sai nội dung: Sai định lý, nhầm dấu, sai toán học| R3[TRẢ HỒ SƠ 100%]
     B -->|Đạt chuẩn 100% không tì vết| P[PHÊ DUYỆT XẾP LOẠI TỐT]
 ```
 
 ### 🔴 TIÊU CHÍ 1: SAI QUY CHẾ CHUYÊN MÔN $\rightarrow$ TRẢ HỒ SƠ 100%
-1. **Hình thức tích hợp NLS / AI / STEM**:
-   - Quy định bắt buộc: Toàn bộ câu mô tả chỉ báo hành động trong Kế hoạch bài dạy phải được **IN ĐẬM, NGHIÊNG** (`bold italic`).
+1. **Hình thức tích hợp Khung Năng lực số (NLS — BẮT BUỘC)**:
+   - Quy định bắt buộc: Toàn bộ câu mô tả chỉ báo hành động **Năng lực số (NLS)** trong Kế hoạch bài dạy (theo Phụ lục 3) phải được **IN ĐẬM, NGHIÊNG** (`bold italic`).
    - **Xử lý vi phạm**: Nếu giáo viên chỉ bôi màu đỏ, chỉ in hoa, hoặc để chữ thường đứng mà **KHÔNG IN ĐẬM, KHÔNG IN NGHIÊNG** $\rightarrow$ **TRẢ HỒ SƠ NGAY LẬP TỨC! TUYỆT ĐỐI KHÔNG DUYỆT (KỂ CẢ DUYỆT KHÁ)**.
-2. **Nội dung tích hợp**:
-   - Mã năng lực và câu mô tả hành động không khớp 1-1 với Phụ lục 3 đã được BGH phê duyệt $\rightarrow$ **TRẢ HỒ SƠ**.
+2. **Nội dung tích hợp Năng lực số (NLS) & Quy định mới về AI**:
+   - **Khung Năng lực số (NLS — BẮT BUỘC):** Mã năng lực số và câu mô tả hành động không khớp 1-1 với Phụ lục 3 đã được BGH phê duyệt $\rightarrow$ **TRẢ HỒ SƠ**.
+   - **Trí tuệ nhân tạo (AI — KHÔNG BẮT BUỘC):** Hiện nay nội dung AI dạy riêng, **không bắt buộc** tích hợp vào KHBD (giáo viên nào thích thì tự nguyện soạn). **Tuyệt đối không bắt lỗi, không trừ điểm, không trả hồ sơ** khi KHBD không có tích hợp AI.
 3. **Tiến độ thực hiện chương trình**:
    - Thiếu tiết theo phân phối chương trình của tháng mà không có giải trình chính đáng được Tổ trưởng chấp thuận $\rightarrow$ **TRẢ HỒ SƠ**.
 4. **Header & Footer**:

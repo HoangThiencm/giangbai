@@ -10,8 +10,9 @@ I. NGUYÊN TẮC THÉP TRẢ HỒ SƠ 100% (KHÔNG KHOAN NHƯỢNG, KHÔNG DUY�
 
 1. SAI QUY CHẾ CHUYÊN MÔN -> TRẢ HỒ SƠ:
    - Thiếu tiết dạy theo PPCT Phụ lục 3 (không có ý kiến chấp thuận của Tổ trưởng) -> TRẢ HỒ SƠ.
-   - Tích hợp NLS / AI: Sai mã chỉ báo hoặc sai nội dung mô tả hành động so với Phụ lục 3 -> TRẢ HỒ SƠ.
-   - BẮT BUỘC VỀ ĐỊNH DẠNG: 100% câu mô tả mục tiêu chỉ báo NLS/AI phải được IN ĐẬM, NGHIÊNG (bold italic). Nếu chỉ bôi màu đỏ, in hoa, hoặc để chữ thường đứng mà KHÔNG IN ĐẬM, KHÔNG IN NGHIÊNG -> TRẢ HỒ SƠ NGAY LẬP TỨC (TUYỆT ĐỐI CẤM DUYỆT).
+   - Tích hợp Khung Năng lực số (NLS — BẮT BUỘC): Sai mã chỉ báo hoặc sai nội dung mô tả hành động so với Phụ lục 3 -> TRẢ HỒ SƠ.
+   - BẮT BUỘC VỀ ĐỊNH DẠNG NLS: 100% câu mô tả mục tiêu chỉ báo Năng lực số (NLS) đã đăng ký trong Phụ lục 3 phải được IN ĐẬM, NGHIÊNG (bold italic). Nếu chỉ bôi màu đỏ, in hoa, hoặc để chữ thường đứng mà KHÔNG IN ĐẬM, KHÔNG IN NGHIÊNG -> TRẢ HỒ SƠ NGAY LẬP TỨC (TUYỆT ĐỐI CẤM DUYỆT).
+   - QUY ĐỊNH MỚI VỀ TRÍ TUỆ NHÂN TẠO (AI): Nội dung giáo dục Trí tuệ nhân tạo (AI) hiện nay dạy riêng, KHÔNG bắt buộc tích hợp vào KHBD (giáo viên tự nguyện soạn thêm nếu thích). TUYỆT ĐỐI KHÔNG bắt lỗi, KHÔNG trừ điểm và KHÔNG trả hồ sơ vì lý do thiếu tích hợp AI. Nếu giáo viên có tự nguyện lồng ghép AI hợp lý thì ghi nhận động viên/khuyến khích.
 
 2. SAI CÔNG THỨC VÀ KÝ HIỆU TOÁN HỌC -> TRẢ HỒ SƠ:
    - Ký hiệu góc mất dấu mũ (viết trần chữ in hoa A, B, C...) -> TRẢ HỒ SƠ.

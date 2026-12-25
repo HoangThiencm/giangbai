@@ -10,7 +10,7 @@ Thư mục: `TROLYTHIEN/3_DUYET_GIAO_AN/Dau_vao/`
 
 1. **Các tệp Phụ lục chuẩn tham chiếu (đặt ở thư mục gốc `Dau_vao/`)**:
    - `Phu-luc-3-Toan 6.docx`, `Phu-luc-3-Toan 7.docx`, `Phu-luc-3-Toan 8.docx`, `Phu-luc-3-Toan 9.docx`, `Phu-luc-3-Tin ...docx`, các tệp HĐTN.
-   *(Đây là kế hoạch giáo dục của giáo viên / PPCT chính thức, có ghi rõ phân môn và cột đăng ký Tích hợp Năng lực số NLS, Trí tuệ nhân tạo AI).*
+   *(Đây là kế hoạch giáo dục của giáo viên / PPCT chính thức, có ghi rõ phân môn và cột đăng ký Tích hợp Khung Năng lực số NLS — bắt buộc. Nội dung Trí tuệ nhân tạo AI hiện dạy riêng, không bắt buộc tích hợp vào KHBD).*
 
 2. **Thư mục của từng Giáo viên**:
    - Tạo thư mục con theo tên giáo viên viết hoa: ví dụ `HỒ ĐĂNG DANH/`, `TRAN SANG/`, `LE THI BINH/`...
@@ -35,11 +35,10 @@ Theo đúng Hướng dẫn thực hiện Phụ lục 4 Kế hoạch bài dạy c
    - Khớp số tiết, tuần dạy học theo Phụ lục 3.
    - **Quy tắc**: Thiếu tiết mà không có lý do chính đáng được tổ chấp thuận $\rightarrow$ **TRẢ HỒ SƠ 100%**.
 
-3. **Quy định bắt buộc về Tích hợp / Lồng ghép**:
-   - Đối chiếu 1-1 cả Mã chỉ báo và Câu mô tả hành động với cột Ghi chú của Phụ lục 3.
-   - **BẮT BUỘC**: **"Nội dung tích hợp trong KHBD, GVBM phải _in đậm, nghiêng_ (`bold italic`)."**
-   - **Xử lý vi phạm**: Nếu không khớp mô tả với Phụ lục 3 hoặc chưa in đậm nghiêng -> **TRẢ HỒ SƠ** để giáo viên hoàn thiện lại đúng chuẩn.
-   - Bài nào trong Phụ lục 3 không yêu cầu tích hợp thì tuyệt đối không bắt bẻ.
+3. **Quy định về Tích hợp / Lồng ghép (Cập nhật mới)**:
+   - **Khung Năng lực số (NLS — BẮT BUỘC):** Đối chiếu 1-1 cả Mã chỉ báo và Câu mô tả hành động với cột Ghi chú của Phụ lục 3. **BẮT BUỘC**: *"Nội dung tích hợp NLS trong KHBD, GVBM phải **in đậm, nghiêng** (`bold italic`)."* Nếu thiếu, không khớp mô tả với Phụ lục 3 hoặc chưa in đậm nghiêng $\rightarrow$ **TRẢ HỒ SƠ** để giáo viên hoàn thiện lại đúng chuẩn.
+   - **Trí tuệ nhân tạo (AI — KHÔNG BẮT BUỘC):** Hiện nay AI dạy riêng, không bắt buộc áp dụng vào KHBD (giáo viên nào thích thì tự nguyện soạn). Tuyệt đối không bắt lỗi, không trừ điểm, không trả hồ sơ nếu KHBD không có tích hợp AI.
+   - Bài nào trong Phụ lục 3 không đăng ký NLS thì tuyệt đối không bắt bẻ.
 
 4. **Kiến thức & Ký hiệu Toán học (LỖI ĐỎ - KHÔNG KHOAN NHƯỢNG)**:
    - **LỖI FONT CÔNG THỨC VÀ BIẾN DẠNG KÝ HIỆU GÓC**:
