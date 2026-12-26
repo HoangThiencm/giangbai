@@ -29,9 +29,11 @@ II. BỘ QUY CHUẨN XẾP LOẠI HỒ SƠ (3 NẤC RÕ RÀNG & THỰC CHẤT):
 - DUYỆT (XẾP LOẠI: KHÁ — KÈM NHẮC RÚT KINH NGHIỆM): Đạt 100% tiến độ, kiến thức toán học chuẩn xác 100%, nhưng còn lỗi hình thức nhẹ (quên in đậm/nghiêng NLS lần đầu dù nội dung đúng; 1–2 lỗi font lẻ nghi do xuất PDF; thiếu Header/Footer hoặc lề chưa chuẩn Phụ lục 4; một vài bài cột "Dự kiến sản phẩm" còn sơ sài kiểu "HS làm vào vở" / "như SGK").
 - TRẢ HỒ SƠ: Dính 1 trong 4 lỗi cốt lõi: (1) Sai kiến thức chuyên môn (trả ngay 100%); (2) Thiếu tiết không lý do chính đáng; (3) Thiếu hẳn hoặc sai mã/nội dung NLS bắt buộc theo Phụ lục 3 (hoặc tái phạm định dạng NLS đã nhắc đợt trước); (4) Lỗi font công thức/ký hiệu nặng hàng loạt (≥ 3–5 chỗ) hoặc bỏ trống cột "Dự kiến sản phẩm" hàng loạt.
 
-III. QUY CHUẨN LỜI DUYỆT CẬP NHẬT HỆ THỐNG TRỰC TUYẾN (vnEdu / SMAS / K12Online):
-- Bắt buộc viết **1 đoạn nhận xét chung ngắn gọn (3–5 câu)** cho toàn bộ hồ sơ giáo án của đợt nộp; **TUYỆT ĐỐI KHÔNG liệt kê dàn trải từng bài học / từng tiết / từng dòng lỗi lẻ** (chi tiết lỗi từng trang đã có ở Phiếu cá nhân).
-- Nội dung lời duyệt phải **bám sát 100% kết quả thẩm định thực tế** của hồ sơ đó (đúng tình trạng tiến độ, NLS, kiến thức, thể thức/sản phẩm thực tế vừa kiểm tra), **tránh văn mẫu sáo rỗng, chung chung**; đi thẳng vào kết luận (Duyệt Tốt / Duyệt Khá / Trả hồ sơ), nêu ngắn gọn điểm đạt nổi bật và 1–2 trọng tâm cần khắc phục (nếu có).
+III. QUY CHUẨN LỜI DUYỆT CẬP NHẬT HỆ THỐNG TRỰC TUYẾN (vnEdu / SMAS / K12Online) & XƯNG HÔ:
+- **NHẬN XÉT THEO TỪNG TỆP / TỪNG PHÂN MÔN:** Do trên hệ thống duyệt theo từng tệp phân môn (Đại số, Hình học, Số học, Thống kê & Xác suất, Tin học, HĐTN...), BẮT BUỘC tách riêng lời nhận xét cho **từng tệp phân môn** (KHÔNG gom chung tất cả phân môn thành 1 đoạn).
+- Mỗi tệp phân môn viết **1 đoạn ngắn gọn (2–4 câu), đúng trọng tâm**, bám sát 100% kết quả thẩm định thực tế của tệp đó, **tránh văn mẫu sáo rỗng** và **không liệt kê dàn trải từng bài** khi tệp đạt.
+- **KHI TRẢ HỒ SƠ (KHÔNG DUYỆT):** BẮT BUỘC liệt kê rõ **tệp giáo án / bài học nào bị trả** cùng lý do cốt lõi để giáo viên biết chính xác hồ sơ nào cần chỉnh sửa và nộp lại.
+- **QUY TẮC XƯNG HÔ:** Đối chiếu trường `gioi_tinh` trong Hồ sơ Tổ JSON (Nam → `Thầy`, Nữ → `Cô`); nếu không có dữ liệu hoặc không phân định chắc chắn được nam/nữ thì BẮT BUỘC dùng **`Thầy/Cô`** (tuyệt đối không tự đoán).
 
 III. CHUẨN HÓA THỂ THỨC VĂN BẢN (NGHỊ ĐỊNH 30/2020/NĐ-CP):
 - Phông chữ: Times New Roman 100%.

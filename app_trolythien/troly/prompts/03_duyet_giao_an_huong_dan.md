@@ -61,10 +61,11 @@ Thư mục: `TROLYTHIEN/3_DUYET_GIAO_AN/Ket_qua/`
 
 2. **Tệp Cập nhật Hệ thống duyệt giáo án (`Cap_Nhat_He_Thong_Duyet_Giao_An_Thang_[X].docx` & `.md`)**:
    - Tệp chuyên dụng để Tổ trưởng mở sẵn khi đăng nhập hệ thống duyệt trực tuyến (vnEdu, SMAS, K12Online).
-   - Viết **1 đoạn nhận xét chung ngắn gọn (3–5 câu), đúng trọng tâm** cho toàn bộ hồ sơ giáo án của giáo viên để **Copy & Paste** ngay; **KHÔNG liệt kê chi tiết từng bài/từng lỗi lẻ** (để riêng ở Phiếu cá nhân) và **tránh sáo rỗng**, phải bám sát đúng kết quả thẩm định thực tế.
+   - **Tách riêng theo từng tệp / từng phân môn** (Đại số, Hình học, Số học, Thống kê & Xác suất, Tin học, HĐTN...); mỗi tệp phân môn viết **1 đoạn ngắn gọn (2–4 câu), đúng trọng tâm, sát thực tế**, tránh sáo rỗng.
+   - **Xưng hô:** Nam → `Thầy`, Nữ → `Cô` (theo `gioi_tinh` trong Hồ sơ Tổ JSON); nếu không xác định được giới tính thì dùng **`Thầy/Cô`**.
    - Phân biệt rõ:
      * `[ĐẠT / DUYỆT (TỐT / KHÁ)]`
-     * `[KHÔNG DUYỆT / TRẢ HỒ SƠ]` (nêu ngắn gọn đúng lý do cốt lõi thực tế).
+     * `[KHÔNG DUYỆT / TRẢ HỒ SƠ]` (**bắt buộc liệt kê rõ tên tệp/giáo án nào bị trả** cùng lý do cốt lõi thực tế).
 
 3. **Phiếu nhận xét cá nhân (`Phieu_Nhan_Xet_Ho_So_[TenGV]_Thang_[X].docx`)**:
    - Bản chi tiết từng phân môn, số tiết, chỉ rõ từng trang/bài có lỗi công thức/ký hiệu để gửi riêng cho giáo viên chỉnh sửa.

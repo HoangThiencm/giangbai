@@ -77,8 +77,9 @@ Toàn bộ tài liệu xuất bản trong thư mục `TROLYTHIEN/3_DUYET_GIAO_AN
    - Bảng III tổng hợp toàn tổ và Mục IV đánh giá chi tiết từng giáo viên.
 2. **Tài liệu nộp hệ thống trực tuyến** (`Cap_Nhat_He_Thong_Duyet_Giao_An_Thang_[X].docx` & `.md`):
    - Chuyên dụng để Tổ trưởng Copy & Paste vào phần mềm vnEdu, SMAS, K12Online.
-   - Viết **1 đoạn nhận xét chung ngắn gọn (3–5 câu), đúng trọng tâm** cho toàn bộ hồ sơ giáo án nộp; **KHÔNG liệt kê từng bài/từng lỗi nhỏ** (chi tiết đã có trong Phiếu cá nhân).
-   - Bắt buộc bám sát đúng kết quả thẩm định thực tế của từng giáo viên, **tránh sáo rỗng/văn mẫu chung chung**.
+   - **Tách riêng lời nhận xét theo từng tệp / từng phân môn** (Đại số, Hình học, Số học, Thống kê & Xác suất, Tin học, HĐTN...) để dán đúng từng tệp duyệt trên hệ thống.
+   - Mỗi tệp phân môn viết **1 đoạn ngắn gọn (2–4 câu), đúng trọng tâm, sát thực tế**, tránh sáo rỗng và không liệt kê dàn trải từng bài khi tệp đạt; **riêng khi TRẢ HỒ SƠ bắt buộc liệt kê rõ tên tệp/giáo án nào bị trả** và lý do.
+   - **Xưng hô chuẩn:** Nam → `Thầy`, Nữ → `Cô` (theo trường `gioi_tinh` trong Hồ sơ Tổ JSON); nếu chưa rõ giới tính bắt buộc dùng **`Thầy/Cô`**.
 3. **Phiếu nhận xét cá nhân** (`Phieu_Nhan_Xet_Ho_So_[TenGV]_Thang_[X].docx`):
    - Số hiệu: `[STT]/PĐG-TT`.
    - Gửi trực tiếp cho từng giáo viên để nắm rõ ưu điểm và các lỗi bắt buộc phải khắc phục.
