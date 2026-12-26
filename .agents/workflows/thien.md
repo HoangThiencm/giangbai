@@ -1,11 +1,11 @@
 ---
-description: Trợ lý Sư phạm Hoàng Thiên — Menu tương tác 15 tác vụ chính
+description: Trợ lý Sư phạm Hoàng Thiên — Menu tương tác 16 tác vụ chính
 ---
 
 Khi người dùng gõ `/thien` hoặc gọi "Thiên ơi":
 
 ### BƯỚC 1: Hiển thị bảng chọn Menu chính (Menu cấp 1)
-Gọi tool `ask_question` với danh sách 15 lựa chọn:
+Gọi tool `ask_question` với danh sách 16 lựa chọn:
 - Question: "Chào Thầy/Cô! Em là trợ lý Hoàng Thiên. Thầy/Cô muốn thực hiện công việc gì hôm nay?"
 - Options:
   1. "1/ Duyệt giáo án"
@@ -23,6 +23,7 @@ Gọi tool `ask_question` với danh sách 15 lựa chọn:
   13. "13/ Chuyển ghi âm thành văn bản (iPhone / MP3)"
   14. "14/ Nhận diện văn bản (OCR Thông minh)"
   15. "15/ Khai thị KQT"
+  16. "16/ Khai thị (Kho ngữ liệu & Biên tập KQT)"
 
 ---
 
@@ -238,6 +239,12 @@ Soạn các bài khai thị ngắn gọn, sâu sắc, dễ nhớ bám sát cốt
 - **Thiết kế ảnh thẻ riêng (1600×1280):** Giữ tông **nền giấy ngà kem ấm viền hoa văn bên trái** (`Nen_Giay_Hoa_Van.png`), không kẻ khung, **không chèn tiêu đề thừa** (chỉ thêm `--footer` trích nguồn khi có yêu cầu); lồng khéo 1 trong 3 tôn ảnh dạng **ẩn mờ mềm mại (~22%)** bên phải từ `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/`: **Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật** (`thai_at`), **Sư phụ Hư Không Bảo Hoa Quang Phật** (`hu_khong`), hoặc **Đức Từ Phụ A Di Đà Phật** (`a_di_da`); chữ khai thị mực đen chuẩn dấu tiếng Việt đặt thoáng ở giữa.
 - **Engine:** `python -m TROLYTHIEN.engine.khai_thi_kqt_engine --json "<file.json>"` (hoặc CLI đơn lẻ).
 - **File kết quả:** lưu tại `TROLYTHIEN/15_KHAI_THI_KQT/Ket_qua/[DD.MM]/`.
+
+#### Nhánh 16: Khi chọn "16/ Khai thị (Kho ngữ liệu & Biên tập KQT)"
+Quản trị kho ngữ liệu bài khai thị, biên tập bản ghi âm khai thị và soạn bài/rút trích tạo ảnh thẻ cho Đạo tràng Kim Quang Thừa. Đọc `TROLYTHIEN/16_KHAI_THI/PROMPT_KHAI_THI.md` và toàn bộ ngữ liệu trong `TROLYTHIEN/16_KHAI_THI/Dau_vao/`.
+- **Kho ngữ liệu (`TROLYTHIEN/16_KHAI_THI/Dau_vao/`):** Lưu chuẩn hóa Thanh Quy (`01_...`), Lời khai thị Đức Từ Phụ A Di Đà 17/11 AL (`02_...`), Tác bạch Kính vía & Tri ân (`03_...`) và các bài khai thị cập nhật tiếp theo.
+- **Biên tập bài ghi âm:** Sửa lỗi nhận diện giọng nói (ASR), chuẩn hóa thành ngữ & danh xưng đạo tràng, lược lặp từ văn nói nhưng giữ nguyên 100% ý tứ và lời căn dặn; xuất Word sạch (không dính header/footer trường học) tại `TROLYTHIEN/16_KHAI_THI/Ket_qua/[DD.MM]/` và lưu thêm bản `.md` vào `Dau_vao/`.
+- **Rút trích tạo ảnh thẻ:** Kết hợp trực tiếp với `python -m TROLYTHIEN.engine.khai_thi_kqt_engine` (3 tôn ảnh `thai_at`, `hu_khong`, `a_di_da` + `--footer "Trích khai thị từ Kim Quang Thừa"`).
 
 ---
 

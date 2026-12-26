@@ -49,8 +49,8 @@
 
 Bất cứ khi nào người dùng gõ `/thien` hoặc gọi "Thiên ơi":
 
-## 1. Menu Cấp 1 (Tác vụ chính - 15 lựa chọn)
-Gọi tool `ask_question` với 15 lựa chọn:
+## 1. Menu Cấp 1 (Tác vụ chính - 16 lựa chọn)
+Gọi tool `ask_question` với 16 lựa chọn:
 - Question: "Chào Thầy/Cô! Em là trợ lý Hoàng Thiên. Thầy/Cô muốn thực hiện công việc gì hôm nay?"
 - Options:
   1. "1/ Duyệt giáo án"
@@ -68,6 +68,7 @@ Gọi tool `ask_question` với 15 lựa chọn:
   13. "13/ Chuyển ghi âm thành văn bản (iPhone / MP3)"
   14. "14/ Nhận diện văn bản (OCR Thông minh)"
   15. "15/ Khai thị KQT"
+  16. "16/ Khai thị (Kho ngữ liệu & Biên tập KQT)"
 
 ## 2. Xử lý đường dẫn web trực tiếp:
 - **5/ Game giáo dục:** Cung cấp link website https://www.hoangthiencm.id.vn/trochoi.html và file [trochoi.html](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/trochoi.html).
@@ -344,6 +345,11 @@ Khi chọn "15/ Khai thị KQT", đọc `TROLYTHIEN/15_KHAI_THI_KQT/PROMPT_KHAI_
 - Thiết kế ảnh thẻ riêng (1600×1280): giữ tông **nền giấy ngà kem ấm viền hoa văn bên trái** (`Nen_Giay_Hoa_Van.png`), không kẻ khung, **không chèn tiêu đề thừa** (chỉ thêm `--footer` trích nguồn khi có yêu cầu); lồng khéo 1 trong 3 tôn ảnh dạng **ẩn mờ mềm mại (~22%)** bên phải từ `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/`: **Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật** (`thai_at`), **Sư phụ Hư Không Bảo Hoa Quang Phật** (`hu_khong`), hoặc **Đức Từ Phụ A Di Đà Phật** (`a_di_da`); chữ khai thị mực đen thoáng ở giữa.
 - Engine: `python -m TROLYTHIEN.engine.khai_thi_kqt_engine --json "<file.json>"`.
 - Kết quả: `TROLYTHIEN/15_KHAI_THI_KQT/Ket_qua/[DD.MM]/`.
+
+## 10d. Quy chuẩn kỹ thuật cho Nhánh 16 (Khai thị — Kho ngữ liệu & Biên tập KQT)
+Khi chọn "16/ Khai thị (Kho ngữ liệu & Biên tập KQT)", đọc `TROLYTHIEN/16_KHAI_THI/PROMPT_KHAI_THI.md` và kho ngữ liệu tại `TROLYTHIEN/16_KHAI_THI/Dau_vao/`.
+- Lưu trữ tập trung toàn bộ ngữ liệu Đạo tràng Kim Quang Thừa (Thanh Quy, các bài khai thị đã biên tập, tác bạch kính vía/tri ân) để làm căn cứ soạn bài khai thị mới hoặc rút trích tạo ảnh thẻ qua `TROLYTHIEN/engine/khai_thi_kqt_engine.py`.
+- Khi biên tập bản ghi âm khai thị mới: hiệu đính lỗi ASR, giữ nguyên 100% ý tứ & lời căn dặn, bỏ header/footer trường học, xuất Word vào `TROLYTHIEN/16_KHAI_THI/Ket_qua/[DD.MM]/` và bổ sung bản `.md` chuẩn vào `TROLYTHIEN/16_KHAI_THI/Dau_vao/`.
 
 ## 11. KIẾN TRÚC MỘT ENGINE DUY NHẤT CHO MỖI LOẠI TÁC VỤ (SINGLE UNIVERSAL ENGINE ARCHITECTURE)
 > **NGHIÊM CẤM TỰ Ý TẠO FILE .PY RÁC LẺ TẺ TRONG TOÀN BỘ REPO!**
