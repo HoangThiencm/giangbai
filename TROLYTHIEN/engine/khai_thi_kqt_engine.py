@@ -20,6 +20,7 @@ INPUT_DIR = MODULE_DIR / "Dau_vao"
 DEFAULT_BG_FLORAL = INPUT_DIR / "Nen_Giay_Hoa_Van.png"
 DEFAULT_IMG_THAI_AT = INPUT_DIR / "Thai_At_Cuu_Kho_Cuu_Nan_Phat.jpg"
 DEFAULT_IMG_HU_KHONG = INPUT_DIR / "Hu_Khong_Bao_Hoa_Quang_Phat.jpg"
+DEFAULT_IMG_A_DI_DA = INPUT_DIR / "A_Di_Da_Phat.jpg"
 
 W, H = 1600, 1280
 
@@ -138,7 +139,7 @@ def _build_feathered_watermark(im_res, opacity=0.22, remove_black_bg=False):
     return Image.merge("RGBA", (r_ch, g_ch, b_ch, a_ch))
 
 
-def _render_text_block(draw, paragraphs, closing_prefix, closing_bold, x_left, max_w, text_color):
+def _render_text_block(draw, paragraphs, closing_prefix, closing_bold, x_left, max_w, text_color, footer_text=""):
     for font_size in (48, 45, 42, 39, 36):
         font_reg = ImageFont.truetype(r"C:\Windows\Fonts\times.ttf", font_size)
         font_bold = ImageFont.truetype(r"C:\Windows\Fonts\timesbd.ttf", font_size)
@@ -152,7 +153,7 @@ def _render_text_block(draw, paragraphs, closing_prefix, closing_bold, x_left, m
         if total_h <= H - 220 or font_size == 36:
             break
 
-    y = (H - total_h) // 2
+    y = (H - total_h) // 2 - (18 if footer_text else 0)
 
     for lines in wrapped:
         for i, line in enumerate(lines):
@@ -178,6 +179,10 @@ def _render_text_block(draw, paragraphs, closing_prefix, closing_bold, x_left, m
                     draw.text((x_left, y), line, font=font_bold, fill=text_color)
                     y += line_h
 
+    if footer_text:
+        font_footer = ImageFont.truetype(r"C:\Windows\Fonts\timesi.ttf", 30)
+        draw.text((x_left, H - 96), footer_text, font=font_footer, fill=(108, 92, 74))
+
 
 def render_card(
     deity: str,
@@ -188,6 +193,7 @@ def render_card(
     deity_image: Path = None,
     bg_floral_path: Path = None,
     opacity: float = 0.22,
+    footer_text: str = "",
 ):
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -215,10 +221,27 @@ def render_card(
         im_res = im_crop.resize((target_w, target_h), Image.Resampling.LANCZOS)
         wm = _build_feathered_watermark(im_res, opacity=opacity, remove_black_bg=False)
         bg.alpha_composite(wm, (W - target_w + 25, (H - target_h) // 2))
+    elif deity in ("a_di_da", "adida", "di_da", "tu_phu"):
+        img_path = Path(deity_image) if deity_image else DEFAULT_IMG_A_DI_DA
+        im = Image.open(img_path).convert("RGB")
+        iw, ih = im.size
+        # Clean stray corner cloud artifacts at top-right & top-left while preserving circular halo
+        px = im.load()
+        cx, cy = iw * 0.495, ih * 0.245
+        r_halo_sq = (iw * 0.315) ** 2
+        for yy in range(int(ih * 0.24)):
+            for xx in range(iw):
+                if (xx > iw * 0.68 or xx < iw * 0.06) and ((xx - cx) ** 2 + (yy - cy) ** 2 > r_halo_sq):
+                    px[xx, yy] = (0, 0, 0)
+        target_h = int(H * 0.90)
+        target_w = int(iw * (target_h / ih))
+        im_res = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        wm = _build_feathered_watermark(im_res, opacity=opacity, remove_black_bg=True)
+        bg.alpha_composite(wm, (W - target_w + 20, (H - target_h) // 2))
     elif deity in ("none", "khong"):
         pass
     else:
-        raise ValueError(f"Unsupported deity style: {deity}. Use 'thai_at', 'hu_khong', or 'none'.")
+        raise ValueError(f"Unsupported deity style: {deity}. Use 'thai_at', 'hu_khong', 'a_di_da', or 'none'.")
 
     final_img = bg.convert("RGB")
     draw = ImageDraw.Draw(final_img)
@@ -232,6 +255,7 @@ def render_card(
         x_left=245,
         max_w=735,
         text_color=(26, 22, 18),
+        footer_text=footer_text,
     )
 
     final_img.save(out_path, quality=95)
@@ -243,12 +267,13 @@ def main():
     parser = argparse.ArgumentParser(description="Khai thị Kim Quang Thừa — Image Card Engine")
     parser.add_argument("--json", dest="json_path", help="Path to JSON file containing a card object or list of cards")
     parser.add_argument("--out-dir", dest="out_dir", help="Output directory (default: TROLYTHIEN/15_KHAI_THI_KQT/Ket_qua/[DD.MM])")
-    parser.add_argument("--deity", default="thai_at", choices=["thai_at", "hu_khong", "none"], help="Deity watermark on the right")
+    parser.add_argument("--deity", default="thai_at", choices=["thai_at", "hu_khong", "a_di_da", "none"], help="Deity watermark on the right")
     parser.add_argument("--opacity", type=float, default=0.22, help="Watermark opacity (default: 0.22)")
     parser.add_argument("--filename", default="Khai_Thi_KQT.png", help="Output PNG filename (single card mode)")
     parser.add_argument("--para", action="append", default=[], help="Paragraph text (repeatable)")
     parser.add_argument("--closing-prefix", default="", help="Normal prefix of closing line")
     parser.add_argument("--closing-bold", default="", help="Bold emphasis part of closing line")
+    parser.add_argument("--footer", default="", help="Optional subtle bottom attribution (e.g. 'Trích khai thị từ Kim Quang Thừa')")
     args = parser.parse_args()
 
     today_str = datetime.datetime.now().strftime("%d.%m")
@@ -268,6 +293,7 @@ def main():
                 closing_bold=item.get("closing_bold", ""),
                 out_path=out_dir / fname,
                 opacity=float(item.get("opacity", args.opacity)),
+                footer_text=item.get("footer", args.footer),
             )
     else:
         if not args.para:
@@ -279,6 +305,7 @@ def main():
             closing_bold=args.closing_bold,
             out_path=out_dir / args.filename,
             opacity=args.opacity,
+            footer_text=args.footer,
         )
 
 

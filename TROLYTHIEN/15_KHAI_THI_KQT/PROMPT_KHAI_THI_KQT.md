@@ -18,8 +18,11 @@ Soạn các bài khai thị ngắn gọn, sâu sắc, dễ nhớ và xuất thà
 - **Kích thước:** Khổ `1600 x 1280` sắc nét, tối ưu hiển thị trên Zalo, Facebook và điện thoại.
 - **Tông màu & bố cục tối giản, thanh tịnh:**
   + **Nền:** Giấy ngà kem ấm có vân nhẹ, giữ viền hoa văn mềm mại bên trái (`TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/Nen_Giay_Hoa_Van.png`), **không kẻ khung hộp cứng**.
-  + **Tôn ảnh bên phải:** Lồng khéo léo tôn ảnh **Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật** (`thai_at`) HOẶC **Sư phụ Hư Không Bảo Hoa Quang Phật** (`hu_khong`) từ `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/` ở dạng **ẩn mờ mềm mại (opacity ~22%)**, tách sạch nền đen (với ảnh Thái Ất) và làm mờ biên ảnh để hòa quyện tự nhiên vào nền giấy ngà.
-  + **Nội dung chữ:** Thuần túy lời khai thị bằng phông chữ chân phương có chân (`Times New Roman`), màu mực đen trầm, chuẩn 100% dấu tiếng Việt, câu kết in đậm từ khóa cốt lõi. **Tuyệt đối không chèn tiêu đề thừa ("KHAI THỊ KIM QUANG THỪA") hay dòng chân trang thừa ("Đạo Tràng Kim Quang Thừa • Thanh Quy Tu Học").**
+  + **Tôn ảnh bên phải:** Lồng khéo léo 1 trong 3 tôn ảnh mẫu từ `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/` ở dạng **ẩn mờ mềm mại (opacity ~22%)**, tách sạch nền đen và làm mờ biên ảnh để hòa quyện tự nhiên vào nền giấy ngà:
+    * `thai_at`: **Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật** (`Thai_At_Cuu_Kho_Cuu_Nan_Phat.jpg`)
+    * `hu_khong`: **Sư phụ Hư Không Bảo Hoa Quang Phật** (`Hu_Khong_Bao_Hoa_Quang_Phat.jpg`)
+    * `a_di_da`: **Đức Từ Phụ A Di Đà Phật** (`A_Di_Da_Phat.jpg`)
+  + **Nội dung chữ:** Thuần túy lời khai thị bằng phông chữ chân phương có chân (`Times New Roman`), màu mực đen trầm, chuẩn 100% dấu tiếng Việt, câu kết in đậm từ khóa cốt lõi. **Không chèn tiêu đề thừa; chỉ thêm dòng trích nguồn nhỏ phía dưới (`--footer "Trích khai thị từ Kim Quang Thừa"`) khi có yêu cầu.**
 
 ## 4. Quy trình thực thi (Single Universal Engine)
 1. Đọc `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/THANH_QUY_KIM_QUANG_THUA.md`.

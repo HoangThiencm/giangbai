@@ -341,7 +341,7 @@ Khi chọn "14/ Nhận diện văn bản (OCR Thông minh)", đọc PDF hoặc �
 ## 10c. Quy chuẩn kỹ thuật cho Nhánh 15 (Khai thị KQT)
 Khi chọn "15/ Khai thị KQT", đọc `TROLYTHIEN/15_KHAI_THI_KQT/PROMPT_KHAI_THI_KQT.md` và `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/THANH_QUY_KIM_QUANG_THUA.md`.
 - Viết khai thị ngắn gọn, dễ nhớ, bám sát cốt tủy 16 điều Thanh Quy Đạo Tràng Kim Quang Thừa. Cấu trúc linh hoạt: **2 câu dài + 1 câu kết** hoặc **3 câu ngắn + 1 câu kết** (câu kết in đậm từ khóa cốt lõi và kết bằng `...`).
-- Thiết kế ảnh thẻ riêng (1600×1280): giữ tông **nền giấy ngà kem ấm viền hoa văn bên trái** (`Nen_Giay_Hoa_Van.png`), không kẻ khung, **không chèn tiêu đề hay dòng chân trang thừa**; lồng khéo tôn ảnh **Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật** (`thai_at`) hoặc **Sư phụ Hư Không Bảo Hoa Quang Phật** (`hu_khong`) dạng **ẩn mờ mềm mại (~22%)** bên phải từ `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/`, chữ khai thị mực đen thoáng ở giữa.
+- Thiết kế ảnh thẻ riêng (1600×1280): giữ tông **nền giấy ngà kem ấm viền hoa văn bên trái** (`Nen_Giay_Hoa_Van.png`), không kẻ khung, **không chèn tiêu đề thừa** (chỉ thêm `--footer` trích nguồn khi có yêu cầu); lồng khéo 1 trong 3 tôn ảnh dạng **ẩn mờ mềm mại (~22%)** bên phải từ `TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/`: **Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật** (`thai_at`), **Sư phụ Hư Không Bảo Hoa Quang Phật** (`hu_khong`), hoặc **Đức Từ Phụ A Di Đà Phật** (`a_di_da`); chữ khai thị mực đen thoáng ở giữa.
 - Engine: `python -m TROLYTHIEN.engine.khai_thi_kqt_engine --json "<file.json>"`.
 - Kết quả: `TROLYTHIEN/15_KHAI_THI_KQT/Ket_qua/[DD.MM]/`.
 

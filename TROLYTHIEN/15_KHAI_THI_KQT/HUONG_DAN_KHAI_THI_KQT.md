@@ -3,8 +3,10 @@
 ## Thư mục làm việc
 - **Đầu vào (`TROLYTHIEN/15_KHAI_THI_KQT/Dau_vao/`):**
   + `THANH_QUY_KIM_QUANG_THUA.md`: Toàn văn 16 điều Thanh Quy Đạo Tràng Kim Quang Thừa.
-  + `Thai_At_Cuu_Kho_Cuu_Nan_Phat.jpg`: Tôn ảnh Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật.
-  + `Hu_Khong_Bao_Hoa_Quang_Phat.jpg`: Tôn ảnh Sư phụ Hư Không Bảo Hoa Quang Phật.
+  + `Thai_At_Cuu_Kho_Cuu_Nan_Phat.jpg`: Tôn ảnh Tôn Sư Thái Ất Cứu Khổ Cứu Nạn Phật (`--deity thai_at`).
+  + `Hu_Khong_Bao_Hoa_Quang_Phat.jpg`: Tôn ảnh Sư phụ Hư Không Bảo Hoa Quang Phật (`--deity hu_khong`).
+  + `A_Di_Da_Phat.jpg`: Tôn ảnh Đức Từ Phụ A Di Đà Phật (`--deity a_di_da`).
+  + `Nen_Giay_Hoa_Van.png`: Nền giấy ngà viền hoa văn bên trái.
 - **Kết quả (`TROLYTHIEN/15_KHAI_THI_KQT/Ket_qua/[DD.MM]/`):** Ảnh PNG độ phân giải `1600 x 1200`.
 
 ## Cách gọi Engine
