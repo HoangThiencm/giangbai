@@ -1,0 +1,8 @@
+{
+    "app_name":  "Xếp Thời Khóa Biểu Nhà Trường",
+    "version":  "1.0",
+    "release_date":  "2026-12-27",
+    "download_url":  "https://hoangthiencm.id.vn/downloads/tkb/XepTKBPro_v1.0.zip",
+    "sha256":  "b630416cf6004839025613071ae0842f4e27e114c19e4f6e2fed953975cb9f9b",
+    "changelog":  "Phiên bản v1.0: Xếp TKB thông minh (0 lủng lớp, đồng bộ số tiết theo khối, tối đa hóa ngày nghỉ GV), 5 mẫu giao diện, CSDL SQLite theo đợt, kích hoạt bản quyền Online/Offline \u0026 tự động cập nhật."
+}

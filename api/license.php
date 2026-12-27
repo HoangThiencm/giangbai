@@ -195,6 +195,53 @@ function license_normalize_device(string $device): string
     return strtoupper(trim($device));
 }
 
+function license_normalize_app_id(string $appId): string
+{
+    $clean = strtolower(trim($appId));
+    $clean = preg_replace('/[^a-z0-9_\-.]/', '', $clean) ?? '';
+    return substr($clean, 0, 40);
+}
+
+function license_normalize_app_name(string $appName): string
+{
+    $clean = trim(preg_replace('/\s+/', ' ', $appName) ?? '');
+    if (function_exists('mb_substr')) {
+        return mb_substr($clean, 0, 80, 'UTF-8');
+    }
+    return substr($clean, 0, 80);
+}
+
+function license_merge_app_meta(array $record, string $appId, string $appName): array
+{
+    $apps = [];
+    if (isset($record['apps']) && is_array($record['apps'])) {
+        foreach ($record['apps'] as $item) {
+            $lbl = license_normalize_app_name((string) $item);
+            if ($lbl !== '' && !in_array($lbl, $apps, true)) {
+                $apps[] = $lbl;
+            }
+        }
+    } elseif (!empty($record['app_name'])) {
+        $prev = license_normalize_app_name((string) $record['app_name']);
+        if ($prev !== '') {
+            $apps[] = $prev;
+        }
+    }
+    if ($appName !== '') {
+        if (!in_array($appName, $apps, true)) {
+            $apps[] = $appName;
+        }
+        $record['app_name'] = $appName;
+    }
+    if ($appId !== '') {
+        $record['app_id'] = $appId;
+    }
+    if (!empty($apps)) {
+        $record['apps'] = $apps;
+    }
+    return $record;
+}
+
 function license_valid_email(string $email): bool
 {
     return (bool) preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', $email);
@@ -258,6 +305,11 @@ $body = license_body();
 $action = strtolower(trim((string) ($body['action'] ?? ($_GET['action'] ?? 'verify'))));
 $email = license_normalize_email((string) ($body['email'] ?? ($_GET['email'] ?? '')));
 $device = license_normalize_device((string) ($body['device_id'] ?? ($_GET['device_id'] ?? '')));
+$appId = license_normalize_app_id((string) ($body['app_id'] ?? ($_GET['app_id'] ?? '')));
+$appName = license_normalize_app_name((string) ($body['app_name'] ?? ($_GET['app_name'] ?? '')));
+if ($appName === '' && $appId !== '') {
+    $appName = $appId;
+}
 
 if ($action !== 'verify') {
     license_require_admin();
@@ -276,7 +328,7 @@ if (in_array($action, ['verify', 'approve', 'revoke', 'delete', 'offline_code'],
 
 $alsoApprove = !isset($body['also_approve']) || (bool) $body['also_approve'];
 
-license_with_store(function (array &$data, bool &$write) use ($action, $email, $device, $alsoApprove): array {
+license_with_store(function (array &$data, bool &$write) use ($action, $email, $device, $appId, $appName, $alsoApprove): array {
     $rows = $data['licenses'];
     $now = gmdate('c');
 
@@ -287,7 +339,15 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
             if (!is_array($row)) {
                 continue;
             }
-            $blob = strtolower(($row['email'] ?? '') . ' ' . ($row['device_id'] ?? '') . ' ' . ($row['status'] ?? ''));
+            $appsStr = isset($row['apps']) && is_array($row['apps']) ? implode(' ', $row['apps']) : '';
+            $blob = strtolower(
+                ($row['email'] ?? '') . ' ' .
+                ($row['device_id'] ?? '') . ' ' .
+                ($row['status'] ?? '') . ' ' .
+                ($row['app_id'] ?? '') . ' ' .
+                ($row['app_name'] ?? '') . ' ' .
+                $appsStr
+            );
             if ($query !== '' && strpos($blob, $query) === false) {
                 continue;
             }
@@ -306,12 +366,13 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
 
     if ($action === 'verify') {
         if ($index < 0) {
-            $rows[] = [
+            $newRow = license_merge_app_meta([
                 'email' => $email,
                 'device_id' => $device,
                 'status' => 'pending',
                 'updated_at' => $now,
-            ];
+            ], $appId, $appName);
+            $rows[] = $newRow;
             $data['licenses'] = $rows;
             $write = true;
             return ['payload' => [
@@ -319,8 +380,19 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
                 'status' => 'pending',
                 'email' => $email,
                 'device_id' => $device,
+                'app_id' => $newRow['app_id'] ?? '',
+                'app_name' => $newRow['app_name'] ?? '',
                 'message' => 'Đã ghi nhận máy trên hoangthiencm.id.vn. Chờ Thầy Thiên duyệt.',
             ]];
+        }
+        if ($appId !== '' || $appName !== '') {
+            $before = $rows[$index];
+            $merged = license_merge_app_meta($before, $appId, $appName);
+            if ($merged !== $before) {
+                $rows[$index] = $merged;
+                $data['licenses'] = $rows;
+                $write = true;
+            }
         }
         $status = strtolower((string) ($rows[$index]['status'] ?? 'pending'));
         if ($status === 'active') {
@@ -329,6 +401,8 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
                 'status' => 'active',
                 'email' => $email,
                 'device_id' => $device,
+                'app_id' => $rows[$index]['app_id'] ?? '',
+                'app_name' => $rows[$index]['app_name'] ?? '',
                 'message' => 'Máy đã được duyệt trên hoangthiencm.id.vn.',
             ]];
         }
@@ -340,17 +414,20 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
             'status' => $status,
             'email' => $email,
             'device_id' => $device,
+            'app_id' => $rows[$index]['app_id'] ?? '',
+            'app_name' => $rows[$index]['app_name'] ?? '',
             'message' => $message,
         ]];
     }
 
     if ($action === 'approve') {
-        $record = [
+        $base = ($index >= 0 && is_array($rows[$index])) ? $rows[$index] : [];
+        $record = license_merge_app_meta(array_merge($base, [
             'email' => $email,
             'device_id' => $device,
             'status' => 'active',
             'updated_at' => $now,
-        ];
+        ]), $appId, $appName);
         if ($index < 0) {
             $rows[] = $record;
         } else {
@@ -382,12 +459,13 @@ license_with_store(function (array &$data, bool &$write) use ($action, $email, $
         }
         $record = null;
         if ($alsoApprove) {
-            $record = [
+            $base = ($index >= 0 && is_array($rows[$index])) ? $rows[$index] : [];
+            $record = license_merge_app_meta(array_merge($base, [
                 'email' => $email,
                 'device_id' => $device,
                 'status' => 'active',
                 'updated_at' => $now,
-            ];
+            ]), $appId, $appName);
             if ($index < 0) {
                 $rows[] = $record;
             } else {

@@ -74,4 +74,15 @@ app_canhan/
 TaoBaiGiangBangAI_Source/
 admin_offline_keygen/
 
+# TKB Desktop App: bỏ qua bản build/đóng gói nặng & cache cục bộ
+TKB/build/
+TKB/dist/
+TKB/release/
+TKB/**/__pycache__/
+TKB/data/tkb_database.db
+TKB/data/autosave_latest.tkb.json
+TKB/data/app_settings.json
+TKB/data/ai_workspace/
+TKB/*.spec
+
 

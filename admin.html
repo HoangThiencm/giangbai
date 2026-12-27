@@ -3721,13 +3721,19 @@
                             <textarea id="desktopOfflineCodeOut" readonly rows="2" class="w-full rounded border border-slate-200 bg-slate-50 p-2 font-mono text-xs text-slate-800 select-all"></textarea>
                         </div>
                     </div>
-                    <input id="desktopLicenseSearch" type="search" placeholder="Tìm Email, Mã máy hoặc trạng thái" class="mb-4 w-full rounded border border-slate-300 px-3 py-2 text-sm">
+                    <div class="mb-4 flex flex-col sm:flex-row gap-2">
+                        <input id="desktopLicenseSearch" type="search" placeholder="Tìm Email, Mã máy, tên App hoặc trạng thái..." class="flex-1 rounded border border-slate-300 px-3 py-2 text-sm">
+                        <select id="desktopLicenseAppFilter" class="rounded border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 sm:w-56">
+                            <option value="">Tất cả ứng dụng</option>
+                        </select>
+                    </div>
                     <div class="overflow-x-auto">
                         <table class="min-w-full text-sm">
                             <thead>
                                 <tr class="text-left text-slate-500">
                                     <th class="py-2 pr-3">Email</th>
                                     <th class="py-2 pr-3">Mã máy</th>
+                                    <th class="py-2 pr-3">Gửi từ App</th>
                                     <th class="py-2 pr-3">Trạng thái</th>
                                     <th class="py-2">Thao tác</th>
                                 </tr>
@@ -3739,6 +3745,7 @@
                 `;
                 node.querySelector('#desktopLicenseRefresh').addEventListener('click', () => loadDesktopLicenses());
                 node.querySelector('#desktopLicenseSearch').addEventListener('input', () => renderDesktopLicenses(window._desktopLicenses || []));
+                node.querySelector('#desktopLicenseAppFilter').addEventListener('change', () => renderDesktopLicenses(window._desktopLicenses || []));
                 node.querySelector('#desktopOfflineSecretSave').addEventListener('click', () => saveDesktopOfflineSecret());
                 node.querySelector('#desktopOfflineGenerate').addEventListener('click', () => {
                     const em = ($('desktopOfflineEmail')?.value || '').trim();
@@ -3766,27 +3773,79 @@
                 return 'Chờ duyệt';
             }
 
+            function desktopEscapeHtml(str) {
+                return String(str || '').replace(/[&<>"']/g, ch => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                }[ch]));
+            }
+
+            function desktopRowApps(row) {
+                if (Array.isArray(row?.apps) && row.apps.length) {
+                    return row.apps.map(x => String(x || '').trim()).filter(Boolean);
+                }
+                const single = String(row?.app_name || row?.app_id || '').trim();
+                return single ? [single] : [];
+            }
+
+            function desktopAppBadgesHtml(row) {
+                const apps = desktopRowApps(row);
+                if (!apps.length) {
+                    return '<span class="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500">Chưa gắn nhãn (bản cũ)</span>';
+                }
+                return apps.map(name => {
+                    const low = name.toLowerCase();
+                    let cls = 'bg-sky-100 text-sky-800';
+                    let icon = 'fa-desktop';
+                    if (low.includes('tkb') || low.includes('thời khóa')) {
+                        cls = 'bg-teal-100 text-teal-800';
+                        icon = 'fa-calendar-alt';
+                    } else if (low.includes('bài giảng') || low.includes('ppt') || low.includes('slide')) {
+                        cls = 'bg-indigo-100 text-indigo-800';
+                        icon = 'fa-chalkboard-teacher';
+                    }
+                    return `<span class="inline-flex items-center gap-1 rounded-full ${cls} px-2.5 py-0.5 text-xs font-semibold mr-1 mb-1"><i class="fas ${icon} text-[10px]"></i>${desktopEscapeHtml(name)}</span>`;
+                }).join('');
+            }
+
+            function populateDesktopAppFilter(rows) {
+                const sel = $('desktopLicenseAppFilter');
+                if (!sel) return;
+                const prev = sel.value;
+                const set = new Set();
+                (rows || []).forEach(r => desktopRowApps(r).forEach(a => set.add(a)));
+                const sorted = Array.from(set).sort((a, b) => a.localeCompare(b, 'vi'));
+                sel.innerHTML = '<option value="">Tất cả ứng dụng</option>' +
+                    sorted.map(a => `<option value="${desktopEscapeHtml(a)}">${desktopEscapeHtml(a)}</option>`).join('') +
+                    '<option value="__legacy__">Chưa gắn nhãn (bản cũ)</option>';
+                if (prev && (prev === '__legacy__' || set.has(prev))) sel.value = prev;
+            }
+
             function renderDesktopLicenses(rows) {
                 const query = ($('desktopLicenseSearch')?.value || '').trim().toLowerCase();
+                const appFilter = ($('desktopLicenseAppFilter')?.value || '').trim();
                 const body = $('desktopLicenseRows');
                 if (!body) return;
                 const shown = (rows || []).filter(row => {
-                    const blob = `${row.email || ''} ${row.device_id || ''} ${row.status || ''}`.toLowerCase();
+                    const apps = desktopRowApps(row);
+                    if (appFilter === '__legacy__' && apps.length > 0) return false;
+                    if (appFilter && appFilter !== '__legacy__' && !apps.includes(appFilter)) return false;
+                    const blob = `${row.email || ''} ${row.device_id || ''} ${row.status || ''} ${apps.join(' ')}`.toLowerCase();
                     return !query || blob.includes(query);
                 });
                 body.innerHTML = shown.map(row => `
                     <tr class="border-t border-slate-100">
-                        <td class="py-2 pr-3">${row.email || ''}</td>
-                        <td class="py-2 pr-3 font-mono">${row.device_id || ''}</td>
+                        <td class="py-2 pr-3">${desktopEscapeHtml(row.email || '')}</td>
+                        <td class="py-2 pr-3 font-mono">${desktopEscapeHtml(row.device_id || '')}</td>
+                        <td class="py-2 pr-3">${desktopAppBadgesHtml(row)}</td>
                         <td class="py-2 pr-3">${desktopStatusLabel(row.status)}</td>
                         <td class="py-2 space-x-1 whitespace-nowrap">
-                            <button type="button" class="rounded bg-blue-600 px-3 py-1 text-xs font-bold text-white" data-license-action="approve" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Duyệt</button>
-                            <button type="button" class="rounded bg-emerald-700 px-3 py-1 text-xs font-bold text-white" data-license-action="offline_code" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Mã Offline</button>
-                            <button type="button" class="rounded bg-amber-600 px-3 py-1 text-xs font-bold text-white" data-license-action="revoke" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Khóa</button>
-                            <button type="button" class="rounded bg-rose-700 px-3 py-1 text-xs font-bold text-white" data-license-action="delete" data-email="${row.email || ''}" data-device="${row.device_id || ''}">Xóa</button>
+                            <button type="button" class="rounded bg-blue-600 px-3 py-1 text-xs font-bold text-white" data-license-action="approve" data-email="${desktopEscapeHtml(row.email || '')}" data-device="${desktopEscapeHtml(row.device_id || '')}">Duyệt</button>
+                            <button type="button" class="rounded bg-emerald-700 px-3 py-1 text-xs font-bold text-white" data-license-action="offline_code" data-email="${desktopEscapeHtml(row.email || '')}" data-device="${desktopEscapeHtml(row.device_id || '')}">Mã Offline</button>
+                            <button type="button" class="rounded bg-amber-600 px-3 py-1 text-xs font-bold text-white" data-license-action="revoke" data-email="${desktopEscapeHtml(row.email || '')}" data-device="${desktopEscapeHtml(row.device_id || '')}">Khóa</button>
+                            <button type="button" class="rounded bg-rose-700 px-3 py-1 text-xs font-bold text-white" data-license-action="delete" data-email="${desktopEscapeHtml(row.email || '')}" data-device="${desktopEscapeHtml(row.device_id || '')}">Xóa</button>
                         </td>
                     </tr>
-                `).join('') || '<tr><td colspan="4" class="py-4 text-slate-500">Chưa có máy nào.</td></tr>';
+                `).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Chưa có máy nào.</td></tr>';
                 body.querySelectorAll('[data-license-action]').forEach(button => {
                     button.addEventListener('click', () => {
                         const act = button.dataset.licenseAction;
@@ -3890,6 +3949,7 @@
                         setupBox.classList.toggle('hidden', Boolean(data.offline_key_configured));
                     }
                     window._desktopLicenses = data.licenses || [];
+                    populateDesktopAppFilter(window._desktopLicenses);
                     renderDesktopLicenses(window._desktopLicenses);
                     if (status) status.textContent = `Có ${window._desktopLicenses.length} máy.`;
                 } catch (error) {
