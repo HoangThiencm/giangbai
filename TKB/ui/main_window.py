@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from PySide6.QtCore import QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QFileDialog,
@@ -37,6 +38,8 @@ from core.sample_data import (
     build_demo_two_shifts_16,
 )
 from core.storage import (
+    APP_ROOT,
+    BUNDLE_DIR,
     DATA_DIR,
     load_autosave,
     load_project,
@@ -130,6 +133,15 @@ class MainWindow(QMainWindow):
             save_batch(self.project, status="active")
 
         self.setWindowTitle(f"{APP_NAME} v{APP_VERSION}")
+        for _base in (BUNDLE_DIR, APP_ROOT):
+            _ico_p = _base / "assets" / "app_icon.ico"
+            if not _ico_p.is_file():
+                _ico_p = _base / "assets" / "app_icon.png"
+            if _ico_p.is_file():
+                _ic = QIcon(str(_ico_p))
+                if not _ic.isNull():
+                    self.setWindowIcon(_ic)
+                    break
         self.setMinimumSize(960, 620)
         self.resize(1320, 820)
         self._startup_upd_worker: _UpdateCheckWorker | None = None
@@ -157,9 +169,22 @@ class MainWindow(QMainWindow):
         nl.setContentsMargins(12, 16, 12, 14)
         nl.setSpacing(5)
 
-        lbl_brand = QLabel(f"🗓  TKB Pro  v{APP_VERSION}")
+        brand_row = QHBoxLayout()
+        brand_row.setContentsMargins(0, 0, 0, 0)
+        brand_row.setSpacing(8)
+        for _base in (BUNDLE_DIR, APP_ROOT):
+            _png_p = _base / "assets" / "app_icon.png"
+            if _png_p.is_file():
+                lbl_bico = QLabel()
+                lbl_bico.setPixmap(QPixmap(str(_png_p)).scaled(28, 28, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+                lbl_bico.setFixedSize(28, 28)
+                lbl_bico.setStyleSheet("background: transparent;")
+                brand_row.addWidget(lbl_bico)
+                break
+        lbl_brand = QLabel(f"{APP_NAME}  v{APP_VERSION}")
         lbl_brand.setObjectName("navBrand")
-        nl.addWidget(lbl_brand)
+        brand_row.addWidget(lbl_brand, 1)
+        nl.addLayout(brand_row)
 
         self.lbl_nav_batch = QLabel("")
         self.lbl_nav_batch.setObjectName("navBatchPill")

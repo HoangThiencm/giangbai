@@ -26,7 +26,7 @@ import zipfile
 from pathlib import Path
 from typing import Any, Callable
 
-APP_NAME = "Xếp Thời Khóa Biểu Nhà Trường"
+APP_NAME = "XepTK_HT"
 APP_VERSION = "1.0"
 
 IS_FROZEN = bool(getattr(sys, "frozen", False))

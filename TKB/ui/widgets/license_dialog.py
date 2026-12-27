@@ -46,7 +46,7 @@ class OnlineVerifyThread(QThread):
 class LicenseDialog(QDialog):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Kích hoạt bản quyền — Xếp Thời Khóa Biểu Nhà Trường")
+        self.setWindowTitle("Kích hoạt bản quyền — XepTK_HT")
         self.setMinimumWidth(600)
         self.device_id = get_machine_id()
         licensed, email = is_licensed()

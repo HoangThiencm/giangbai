@@ -28,9 +28,9 @@ _LAST_MESSAGE = ""
 _LAST_STATE = ""
 
 LICENSE_ONLINE_URL = "https://hoangthiencm.id.vn/api/license.php"
-APP_ID = "tkb"
-APP_NAME = "Xếp TKB Pro"
-_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TroLyHoangThien/2.0 (TKB/1.0)"
+APP_ID = "xeptk_ht"
+APP_NAME = "XepTK_HT"
+_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TroLyHoangThien/2.0 (XepTK_HT/1.0)"
 
 # Khóa công khai Ed25519 (chỉ dùng để xác minh mã offline — Private Key chỉ nằm trên web/admin)
 OFFLINE_CODE_PREFIX = "TLHT1"
