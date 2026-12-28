@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>📸 Chiếu vở học sinh — Trợ lý Hoàng Thiên</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px; }
+  .card { width: 100%; max-width: 480px; background: #1e293b; border: 1.5px solid #334155; border-radius: 18px; padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+  h1 { margin: 0 0 6px; font-size: 19px; color: #38bdf8; text-align: center; }
+  .sub { font-size: 13px; color: #cbd5e1; text-align: center; margin-bottom: 14px; }
+  .room-badge { display: inline-block; background: #0f172a; border: 1px solid #38bdf8; color: #7dd3fc; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  button, label.btn { display: flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 12px; padding: 13px 10px; font-size: 15px; font-weight: 800; cursor: pointer; text-align: center; }
+  .btn-cam { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; }
+  .btn-gal { background: #334155; color: #f8fafc; border: 1px solid #475569; }
+  .btn-send { width: 100%; background: linear-gradient(135deg, #16a34a, #0d9488); color: #fff; font-size: 16px; padding: 14px; margin-top: 10px; }
+  .btn-send:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
+  .btn-rot { background: #475569; color: #fff; font-size: 13px; padding: 8px 12px; margin-top: 8px; }
+  input[type="text"] { width: 100%; background: #0f172a; color: #f8fafc; border: 1.5px solid #475569; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
+  .preview-wrap { background: #020617; border: 1.5px dashed #475569; border-radius: 12px; min-height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .preview-wrap img { max-width: 100%; max-height: 360px; display: block; }
+  .placeholder { color: #64748b; font-size: 14px; padding: 20px; text-align: center; }
+  .status { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-align: center; display: none; }
+  .status.ok { display: block; background: rgba(22,163,74,0.2); border: 1px solid #22c55e; color: #86efac; }
+  .status.err { display: block; background: rgba(220,38,38,0.2); border: 1px solid #ef4444; color: #fca5a5; }
+  .status.info { display: block; background: rgba(37,99,235,0.2); border: 1px solid #3b82f6; color: #93c5fd; }
+  input[type="file"] { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>📸 Chiếu vở học sinh lên Màn chiếu</h1>
+  <div class="sub">Phòng kết nối: <span class="room-badge" id="roomBadge">--</span></div>
+
+  <input type="text" id="studentLabel" placeholder="Tên / Số thứ tự học sinh (không bắt buộc)...">
+
+  <div class="btn-row">
+    <label class="btn btn-cam" for="inpCamera">📷 Chụp ảnh ngay</label>
+    <label class="btn btn-gal" for="inpGallery">🖼 Chọn từ máy</label>
+  </div>
+  <input id="inpCamera" type="file" accept="image/*" capture="environment">
+  <input id="inpGallery" type="file" accept="image/*">
+
+  <div class="preview-wrap" id="previewWrap">
+    <div class="placeholder">Bấm <b>📷 Chụp ảnh ngay</b> để chụp bài làm của học sinh rồi gửi thẳng lên màn hình lớp học.</div>
+  </div>
+  <div style="display:flex; justify-content:center; gap:8px;">
+    <button class="btn-rot" id="btnRotL" style="display:none;">↺ Xoay trái</button>
+    <button class="btn-rot" id="btnRotR" style="display:none;">↻ Xoay phải</button>
+  </div>
+
+  <button class="btn-send" id="btnSend" disabled>🚀 Gửi lên máy chiếu</button>
+  <div class="status" id="statusBox"></div>
+</div>
+
+<script>
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const room = (qs.get('room') || '').trim();
+  const token = (qs.get('token') || '').trim();
+  const pushUrl = qs.get('local') === '1'
+    ? ('/push?room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token))
+    : ('/api/cam_relay.php?action=push&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
+
+  document.getElementById('roomBadge').textContent = room || 'CHƯA CÓ MÃ';
+  const statusBox = document.getElementById('statusBox');
+  const previewWrap = document.getElementById('previewWrap');
+  const btnSend = document.getElementById('btnSend');
+  const btnRotL = document.getElementById('btnRotL');
+  const btnRotR = document.getElementById('btnRotR');
+
+  let loadedImg = null;
+  let rotDeg = 0;
+
+  function setStatus(type, msg){
+    statusBox.className = 'status ' + type;
+    statusBox.textContent = msg;
+  }
+
+  function renderPreview(){
+    if (!loadedImg) return;
+    const canvas = document.createElement('canvas');
+    const maxDim = 1800;
+    let w = loadedImg.naturalWidth || loadedImg.width;
+    let h = loadedImg.naturalHeight || loadedImg.height;
+    const scale = Math.min(1, maxDim / Math.max(w, h));
+    w = Math.round(w * scale);
+    h = Math.round(h * scale);
+    const rad = (rotDeg % 360) * Math.PI / 180;
+    const swap = Math.abs(rotDeg % 180) === 90;
+    canvas.width = swap ? h : w;
+    canvas.height = swap ? w : h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(rad);
+    ctx.drawImage(loadedImg, -w / 2, -h / 2, w, h);
+
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+    previewWrap.innerHTML = '';
+    const im = document.createElement('img');
+    im.src = dataUrl;
+    previewWrap.appendChild(im);
+    previewWrap.dataset.b64 = dataUrl;
+    btnSend.disabled = false;
+    btnRotL.style.display = 'inline-flex';
+    btnRotR.style.display = 'inline-flex';
+  }
+
+  function handleFile(file){
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      const img = new Image();
+      img.onload = function(){
+        loadedImg = img;
+        rotDeg = 0;
+        renderPreview();
+        setStatus('info', 'Ảnh đã sẵn sàng! Bấm 🚀 Gửi lên máy chiếu.');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById('inpCamera').addEventListener('change', e => handleFile(e.target.files[0]));
+  document.getElementById('inpGallery').addEventListener('change', e => handleFile(e.target.files[0]));
+  btnRotL.addEventListener('click', () => { rotDeg -= 90; renderPreview(); });
+  btnRotR.addEventListener('click', () => { rotDeg += 90; renderPreview(); });
+
+  btnSend.addEventListener('click', async function(){
+    const b64 = previewWrap.dataset.b64 || '';
+    if (!b64 || !room || !token){
+      setStatus('err', 'Thiếu ảnh hoặc mã phòng kết nối.');
+      return;
+    }
+    btnSend.disabled = true;
+    setStatus('info', '⏳ Đang gửi ảnh lên máy chiếu...');
+    try {
+      const resp = await fetch(pushUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          image_b64: b64,
+          label: document.getElementById('studentLabel').value.trim()
+        })
+      });
+      const data = await resp.json();
+      if (resp.ok && data.ok){
+        setStatus('ok', '✅ Đã chiếu bài lên màn hình! Có thể chụp ngay bài học sinh tiếp theo.');
+      } else {
+        setStatus('err', '❌ Lỗi: ' + (data.error || resp.status));
+      }
+    } catch (err) {
+      setStatus('err', '❌ Không kết nối được: ' + err);
+    } finally {
+      btnSend.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
