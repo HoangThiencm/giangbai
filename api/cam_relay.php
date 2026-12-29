@@ -1,8 +1,9 @@
 <?php
 /**
- * Trạm trung chuyển ảnh tạm thời cho tính năng "Máy chiếu vật thể không dây" (Tạo bài giảng bằng AI).
- * - Không dùng CSDL, chỉ lưu file tạm trong thư mục temp hệ thống.
- * - Tự XÓA NGAY LẬP TỨC sau khi Laptop tải ảnh về (1 lần đọc) và tự dọn mọi file quá 10 phút.
+ * Trạm trung chuyển 2 chiều cho tính năng "Điện thoại Remote + Chiếu vở HS (1 QR)" (Tạo bài giảng bằng AI).
+ * - Hỗ trợ: gửi ảnh vở HS (tự XÓA NGAY sau khi Laptop tải), gửi lệnh Remote (next/prev/wheel/spin/draw),
+ *   và đồng bộ trạng thái Slide + Lời giảng (Speaker Notes) từ Laptop về Điện thoại.
+ * - Không dùng CSDL; mọi file tạm tự dọn sạch sau 10 phút.
  */
 declare(strict_types=1);
 
@@ -22,7 +23,6 @@ if (!is_dir($baseDir)) {
     @mkdir($baseDir, 0755, true);
 }
 
-// Tự dọn sạch mọi file tạm quá 10 phút (600 giây)
 $now = time();
 $files = @glob($baseDir . DIRECTORY_SEPARATOR . '*');
 if (is_array($files)) {
@@ -47,11 +47,49 @@ if (!preg_match('/^[A-Za-z0-9]{6,20}$/', $room) || !preg_match('/^[A-Za-z0-9]{8,
     cam_json(['ok' => false, 'error' => 'Mã phòng hoặc mã bảo mật không hợp lệ.'], 400);
 }
 
-$keyHash = hash('sha256', $room . ':' . $token);
-$prefix  = $baseDir . DIRECTORY_SEPARATOR . $keyHash . '_';
+$keyHash   = hash('sha256', $room . ':' . $token);
+$prefix    = $baseDir . DIRECTORY_SEPARATOR . $keyHash . '_';
+$stateFile = $baseDir . DIRECTORY_SEPARATOR . $keyHash . '_STATE.json';
 
 if ($action === 'ping') {
     cam_json(['ok' => true, 'room' => $room, 'server_time' => $now]);
+}
+
+if ($action === 'set_state') {
+    $rawBody = file_get_contents('php://input');
+    $payload = json_decode($rawBody ?: '{}', true);
+    if (!is_array($payload)) {
+        cam_json(['ok' => false, 'error' => 'Dữ liệu trạng thái không hợp lệ.'], 400);
+    }
+    $payload['updated_at'] = $now;
+    @file_put_contents($stateFile, json_encode($payload, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    cam_json(['ok' => true]);
+}
+
+if ($action === 'get_state') {
+    if (!is_file($stateFile)) {
+        cam_json(['ok' => true, 'state' => []]);
+    }
+    $txt = @file_get_contents($stateFile);
+    $st = json_decode($txt ?: '{}', true);
+    cam_json(['ok' => true, 'state' => is_array($st) ? $st : []]);
+}
+
+if ($action === 'cmd') {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+        cam_json(['ok' => false, 'error' => 'Chỉ hỗ trợ POST.'], 405);
+    }
+    $rawBody = file_get_contents('php://input');
+    $payload = json_decode($rawBody ?: '{}', true);
+    $cmdName = strtolower(trim((string)($payload['cmd'] ?? '')));
+    $allowed = ['next', 'prev', 'toggle_wheel', 'spin_wheel', 'toggle_draw'];
+    if (!in_array($cmdName, $allowed, true)) {
+        cam_json(['ok' => false, 'error' => 'Lệnh điều khiển không hợp lệ.'], 400);
+    }
+    $id = sprintf('%d_%04d', $now, random_int(1000, 9999));
+    $meta = ['type' => 'cmd', 'id' => $id, 'cmd' => $cmdName, 'created_at' => $now];
+    @file_put_contents($prefix . $id . '.json', json_encode($meta, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    cam_json(['ok' => true, 'cmd' => $cmdName]);
 }
 
 if ($action === 'push') {
@@ -78,6 +116,7 @@ if ($action === 'push') {
     }
     $id = sprintf('%d_%04d', $now, random_int(1000, 9999));
     $meta = [
+        'type' => 'image',
         'id' => $id,
         'label' => $label,
         'created_at' => $now,
@@ -97,19 +136,21 @@ if ($action === 'pull') {
     }
     sort($matched);
     $items = [];
-    // Lấy tối đa 3 ảnh/lần và XÓA NGAY LẬP TỨC sau khi đọc để không lưu trữ trên hosting
-    foreach (array_slice($matched, 0, 3) as $path) {
+    foreach (array_slice($matched, 0, 6) as $path) {
+        if ($path === $stateFile) {
+            continue;
+        }
         $txt = @file_get_contents($path);
         @unlink($path);
         if (!$txt) {
             continue;
         }
         $obj = json_decode($txt, true);
-        if (is_array($obj) && !empty($obj['image_b64'])) {
+        if (is_array($obj)) {
             $items[] = $obj;
         }
     }
     cam_json(['ok' => true, 'items' => $items]);
 }
 
-cam_json(['ok' => false, 'error' => 'Hành động không hợp lệ (push/pull/ping).'], 400);
+cam_json(['ok' => false, 'error' => 'Hành động không hợp lệ.'], 400);

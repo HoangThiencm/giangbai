@@ -3,26 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>📸 Chiếu vở học sinh — Trợ lý Hoàng Thiên</title>
+<title>📱 Remote Trình chiếu & Chiếu vở HS — Trợ lý Hoàng Thiên</title>
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px; }
-  .card { width: 100%; max-width: 480px; background: #1e293b; border: 1.5px solid #334155; border-radius: 18px; padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
-  h1 { margin: 0 0 6px; font-size: 19px; color: #38bdf8; text-align: center; }
-  .sub { font-size: 13px; color: #cbd5e1; text-align: center; margin-bottom: 14px; }
-  .room-badge { display: inline-block; background: #0f172a; border: 1px solid #38bdf8; color: #7dd3fc; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
-  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  button, label.btn { display: flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 12px; padding: 13px 10px; font-size: 15px; font-weight: 800; cursor: pointer; text-align: center; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 10px; }
+  .wrap { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 10px; }
+  .top { display: flex; align-items: center; justify-content: space-between; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 8px 12px; }
+  .top h1 { margin: 0; font-size: 15px; color: #38bdf8; }
+  .room-badge { background: #0f172a; border: 1px solid #22c55e; color: #86efac; padding: 2px 9px; border-radius: 999px; font-weight: 800; font-size: 12px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tab-btn { background: #1e293b; color: #94a3b8; border: 1.5px solid #334155; border-radius: 12px; padding: 11px 8px; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+  .tab-btn.active { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; border-color: #7dd3fc; }
+  .card { background: #1e293b; border: 1.5px solid #334155; border-radius: 16px; padding: 14px; display: none; flex-direction: column; gap: 10px; }
+  .card.active { display: flex; }
+
+  /* Tab 1: Remote */
+  .slide-pill { text-align: center; font-size: 13.5px; font-weight: 800; color: #7dd3fc; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 7px 10px; }
+  .nav-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; }
+  .btn-nav { border: none; border-radius: 16px; padding: 28px 10px; font-size: 20px; font-weight: 900; color: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+  .btn-nav:active { transform: scale(0.97); }
+  .btn-prev { background: linear-gradient(135deg, #334155, #475569); }
+  .btn-next { background: linear-gradient(135deg, #16a34a, #0d9488); }
+  .tool-grid { display: grid; grid-template-columns: 1fr 1.25fr 0.85fr; gap: 8px; }
+  .btn-tool { border: none; border-radius: 12px; padding: 13px 6px; font-size: 13.5px; font-weight: 800; color: #fff; cursor: pointer; }
+  .btn-tool:active { transform: scale(0.97); }
+  .btn-wheel { background: #2563eb; }
+  .btn-spin { background: linear-gradient(135deg, #dc2626, #f59e0b); }
+  .btn-draw { background: #7c3aed; }
+  .notes-box { background: #0b1220; border: 1.5px solid #334155; border-radius: 12px; padding: 12px; min-height: 145px; max-height: 290px; overflow-y: auto; }
+  .notes-hdr { font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .notes-txt { font-size: 14.5px; line-height: 1.55; color: #e2e8f0; white-space: pre-wrap; }
+  .wheel-banner { display: none; background: rgba(245,158,11,0.18); border: 1.5px solid #f59e0b; color: #fde68a; border-radius: 10px; padding: 8px 12px; text-align: center; font-weight: 800; font-size: 14.5px; }
+
+  /* Tab 2: Camera */
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button.cbtn, label.cbtn { display: flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 12px; padding: 12px 10px; font-size: 14.5px; font-weight: 800; cursor: pointer; text-align: center; }
   .btn-cam { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; }
   .btn-gal { background: #334155; color: #f8fafc; border: 1px solid #475569; }
-  .btn-send { width: 100%; background: linear-gradient(135deg, #16a34a, #0d9488); color: #fff; font-size: 16px; padding: 14px; margin-top: 10px; }
-  .btn-send:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
-  .btn-rot { background: #475569; color: #fff; font-size: 13px; padding: 8px 12px; margin-top: 8px; }
-  input[type="text"] { width: 100%; background: #0f172a; color: #f8fafc; border: 1.5px solid #475569; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
-  .preview-wrap { background: #020617; border: 1.5px dashed #475569; border-radius: 12px; min-height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
-  .preview-wrap img { max-width: 100%; max-height: 360px; display: block; }
-  .placeholder { color: #64748b; font-size: 14px; padding: 20px; text-align: center; }
-  .status { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-align: center; display: none; }
+  .btn-send { width: 100%; background: linear-gradient(135deg, #16a34a, #0d9488); color: #fff; font-size: 15.5px; padding: 13px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; }
+  .btn-send:disabled { background: #475569; color: #94a3b8; }
+  .btn-rot { background: #475569; color: #fff; font-size: 13px; padding: 7px 12px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer; }
+  input[type="text"] { width: 100%; background: #0f172a; color: #f8fafc; border: 1.5px solid #475569; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+  .preview-wrap { background: #020617; border: 1.5px dashed #475569; border-radius: 12px; min-height: 190px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .preview-wrap img { max-width: 100%; max-height: 320px; display: block; }
+  .placeholder { color: #64748b; font-size: 13.5px; padding: 18px; text-align: center; }
+  .status { padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; display: none; }
   .status.ok { display: block; background: rgba(22,163,74,0.2); border: 1px solid #22c55e; color: #86efac; }
   .status.err { display: block; background: rgba(220,38,38,0.2); border: 1px solid #ef4444; color: #fca5a5; }
   .status.info { display: block; background: rgba(37,99,235,0.2); border: 1px solid #3b82f6; color: #93c5fd; }
@@ -30,137 +55,183 @@
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>📸 Chiếu vở học sinh lên Màn chiếu</h1>
-  <div class="sub">Phòng kết nối: <span class="room-badge" id="roomBadge">--</span></div>
-
-  <input type="text" id="studentLabel" placeholder="Tên / Số thứ tự học sinh (không bắt buộc)...">
-
-  <div class="btn-row">
-    <label class="btn btn-cam" for="inpCamera">📷 Chụp ảnh ngay</label>
-    <label class="btn btn-gal" for="inpGallery">🖼 Chọn từ máy</label>
-  </div>
-  <input id="inpCamera" type="file" accept="image/*" capture="environment">
-  <input id="inpGallery" type="file" accept="image/*">
-
-  <div class="preview-wrap" id="previewWrap">
-    <div class="placeholder">Bấm <b>📷 Chụp ảnh ngay</b> để chụp bài làm của học sinh rồi gửi thẳng lên màn hình lớp học.</div>
-  </div>
-  <div style="display:flex; justify-content:center; gap:8px;">
-    <button class="btn-rot" id="btnRotL" style="display:none;">↺ Xoay trái</button>
-    <button class="btn-rot" id="btnRotR" style="display:none;">↻ Xoay phải</button>
+<div class="wrap">
+  <div class="top">
+    <h1>📱 Trợ giảng Từ xa</h1>
+    <span class="room-badge" id="roomBadge">--</span>
   </div>
 
-  <button class="btn-send" id="btnSend" disabled>🚀 Gửi lên máy chiếu</button>
-  <div class="status" id="statusBox"></div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tabRemote" onclick="switchTab('remote')">🎮 Remote & Lời giảng</button>
+    <button class="tab-btn" id="tabCam" onclick="switchTab('cam')">📸 Chụp vở HS</button>
+  </div>
+
+  <!-- TAB 1: REMOTE + SPEAKER NOTES + CHIẾC NÓN -->
+  <div class="card active" id="paneRemote">
+    <div class="slide-pill" id="slidePill">Đang kết nối PowerPoint trên Laptop…</div>
+    <div class="wheel-banner" id="wheelBanner"></div>
+
+    <div class="nav-grid">
+      <button class="btn-nav btn-prev" onclick="sendCmd('prev')">◀ LÙI</button>
+      <button class="btn-nav btn-next" onclick="sendCmd('next')">TIẾP ▶</button>
+    </div>
+
+    <div class="tool-grid">
+      <button class="btn-tool btn-wheel" onclick="sendCmd('toggle_wheel')">🎡 Nón</button>
+      <button class="btn-tool btn-spin" onclick="sendCmd('spin_wheel')">🎯 QUAY HS</button>
+      <button class="btn-tool btn-draw" onclick="sendCmd('toggle_draw')">✏️ Bút</button>
+    </div>
+
+    <div class="notes-box">
+      <div class="notes-hdr"><span>📋 LỜI GIẢNG / ĐÁP ÁN (SPEAKER NOTES)</span><span id="remotePing" style="color:#4ade80;"></span></div>
+      <div class="notes-txt" id="notesTxt">Khi thầy/cô bấm chuyển slide, ghi chú bài giảng & thang điểm của slide đang chiếu sẽ tự hiện tại đây.</div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CHỤP VỞ HỌC SINH -->
+  <div class="card" id="paneCam">
+    <input type="text" id="studentLabel" placeholder="Tên / Số thứ tự học sinh (không bắt buộc)...">
+    <div class="btn-row">
+      <label class="cbtn btn-cam" for="inpCamera">📷 Chụp ảnh ngay</label>
+      <label class="cbtn btn-gal" for="inpGallery">🖼 Chọn từ máy</label>
+    </div>
+    <input id="inpCamera" type="file" accept="image/*" capture="environment">
+    <input id="inpGallery" type="file" accept="image/*">
+    <div class="preview-wrap" id="previewWrap">
+      <div class="placeholder">Bấm <b>📷 Chụp ảnh ngay</b> để chụp bài làm học sinh và bắn thẳng lên màn chiếu lớp học.</div>
+    </div>
+    <div style="display:flex; justify-content:center; gap:8px;">
+      <button class="btn-rot" id="btnRotL" style="display:none;">↺ Xoay trái</button>
+      <button class="btn-rot" id="btnRotR" style="display:none;">↻ Xoay phải</button>
+    </div>
+    <button class="btn-send" id="btnSend" disabled>🚀 Gửi lên máy chiếu</button>
+    <div class="status" id="statusBox"></div>
+  </div>
 </div>
 
 <script>
-(function(){
-  const qs = new URLSearchParams(location.search);
-  const room = (qs.get('room') || '').trim();
-  const token = (qs.get('token') || '').trim();
-  const pushUrl = qs.get('local') === '1'
-    ? ('/push?room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token))
-    : ('/api/cam_relay.php?action=push&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
+const qs = new URLSearchParams(location.search);
+const room = (qs.get('room') || '').trim();
+const token = (qs.get('token') || '').trim();
+const isLocal = qs.get('local') === '1';
+const q = '?room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token);
 
-  document.getElementById('roomBadge').textContent = room || 'CHƯA CÓ MÃ';
-  const statusBox = document.getElementById('statusBox');
-  const previewWrap = document.getElementById('previewWrap');
-  const btnSend = document.getElementById('btnSend');
-  const btnRotL = document.getElementById('btnRotL');
-  const btnRotR = document.getElementById('btnRotR');
+const pushUrl  = isLocal ? ('/push' + q)  : ('/api/cam_relay.php?action=push&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
+const cmdUrl   = isLocal ? ('/cmd' + q)   : ('/api/cam_relay.php?action=cmd&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
+const stateUrl = isLocal ? ('/state' + q) : ('/api/cam_relay.php?action=get_state&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
 
-  let loadedImg = null;
-  let rotDeg = 0;
+document.getElementById('roomBadge').textContent = (isLocal ? 'LAN • ' : '4G • ') + (room || '--');
 
-  function setStatus(type, msg){
-    statusBox.className = 'status ' + type;
-    statusBox.textContent = msg;
+function switchTab(which){
+  document.getElementById('tabRemote').classList.toggle('active', which === 'remote');
+  document.getElementById('tabCam').classList.toggle('active', which === 'cam');
+  document.getElementById('paneRemote').classList.toggle('active', which === 'remote');
+  document.getElementById('paneCam').classList.toggle('active', which === 'cam');
+}
+
+async function sendCmd(name){
+  const ping = document.getElementById('remotePing');
+  ping.textContent = '⏳';
+  try {
+    const resp = await fetch(cmdUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cmd: name })
+    });
+    const d = await resp.json();
+    ping.textContent = (resp.ok && d.ok) ? '✓ Đã gửi' : '⚠ Lỗi';
+    setTimeout(pollState, 350);
+  } catch (e) {
+    ping.textContent = '⚠ Mất kết nối';
   }
+}
 
-  function renderPreview(){
-    if (!loadedImg) return;
-    const canvas = document.createElement('canvas');
-    const maxDim = 1800;
-    let w = loadedImg.naturalWidth || loadedImg.width;
-    let h = loadedImg.naturalHeight || loadedImg.height;
-    const scale = Math.min(1, maxDim / Math.max(w, h));
-    w = Math.round(w * scale);
-    h = Math.round(h * scale);
-    const rad = (rotDeg % 360) * Math.PI / 180;
-    const swap = Math.abs(rotDeg % 180) === 90;
-    canvas.width = swap ? h : w;
-    canvas.height = swap ? w : h;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate(rad);
-    ctx.drawImage(loadedImg, -w / 2, -h / 2, w, h);
-
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
-    previewWrap.innerHTML = '';
-    const im = document.createElement('img');
-    im.src = dataUrl;
-    previewWrap.appendChild(im);
-    previewWrap.dataset.b64 = dataUrl;
-    btnSend.disabled = false;
-    btnRotL.style.display = 'inline-flex';
-    btnRotR.style.display = 'inline-flex';
-  }
-
-  function handleFile(file){
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev){
-      const img = new Image();
-      img.onload = function(){
-        loadedImg = img;
-        rotDeg = 0;
-        renderPreview();
-        setStatus('info', 'Ảnh đã sẵn sàng! Bấm 🚀 Gửi lên máy chiếu.');
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  document.getElementById('inpCamera').addEventListener('change', e => handleFile(e.target.files[0]));
-  document.getElementById('inpGallery').addEventListener('change', e => handleFile(e.target.files[0]));
-  btnRotL.addEventListener('click', () => { rotDeg -= 90; renderPreview(); });
-  btnRotR.addEventListener('click', () => { rotDeg += 90; renderPreview(); });
-
-  btnSend.addEventListener('click', async function(){
-    const b64 = previewWrap.dataset.b64 || '';
-    if (!b64 || !room || !token){
-      setStatus('err', 'Thiếu ảnh hoặc mã phòng kết nối.');
-      return;
+async function pollState(){
+  if (!room || !token) return;
+  try {
+    const resp = await fetch(stateUrl, { cache: 'no-store' });
+    const d = await resp.json();
+    const st = d.state || d || {};
+    if (st.slide_index && st.total_slides){
+      const t = st.title ? (' — ' + st.title) : '';
+      document.getElementById('slidePill').textContent = '🎬 Slide ' + st.slide_index + '/' + st.total_slides + t;
     }
-    btnSend.disabled = true;
-    setStatus('info', '⏳ Đang gửi ảnh lên máy chiếu...');
-    try {
-      const resp = await fetch(pushUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          image_b64: b64,
-          label: document.getElementById('studentLabel').value.trim()
-        })
-      });
-      const data = await resp.json();
-      if (resp.ok && data.ok){
-        setStatus('ok', '✅ Đã chiếu bài lên màn hình! Có thể chụp ngay bài học sinh tiếp theo.');
-      } else {
-        setStatus('err', '❌ Lỗi: ' + (data.error || resp.status));
-      }
-    } catch (err) {
-      setStatus('err', '❌ Không kết nối được: ' + err);
-    } finally {
-      btnSend.disabled = false;
+    if (typeof st.notes === 'string' && st.notes.trim()){
+      document.getElementById('notesTxt').textContent = st.notes.trim();
+    } else if (st.slide_index){
+      document.getElementById('notesTxt').textContent = '(Slide này không có ghi chú Speaker Notes)';
     }
-  });
-})();
+    const wb = document.getElementById('wheelBanner');
+    if (st.last_student){
+      wb.style.display = 'block';
+      wb.textContent = '🎉 Vừa gọi: ' + st.last_student;
+    } else {
+      wb.style.display = 'none';
+    }
+  } catch (e) {}
+}
+setInterval(pollState, isLocal ? 1200 : 2000);
+pollState();
+
+// Camera Tab logic
+const statusBox = document.getElementById('statusBox');
+const previewWrap = document.getElementById('previewWrap');
+const btnSend = document.getElementById('btnSend');
+const btnRotL = document.getElementById('btnRotL');
+const btnRotR = document.getElementById('btnRotR');
+let loadedImg = null, rotDeg = 0;
+
+function setStatus(type, msg){ statusBox.className = 'status ' + type; statusBox.textContent = msg; }
+function renderPreview(){
+  if (!loadedImg) return;
+  const canvas = document.createElement('canvas');
+  const maxDim = 1800;
+  let w = loadedImg.naturalWidth || loadedImg.width;
+  let h = loadedImg.naturalHeight || loadedImg.height;
+  const scale = Math.min(1, maxDim / Math.max(w, h));
+  w = Math.round(w * scale); h = Math.round(h * scale);
+  const swap = Math.abs(rotDeg % 180) === 90;
+  canvas.width = swap ? h : w; canvas.height = swap ? w : h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate((rotDeg % 360) * Math.PI / 180);
+  ctx.drawImage(loadedImg, -w / 2, -h / 2, w, h);
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+  previewWrap.innerHTML = '';
+  const im = document.createElement('img'); im.src = dataUrl; previewWrap.appendChild(im);
+  previewWrap.dataset.b64 = dataUrl;
+  btnSend.disabled = false; btnRotL.style.display = 'inline-flex'; btnRotR.style.display = 'inline-flex';
+}
+function handleFile(file){
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => { loadedImg = img; rotDeg = 0; renderPreview(); setStatus('info', 'Ảnh sẵn sàng! Bấm 🚀 Gửi lên máy chiếu.'); };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+document.getElementById('inpCamera').addEventListener('change', e => handleFile(e.target.files[0]));
+document.getElementById('inpGallery').addEventListener('change', e => handleFile(e.target.files[0]));
+btnRotL.addEventListener('click', () => { rotDeg -= 90; renderPreview(); });
+btnRotR.addEventListener('click', () => { rotDeg += 90; renderPreview(); });
+btnSend.addEventListener('click', async () => {
+  const b64 = previewWrap.dataset.b64 || '';
+  if (!b64 || !room || !token){ setStatus('err', 'Thiếu ảnh hoặc mã phòng.'); return; }
+  btnSend.disabled = true; setStatus('info', '⏳ Đang gửi ảnh lên máy chiếu...');
+  try {
+    const resp = await fetch(pushUrl, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image_b64: b64, label: document.getElementById('studentLabel').value.trim() })
+    });
+    const d = await resp.json();
+    if (resp.ok && d.ok) setStatus('ok', '✅ Đã chiếu bài lên màn hình! Có thể chụp bài tiếp theo.');
+    else setStatus('err', '❌ Lỗi: ' + (d.error || resp.status));
+  } catch (e) { setStatus('err', '❌ Không kết nối được: ' + e); }
+  finally { btnSend.disabled = false; }
+});
 </script>
 </body>
 </html>
