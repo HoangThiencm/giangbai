@@ -3,65 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>📱 Remote Trình chiếu & Chiếu vở HS — Trợ lý Hoàng Thiên</title>
+<title>📱 Trợ giảng Từ xa — Hoàng Tấn Thiên</title>
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { margin: 0; background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 10px; }
   .wrap { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 10px; }
   .top { display: flex; align-items: center; justify-content: space-between; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 8px 12px; }
   .top h1 { margin: 0; font-size: 15px; color: #38bdf8; }
   .room-badge { background: #0f172a; border: 1px solid #22c55e; color: #86efac; padding: 2px 9px; border-radius: 999px; font-weight: 800; font-size: 12px; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .tab-btn { background: #1e293b; color: #94a3b8; border: 1.5px solid #334155; border-radius: 12px; padding: 11px 8px; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+  .tab-btn { background: #1e293b; color: #94a3b8; border: 1.5px solid #334155; border-radius: 12px; padding: 10px 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
   .tab-btn.active { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; border-color: #7dd3fc; }
-  .card { background: #1e293b; border: 1.5px solid #334155; border-radius: 16px; padding: 14px; display: none; flex-direction: column; gap: 10px; }
+  .card { background: #1e293b; border: 1.5px solid #334155; border-radius: 16px; padding: 13px; display: none; flex-direction: column; gap: 10px; }
   .card.active { display: flex; }
 
-  /* Tab 1: Remote */
+  /* Remote tab */
   .slide-pill { text-align: center; font-size: 13.5px; font-weight: 800; color: #7dd3fc; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 7px 10px; }
   .nav-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; }
-  .btn-nav { border: none; border-radius: 16px; padding: 28px 10px; font-size: 20px; font-weight: 900; color: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
-  .btn-nav:active { transform: scale(0.97); }
+  .btn-nav { border: none; border-radius: 16px; padding: 26px 10px; font-size: 20px; font-weight: 900; color: #fff; cursor: pointer; }
   .btn-prev { background: linear-gradient(135deg, #334155, #475569); }
   .btn-next { background: linear-gradient(135deg, #16a34a, #0d9488); }
   .tool-grid { display: grid; grid-template-columns: 1fr 1.25fr 0.85fr; gap: 8px; }
   .btn-tool { border: none; border-radius: 12px; padding: 13px 6px; font-size: 13.5px; font-weight: 800; color: #fff; cursor: pointer; }
-  .btn-tool:active { transform: scale(0.97); }
-  .btn-wheel { background: #2563eb; }
-  .btn-spin { background: linear-gradient(135deg, #dc2626, #f59e0b); }
+  .btn-wheel { background: #0284c7; }
+  .btn-spin { background: linear-gradient(135deg, #ea580c, #d97706); }
   .btn-draw { background: #7c3aed; }
-  .notes-box { background: #0b1220; border: 1.5px solid #334155; border-radius: 12px; padding: 12px; min-height: 145px; max-height: 290px; overflow-y: auto; }
-  .notes-hdr { font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; display: flex; justify-content: space-between; }
-  .notes-txt { font-size: 14.5px; line-height: 1.55; color: #e2e8f0; white-space: pre-wrap; }
-  .wheel-banner { display: none; background: rgba(245,158,11,0.18); border: 1.5px solid #f59e0b; color: #fde68a; border-radius: 10px; padding: 8px 12px; text-align: center; font-weight: 800; font-size: 14.5px; }
+  .wheel-banner { background: rgba(250, 204, 21, 0.14); border: 1px solid #facc15; color: #fef08a; border-radius: 10px; padding: 7px 10px; font-size: 13.5px; font-weight: 800; text-align: center; display: none; }
+  .notes-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; min-height: 150px; max-height: 290px; overflow-y: auto; }
+  .notes-hdr { font-size: 11.5px; font-weight: 800; color: #94a3b8; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .notes-txt { font-size: 15px; line-height: 1.5; color: #f1f5f9; white-space: pre-wrap; }
 
-  /* Tab 2: Camera */
-  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  button.cbtn, label.cbtn { display: flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 12px; padding: 12px 10px; font-size: 14.5px; font-weight: 800; cursor: pointer; text-align: center; }
-  .btn-cam { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; }
-  .btn-gal { background: #334155; color: #f8fafc; border: 1px solid #475569; }
-  .btn-send { width: 100%; background: linear-gradient(135deg, #16a34a, #0d9488); color: #fff; font-size: 15.5px; padding: 13px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; }
-  .btn-send:disabled { background: #475569; color: #94a3b8; }
-  .btn-rot { background: #475569; color: #fff; font-size: 13px; padding: 7px 12px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer; }
-  input[type="text"] { width: 100%; background: #0f172a; color: #f8fafc; border: 1.5px solid #475569; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
-  .preview-wrap { background: #020617; border: 1.5px dashed #475569; border-radius: 12px; min-height: 190px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  /* Camera & Grade Bundle tabs */
+  input[type="text"], input[type="search"] { width: 100%; background: #0f172a; color: #fff; border: 1.5px solid #475569; border-radius: 10px; padding: 9px 11px; font-size: 15px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cbtn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 13px 8px; border-radius: 12px; font-weight: 800; font-size: 14.5px; border: none; cursor: pointer; color: #fff; text-align: center; }
+  .btn-cam { background: linear-gradient(135deg, #2563eb, #0284c7); }
+  .btn-gal { background: #334155; border: 1px solid #64748b; }
+  .btn-send { background: linear-gradient(135deg, #16a34a, #0d9488); width: 100%; padding: 14px; font-size: 15.5px; border-radius: 12px; border: none; color: #fff; font-weight: 900; cursor: pointer; }
+  .btn-send:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-rot { background: #0f172a; border: 1px solid #475569; color: #e2e8f0; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .preview-wrap { width: 100%; min-height: 170px; background: #0f172a; border: 1.5px dashed #475569; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .preview-wrap img { max-width: 100%; max-height: 320px; display: block; }
-  .placeholder { color: #64748b; font-size: 13.5px; padding: 18px; text-align: center; }
-  .status { padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; display: none; }
-  .status.ok { display: block; background: rgba(22,163,74,0.2); border: 1px solid #22c55e; color: #86efac; }
-  .status.err { display: block; background: rgba(220,38,38,0.2); border: 1px solid #ef4444; color: #fca5a5; }
-  .status.info { display: block; background: rgba(37,99,235,0.2); border: 1px solid #3b82f6; color: #93c5fd; }
+  .placeholder { color: #94a3b8; font-size: 13.5px; padding: 18px; text-align: center; line-height: 1.45; }
+  .status { font-size: 13.5px; font-weight: 700; text-align: center; padding: 8px 10px; border-radius: 10px; display: none; }
+  .status.ok { display: block; background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid #22c55e; }
+  .status.err { display: block; background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid #ef4444; }
+  .status.info { display: block; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid #38bdf8; }
   input[type="file"] { display: none; }
+
+  /* Grade bundle mode */
+  .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sub-btn { background: #0f172a; color: #94a3b8; border: 1px solid #475569; border-radius: 9px; padding: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .sub-btn.active { background: #0284c7; color: #fff; border-color: #7dd3fc; }
+  .id-row { display: grid; grid-template-columns: 105px 1fr; gap: 8px; }
+  .num-input { text-align: center; font-size: 20px !important; font-weight: 900; color: #fde68a !important; letter-spacing: 1px; }
+  .roster-list { max-height: 165px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 6px; }
+  .r-item { display: flex; align-items: center; justify-content: space-between; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: 14px; font-weight: 700; color: #f8fafc; cursor: pointer; text-align: left; }
+  .r-item.selected { background: #1d4ed8; border-color: #93c5fd; }
+  .r-item.done { opacity: 0.62; border-color: #16a34a; }
+  .r-badge { font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+  .r-badge.ok { background: rgba(34,197,94,0.2); color: #86efac; }
+  .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; background: #0f172a; border: 1.5px dashed #475569; border-radius: 12px; padding: 8px; min-height: 110px; }
+  .tray-empty { grid-column: 1 / -1; color: #94a3b8; font-size: 13px; text-align: center; padding: 22px 10px; line-height: 1.45; }
+  .thumb { position: relative; background: #1e293b; border: 1px solid #475569; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb img { width: 100%; height: 96px; object-fit: cover; display: block; }
+  .thumb-bar { display: flex; justify-content: space-between; align-items: center; padding: 3px 5px; background: #0f172a; font-size: 11px; font-weight: 800; color: #7dd3fc; }
+  .thumb-bar button { background: #334155; color: #fff; border: none; border-radius: 5px; padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .thumb-bar button.del { background: #dc2626; }
+  .selected-pill { background: rgba(56,189,248,0.14); border: 1px solid #38bdf8; color: #bae6fd; border-radius: 9px; padding: 6px 10px; font-size: 13px; font-weight: 800; text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>📱 Trợ giảng Từ xa</h1>
+    <h1 id="appHdr">📱 Trợ giảng Từ xa</h1>
     <span class="room-badge" id="roomBadge">--</span>
   </div>
 
-  <div class="tabs">
+  <!-- Thanh chuyển tab (ẩn khi ở chế độ chuyên Chấm bài thi) -->
+  <div class="tabs" id="mainTabs">
     <button class="tab-btn active" id="tabRemote" onclick="switchTab('remote')">🎮 Remote & Lời giảng</button>
     <button class="tab-btn" id="tabCam" onclick="switchTab('cam')">📸 Chụp vở HS</button>
   </div>
@@ -88,7 +108,7 @@
     </div>
   </div>
 
-  <!-- TAB 2: CHỤP VỞ HỌC SINH -->
+  <!-- TAB 2: CHỤP VỞ HS NHANH (CHO MÁY CHIẾU VỞ TRÊN LỚP) -->
   <div class="card" id="paneCam">
     <input type="text" id="studentLabel" placeholder="Tên / Số thứ tự học sinh (không bắt buộc)...">
     <div class="btn-row">
@@ -96,7 +116,7 @@
       <label class="cbtn btn-gal" for="inpGallery">🖼 Chọn từ máy</label>
     </div>
     <input id="inpCamera" type="file" accept="image/*" capture="environment">
-    <input id="inpGallery" type="file" accept="image/*">
+    <input id="inpGallery" type="file" accept="image/*" multiple>
     <div class="preview-wrap" id="previewWrap">
       <div class="placeholder">Bấm <b>📷 Chụp ảnh ngay</b> để chụp bài làm học sinh và bắn thẳng lên màn chiếu lớp học.</div>
     </div>
@@ -107,6 +127,42 @@
     <button class="btn-send" id="btnSend" disabled>🚀 Gửi lên máy chiếu</button>
     <div class="status" id="statusBox"></div>
   </div>
+
+  <!-- CHẾ ĐỘ CHUYÊN CHẤM BÀI THI: GÓI TRỌN 1 HS GỬI 1 LẦN -->
+  <div class="card" id="paneGrade">
+    <div class="sub-tabs">
+      <button class="sub-btn active" id="subPhach" onclick="switchIdMode('phach')">🔢 Mã phách / STT</button>
+      <button class="sub-btn" id="subRoster" onclick="switchIdMode('roster')">👥 Chọn từ DS lớp (<span id="rosterCnt">0</span>)</button>
+    </div>
+
+    <div id="boxPhach" style="display:flex; flex-direction:column; gap:7px;">
+      <div class="id-row">
+        <input type="text" inputmode="numeric" id="inpPhach" class="num-input" value="01" placeholder="STT/Phách">
+        <input type="text" id="inpStuName" placeholder="Họ tên HS (bỏ trống cũng được)...">
+      </div>
+    </div>
+
+    <div id="boxRoster" style="display:none; flex-direction:column; gap:6px;">
+      <input type="search" id="inpRosterFilter" placeholder="Gõ nhanh 2 chữ tên hoặc STT để lọc..." oninput="renderRosterList()">
+      <div class="roster-list" id="rosterList"></div>
+    </div>
+
+    <div class="selected-pill" id="selectedPill">Đang chụp cho: Mã 01</div>
+
+    <div class="btn-row">
+      <label class="cbtn btn-cam" for="inpGradeCam">📷 Chụp thêm trang</label>
+      <label class="cbtn btn-gal" for="inpGradeGal">🖼 Chọn nhiều ảnh</label>
+    </div>
+    <input id="inpGradeCam" type="file" accept="image/*" capture="environment">
+    <input id="inpGradeGal" type="file" accept="image/*" multiple>
+
+    <div class="tray" id="gradeTray">
+      <div class="tray-empty">Chưa có trang nào.<br>Bấm <b>📷 Chụp thêm trang</b> liên tiếp (mặt 1, mặt 2, mặt 3…) rồi gửi trọn 1 lần!</div>
+    </div>
+
+    <button class="btn-send" id="btnSendBundle" disabled onclick="sendGradeBundle()">🚀 Gửi trọn bài (0 trang) → Sang HS tiếp</button>
+    <div class="status" id="gradeStatus"></div>
+  </div>
 </div>
 
 <script>
@@ -114,11 +170,13 @@ const qs = new URLSearchParams(location.search);
 const room = (qs.get('room') || '').trim();
 const token = (qs.get('token') || '').trim();
 const isLocal = qs.get('local') === '1';
+const mode = (qs.get('mode') || '').trim();
 const q = '?room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token);
 
-const pushUrl  = isLocal ? ('/push' + q)  : ('/api/cam_relay.php?action=push&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
-const cmdUrl   = isLocal ? ('/cmd' + q)   : ('/api/cam_relay.php?action=cmd&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
-const stateUrl = isLocal ? ('/state' + q) : ('/api/cam_relay.php?action=get_state&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
+const pushUrl       = isLocal ? ('/push' + q)        : ('/api/cam_relay.php?action=push&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
+const pushBundleUrl = isLocal ? ('/push_bundle' + q) : '';
+const cmdUrl        = isLocal ? ('/cmd' + q)         : ('/api/cam_relay.php?action=cmd&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
+const stateUrl      = isLocal ? ('/state' + q)       : ('/api/cam_relay.php?action=get_state&room=' + encodeURIComponent(room) + '&token=' + encodeURIComponent(token));
 
 document.getElementById('roomBadge').textContent = (isLocal ? 'LAN • ' : '4G • ') + (room || '--');
 
@@ -133,25 +191,289 @@ async function sendCmd(name){
   const ping = document.getElementById('remotePing');
   ping.textContent = '⏳';
   try {
-    const resp = await fetch(cmdUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cmd: name })
-    });
+    const resp = await fetch(cmdUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ cmd: name }) });
     const d = await resp.json();
     ping.textContent = (resp.ok && d.ok) ? '✓ Đã gửi' : '⚠ Lỗi';
     setTimeout(pollState, 350);
+  } catch (e) { ping.textContent = '⚠ Mất kết nối'; }
+}
+
+// =========================================================================
+// COMMON IMAGE COMPRESSOR
+// =========================================================================
+function loadFileToImg(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+function compressImg(img, deg, maxDim){
+  const canvas = document.createElement('canvas');
+  let w = img.naturalWidth || img.width;
+  let h = img.naturalHeight || img.height;
+  const scale = Math.min(1, (maxDim || 1800) / Math.max(w, h));
+  w = Math.round(w * scale); h = Math.round(h * scale);
+  const swap = Math.abs(deg % 180) === 90;
+  canvas.width = swap ? h : w; canvas.height = swap ? w : h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate((deg % 360) * Math.PI / 180);
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  return canvas.toDataURL('image/jpeg', 0.84);
+}
+async function pushOneB64(b64, label){
+  const resp = await fetch(pushUrl, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ image_b64: b64, label: label || '' })
+  });
+  const d = await resp.json();
+  return resp.ok && d.ok;
+}
+
+// =========================================================================
+// CHẾ ĐỘ CHẤM BÀI THI (?mode=grade): GÓI TRỌN 1 HS GỬI 1 LẦN
+// =========================================================================
+let gradeRoster = [];
+let gradeSubmitted = new Set();
+let gradeIdMode = 'phach';
+let selectedRosterObj = null;
+let bundlePages = []; // [{img, rot, b64}]
+let phachSyncedOnce = false;
+
+function setGradeStatus(type, msg){
+  const el = document.getElementById('gradeStatus');
+  el.className = 'status ' + type;
+  el.textContent = msg;
+}
+function switchIdMode(m){
+  gradeIdMode = m;
+  document.getElementById('subPhach').classList.toggle('active', m === 'phach');
+  document.getElementById('subRoster').classList.toggle('active', m === 'roster');
+  document.getElementById('boxPhach').style.display = (m === 'phach') ? 'flex' : 'none';
+  document.getElementById('boxRoster').style.display = (m === 'roster') ? 'flex' : 'none';
+  updateSelectedPill();
+}
+function currentBundleMeta(){
+  if (gradeIdMode === 'roster' && selectedRosterObj){
+    return {
+      stt: String(selectedRosterObj.stt || ''),
+      sbd: String(selectedRosterObj.sbd || ''),
+      student_name: String(selectedRosterObj.name || ''),
+    };
+  }
+  const ph = document.getElementById('inpPhach').value.trim();
+  const nm = document.getElementById('inpStuName').value.trim();
+  const isNum = /^\d+$/.test(ph);
+  return {
+    stt: isNum ? String(parseInt(ph, 10)) : '',
+    sbd: isNum ? '' : ph,
+    student_name: nm,
+  };
+}
+function updateSelectedPill(){
+  const m = currentBundleMeta();
+  const parts = [];
+  if (m.stt) parts.push('STT ' + m.stt);
+  if (m.sbd) parts.push('Phách ' + m.sbd);
+  if (m.student_name) parts.push(m.student_name);
+  document.getElementById('selectedPill').textContent = '📦 Đang gom bài cho: ' + (parts.join(' • ') || '(Chưa nhập mã — AI tự đọc tên)');
+}
+document.getElementById('inpPhach').addEventListener('input', updateSelectedPill);
+document.getElementById('inpStuName').addEventListener('input', updateSelectedPill);
+
+function normVN(s){
+  return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+}
+function rosterKey(r){
+  return (String(r.stt || '') + '|' + String(r.sbd || '') + '|' + normVN(r.name || '')).trim();
+}
+function renderRosterList(){
+  const wrap = document.getElementById('rosterList');
+  const qf = normVN(document.getElementById('inpRosterFilter').value || '');
+  document.getElementById('rosterCnt').textContent = gradeRoster.length;
+  if (!gradeRoster.length){
+    wrap.innerHTML = '<div style="color:#94a3b8; font-size:12.5px; text-align:center; padding:12px;">Chưa nạp Danh sách lớp trên Laptop (vẫn dùng được tab Mã phách / STT).</div>';
+    return;
+  }
+  wrap.innerHTML = '';
+  gradeRoster.forEach(r => {
+    const label = (r.stt ? (r.stt + '. ') : '') + (r.name || '') + (r.sbd ? (' [' + r.sbd + ']') : '');
+    if (qf && !normVN(label).includes(qf)) return;
+    const isDone = gradeSubmitted.has(rosterKey(r)) || gradeSubmitted.has(normVN(r.name || ''));
+    const isSel = selectedRosterObj && rosterKey(selectedRosterObj) === rosterKey(r);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'r-item' + (isSel ? ' selected' : '') + (isDone ? ' done' : '');
+    btn.innerHTML = '<span>' + label.replace(/</g, '&lt;') + '</span>' + (isDone ? '<span class="r-badge ok">✓ Đã chụp</span>' : '');
+    btn.onclick = () => { selectedRosterObj = r; renderRosterList(); updateSelectedPill(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderGradeTray(){
+  const tray = document.getElementById('gradeTray');
+  const btn = document.getElementById('btnSendBundle');
+  btn.textContent = '🚀 Gửi trọn bài (' + bundlePages.length + ' trang) → Sang HS tiếp';
+  btn.disabled = bundlePages.length === 0;
+  if (!bundlePages.length){
+    tray.innerHTML = '<div class="tray-empty">Chưa có trang nào.<br>Bấm <b>📷 Chụp thêm trang</b> liên tiếp (mặt 1, mặt 2, mặt 3…) rồi gửi trọn 1 lần!</div>';
+    return;
+  }
+  tray.innerHTML = '';
+  bundlePages.forEach((pg, idx) => {
+    const div = document.createElement('div');
+    div.className = 'thumb';
+    div.innerHTML =
+      '<img src="' + pg.b64 + '">' +
+      '<div class="thumb-bar"><span>Tr ' + (idx + 1) + '</span>' +
+      '<span style="display:flex;gap:3px;">' +
+      '<button type="button" onclick="rotBundlePage(' + idx + ')">↻</button>' +
+      '<button type="button" class="del" onclick="delBundlePage(' + idx + ')">✕</button>' +
+      '</span></div>';
+    tray.appendChild(div);
+  });
+}
+function rotBundlePage(idx){
+  const pg = bundlePages[idx];
+  if (!pg) return;
+  pg.rot = (pg.rot + 90) % 360;
+  pg.b64 = compressImg(pg.img, pg.rot, 1800);
+  renderGradeTray();
+}
+function delBundlePage(idx){
+  bundlePages.splice(idx, 1);
+  renderGradeTray();
+}
+async function addGradeFiles(fileList){
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  setGradeStatus('info', '⏳ Đang nén ' + files.length + ' trang vào khay bài…');
+  for (const f of files){
+    try {
+      const img = await loadFileToImg(f);
+      const b64 = compressImg(img, 0, 1800);
+      bundlePages.push({ img, rot: 0, b64 });
+    } catch (e) {}
+  }
+  renderGradeTray();
+  setGradeStatus('info', '✅ Đã gom ' + bundlePages.length + ' trang. Chụp tiếp trang sau hoặc bấm Gửi trọn bài!');
+}
+document.getElementById('inpGradeCam').addEventListener('change', e => { addGradeFiles(e.target.files); e.target.value = ''; });
+document.getElementById('inpGradeGal').addEventListener('change', e => { addGradeFiles(e.target.files); e.target.value = ''; });
+
+function advanceNextStudentAfterSend(sentMeta){
+  bundlePages = [];
+  renderGradeTray();
+  if (gradeIdMode === 'roster' && selectedRosterObj){
+    gradeSubmitted.add(rosterKey(selectedRosterObj));
+    gradeSubmitted.add(normVN(selectedRosterObj.name || ''));
+    // Tự nhảy sang HS chưa chụp kế tiếp trong danh sách lớp
+    const nextUn = gradeRoster.find(r => !gradeSubmitted.has(rosterKey(r)) && !gradeSubmitted.has(normVN(r.name || '')));
+    selectedRosterObj = nextUn || null;
+    document.getElementById('inpRosterFilter').value = '';
+    renderRosterList();
+  } else {
+    // Tự tăng số phách / STT: 01 -> 02, P101 -> P102
+    const el = document.getElementById('inpPhach');
+    const cur = el.value.trim();
+    const m = cur.match(/^(.*?)(\d+)$/);
+    if (m){
+      const nextNum = String(parseInt(m[2], 10) + 1).padStart(m[2].length, '0');
+      el.value = m[1] + nextNum;
+    }
+    document.getElementById('inpStuName').value = '';
+  }
+  updateSelectedPill();
+}
+
+async function sendGradeBundle(){
+  if (!bundlePages.length || !room || !token) return;
+  const btn = document.getElementById('btnSendBundle');
+  btn.disabled = true;
+  const meta = currentBundleMeta();
+  const n = bundlePages.length;
+  setGradeStatus('info', '⏳ Đang gửi trọn bài (' + n + ' trang) về Laptop…');
+  try {
+    let okAll = false;
+    if (isLocal && pushBundleUrl){
+      const resp = await fetch(pushBundleUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          stt: meta.stt,
+          sbd: meta.sbd,
+          student_name: meta.student_name,
+          pages: bundlePages.map(p => p.b64),
+        })
+      });
+      const d = await resp.json();
+      okAll = resp.ok && d.ok;
+    } else {
+      // Kênh 4G Relay: gửi từng trang kèm header gói __BUNDLE__ để Laptop tự ráp đúng 1 bài nguyên vẹn
+      const bid = 'B' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      okAll = true;
+      for (let i = 0; i < n; i++){
+        setGradeStatus('info', '⏳ Đang gửi trang ' + (i + 1) + '/' + n + ' qua 4G…');
+        const tag = ['__BUNDLE__', bid, i + 1, n, meta.stt.replace(/\|/g,''), meta.sbd.replace(/\|/g,''), meta.student_name.replace(/\|/g,'')].join('|');
+        const ok = await pushOneB64(bundlePages[i].b64, tag);
+        if (!ok){ okAll = false; break; }
+      }
+    }
+    if (okAll){
+      const who = meta.student_name || (meta.stt ? ('STT ' + meta.stt) : (meta.sbd || 'bài vừa chụp'));
+      advanceNextStudentAfterSend(meta);
+      setGradeStatus('ok', '✅ Đã gửi trọn bài ' + who + ' (' + n + ' trang)! Sẵn sàng chụp HS tiếp theo.');
+    } else {
+      setGradeStatus('err', '❌ Gửi chưa thành công — thầy bấm gửi lại nhé!');
+      btn.disabled = false;
+    }
   } catch (e) {
-    ping.textContent = '⚠ Mất kết nối';
+    setGradeStatus('err', '❌ Lỗi kết nối: ' + e);
+    btn.disabled = false;
   }
 }
 
+// =========================================================================
+// POLL STATE TỪ LAPTOP (Slide Notes + Danh sách lớp Chấm bài)
+// =========================================================================
 async function pollState(){
   if (!room || !token) return;
   try {
     const resp = await fetch(stateUrl, { cache: 'no-store' });
     const d = await resp.json();
     const st = d.state || d || {};
+    if (mode === 'grade'){
+      if (Array.isArray(st.roster)){
+        const changed = st.roster.length !== gradeRoster.length;
+        gradeRoster = st.roster;
+        if (Array.isArray(st.submitted_names)){
+          st.submitted_names.forEach(x => gradeSubmitted.add(normVN(x)));
+        }
+        if (changed || document.getElementById('rosterList').children.length === 0){
+          renderRosterList();
+          if (gradeRoster.length > 0 && !phachSyncedOnce){
+            switchIdMode('roster');
+            const firstUn = gradeRoster.find(r => !gradeSubmitted.has(rosterKey(r)) && !gradeSubmitted.has(normVN(r.name || '')));
+            if (firstUn){ selectedRosterObj = firstUn; renderRosterList(); updateSelectedPill(); }
+            phachSyncedOnce = true;
+          }
+        }
+      }
+      if (!phachSyncedOnce && st.next_stt){
+        document.getElementById('inpPhach').value = String(st.next_stt).padStart(2, '0');
+        updateSelectedPill();
+        phachSyncedOnce = true;
+      }
+      return;
+    }
     if (st.slide_index && st.total_slides){
       const t = st.title ? (' — ' + st.title) : '';
       document.getElementById('slidePill').textContent = '🎬 Slide ' + st.slide_index + '/' + st.total_slides + t;
@@ -170,10 +492,22 @@ async function pollState(){
     }
   } catch (e) {}
 }
-setInterval(pollState, isLocal ? 1200 : 2000);
+
+// Khởi tạo giao diện theo mode
+if (mode === 'grade'){
+  document.getElementById('appHdr').textContent = '📝 Chụp bài thi gửi AI chấm';
+  document.getElementById('mainTabs').style.display = 'none';
+  document.getElementById('paneRemote').classList.remove('active');
+  document.getElementById('paneCam').classList.remove('active');
+  document.getElementById('paneGrade').classList.add('active');
+  updateSelectedPill();
+}
+setInterval(pollState, isLocal ? 1500 : 2500);
 pollState();
 
-// Camera Tab logic
+// =========================================================================
+// TAB 2: CHỤP VỞ HS NHANH (MÁY CHIẾU VỞ TRÊN LỚP)
+// =========================================================================
 const statusBox = document.getElementById('statusBox');
 const previewWrap = document.getElementById('previewWrap');
 const btnSend = document.getElementById('btnSend');
@@ -184,37 +518,36 @@ let loadedImg = null, rotDeg = 0;
 function setStatus(type, msg){ statusBox.className = 'status ' + type; statusBox.textContent = msg; }
 function renderPreview(){
   if (!loadedImg) return;
-  const canvas = document.createElement('canvas');
-  const maxDim = 1800;
-  let w = loadedImg.naturalWidth || loadedImg.width;
-  let h = loadedImg.naturalHeight || loadedImg.height;
-  const scale = Math.min(1, maxDim / Math.max(w, h));
-  w = Math.round(w * scale); h = Math.round(h * scale);
-  const swap = Math.abs(rotDeg % 180) === 90;
-  canvas.width = swap ? h : w; canvas.height = swap ? w : h;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.translate(canvas.width / 2, canvas.height / 2);
-  ctx.rotate((rotDeg % 360) * Math.PI / 180);
-  ctx.drawImage(loadedImg, -w / 2, -h / 2, w, h);
-  const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+  const dataUrl = compressImg(loadedImg, rotDeg, 1800);
   previewWrap.innerHTML = '';
   const im = document.createElement('img'); im.src = dataUrl; previewWrap.appendChild(im);
   previewWrap.dataset.b64 = dataUrl;
   btnSend.disabled = false; btnRotL.style.display = 'inline-flex'; btnRotR.style.display = 'inline-flex';
 }
-function handleFile(file){
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    const img = new Image();
-    img.onload = () => { loadedImg = img; rotDeg = 0; renderPreview(); setStatus('info', 'Ảnh sẵn sàng! Bấm 🚀 Gửi lên máy chiếu.'); };
-    img.src = ev.target.result;
-  };
-  r.readAsDataURL(file);
+async function handleCamFiles(fileList){
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  if (files.length === 1){
+    loadedImg = await loadFileToImg(files[0]);
+    rotDeg = 0; renderPreview();
+    setStatus('info', 'Ảnh sẵn sàng! Bấm 🚀 Gửi lên máy chiếu.');
+    return;
+  }
+  btnSend.disabled = true;
+  let okCnt = 0;
+  for (let i = 0; i < files.length; i++){
+    setStatus('info', '⏳ Đang gửi ảnh ' + (i + 1) + '/' + files.length + '…');
+    try {
+      const img = await loadFileToImg(files[i]);
+      const ok = await pushOneB64(compressImg(img, 0, 1800), document.getElementById('studentLabel').value.trim());
+      if (ok) okCnt++;
+    } catch (e) {}
+  }
+  btnSend.disabled = false;
+  setStatus('ok', '✅ Đã gửi ' + okCnt + '/' + files.length + ' ảnh lên máy chiếu!');
 }
-document.getElementById('inpCamera').addEventListener('change', e => handleFile(e.target.files[0]));
-document.getElementById('inpGallery').addEventListener('change', e => handleFile(e.target.files[0]));
+document.getElementById('inpCamera').addEventListener('change', e => { handleCamFiles(e.target.files); e.target.value = ''; });
+document.getElementById('inpGallery').addEventListener('change', e => { handleCamFiles(e.target.files); e.target.value = ''; });
 btnRotL.addEventListener('click', () => { rotDeg -= 90; renderPreview(); });
 btnRotR.addEventListener('click', () => { rotDeg += 90; renderPreview(); });
 btnSend.addEventListener('click', async () => {
@@ -222,13 +555,9 @@ btnSend.addEventListener('click', async () => {
   if (!b64 || !room || !token){ setStatus('err', 'Thiếu ảnh hoặc mã phòng.'); return; }
   btnSend.disabled = true; setStatus('info', '⏳ Đang gửi ảnh lên máy chiếu...');
   try {
-    const resp = await fetch(pushUrl, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image_b64: b64, label: document.getElementById('studentLabel').value.trim() })
-    });
-    const d = await resp.json();
-    if (resp.ok && d.ok) setStatus('ok', '✅ Đã chiếu bài lên màn hình! Có thể chụp bài tiếp theo.');
-    else setStatus('err', '❌ Lỗi: ' + (d.error || resp.status));
+    const ok = await pushOneB64(b64, document.getElementById('studentLabel').value.trim());
+    if (ok) setStatus('ok', '✅ Đã chiếu bài lên màn hình! Có thể chụp bài tiếp theo.');
+    else setStatus('err', '❌ Gửi chưa thành công, thử lại.');
   } catch (e) { setStatus('err', '❌ Không kết nối được: ' + e); }
   finally { btnSend.disabled = false; }
 });
