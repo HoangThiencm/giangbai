@@ -227,7 +227,7 @@ function compressImg(img, deg, maxDim){
   ctx.translate(canvas.width / 2, canvas.height / 2);
   ctx.rotate((deg % 360) * Math.PI / 180);
   ctx.drawImage(img, -w / 2, -h / 2, w, h);
-  return canvas.toDataURL('image/jpeg', 0.84);
+  return canvas.toDataURL('image/jpeg', 0.88);
 }
 async function pushOneB64(b64, label){
   const resp = await fetch(pushUrl, {
@@ -345,7 +345,7 @@ function rotBundlePage(idx){
   const pg = bundlePages[idx];
   if (!pg) return;
   pg.rot = (pg.rot + 90) % 360;
-  pg.b64 = compressImg(pg.img, pg.rot, 1800);
+  pg.b64 = compressImg(pg.img, pg.rot, 2200);
   renderGradeTray();
 }
 function delBundlePage(idx){
@@ -359,7 +359,7 @@ async function addGradeFiles(fileList){
   for (const f of files){
     try {
       const img = await loadFileToImg(f);
-      const b64 = compressImg(img, 0, 1800);
+      const b64 = compressImg(img, 0, 2200);
       bundlePages.push({ img, rot: 0, b64 });
     } catch (e) {}
   }
