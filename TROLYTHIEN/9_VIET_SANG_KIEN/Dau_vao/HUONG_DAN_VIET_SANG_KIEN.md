@@ -53,3 +53,23 @@ Thầy/Cô hãy sao chép các dữ liệu sau vào thư mục này:
 - **Gemini Canvas Viết sáng kiến:** [https://gemini.google.com/app/e6bf41201af60de3?hl=vi](https://gemini.google.com/app/e6bf41201af60de3?hl=vi)
 - **Công cụ web nội bộ:** [backupcode viettailieu/sangkien.html](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/backupcode%20viettailieu/sangkien.html)
 - **Kết quả xuất ra:** Tự động lưu file Word `.docx` hoàn chỉnh tại [TROLYTHIEN/9_VIET_SANG_KIEN/Ket_qua/](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/TROLYTHIEN/9_VIET_SANG_KIEN/Ket_qua/)
+
+---
+
+## 5. Quy trình làm tự nhiên văn phong (`humanizer-tieng-viet`)
+Dự án đã tích hợp skill đầy đủ tại [.agents/skills/humanizer-tieng-viet](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/.agents/skills/humanizer-tieng-viet/SKILL.md). Khi soạn hoặc biên tập Sáng kiến kinh nghiệm, thực hiện theo quy trình 3 bước sau:
+
+1. **Áp dụng đúng giọng & kho mẫu (`GD-02` / `GD-08`, kho `sang-kien`):**
+   - Tham khảo [kho/sang-kien.md](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/.agents/skills/humanizer-tieng-viet/references/kho/sang-kien.md) và [van-su-pham.md](file:///c:/Users/HoangThien/Documents/GitHub/giangbai/.agents/skills/humanizer-tieng-viet/references/van-su-pham.md) (mục D).
+   - **Phần 1 (Lý do):** Đi thẳng từ tình huống/số liệu thực tế tại lớp, bỏ đoạn mở đầu triết lý chung chung.
+   - **Phần 2 (Giải pháp):** Kể rõ cách làm để đồng nghiệp làm theo được (thời điểm, thời lượng, phiếu/công cụ, lần điều chỉnh); không viết khẩu hiệu.
+   - **Phần 3 (Hiệu quả):** Nêu số liệu thực trước/sau (có cả mức tăng, giữ nguyên, giảm); nói rõ giới hạn (ví dụ chưa có lớp đối chứng); tránh tính từ thổi phồng (*“vượt trội”*, *“rõ rệt”*) khi không kèm số liệu.
+2. **Hậu kiểm tự động trước khi xuất Word:**
+   ```powershell
+   $env:PYTHONUTF8="1"
+   python .agents\skills\humanizer-tieng-viet\scripts\soat.py <file_nhap.md> --giong GD-02
+   python .agents\skills\humanizer-tieng-viet\scripts\may_do.py <file_nhap.md>
+   ```
+   - Có thể nạp thêm 2–3 bài sáng kiến cũ của Thầy/Cô làm **kho riêng** (`kho.py`) để giữ đúng giọng văn cá nhân.
+3. **Xuất `.docx` theo quy chuẩn nội bộ:**
+   - Giữ nguyên khung 4 phần chuẩn Sở GD&ĐT và đóng gói `.docx` bằng helper chuẩn của dự án (`word_math_helper` / skill `chuan-hoa-van-ban`: Header/Footer `#5B9BD5`, công thức OMML, nháy kép cong); **không** dùng `scripts/word.py` của skill ngoài để tránh mất định dạng chuẩn của trường.

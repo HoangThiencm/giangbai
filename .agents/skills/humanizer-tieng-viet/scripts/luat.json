@@ -1,0 +1,1003 @@
+{
+ "phien_ban": "4.7.0",
+ "ghi_chu": "Nguồn luật duy nhất. Sửa ở đây rồi chạy scripts/build.py ở gốc repo để sinh lại dau-hieu-nhanh.md và bản gọn. tl: AI dùng gấp mấy lần người ở báo, khóa luận, báo 2026 (tiếng Anh: tóm tắt bài báo khoa học). tru: nhóm giọng không tính dấu hiệu này. khong: chữ quanh chỗ khớp cho thấy đang dùng nghĩa đen hoặc có nguồn rõ thì bỏ qua.",
+ "diem": {
+  "kt": 10,
+  "manh": 6,
+  "vua": 3,
+  "yeu": 1,
+  "khung": 0,
+  "bo": 0
+ },
+ "vi": [
+  {
+   "ma": "H1",
+   "ten": "Chỗ trống chưa điền",
+   "muc": "kt",
+   "sua": "Điền thông tin người dùng đã cho; chưa có thì ghi [cần bổ sung: …] và báo",
+   "mau": ["\\[(?!cần )(?:tên|chèn|điền|ngày|thời gian|địa điểm|người nhận|số điện thoại|nội dung|your|insert|name|date|company|recipient)[^\\]\\n]{0,40}\\]", "\\bxx/xx/(?:\\d{4}|xxxx)\\b"]
+  },
+  {
+   "ma": "H2",
+   "ten": "Ký hiệu định dạng còn sót (**, ##, |)",
+   "muc": "kt",
+   "sua": "Đổi thành định dạng thật của nơi dùng, hoặc bỏ",
+   "mau": ["\\*\\*[^*\\n]+\\*\\*", "(?m)^#{1,6} ", "(?m)^\\|.+\\|\\s*$", "(?m)^\\s*-{3,}\\s*$"],
+   "khong_md": true
+  },
+  {
+   "ma": "H3",
+   "ten": "Dấu trích nguồn của công cụ",
+   "muc": "kt",
+   "sua": "Xóa; cần nguồn thì ghi nguồn thật người dùng xác nhận",
+   "mau": [
+    "【\\d+[^】]*】",
+    "citeturn\\d",
+    "oaicite",
+    {
+     "p": "(?<=\\w)\\s?\\[\\d{1,2}\\](?:\\[\\d{1,2}\\])*(?=[\\s.,;]|$)",
+     "tru": [
+      "CN-05",
+      "GD-09",
+      "EN-06",
+      "DG-07"
+     ]
+    }
+   ],
+   "khong": [
+    "(?:chỉ tiêu|mã số|ô|dòng|mục|tại|trong|xem|theo|phần tử) \\[\\d",
+    "\\[0\\]",
+    "\\]\\s?(?:=|\\^|⟺|\\+|\\]|\\()"
+   ]
+  },
+  {
+   "ma": "H4",
+   "ten": "Lời trợ lý lọt vào bài",
+   "muc": "kt",
+   "sua": "Xóa cả câu",
+   "mau": [
+    "(?m)^\\s*(?:dưới đây|sau đây) là (?:bản|bài|mẫu|một số|thông báo|nội dung)[^\\n]{0,80}[:!]",
+    "nếu bạn (?:muốn|cần)[^.!?\\n]{0,40}(?:mình|tôi|em) (?:có thể|sẽ|rất)[^.!?\\n]{0,40}(?:viết (?:lại|thêm|tiếp|bản|một|sẵn|giúp|luôn|ngắn)|soạn|chỉnh|rút gọn|dịch|tạo|bổ sung|điều chỉnh|mở rộng|phiên bản|hỗ trợ thêm)[^.!?\\n]*",
+    "bạn có muốn (?:mình|tôi|em)[^?\\n]{0,30}(?:viết (?:lại|thêm|tiếp|bản|một|sẵn|giúp|luôn|ngắn)|soạn|chỉnh|rút gọn|dịch|tạo|bổ sung|điều chỉnh|mở rộng|phiên bản|hỗ trợ thêm)[^?\\n]*\\?",
+    "hy vọng (?:bài (?!viết)|mẫu|nội dung|thông tin|bản)[^.!?\\n]{0,40}(?:hữu ích|giúp ích)",
+    "đừng ngần ngại[^.!?\\n]*",
+    "đây chỉ là mẫu tham khảo"
+   ]
+  },
+  {
+   "ma": "H5",
+   "ten": "Tự nhận là AI, nhắc mốc kiến thức",
+   "muc": "kt",
+   "sua": "Xóa; số liệu cần cập nhật thì ghi [cần kiểm tra: …]",
+   "mau": [
+    "(?:tôi|mình|em) là (?:một )?(?:mô hình ngôn ngữ|trợ lý ai)|là một (?:mô hình ngôn ngữ|trợ lý ai), (?:tôi|mình|em)",
+    "dữ liệu huấn luyện của tôi|(?:kiến thức|dữ liệu|thông tin) (?:của (?:tôi|mình|em)|(?:tôi|mình|em) có) (?:chỉ )?(?:được )?(?:cập nhật|dừng|giới hạn|tính đến|đến (?:tháng|năm))",
+    "không thể truy cập thông tin (?:thời gian thực|mới nhất)"
+   ]
+  },
+  {
+   "ma": "H6",
+   "ten": "Rác của mô hình: thẻ <think>, chữ Hán lẫn vào",
+   "muc": "kt",
+   "sua": "Xóa hoặc dịch đúng nghĩa, báo nếu mất ý",
+   "mau": [
+    "</?think>",
+    "[\\u4e00-\\u9fff]+",
+    "okay, (?:the user|let me)"
+   ],
+   "khong": [
+    "[（(「『《\\\"“'‘]\\s*[\\u3040-\\u30ff\\u3400-\\u9fff]",
+    "[\\u3040-\\u30ff]",
+    "[Cc]hữ (?:[\\u3400-\\u9fff]|[Hh]án|[Nn]ôm|[Nn]hật|[Tt]rung)|[Tt]iếng (?:Nhật|Trung|Hán|Hoa|Hàn)|[Kk]anji|Hán [Vv]iệt|nghĩa là|phiên (?:âm|thành)"
+   ]
+  },
+  {
+   "ma": "H7",
+   "ten": "Tên cơ quan, căn cứ đã cũ",
+   "muc": "kt",
+   "sua": "Không tự đổi; ghi [cần kiểm tra: …] kèm lý do",
+   "mau": ["\\b(?:ubnd|ủy ban nhân dân|uỷ ban nhân dân|hđnd|phòng gd&?đt|huyện ủy|cấp) huyện\\b", "\\b36-hd/vptw\\b"],
+   "khi": "20(?:2[6-9]|3\\d)"
+  },
+  {
+   "ma": "A1",
+   "ten": "Không chỉ… mà còn; không phải X mà là Y",
+   "muc": "manh",
+   "sua": "Nói thẳng vế sau; giữ phép đối chỉ khi vế trước sửa một hiểu lầm có thật",
+   "mau": [
+    "không (?:chỉ|những)[^.!?\\n]{0,120}?mà còn",
+    "\\bnày không chỉ\\b",
+    "không chỉ (?:dừng lại|đơn thuần|đơn giản)",
+    "không phải (?:là )?[^.!?\\n]{2,60}?,? mà (?:chính )?là\\b",
+    "không có nghĩa là[^.!?\\n]{2,80}[.!?] (?:nó|mà|điều đó) (?:có nghĩa )?là"
+   ],
+   "tl": [
+    10.9,
+    20.7,
+    4.1
+   ],
+   "khong": [
+    "không những không",
+    "mà là (?:do|vì)\\b"
+   ]
+  },
+  {
+   "ma": "A2",
+   "ten": "Câu kết một dòng, dãy câu cụt kịch tính",
+   "muc": "manh",
+   "sua": "Bỏ câu lặp ý; gộp dãy câu cụt thành một câu có nội dung",
+   "mau": ["(?:^|(?<=[.!?…] )|(?<=\\n))(?:đó|đây) (?:chính|mới) là[^.!?\\n]{3,80}[.!](?=\\s*(?:\\n|$))", "(?:(?:^|(?<=[.!?…] )|(?<=\\n))(?:không|chẳng) [^.!?\\n]{2,25}\\. ?){2,}", "hãy suy ngẫm"]
+  },
+  {
+   "ma": "A3",
+   "ten": "Châm ngôn giả",
+   "muc": "manh",
+   "sua": "Thay bằng nhận định cụ thể",
+   "mau": ["suy cho cùng|xét (?:đến|cho) cùng|bản chất của vấn đề|câu hỏi thật sự là|điều (?:thực sự|cốt lõi) (?:quan trọng )?(?:là|nằm)"]
+  },
+  {
+   "ma": "A4",
+   "ten": "Màn dạo đầu trước khi vào ý",
+   "muc": "manh",
+   "sua": "Vào thẳng ý",
+   "mau": ["hãy cùng (?:khám phá|tìm hiểu|nhìn lại|điểm qua|mình)|chúng ta hãy cùng|điểm mấu chốt|thành thật mà nói|nói thẳng nhé|không vòng vo|(?:phần|điều) (?:khó nhất|thú vị|đáng nói)(?: nhất)? (?:là|ở đây)|những điều bạn cần biết"]
+  },
+  {
+   "ma": "A5",
+   "ten": "Cãi với người không có mặt",
+   "muc": "manh",
+   "sua": "Bỏ, hoặc nói thẳng nhận định bên trong",
+   "mau": ["nói vậy không có nghĩa|(?:tôi|mình) không (?:nói|có ý) (?:rằng|là)|có thể nhiều người (?:sẽ )?(?:nghĩ|cho rằng|thắc mắc)|cần nói rõ là"]
+  },
+  {
+   "ma": "A6",
+   "ten": "Hỏi rồi tự trả lời",
+   "muc": "manh",
+   "sua": "Viết thành câu khẳng định",
+   "mau": ["(?:vậy|thế) (?:điều gì|tại sao|vì sao|làm sao|làm thế nào)[^.!?\\n]{3,100}\\? (?:đó|câu trả lời|đáp án|lý do|lí do|bởi)"]
+  },
+  {
+   "ma": "A7",
+   "ten": "Mở bài triết lý, thời đại hóa",
+   "muc": "manh",
+   "sua": "Vào thẳng đối tượng hoặc một chi tiết có trong bài",
+   "mau": ["trong (?:bối cảnh|thời đại|kỷ nguyên|xã hội)[^.,\\n]{0,60}(?:ngày nay|hiện nay|hiện đại|4\\.0|số|hóa|hoá|mới|bùng nổ|hội nhập)", "từ xưa đến nay", "văn học là (?:tấm gương|tiếng nói)", "mỗi (?:người )?(?:trong )?chúng ta (?:ai )?(?:cũng|đều)"],
+   "tl": [11.2, 4.7, 1.1]
+  },
+  {
+   "ma": "A8",
+   "ten": "Kết tổng kết lặp lại và hô hào",
+   "muc": "manh",
+   "sua": "Dừng ở ý mạnh nhất hoặc sự việc cuối",
+   "mau": [
+    "(?:(?m:^)|(?<=[.!?…:] ))(?:tóm lại|nhìn chung|như vậy)[^.!?\\n]{0,120}\\b(?:hãy|cần phải|mỗi chúng ta)\\b",
+    "mỗi (?:người )?chúng ta (?:hãy|cần|phải|nên)|hãy cùng nhau|tương lai (?:đang )?(?:rộng mở|tươi sáng|đầy hứa hẹn)"
+   ],
+   "khong": [
+    "[Nn]hư vậy,? (?:khi|nếu|để)\\b"
+   ]
+  },
+  {
+   "ma": "A9",
+   "ten": "Câu đồng tình rỗng đứng riêng ở đầu",
+   "muc": "manh",
+   "sua": "Vào thẳng ý mới; đồng ý vì sao thì nói luôn trong câu",
+   "mau": ["(?m)^\\s*(?:đúng (?:vậy|chuyện đó|thế)|chính xác|chuẩn luôn|quá chuẩn|hoàn toàn đúng|bạn nói đúng)\\s*[.!]"]
+  },
+  {
+   "ma": "E1",
+   "ten": "Câu xu nịnh, dấu vết trợ lý",
+   "muc": "manh",
+   "sua": "Xóa",
+   "mau": [
+    "câu hỏi (?:rất|thật|quá) hay\\b|câu hỏi hay(?=\\s*(?:[!.,–—-]|quá|lắm|đấy|đó|và)|\\s*$)|chắc chắn rồi\\s*[!.]|(?m:^)\\s*tuyệt vời\\s*!"
+   ]
+  },
+  {
+   "ma": "B1",
+   "ten": "Ba vế cố định",
+   "muc": "vua",
+   "sua": "Giữ vế đúng nhất, hoặc phát triển một vế bằng chi tiết",
+   "mau": ["\\b(?:an toàn|ổn định|hiệu quả|nhanh chóng|tiện lợi|toàn diện|đồng bộ|hiện đại|tiên tiến|sâu sắc|tinh tế|sinh động|hấp dẫn|bền vững|minh bạch|kịp thời|nghiêm túc|chuyên nghiệp|sáng tạo|năng động|linh hoạt|chính xác|thuận tiện|dễ dàng|phong phú|đa dạng|gợi hình|gợi cảm|tích cực|chủ động|khẩn trương|quyết liệt|tiết kiệm|thân thiện|gần gũi|độc đáo|mạnh mẽ|rõ ràng|chặt chẽ|tha thiết|mãnh liệt)(?:,| và) (?:an toàn|ổn định|hiệu quả|nhanh chóng|tiện lợi|toàn diện|đồng bộ|hiện đại|tiên tiến|sâu sắc|tinh tế|sinh động|hấp dẫn|bền vững|minh bạch|kịp thời|nghiêm túc|chuyên nghiệp|sáng tạo|năng động|linh hoạt|chính xác|thuận tiện|dễ dàng|phong phú|đa dạng|gợi hình|gợi cảm|tích cực|chủ động|khẩn trương|quyết liệt|tiết kiệm|thân thiện|gần gũi|độc đáo|mạnh mẽ|rõ ràng|chặt chẽ|tha thiết|mãnh liệt)(?:,|,? và) (?:an toàn|ổn định|hiệu quả|nhanh chóng|tiện lợi|toàn diện|đồng bộ|hiện đại|tiên tiến|sâu sắc|tinh tế|sinh động|hấp dẫn|bền vững|minh bạch|kịp thời|nghiêm túc|chuyên nghiệp|sáng tạo|năng động|linh hoạt|chính xác|thuận tiện|dễ dàng|phong phú|đa dạng|gợi hình|gợi cảm|tích cực|chủ động|khẩn trương|quyết liệt|tiết kiệm|thân thiện|gần gũi|độc đáo|mạnh mẽ|rõ ràng|chặt chẽ|tha thiết|mãnh liệt)\\b"],
+   "tru": ["HC", "DG"]
+  },
+  {
+   "ma": "B2",
+   "ten": "Lặp chủ ngữ, lặp cách mở câu",
+   "muc": "vua",
+   "sua": "Lược chủ ngữ khi đã rõ, đổi cách gọi, hoặc nối hai câu",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "B3",
+   "ten": "Nhịp câu đều (dài đều hoặc ngắn đều)",
+   "muc": "vua",
+   "sua": "Nối câu ở chỗ ý dính nhau, tách ở chỗ ý đổi; giữ câu dài",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "B4",
+   "ten": "Từ nối dày ở đầu câu",
+   "muc": "vua",
+   "sua": "Bỏ quá nửa; nối bằng nội dung (noi-y.md)",
+   "mau": [],
+   "may": "ham",
+   "tl": [2.1, 4.9, 1.5]
+  },
+  {
+   "ma": "B5",
+   "ten": "Rào đón chồng chất",
+   "muc": "yeu",
+   "sua": "Giữ một lời rào ở đúng chỗ chưa chắc",
+   "mau": ["(?:có thể|dường như|có lẽ) (?:phần nào|có lẽ|có thể)|ở một mức độ nhất định|trong một số trường hợp (?:có lẽ|nhất định)"]
+  },
+  {
+   "ma": "B6",
+   "ten": "Gạch ngang dài làm mối nối",
+   "muc": "bo",
+   "sua": "Theo nơi đăng và bài mẫu của người viết",
+   "mau": [],
+   "ghi": "không xác nhận với tiếng Việt: báo người viết dùng gấp 4 lần báo AI"
+  },
+  {
+   "ma": "B7",
+   "ten": "Bị động được… bởi",
+   "muc": "bo",
+   "sua": "Đưa người làm lên trước nếu câu rõ hơn",
+   "mau": [],
+   "ghi": "không xác nhận"
+  },
+  {
+   "ma": "C1",
+   "ten": "Đóng vai trò quan trọng, yếu tố then chốt",
+   "muc": "vua",
+   "sua": "Nói rõ nó làm gì",
+   "mau": ["\\bđóng (?:một )?vai trò\\b(?: (?:rất|vô cùng|hết sức) )?(?: ?(?:quan trọng|then chốt|thiết yếu))?", "\\b(?:vai trò|yếu tố) (?:quan trọng|then chốt|không thể thiếu)\\b", "\\bthen chốt\\b"],
+   "tl": [3.9, 8.6, 2.1]
+  },
+  {
+   "ma": "C2",
+   "ten": "Phó từ khuếch đại đứng trước tính từ trừu tượng",
+   "muc": "yeu",
+   "sua": "Bỏ một trong hai; 'rất đông', 'cực kỳ khó chịu' thì giữ",
+   "mau": ["\\b(?:vô cùng|hết sức|đặc biệt) (?:sâu sắc|quan trọng|ý nghĩa|to lớn|tinh tế|cần thiết|phong phú|độc đáo)\\b"]
+  },
+  {
+   "ma": "C3",
+   "ten": "Một cách + tính từ; sự, việc dày đặc",
+   "muc": "vua",
+   "sua": "Đưa về động từ, tính từ: 'nâng cao một cách rõ rệt' → 'tăng rõ'",
+   "mau": ["\\bmột cách (?!nào|khác|để|làm)\\w+"],
+   "tl": [3.0, 1.6, 4.1]
+  },
+  {
+   "ma": "C4",
+   "ten": "Ẩn dụ đặt sẵn",
+   "muc": "vua",
+   "sua": "Giữ khi ẩn dụ soi sáng nội dung; còn lại gọi đúng tên sự việc",
+   "mau": [
+    "\\b(?:hành trình|bức tranh|dấu ấn|nốt trầm|gam màu|hành trang|ngọn lửa|chìa khóa|chìa khoá|viên gạch)\\b|sợi dây (?:kết nối|gắn kết)"
+   ],
+   "tl": [
+    3.1,
+    2.7,
+    1.8
+   ],
+   "khong": [
+    "(?:cháy|dập|khói|khống chế|hỏa hoạn|bếp|nến|gas|than|củi|dầu|nhiệt độ)[^.\\n]{0,40}ngọn lửa|ngọn lửa[^.\\n]{0,40}(?:cháy|lan|bùng|tạt|táp|reo|dập|khói|bén|gas)",
+    "giám sát hành trình|(?:lịch|hộ chiếu|sơ đồ|dữ liệu) hành trình|hành trình (?:phím|ngắn|có tải|không tải|pít|chạy|tàu|xe|bay|của (?:tàu|xe|phương tiện))",
+    "(?:[Vv]ẽ|treo|[Qq]uan sát|ngắm|họa sĩ|sơn dầu)[^.\\n]{0,20}bức tranh|bức tranh (?:vẽ|của họa sĩ|sơn dầu|treo|trong SGK|trong sách)",
+    "(?:[Xx]ây|lát|nung|trát|xếp|khuân|vữa|hàng gạch)[^.\\n]{0,20}viên gạch(?! đầu tiên)|viên gạch(?! đầu tiên)[^.\\n]{0,20}(?:vỡ|nung|men|lát|đỏ|vữa|mạch|hàng|lớp)",
+    "(?:ổ|chùm|đánh|rút|cắm|tra|mất) (?:chìa khóa|chìa khoá)|(?:chìa khóa|chìa khoá) (?:xe|nhà|phòng|cửa|tủ|két)"
+   ]
+  },
+  {
+   "ma": "C5",
+   "ten": "Kết luận dán sẵn",
+   "muc": "vua",
+   "sua": "Phát biểu thẳng giá trị, thông điệp bằng một câu cụ thể",
+   "mau": [
+    "giá trị nhân văn|thông điệp (?:ý nghĩa|sâu sắc|mạnh mẽ)|bài học (?:quý giá|sâu sắc)|ấn tượng khó phai",
+    "\\bminh chứng (?:rõ nét |rõ ràng |sống động )?cho\\b",
+    "\\btầm quan trọng của\\b",
+    "\\b(?:nền tảng|bước đệm|bước đi) vững chắc\\b",
+    "\\bsâu sắc\\b",
+    "hy vọng bài viết[^.!?\\n]{0,60}(?:hữu ích|giúp ích)"
+   ],
+   "tl": [
+    13.9,
+    15.9,
+    17.5
+   ],
+   "tru": [
+    "HC",
+    "DG"
+   ]
+  },
+  {
+   "ma": "C6",
+   "ten": "Thổi phồng ý nghĩa",
+   "muc": "vua",
+   "sua": "Giữ sự kiện, bỏ ý nghĩa gán thêm",
+   "mau": ["\\bđánh dấu (?:một|bước|sự|cột mốc)\\b|\\bbước (?:ngoặt|tiến)\\b|kỷ nguyên mới|\\bkhẳng định (?:vị thế|vị trí|vai trò|tầm)\\b|đầy hứa hẹn", "\\bmở ra (?:những |một |nhiều )?(?:cơ hội|hướng|cánh cửa|kỷ nguyên|triển vọng|khả năng)\\b", "\\bkhông ngừng (?:phát triển|nỗ lực|đổi mới|hoàn thiện|nâng cao)\\b|\\bnỗ lực không ngừng\\b"],
+   "tl": [16.1, 41.0, 2.4]
+  },
+  {
+   "ma": "C7",
+   "ten": "Liên hệ mơ hồ",
+   "muc": "yeu",
+   "sua": "Nói rõ quan hệ: người sáng lập, tác giả, nơi làm việc",
+   "mau": ["\\bgắn liền với\\b|\\bliên quan mật thiết\\b"]
+  },
+  {
+   "ma": "C8",
+   "ten": "Đuôi gán ý nghĩa: , góp phần / thể hiện / khẳng định…",
+   "muc": "vua",
+   "sua": "Chấm câu trước đuôi; ý nghĩa nào nguồn có nói thì viết thành câu riêng",
+   "mau": [
+    ", (?:góp phần|thể hiện|khẳng định|phản ánh|đánh dấu (?:lần|mốc|chặng|thời))\\b"
+   ],
+   "tl": [
+    6.6,
+    12.4,
+    2.7
+   ],
+   "tru": [
+    "HC",
+    "DG"
+   ]
+  },
+  {
+   "ma": "C9",
+   "ten": "Giọng quảng cáo",
+   "muc": "vua",
+   "sua": "Nói thứ đó là gì, ở đâu, có gì",
+   "mau": ["nằm ẩn mình|không thể bỏ qua|trải nghiệm tuyệt vời|\\bđẳng cấp\\b|đậm đà bản sắc|\\bđột phá\\b|không thể thiếu"],
+   "tl": [3.9, 3.4, 3.4]
+  },
+  {
+   "ma": "C10",
+   "ten": "Mượn uy tín, dẫn lời chung chung",
+   "muc": "vua",
+   "sua": "Nêu tên nguồn và nội dung; không biết thì bỏ",
+   "mau": [
+    "(?:các|nhiều|một số) (?:chuyên gia|nhà nghiên cứu|nghiên cứu) (?:cho rằng|cho thấy|chỉ ra|nhận định)",
+    "\\b(?:chỉ ra|nhấn mạnh) rằng\\b",
+    "\\bnhấn mạnh (?:sự|tầm)\\b"
+   ],
+   "tl": [
+    7.7,
+    7.3,
+    9.5
+   ],
+   "khong": [
+    "[A-ZĐ][\\wÀ-ỹ]+ (?:và|&) [A-ZĐ][\\wÀ-ỹ]+,? (?:đã |cũng )?(?:chỉ ra|nhấn mạnh)",
+    "(?:cộng sự|et al\\.?|\\(\\d{4}\\)|\\[\\d+\\]),? ?(?:đã |cũng )?(?:chỉ ra|nhấn mạnh)"
+   ]
+  },
+  {
+   "ma": "C11",
+   "ten": "Né 'là' và 'có'",
+   "muc": "yeu",
+   "sua": "Dùng 'là', 'có'",
+   "mau": ["\\bđóng vai trò là\\b|\\bmang trong mình\\b"]
+  },
+  {
+   "ma": "C12",
+   "ten": "Từ Hán Việt kêu thay từ thường",
+   "muc": "yeu",
+   "sua": "để / làm / giúp",
+   "mau": ["\\bnhằm mục đích\\b|\\btiến hành (?:thực hiện|việc|triển khai)\\b|\\bthực hiện việc\\b"],
+   "tru": ["HC", "DG"]
+  },
+  {
+   "ma": "C13",
+   "ten": "Câu đệm",
+   "muc": "bo",
+   "sua": "Bỏ nếu câu vẫn đứng được",
+   "mau": [],
+   "ghi": "không xác nhận: 'có thể nói' người dùng nhiều hơn AI"
+  },
+  {
+   "ma": "D1",
+   "ten": "In đậm trang trí",
+   "muc": "vua",
+   "sua": "Văn xuôi không in đậm",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "D2",
+   "ten": "Gạch đầu dòng có nhãn đậm thay cho văn",
+   "muc": "vua",
+   "sua": "Gộp thành câu; giữ danh sách thật (bước, thiết bị, thông số)",
+   "mau": ["(?m)^\\s*(?:[-*•]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,40}\\*\\*"]
+  },
+  {
+   "ma": "D3",
+   "ten": "Tiêu đề Viết Hoa Từng Chữ, emoji trang trí",
+   "muc": "vua",
+   "sua": "Viết hoa chữ đầu và tên riêng; bỏ emoji ở tiêu đề",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "D4",
+   "ten": "Ngoặc kép bao từ thường",
+   "muc": "yeu",
+   "sua": "Bỏ, trừ trích dẫn và từ dùng theo nghĩa khác",
+   "mau": []
+  },
+  {
+   "ma": "D5",
+   "ten": "Câu đầu lặp lại tiêu đề",
+   "muc": "vua",
+   "sua": "Bỏ câu lặp",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "E2",
+   "ten": "Rào giới hạn hiểu biết, đoán mò",
+   "muc": "vua",
+   "sua": "Nói thẳng nguồn không có, hoặc bỏ câu",
+   "mau": ["chưa có nhiều thông tin|dựa trên (?:các )?thông tin (?:hiện có|được cung cấp)|người ta cho rằng"]
+  },
+  {
+   "ma": "E3",
+   "ten": "Viết về chính văn bản",
+   "muc": "yeu",
+   "sua": "Nói về đối tượng",
+   "mau": ["bài viết (?:dưới đây|này) sẽ|(?:bảng|phần|nội dung) (?:sau|dưới đây|này) (?:so sánh|trình bày|tổng hợp|sẽ)"]
+  },
+  {
+   "ma": "E4",
+   "ten": "Xưng hô lệch vai",
+   "muc": "vua",
+   "sua": "Theo vai người viết (chuc-vu-xung-ho.md)",
+   "mau": []
+  },
+  {
+   "ma": "E5",
+   "ten": "Câu đầu đọc riêng dễ hiểu lầm, từ nặng",
+   "muc": "vua",
+   "sua": "Nói rõ ai làm gì, người viết đứng phía nào; từ nặng thì đổi hoặc để sau, trong ngoặc kép",
+   "mau": []
+  },
+  {
+   "ma": "F1",
+   "ten": "Kể lại điều người đọc đã biết",
+   "muc": "vua",
+   "sua": "Đưa câu trả lời, quyết định lên đầu",
+   "mau": []
+  },
+  {
+   "ma": "F2",
+   "ten": "Khen chung, không dẫn chứng",
+   "muc": "vua",
+   "sua": "Mỗi lời khen trỏ vào một chi tiết; không có thì bỏ",
+   "mau": []
+  },
+  {
+   "ma": "F3",
+   "ten": "Cân bằng giả",
+   "muc": "vua",
+   "sua": "Chỉ giữ phản đề có nội dung",
+   "mau": ["tuy nhiên,? (?:cũng )?cần (?:lưu ý|nhìn nhận)|bên cạnh những (?:ưu điểm|mặt tích cực|thuận lợi)"],
+   "tl": [9.3, 16.7, 2.5]
+  },
+  {
+   "ma": "F4",
+   "ten": "Cảm xúc khai báo",
+   "muc": "yeu",
+   "sua": "Kể phản ứng cụ thể nếu bài có sẵn chất liệu",
+   "mau": ["\\b(?:em|tôi|mình) (?:cảm thấy )?(?:vô cùng|rất|hết sức) (?:xúc động|tự hào|cảm động|ấn tượng)\\b"],
+   "ghi": "số liệu không xác nhận"
+  },
+  {
+   "ma": "F5",
+   "ten": "Bài học ở cuối mọi đoạn",
+   "muc": "vua",
+   "sua": "Để bài học ở một chỗ",
+   "mau": []
+  },
+  {
+   "ma": "I1",
+   "ten": "Phủ kín đề tài, mỗi mặt một đoạn bằng nhau",
+   "muc": "khung",
+   "sua": "Ý chính lên đầu và dài hơn; ý phụ gộp vào một câu",
+   "mau": []
+  },
+  {
+   "ma": "I2",
+   "ten": "Đoạn nào cũng nhận định → giải thích → ví dụ → chốt",
+   "muc": "khung",
+   "sua": "Đoạn sau bắt đầu từ chỗ đoạn trước dừng",
+   "mau": []
+  },
+  {
+   "ma": "I3",
+   "ten": "Câu chốt gọn cuối mọi đoạn",
+   "muc": "khung",
+   "sua": "Dừng ở chi tiết",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "I4",
+   "ten": "Hai vế cân nhau dày đặc",
+   "muc": "khung",
+   "sua": "Nói một vế",
+   "mau": []
+  },
+  {
+   "ma": "I5",
+   "ten": "Ví dụ không của ai ('một giáo viên', 'nhiều người')",
+   "muc": "khung",
+   "sua": "Dùng chi tiết có sẵn hoặc xin người dùng",
+   "mau": []
+  },
+  {
+   "ma": "I6",
+   "ten": "Đứng giữa, không biết người viết nghĩ gì",
+   "muc": "khung",
+   "sua": "Đưa nhận định có trong bài lên trước",
+   "mau": []
+  },
+  {
+   "ma": "I7",
+   "ten": "Nối quá trơn: Điều đó, Chính vì vậy, Nhờ đó",
+   "muc": "khung",
+   "sua": "Để hai câu đứng cạnh nhau",
+   "mau": []
+  },
+  {
+   "ma": "I8",
+   "ten": "Mở câu bằng Việc…, Sự…, Điều này…",
+   "muc": "khung",
+   "sua": "Đưa người hoặc vật lên làm chủ ngữ",
+   "mau": [],
+   "may": "ham",
+   "tl": [3.5, 4.0, 2.5]
+  },
+  {
+   "ma": "I9",
+   "ten": "Thân mật ngoài vỏ",
+   "muc": "khung",
+   "sua": "Hỏi thái độ thật của người viết, đừng thêm từ đệm",
+   "mau": []
+  },
+  {
+   "ma": "I10",
+   "ten": "Câu nào cũng vừa vặn 10–25 chữ",
+   "muc": "khung",
+   "sua": "Nối những ý vốn dính nhau thành câu dài",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "I11",
+   "ten": "Sai quy ước nơi đăng",
+   "muc": "khung",
+   "sua": "Viết tắt, làm tròn, bỏ chủ ngữ như người trong nghề",
+   "mau": []
+  },
+  {
+   "ma": "I12",
+   "ten": "Cùng một khung với các bài trước",
+   "muc": "khung",
+   "sua": "Đổi cửa vào, đổi thứ tự và tỷ lệ các phần",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "I13",
+   "ten": "Mở đoạn bằng câu nhãn ngắn",
+   "muc": "khung",
+   "sua": "Nhập câu nhãn vào câu mang thông tin",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "K1",
+   "ten": "Đuôi phẩy + động từ: , giúp… / , từ đó… / , nhằm…",
+   "muc": "vua",
+   "sua": "Tách thành câu mới có chủ ngữ, hoặc nối bằng vì, nên, để",
+   "mau": [", (?:giúp|tạo|mang|từ đó|qua đó|nhằm|cho phép|làm)\\b"],
+   "nguong": 2,
+   "tl": [2.9, 4.4, 1.5],
+   "tru": ["HC", "DG", "KT-04"]
+  },
+  {
+   "ma": "K2",
+   "ten": "trong việc + động từ",
+   "muc": "vua",
+   "sua": "Bỏ 'trong việc': 'vai trò trong việc giảm rác' → 'giúp giảm rác'",
+   "mau": ["\\btrong việc \\w+"],
+   "tl": [5.3, 6.7, 3.1],
+   "tru": ["HC", "DG"]
+  },
+  {
+   "ma": "K3",
+   "ten": "giúp + người + động từ, lặp nhiều lần",
+   "muc": "yeu",
+   "sua": "Cho người đó làm chủ ngữ: 'giúp học sinh hiểu' → 'học sinh hiểu'",
+   "mau": ["\\bgiúp (?:bạn|người|các|doanh nghiệp|khách|giáo viên|học sinh|chúng ta|họ)\\b"],
+   "nguong": 2,
+   "tl": [1.8, 3.9, 0.9]
+  },
+  {
+   "ma": "K4",
+   "ten": "Dày từ đánh giá: nâng cao, hiệu quả, tối ưu, toàn diện…",
+   "muc": "vua",
+   "sua": "Đổi từ đánh giá thành số liệu hoặc việc cụ thể",
+   "mau": [],
+   "may": "ham",
+   "tl": [2.4, 5.0, 1.8]
+  },
+  {
+   "ma": "K5",
+   "ten": "Vắng từ nối đời thường: thì, vì, nếu, nên, vậy",
+   "muc": "khung",
+   "sua": "Đưa điều đang nói lên đầu câu rồi bình về nó (đề – thuyết), nối ý bằng thì, vì, nên, nếu",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "K6",
+   "ten": "'này' lặp lại liên tục",
+   "muc": "yeu",
+   "sua": "Gọi lại tên sự vật, dùng đó, ấy, hoặc lược",
+   "mau": [],
+   "may": "ham",
+   "tl": [1.7, 2.0, 1.4]
+  },
+  {
+   "ma": "K7",
+   "ten": "Ngày tháng kiểu dịch: vào ngày 12 tháng 3",
+   "muc": "vua",
+   "sua": "'ngày 12/3', 'hôm 12/3'; văn bản hành chính giữ 'ngày 12 tháng 3 năm…' ở phần căn cứ",
+   "mau": ["\\bvào ngày \\d{1,2} tháng \\d{1,2}\\b"],
+   "tl": [101.7, 2.0, 186.1],
+   "tru": ["HC", "DG"]
+  },
+  {
+   "ma": "K8",
+   "ten": "Khuôn dịch: cho phép người dùng…, bằng cách…, cung cấp khả năng",
+   "muc": "yeu",
+   "sua": "'Phần mềm cho phép giáo viên chấm bài' → 'Phần mềm chấm bài được'",
+   "mau": ["\\bcho phép (?:bạn|người|các|doanh nghiệp|khách|giáo viên|học sinh|chúng ta|họ)\\b", "(?:^|(?<=[.!?…] )|(?<=\\n))bằng (?:cách|việc)\\b", "\\bcung cấp (?:cho \\w+ (?:\\w+ )?)?khả năng\\b", "khi nói đến|cho dù bạn là|dù bạn là"],
+   "tl": [2.2, 0.9, 2.3],
+   "ghi": "tăng 2,4 lần khi AI sửa bài của người"
+  },
+  {"ma": "K9", "ten": "Sạch quá mức: thiếu và, các, những, của", "muc": "khung", "sua": "Nối lại hai ý vốn đi đôi, trả số nhiều về nơi nói nhiều thứ; đừng rắc cho đủ số", "mau": [], "may": "ham"},
+  {"ma": "K10", "ten": "Tật của chính skill: chỗ, lúc, hôm, lần; giờ tới từng phút", "muc": "khung", "sua": "Gọi thẳng tên sự việc; giờ giấc không quyết định gì thì nói 'rạng sáng', 'sáng nay'", "mau": [], "may": "ham"}
+ ],
+ "nen_tang": [
+  {
+   "ma": "G1",
+   "ten": "ChatGPT",
+   "thoi_quen": "lời khen mở đầu, lời mời cuối, emoji ở đề mục, 'mình – bạn' trong văn công việc, 'không chỉ… mà còn'"
+  },
+  {
+   "ma": "G2",
+   "ten": "Gemini, Google AI Overview",
+   "thoi_quen": "câu đầu in đậm rồi bảng, danh sách dày; 'cực kỳ'; khuyến cáo chung 'nên tham khảo chuyên gia'"
+  },
+  {
+   "ma": "G3",
+   "ten": "Grok",
+   "thoi_quen": "'Nói thẳng nhé', tiếng lóng, emoji mỉa, nhận định cực đoan"
+  },
+  {
+   "ma": "G4",
+   "ten": "Claude",
+   "thoi_quen": "rào đón, nhiều phương án, câu hỏi cuối; bài sạch từ sáo nhưng khung đều (nhóm I)"
+  },
+  {
+   "ma": "G5",
+   "ten": "Copilot",
+   "thoi_quen": "khuôn thư văn phòng, trích nguồn [1][2]"
+  },
+  {
+   "ma": "G6",
+   "ten": "DeepSeek, Qwen",
+   "thoi_quen": "Hán Việt dày, 'Thứ nhất… Tổng kết lại', chữ Hán lẫn, <think>"
+  },
+  {
+   "ma": "G7",
+   "ten": "Meta AI, chatbot nhắn tin",
+   "thoi_quen": "ngắn, hồ hởi, chấm than, lời chúc kèm emoji"
+  },
+  {
+   "ma": "G8",
+   "ten": "Perplexity, tìm kiếm AI",
+   "thoi_quen": "'Theo các nguồn tin', số chú thích liên tục, giọng không đều"
+  },
+  {
+   "ma": "G9",
+   "ten": "Dịch máy",
+   "thoi_quen": "'nó' chỉ vật, 'của' chồng nhiều tầng, 'bạn' trong văn bản hành chính, ngày kiểu Mỹ"
+  },
+  {
+   "ma": "G10",
+   "ten": "Công cụ viết content SEO",
+   "thoi_quen": "lặp từ khóa, đề mục 'X là gì?', hotline cuối bài"
+  }
+ ],
+ "en": [
+  {
+   "ma": "EN1",
+   "ten": "Not X but Y",
+   "muc": "manh",
+   "sua": "State Y directly",
+   "mau": ["\\bnot (?:just|only|merely|simply)\\b[^.!?\\n]{2,120}?\\bbut\\b", "\\b(?:is|are)(?:n't| not) (?:just|about)\\b[^.!?\\n]{2,80}[,;—–.] ?(?:it|they)(?:'s| is|'re| are)\\b", "\\bdoesn't mean\\b[^.!?\\n]{2,80}\\. it means\\b"],
+   "tl": 2.5
+  },
+  {
+   "ma": "EN2",
+   "ten": "One-line closer, fragment pile-up",
+   "muc": "manh",
+   "sua": "Fold it into a sentence that carries information",
+   "mau": ["let that sink in|that's the real (?:win|story)|(?:\\bno [a-z]+\\. ){2,}|\\bevery\\. single\\."]
+  },
+  {
+   "ma": "EN3",
+   "ten": "Fake aphorism",
+   "muc": "manh",
+   "sua": "Replace with a concrete claim",
+   "mau": ["\\bat its core\\b|\\bthe real question is\\b|\\bis the language of\\b"]
+  },
+  {
+   "ma": "EN4",
+   "ten": "Throat-clearing",
+   "muc": "manh",
+   "sua": "Start with the point",
+   "mau": ["let's dive in|here's the thing|(?m:^)honestly\\?|in today's (?:fast-paced|digital|ever)|buckle up"]
+  },
+  {
+   "ma": "EN5",
+   "ten": "Arguing with nobody",
+   "muc": "manh",
+   "sua": "Cut it",
+   "mau": ["i'm not saying|to be clear[,:]|don't get me wrong"]
+  },
+  {
+   "ma": "EN6",
+   "ten": "-ing tail after a comma",
+   "muc": "vua",
+   "sua": "End the sentence, then say who does what",
+   "mau": [", (?:thereby |thus )?(?:highlighting|underscoring|emphasizing|demonstrating|showcasing|reflecting|fostering|enabling|ensuring|making|offering|providing|paving|contributing|allowing|leading|revealing|enhancing|facilitating|improving|reducing|achieving|creating|establishing|advancing|symbolizing)\\b"],
+   "tl": 6.4,
+   "nguong": 1
+  },
+  {
+   "ma": "EN7",
+   "ten": "AI vocabulary cluster",
+   "muc": "vua",
+   "sua": "Use the plain word: use, strong, improve, problem, show",
+   "mau": ["\\b(?:leverag|robust|enhanc|underscor|showcas|streamlin|innovativ|nuanced|pivotal|intricat|multifaceted|seamless|foster|bolster|harness|holistic|transformative|delv|tapestry|testament)[a-z]*\\b"],
+   "nguong": 2,
+   "tl": 8.0
+  },
+  {
+   "ma": "EN8",
+   "ten": "Inflated significance",
+   "muc": "vua",
+   "sua": "Keep the fact, drop the importance",
+   "mau": ["\\bpav(?:e|es|ing) the way\\b|\\bthe importance of\\b|\\bplay(?:s|ing|ed)? an? (?:key|crucial|vital|pivotal|significant) role\\b|\\bmarks? a (?:pivotal|significant|new)\\b|\\bfuture (?:looks|is) bright\\b|game-?changer|revolutioni[sz]"],
+   "tl": 15.5
+  },
+  {
+   "ma": "EN9",
+   "ten": "Vague potential and challenges",
+   "muc": "yeu",
+   "sua": "Name the use, the number, the obstacle",
+   "mau": ["\\bpotential applications?\\b|\\baddress(?:es|ing) the challenges?\\b|\\bvaluable insights?\\b|\\ba (?:wide|broad|diverse) (?:range|array|spectrum) of\\b"],
+   "nguong": 2,
+   "tl": 8.5
+  },
+  {
+   "ma": "EN10",
+   "ten": "Promotional tone",
+   "muc": "vua",
+   "sua": "Say what it is and what it has",
+   "mau": ["\\bnestled\\b|in the heart of|\\bbreathtaking\\b|\\bmust-(?:visit|have)\\b|\\brenowned\\b|\\bgroundbreaking\\b|cutting-edge|state-of-the-art"]
+  },
+  {
+   "ma": "EN11",
+   "ten": "Borrowed authority",
+   "muc": "vua",
+   "sua": "Name the source or cut it",
+   "mau": ["\\b(?:experts|studies|research(?:ers)?|industry reports?) (?:say|argue|suggest|show|agree)s?\\b"]
+  },
+  {
+   "ma": "EN12",
+   "ten": "Dodging is and has",
+   "muc": "yeu",
+   "sua": "is, has",
+   "mau": ["\\b(?:serves|stands) as\\b|\\bboasts\\b"],
+   "ghi": "tăng 5 lần khi AI sửa bài của người"
+  },
+  {
+   "ma": "EN13",
+   "ten": "Assistant residue",
+   "muc": "kt",
+   "sua": "Delete",
+   "mau": [
+    "(?m:^)\\W*(?:that(?:'s| is) an? |what an? )?great question\\b|great question!",
+    "(?m:^)certainly!|(?m:^)here(?:'s| is) (?:a|an|the|your) [^\\n]{0,60}:|as an ai\\b|as of my last",
+    {
+     "p": "let me know if you(?:'d| would) like (?:me to|any|more|a |further)|let me know if you want me to|i hope this helps",
+     "tru": [
+      "EN-01"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "EN14",
+   "ten": "Em dash as an all-purpose joint",
+   "muc": "yeu",
+   "sua": "Comma, colon, or a new sentence, unless the writer's own samples use it",
+   "mau": ["\\s?—\\s?"],
+   "nguong": 2,
+   "tl": 20.2
+  },
+  {
+   "ma": "EN15",
+   "ten": "No plain connectors: so, because, but, very, just",
+   "muc": "khung",
+   "sua": "Join ideas with so, because, but; a qualifier like quite or just is human",
+   "mau": [],
+   "may": "ham"
+  },
+  {
+   "ma": "EN16",
+   "ten": "Every sentence the same length",
+   "muc": "khung",
+   "sua": "Let one idea run long and another stop short",
+   "mau": [],
+   "may": "ham"
+  },
+  {"ma": "EN17", "ten": "Not X, then Y, split over two sentences, again and again", "muc": "khung", "sua": "Keep one at most; elsewhere say Y and move on", "mau": [], "may": "ham"}
+ ],
+ "en_loi_nguoi_viet": [
+  {
+   "sai": "discuss about",
+   "dung": "discuss",
+   "mau": "\\bdiscuss(?:ed|ing|es)? about\\b"
+  },
+  {
+   "sai": "mention about",
+   "dung": "mention",
+   "mau": "\\bmention(?:ed|ing|s)? about\\b"
+  },
+  {
+   "sai": "emphasize on",
+   "dung": "emphasize",
+   "mau": "\\bemphasi[sz](?:e|ed|es|ing) on\\b"
+  },
+  {
+   "sai": "contact with me",
+   "dung": "contact me",
+   "mau": "\\bcontact with (?:me|us|him|her|them)\\b"
+  },
+  {
+   "sai": "explain me",
+   "dung": "explain to me",
+   "mau": "\\bexplain(?:ed|s)? (?:me|us|him|her|them)\\b"
+  },
+  {
+   "sai": "according to me",
+   "dung": "I think / in my view",
+   "mau": "\\baccording to (?:me|my opinion)\\b"
+  },
+  {
+   "sai": "in my opinion, I think",
+   "dung": "I think",
+   "mau": "\\bin my opinion,? i think\\b"
+  },
+  {
+   "sai": "despite of",
+   "dung": "despite / in spite of",
+   "mau": "\\bdespite of\\b"
+  },
+  {
+   "sai": "although … but",
+   "dung": "chỉ giữ một: although hoặc but",
+   "mau": "\\balthough\\b[^.!?\\n]{3,120}, but\\b"
+  },
+  {
+   "sai": "because … so",
+   "dung": "chỉ giữ một: because hoặc so",
+   "mau": "\\bbecause\\b[^.!?\\n]{3,120}, so\\b"
+  },
+  {
+   "sai": "please kindly",
+   "dung": "please",
+   "mau": "\\bplease kindly\\b|\\bkindly please\\b"
+  },
+  {
+   "sai": "revert back",
+   "dung": "reply",
+   "mau": "\\brevert back\\b"
+  },
+  {
+   "sai": "informations, equipments, advices, knowledges, softwares, feedbacks",
+   "dung": "danh từ không đếm được: bỏ -s",
+   "mau": "\\b(?:informations|equipments|advices|knowledges|softwares|feedbacks|furnitures|homeworks|staffs)\\b"
+  },
+  {
+   "sai": "I very like",
+   "dung": "I really like",
+   "mau": "\\bi very (?:like|love|want)\\b"
+  },
+  {
+   "sai": "more better",
+   "dung": "better",
+   "mau": "\\bmore (?:better|easier|cheaper|faster|bigger)\\b"
+  },
+  {
+   "sai": "in the last time",
+   "dung": "recently / lately",
+   "mau": "\\bin the last time\\b"
+  },
+  {
+   "sai": "I am agree",
+   "dung": "I agree",
+   "mau": "\\bi(?:'m| am) agree\\b"
+  },
+  {
+   "sai": "suggest me to",
+   "dung": "suggest that I",
+   "mau": "\\b(?:suggest|recommend)(?:ed|s)? (?:me|us) to\\b"
+  }
+ ],
+ "nhat_quan": [
+  {
+   "ten": "kĩ/kỹ",
+   "a": "\\bkĩ (?:năng|thuật|sư|càng)\\b",
+   "b": "\\bkỹ (?:năng|thuật|sư|càng)\\b",
+   "an": "kĩ",
+   "bn": "kỹ",
+   "sgk": true
+  },
+  {
+   "ten": "lí/lý",
+   "a": "\\b(?:lí do|quản lí|xử lí|vật lí|tâm lí|hợp lí|địa lí|lí thuyết)\\b",
+   "b": "\\b(?:lý do|quản lý|xử lý|vật lý|tâm lý|hợp lý|địa lý|lý thuyết)\\b",
+   "an": "lí",
+   "bn": "lý",
+   "sgk": true
+  },
+  {
+   "ten": "hi, kỉ, mĩ, tỉ/hy, kỷ, mỹ, tỷ",
+   "a": "\\b(?:hi (?:vọng|sinh)|kỉ (?:niệm|luật|yếu|nguyên|lục)|mĩ thuật|thẩm mĩ|tỉ (?:lệ|số|giá|mỉ))\\b",
+   "b": "\\b(?:hy (?:vọng|sinh)|kỷ (?:niệm|luật|yếu|nguyên|lục)|mỹ thuật|thẩm mỹ|tỷ (?:lệ|số|giá|mỉ))\\b",
+   "an": "hi vọng, kỉ niệm, tỉ lệ",
+   "bn": "hy vọng, kỷ niệm, tỷ lệ",
+   "sgk": true
+  },
+  {
+   "ten": "dấu thanh oà/òa, uý/úy",
+   "a": "(?<![^\\W\\d_])(?!qu)[^\\W\\d_]*(?:oà|oá|oả|oã|oạ|oè|oé|uỳ|uý|uỷ|uỹ|uỵ)\\b",
+   "b": "(?<![^\\W\\d_])(?!q)[^\\W\\d_]*(?:òa|óa|ỏa|õa|ọa|òe|óe|ùy|úy|ủy|ũy|ụy)\\b",
+   "an": "oà, uý",
+   "bn": "òa, úy"
+  },
+  {
+   "ten": "bảo đảm/đảm bảo",
+   "a": "\\bbảo đảm\\b",
+   "b": "\\bđảm bảo\\b",
+   "an": "bảo đảm",
+   "bn": "đảm bảo"
+  }
+ ],
+ "vung_mien": {
+  "bac": "\\b(?:thịt lợn|con lợn|nuôi lợn|quả (?:xoài|cam|chuối|bưởi|ổi|mít|dứa|dưa|táo|lê|nho|chanh|đào|vải|nhãn|sầu riêng|thanh long|dừa|bơ|ớt)|thìa|bố mẹ|bố (?:em|tôi|mình|cháu)|ngô (?:luộc|nướng|non)|lạc rang|củ lạc|hạt lạc|xà phòng|tàu hỏa|tàu hoả|mũ bảo hiểm|bát đũa)\\b",
+  "nam": "\\b(?:thịt heo|con heo|nuôi heo|trái (?:xoài|cam|chuối|bưởi|ổi|mít|dứa|dưa|táo|lê|nho|chanh|đào|vải|nhãn|sầu riêng|thanh long|dừa|bơ|ớt|bắp)|muỗng|ba má|ba mẹ|má (?:em|tôi|mình|cháu)|bắp (?:luộc|nướng|non)|đậu ph[ộọ]ng|xà bông|xe lửa|nón bảo hiểm|kiếng|chén đũa)\\b"
+ }
+}
