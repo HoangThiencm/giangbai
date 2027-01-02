@@ -1,0 +1,96 @@
+{
+  "nam_hoc": "2026 - 2027",
+  "co_quan_chu_quan": "UBND XÃ XUÂN ĐÔNG",
+  "ten_truong": "TRƯỜNG THCS TRẦN PHÚ",
+  "dia_danh": "Xuân Đông",
+  "hieu_truong": "Bùi Ngọc Nam",
+  "pho_hieu_truong": "Nguyễn Ngọc Nam, Đinh Văn Đông",
+  "ten_to_chuyen_mon": "TỔ TOÁN – TIN HỌC",
+  "to_truong": "Hoàng Tấn Thiên",
+  "to_pho": "Trần Sáng",
+  "thu_ky_to": "Lê Thị Bình",
+  "thu_muc_phu_luc": "C:\\Users\\HoangThien\\Documents\\GitHub\\giangbai\\TROLYTHIEN\\3_DUYET_GIAO_AN\\Dau_vao",
+  "danh_sach_giao_vien": [
+    {
+      "ho_ten": "Hoàng Tấn Thiên",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Tổ trưởng",
+      "mon_day": "Toán, Tin học",
+      "lop_phu_trach": "Toán: 61, 91, 92; Tin học: 61",
+      "ghi_chu": "TTCM (giảm trừ 3 tiết); phụ trách Chuyển đổi số (giảm trừ 3 tiết); bồi dưỡng HSG Toán (Số học và XSTK); dạy AI lớp 91, 92; Chủ nhiệm CLB Toán học – STEM; phụ trách chung CLB Tin học không chuyên."
+    },
+    {
+      "ho_ten": "Trần Sáng",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Tổ phó",
+      "mon_day": "Toán",
+      "lop_phu_trach": "Toán: 66, 95, 96, 97",
+      "ghi_chu": "TPCM (giảm trừ 1 tiết); Chủ nhiệm lớp 97; bồi dưỡng HSG Toán (Đại số); Phó Chủ nhiệm CLB Toán học – STEM (phụ trách Khối 9); phụ trách đề cương Toán 9."
+    },
+    {
+      "ho_ten": "Đinh Văn Đông",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Phó Hiệu trưởng",
+      "mon_day": "HĐTN-HN",
+      "lop_phu_trach": "HĐTN: 86",
+      "ghi_chu": "Phó Hiệu trưởng sinh hoạt tổ Toán – Tin học; chuyên môn Toán; phụ trách Cơ sở 2."
+    },
+    {
+      "ho_ten": "Hồ Đăng Danh",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Giáo viên",
+      "mon_day": "Toán",
+      "lop_phu_trach": "Toán: 63, 64, 93, 94",
+      "ghi_chu": "Bồi dưỡng HSG Toán (Hình học)."
+    },
+    {
+      "ho_ten": "Hoàng Xuân Ánh",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Giáo viên",
+      "mon_day": "Toán, HĐTN-HN",
+      "lop_phu_trach": "Toán: 72, 73, 74; HĐTN: 63, 64",
+      "ghi_chu": "Dạy AI khối 7; phụ trách CLB Toán học – STEM khối 7; Phó Chủ nhiệm CLB Tin học không chuyên; phụ trách đề cương, ma trận Toán 7."
+    },
+    {
+      "ho_ten": "Trần Long Hải",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Giáo viên",
+      "mon_day": "Toán, HĐTN-HN",
+      "lop_phu_trach": "Toán: 83, 84, 85, 86; HĐTN: 83",
+      "ghi_chu": "Chủ nhiệm lớp 83."
+    },
+    {
+      "ho_ten": "Lê Thị Bình",
+      "gioi_tinh": "Nữ",
+      "chuc_vu": "Thư ký tổ",
+      "mon_day": "Toán, HĐTN-HN",
+      "lop_phu_trach": "Toán: 71, 81, 82; HĐTN: 71",
+      "ghi_chu": "Chủ nhiệm lớp 71; Thư ký tổ; phụ trách CLB Toán học – STEM khối 8; phụ trách đề cương, ma trận Toán 8."
+    },
+    {
+      "ho_ten": "Nguyễn Thị Thảo",
+      "gioi_tinh": "Nữ",
+      "chuc_vu": "Giáo viên",
+      "mon_day": "Toán, HĐTN-HN",
+      "lop_phu_trach": "Toán: 62, 75, 76; HĐTN: 62",
+      "ghi_chu": "Chủ nhiệm lớp 62; phụ trách CLB Toán học – STEM khối 6; phụ trách đề cương, ma trận Toán 6."
+    },
+    {
+      "ho_ten": "Nguyễn Văn Tính",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Giáo viên",
+      "mon_day": "Toán, HĐTN-HN",
+      "lop_phu_trach": "Toán: 65; HĐTN: 65, 66, 75, 76",
+      "ghi_chu": "Giảng dạy Toán 65 và HĐTN các lớp 65, 66, 75, 76."
+    },
+    {
+      "ho_ten": "Dương Quang Tùng",
+      "gioi_tinh": "Nam",
+      "chuc_vu": "Giáo viên",
+      "mon_day": "Tin học",
+      "lop_phu_trach": "Tin học: 62, 63, 64, 65, 66, 71, 72, 73, 74, 75, 76, 81, 82, 83, 84, 91, 92, 93, 94",
+      "ghi_chu": "Quản lý phòng máy tính (giảm trừ 3 tiết); Chủ nhiệm CLB Tin học không chuyên; phụ trách dạy AI (nhà trường không có thi HSG Tin học)."
+    }
+  ],
+  "ghi_chu_nam_hoc": "Áp dụng mô hình chính quyền 2 cấp (UBND xã Xuân Đông — Trường THCS Trần Phú); bộ sách Kết nối tri thức với cuộc sống. Tổ gồm 10/10 thành viên (01 PHT sinh hoạt tổ, 09 GV trực tiếp giảng dạy); duy trì 02 CLB (CLB Toán học – STEM và CLB Tin học không chuyên); bồi dưỡng HSG Toán 3 mảng (không có thi HSG Tin học); biên bản họp tổ ký 02 chữ ký (Thư ký – Tổ trưởng)."
+}

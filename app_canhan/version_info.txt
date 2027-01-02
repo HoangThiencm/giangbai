@@ -1,0 +1,31 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 0, 0),
+    prodvers=(1, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          u'040904B0',
+          [
+            StringStruct(u'CompanyName', u'Hoàng Tấn Thiên'),
+            StringStruct(u'FileDescription', u'Trợ lý Hoàng Thiên — Ứng dụng soạn giảng, báo cáo NĐ 30, đề thi LaTeX & PPTX'),
+            StringStruct(u'FileVersion', u'1.0.0.0'),
+            StringStruct(u'InternalName', u'TroLyHoangThien_v1'),
+            StringStruct(u'OriginalFilename', u'TroLyHoangThien_v1.exe'),
+            StringStruct(u'ProductName', u'Trợ lý Hoàng Thiên'),
+            StringStruct(u'ProductVersion', u'1.0.0.0'),
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct(u'Translation', [1033, 1200])])
+  ]
+)
