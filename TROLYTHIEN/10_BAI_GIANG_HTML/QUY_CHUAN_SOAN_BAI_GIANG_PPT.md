@@ -42,3 +42,20 @@ Kiểm tra toàn bộ slide về:
 3. Hình minh họa phù hợp, không trùng lặp vô nghĩa.
 4. Đáp án/gợi ý và thứ tự hiệu ứng (phần ghi bài không lộ trước khi HS làm bài).
 5. **Báo rõ những mục chưa kiểm chứng** (ví dụ: chưa có bản PDF sách in gốc, đang đối chiếu theo Khung QĐ 2422).
+
+---
+
+## 3. HỢP ĐỒNG KỸ THUẬT TẠO POWERPOINT BÀI GIẢI ĐỀ THI / ĐỀ CƯƠNG (.PPTX)
+Áp dụng bắt buộc khi dựng file PowerPoint chữa đề kiểm tra, đề cương ôn tập từ file Word/PDF đầu vào:
+
+1. **Cỡ chữ trình chiếu chuẩn 30 pt:** Nội dung đề bài, 4 phương án trắc nghiệm (A, B, C, D) và từng bước lời giải tự luận mặc định cỡ chữ **30 pt** (chỉ thu nhỏ tối thiểu xuống 26–28 pt ở một số bài tự luận hình học nhiều bước dài để tránh tràn khung; tuyệt đối không dùng chữ nhỏ dưới 24 pt).
+2. **100% Equation gốc (OMML):** Mọi công thức Toán học phải dùng PowerPoint Equation gốc (`m:oMath` / `a14:m`), không để trần mã LaTeX (`$`, `\frac`, `\sqrt`, `\begin{cases}`) và không dán ảnh công thức.
+3. **Quy tắc chống đè/tràn khung (`visible_len`):**
+   - Đo độ dài phương án theo **ký tự hiển thị thực tế** (loại bỏ thẻ LaTeX điều khiển), tuyệt đối không đo trên chuỗi LaTeX thô.
+   - Mọi câu trắc nghiệm chứa **hệ phương trình** (`\begin{cases}`) hoặc phương án ngắn **bắt buộc xếp lưới 2×2** rộng rãi (chiều cao mỗi ô $\ge 1.8$ inch), tuyệt đối không xếp 4 hàng dọc hẹp gây đè dấu ngoặc nhọn.
+   - Với lời giải tự luận, tự động cân trọng số chiều cao cho từng bước dựa trên số dòng, hệ phương trình và phân số.
+4. **Hiệu ứng lời giải từng bước phù hợp:**
+   - **Trắc nghiệm:** **Click 1** highlight xanh chốt phương án đúng (`✓`); **Click 2** hiện khung *Giải nhanh / Lý giải vì sao chọn*.
+   - **Tự luận:** Tách lời giải thành **2–4 bước độc lập** (mỗi bước là một khối riêng), gắn hiệu ứng xuất hiện tuần tự theo từng cú nhấp chuột (`clickEffect`), bước kết luận chốt đáp án nổi bật; ghi đầy đủ thang điểm chi tiết từng ý vào *Speaker Notes*.
+5. **Hình vẽ Hình học đi kèm (300 DPI):** Tất cả câu hình học trong cả **Trắc nghiệm** và **Tự luận** (thực tế lượng giác, hình vành khuyên, đường tròn) bắt buộc có hình vẽ tọa độ giải tích chính xác **300 DPI** đi kèm, nền trắng sạch, nét đậm rõ ràng.
+6. **Cổng kiểm tra trực quan bắt buộc (Visual QA Gate):** Sau khi dựng `.pptx`, ngoài kiểm tra XML (0 lỗi rò rỉ LaTeX), bắt buộc xuất ảnh PNG các slide đại diện (slide có hệ phương trình, phân số, hình học nhiều bước) qua PowerPoint để kiểm tra trực tiếp bằng mắt, bảo đảm **0 lỗi đè chữ / tràn khung** trước khi bàn giao.

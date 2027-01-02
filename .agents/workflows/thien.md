@@ -68,6 +68,13 @@ Gọi tiếp tool `ask_question` với 3 lựa chọn:
 - File đầu vào (PPCT `.docx/.xlsx/.pdf`, SGK nếu có): đọc từ `TROLYTHIEN/1_SOAN_KHBD/Dau_vao/` hoặc đường dẫn giáo viên cung cấp.
 - File kết quả: tự động xuất Word `.docx` (Phụ lục 1, 2, 3 hoặc trọn bộ 3 file) ra `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/[DD.MM]/`.
 
+*Khi chọn lựa chọn 3 (Soạn Bài giảng / Bài giải PowerPoint `.pptx`):* Tuân thủ quy chuẩn & hợp đồng kỹ thuật tại `TROLYTHIEN/10_BAI_GIANG_HTML/QUY_CHUAN_SOAN_BAI_GIANG_PPT.md`:
+- **Cỡ chữ 30 pt** (nội dung chính 28–30 pt; 100% công thức dùng **PowerPoint Equation gốc OMML**, 0 rò rỉ LaTeX).
+- **Chống đè/tràn khung:** Đo độ dài theo ký tự hiển thị thực tế (`visible_len`); câu trắc nghiệm có hệ phương trình (`\begin{cases}`) bắt buộc xếp lưới **2×2** rộng rãi; tự động cân trọng số chiều cao cho từng bước tự luận.
+- **Hiệu ứng từng bước:** Trắc nghiệm (Click 1: Chốt đáp án xanh → Click 2: Hiện lý giải vì sao chọn); Tự luận tách 2–4 bước xuất hiện tuần tự theo click chuột, kèm thang điểm trong *Speaker Notes*.
+- **Hình vẽ Hình học 300 DPI:** Mọi câu hình học (TN & TL) bắt buộc có hình vẽ tọa độ giải tích đi kèm.
+- **Kiểm tra trực quan (Visual QA):** Xuất ảnh PNG các slide đại diện qua PowerPoint để xác nhận không đè/tràn khung trước khi bàn giao ra `TROLYTHIEN/1_SOAN_KHBD/Ket_qua/[DD.MM]/`.
+
 #### Nhánh 3: Khi chọn "3/ Tạo bài tập"
 Gọi tiếp tool `ask_question` với đúng 12 định dạng chuẩn (file đầu vào tại `TROLYTHIEN/2_TAO_BAI_TAP/Dau_vao/`, kết quả tại `TROLYTHIEN/2_TAO_BAI_TAP/Ket_qua/`):
 - Question: "CHỌN ĐỊNH DẠNG TẠO BÀI TẬP: Thầy/Cô muốn tạo bài tập theo hình thức nào?"
